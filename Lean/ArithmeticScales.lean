@@ -1,0 +1,6 @@
+import ArithmeticScales.QuarticAndSextic
+import ArithmeticScales.TwoReportRecovery
+import ArithmeticScales.CongruenceAndHypersurfaces
+import ArithmeticScales.InverseProblemAndScales
+import ArithmeticScales.Hypotheses
+import ArithmeticScales.MainTheorems
