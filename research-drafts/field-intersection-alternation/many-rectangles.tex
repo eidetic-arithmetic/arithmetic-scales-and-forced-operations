@@ -1,0 +1,567 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=.95in,vmargin=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{175962}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathcal R}
+\setlength{\emergencystretch}{1.5em}
+\title[Many rectangles, one list]{Many rectangles, one list of polynomials}
+\date{}
+\begin{document}
+\begin{abstract}
+Fix a polynomial list on two spaces of dimensions $r,s$.
+Take its rectangular difference from a generic corner.
+Suppose varying the second argument gives $s$ dimensions
+but varying both gives fewer than $r+s$. The list can
+have arbitrarily many independent mixed entries. We prove
+a sharp bound of $rs$ when linear observations of the
+list using just one variable of the second argument
+recover the $r$ directions of the first. No degree bound
+is needed. The proof selects $r$ corners and uses their
+first derivatives to confine all higher derivatives to
+one fixed output space. When the retained entries are
+the products with the first variable on the other side,
+we classify equality. The resulting polynomial maps
+include nonlinear changes governed by linear spaces
+of nilpotent matrices. The field has characteristic zero.
+\end{abstract}
+\maketitle
+
+\section{An order of choices}\label{s:start}
+Work over an algebraically closed field $K$ of characteristic
+zero. Write $x\in\A^r$ and $y=(t,z)\in\A^s$, with
+$r\ge1,\ s=k+1\ge2$ and $z\in\A^k$. Given a polynomial
+list $F(x,y)$ put
+\begin{equation}\label{rect}
+    \R_{a,b}F= F(x,y)-F(a,y)-F(x,b)+F(a,b).
+\end{equation}
+We count linearly independent entries after discarding
+all pure terms. Equivalently replace the list by $\R_{0,0}F$
+and use the dimension $N$ of its coefficient span in the
+output space. All lists below are centered in this way.
+The rank of a polynomial map is the dimension of its image
+closure, or equivalently the generic Jacobian rank in our
+characteristic. The list is fixed \emph{before} choosing the
+corner $a,b$. The corner is held constant in measuring ranks.
+
+\begin{theorem}\label{t:bound}
+Assume at a generic corner that
+\begin{enumerate}
+\item $\R_{a,b}F$ has rank $s$ in $y$ for generic fixed $x$,
+and rank less than $r+s$ in $(x,y)$,
+\item some $r$ linear combinations of the entries form a
+list $H(x,t)$ independent of $z$, for which
+$x\mapsto H(x,t)-H(x,u)$ has rank $r$ at generic fixed $t,u$.
+\end{enumerate}
+Then
+\[
+                              N\le rs .
+\]
+All $rs$ products $x_i y_j$ give equality.
+\end{theorem}
+
+Here and below a statement at a generic corner means a
+statement on a nonempty Zariski open set. A chosen single
+corner gives no bound. At zero, the $r$ entries $x_i t$
+together with the $k$ entries $x_1 z_j$ have the required
+ranks. Adjoin as many powers $(x_1t)^n$, $n\ge2$, as
+desired. For any other corner prescribed in advance,
+translate the entire example and discard pure terms.
+The entries $x_i t$ are unchanged after this centering.
+
+The retained entries in the second condition are also
+essential in general. For $r=s=2$ take
+\[
+     L=x_1y_1+x_2y_2,\qquad F=(L,L^2,\ldots,L^m),\quad m\ge2 .
+\]
+All corner differences together use only the three scalars
+$L(x,y),L(a,y),L(x,b)$ besides constants. Varying $y$
+gives rank two already on the first two differences,
+since $L(x,y),L(a,y)$ are independent coordinates and
+the determinant for the two powers is generically nonzero.
+The same reasoning works in the other direction. Thus
+even full ranks in both arguments cannot replace the
+retained list. For cubics alone see \cite[Theorem 8.4]{alt}.
+
+\section{Choosing the corners}\label{s:choose}
+The simplest example is $r=s=2$ with $H=(x_1t,x_2t)$.
+Holding its rectangular difference fixed allows the motion
+\[
+     \dot x=x-a,\qquad \dot t=-(t-u),\qquad b=(u,w).
+\]
+The other free motion is $\dot z=1$. The two corresponding
+output vectors must be dependent. The second vector is
+$F_z(x,y)-F_z(a,y)$ and does not use $w$. Differentiate
+the first vector in $w$. Its new value up to sign,
+$F_{zx}(x,b)(x-a)$, must lie on the line of the second
+vector. It is generically nonzero, since otherwise the
+second vector would vanish. Now hold $x,b$ fixed instead.
+All differences $F_z(x,y)-F_z(a,y)$ lie in the same
+space of dimension at most two, the column space of
+$F_{zx}(x,b)$. Set $a=0$ and vary $a$ again. All of
+$F_z$ takes values in this space.
+
+There are two difficulties in larger dimensions. The
+motion preserving $H$ need not be radial. Also a space of
+dimension $k$ is not determined by one nonzero member.
+We first show how to get enough motions even when a mixed
+derivative is singular everywhere. Write
+\[
+               B(x,t)=H_x(x,t),\qquad b=(u,w).
+\]
+The change $\dot t=-1$ can be offset on the retained rows
+by $\dot x=d$, where
+\begin{equation}\label{direction}
+ d=d(x,u;a,t)=
+       (B(x,t)-B(x,u))^{-1}\big(H_t(x,t)-H_t(a,t)\big).
+\end{equation}
+These formulas are used on the open sets where the
+indicated inverses exist.
+
+\begin{lemma}\label{l:motion}
+At generic fixed $x,u$, varying $a,t$ in any dense open
+set in \eqref{direction} gives vectors spanning $K^r$
+over the field of the parameters.
+\end{lemma}
+\begin{proof}
+Let a row $\lambda$ annihilate the vectors, with no dependence
+on $a,t$. Differentiate in $a$ and set $a=x$. Writing
+$M=B(x,t)-B(x,u)$ we obtain
+\[
+                  \lambda M^{-1}M_t=0,\qquad
+                  (\lambda M^{-1})_t=0 .
+\]
+In characteristic zero a rational function of $t$ with
+zero derivative is constant in $t$. Hence
+$\lambda=\lambda_0 M$ for a row independent of $t$.
+Set $t=u$ in this last identity to get $\lambda=0$.
+\end{proof}
+
+For instance take
+\[
+               H_i(x,t)=\sum_{j=1}^r
+                        \frac{x_jt^{i+j-1}}{i+j-1}
+               \qquad (1\le i\le r).
+\]
+Here $B_t$ has rank one for every $r$. Yet the matrix
+$B(x,1)-B(x,0)$ is invertible since over the reals it is
+the Gram matrix of $1,t,\ldots,t^{r-1}$ on $[0,1]$.
+The lemma uses only an inverse already available from
+the retained observations.
+
+\section{Confining every coefficient}\label{s:proof}
+Write $G(x,y)=F_z(x,y)$, a matrix with $k$ columns.
+The two kinds of motion just considered give
+\begin{align*}
+ P&=\big(F_x(x,y)-F_x(x,b)\big)d
+                      -\big(F_t(x,y)-F_t(a,y)\big),\\
+ Q&=G(x,y)-G(a,y).
+\end{align*}
+The retained rows have rank $r$ on the $x$ columns.
+Their Jacobian kernel is generated by $(d,-1,0)$
+and the $k$ free $z$ motions. The $k$ columns of $Q$
+are independent by the rank in $y$. The joint rank bound
+is therefore exactly $P\in\im Q$. Differentiating in
+each coordinate of $w$, holding the column space fixed,
+gives
+\begin{equation}\label{inc}
+              \im\big(\partial_d G(x,b)\big)
+                      \subseteq\im\big(G(x,y)-G(a,y)\big).
+\end{equation}
+Here $\partial_d$ means the derivative in $x$ applied to
+$d$, without differentiating $d$. Both $d$ and the
+right side are independent of $w$.
+
+\begin{lemma}\label{l:all}
+The space spanned by all columns of $G$ at all points
+has dimension at most $rk$.
+\end{lemma}
+\begin{proof}
+Choose a general $x_0$. By Lemma~\ref{l:motion} choose
+$r$ pairs $a_i,y_i=(t_i,z_i)$ such that
+\[
+  Q_i(x)=G(x,y_i)-G(a_i,y_i)
+\]
+all have rank $k$ at $x_0$ and the $d_i=d(x_0,u;a_i,t_i)$
+are independent for generic $u$. These are simultaneous
+open conditions. Put $W=\sum_i\im Q_i(x_0)$ and use bars
+for projection modulo $W$. With the $a_i,y_i$ fixed,
+\eqref{inc} for variable $x,b$ gives
+\begin{equation}\label{close}
+   \partial_{d(x,u;a_i,t_i)}\bar G(x,b)
+       =\big(\bar G(x,y_i)-\bar G(x_0,y_i)\big)C_i(x,b).
+\end{equation}
+The coefficient matrices are regular at $x_0$ for generic
+$b$. Indeed solve before projection using a $k$-rowed
+minor of $Q_i$ invertible there.
+
+Suppose $\bar G(x,b)-\bar G(x_0,b)$ is not identically
+zero and let $m\ge1$ be its order in $x-x_0$ for
+indeterminate $b$. At $b=y_i$ the order is at least $m$
+because the entries are polynomials. Thus all right sides
+of \eqref{close} vanish to order at least $m$. The matrix
+of the $r$ directions is invertible at $x_0$, so all first
+$x$ derivatives vanish to that order. This contradicts
+the derivative of a nonzero homogeneous leading term in
+characteristic zero. Hence $\bar G$ is constant in $x$
+and is zero at $x=0$ by centering. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:bound}]
+Consider the space of linear combinations of the entries
+independent of $z$. Take a basis $J(x,t)$ of this space,
+including the $r$ entries of $H$. On these rows $Q=0$
+and hence $P=0$. Thus for $x,u,t$ generic we have
+\[
+ J_t(x,t)-J_t(a,t)\in\im L(t),\qquad
+              L(t)=J_x(x,t)-J_x(x,u)
+\]
+for every $a$. Differentiating in $a$ and setting $a=x$
+puts the columns of $L'(t)$ in $\im L(t)$. As $L$ has
+rank $r$, this column space is constant in $t$. Indeed
+normalize an invertible set of $r$ rows to the identity
+by multiplying on the right. The differentiated normalized
+matrix still has columns in the same space but zero in
+these rows, so it is zero.
+
+Fixing $x,u$ now confines all differences on the left to
+one space of dimension $r$. Taking $a=0$ and then allowing
+arbitrary $a$ puts all values of $J_t$ in that space.
+Since $J(x,0)=0$, the same holds for $J$. Thus
+$\dim\spn J=r$, where here the span is that of the scalar
+entries. Lemma~\ref{l:all} bounds the rank of differentiation
+in $z$ on the original scalar space by $rk$. Adding gives
+$N\le r+rk$. For the products, the difference is
+$(x-a)(y-b)^{\mathsf T}$, of image dimension $r+s-1$
+and rank $s$ in $y$. This gives equality.
+\end{proof}
+
+\section{All equality cases with a retained column}\label{s:equal}
+Suppose now $H=xt$, viewed as a column of length $r$.
+Use the notation
+\[
+         X(x)=x\otimes I_k=
+             \begin{pmatrix}x_1 I_k\\ \vdots\\ x_r I_k\end{pmatrix}.
+\]
+Here the product with a vector in $K^k$ gives a column
+of length $rk$.
+
+\begin{theorem}\label{t:form}
+Let $r\ge2$. Under the hypotheses of Theorem~\ref{t:bound}
+with $H=xt$, equality holds precisely for the following
+lists, up to a change of basis of the scalar entries
+and a translation of the $x$ origin followed by centering:
+\begin{equation}\label{form}
+  F(x,t,z)=\left(
+             xt,\quad B(x)\big(h(t,z)+tTx\big)
+            \right),\qquad
+  B(x)=X(x)\left(I_k+\sum_{i=1}^r x_i C_i\right)^{-1}.
+\end{equation}
+The $C_i$ are constant $k$ by $k$ matrices satisfying
+\[
+                 \det\left(I_k+\sum_i x_i C_i\right)=1 .
+\]
+Equivalently every matrix in their linear span is nilpotent.
+The $k$ by $r$ matrix $T$ is arbitrary, and $h$ is a
+polynomial $k$-vector with $h(0,0)=0$ and
+$\det h_z\not\equiv0$.
+\end{theorem}
+
+In particular if $k=1$ then all $C_i=0$. A term $tTx$
+inside the parentheses is still possible. For instance
+$F=(xt,xz+x t x_1)$ has the prescribed ranks. In the
+second block the correction is quadratic in $x$.
+It is important not to assume that the other factor of
+a product can always be taken independent of $x$.
+
+\subsection{What happens on a line}\label{s:line}
+Write $E$ for the span of all columns of $G=F_z$.
+At equality it has dimension $rk$. After taking the $r$
+retained entries first and choosing coordinates on the rest,
+we can regard $G$ as an $rk$ by $k$ matrix with column
+span $E$ over all values.
+
+\begin{lemma}\label{l:chords}
+For every general affine line $L$ in the $x$ space there
+is a $k$-plane $W_L\subseteq E$ containing all columns of
+\[
+              G(x,y)-G(a,y)\qquad (x,a\in L,\ y\text{ arbitrary}).
+\]
+These columns span $W_L$ already for generic $x,a,y$.
+\end{lemma}
+\begin{proof}
+Here $d=(x-a)/(t-u)$. Parametrize $L$ by $x=a+\lambda v$
+and fix generic $a,v,y$. By \eqref{inc}, with $b$ free,
+\[
+   \im\frac{d}{d\lambda}G(a+\lambda v,b)
+                  \subseteq\im(G(a+\lambda v,y)-G(a,y)).
+\]
+This holds also at $b=y$, after removing the scalar
+denominator in $d$. The space on the right is constant
+in $\lambda$ by the same normalization of a minor used in
+the last proof. All the differences for all $b$ thus lie
+in that space, by differentiating modulo it. Subtraction
+allows any two points on the line. Full rank at a generic
+pair gives the last assertion and uniqueness.
+\end{proof}
+
+\subsection{A projective calculation}\label{s:projective}
+We give the linear geometry used to turn the preceding
+lemma into a formula. For a $k$-plane indexed by a
+projective point write $L_p$ for that plane.
+
+\begin{lemma}\label{l:projective}
+Let $r\ge2$. Suppose a rational family $L_p$ of $k$-planes
+in a space $U$ of dimension $(r+1)k$, indexed by
+$p\in\PP^r$, has the following properties.
+\begin{enumerate}
+\item For a general $r+1$ points the planes sum directly.
+\item For a general collinear triple $p,q,w$,
+                   $L_w\subseteq L_p+L_q$.
+\end{enumerate}
+There is a linear isomorphism $K^{r+1}\otimes K^k\to U$
+carrying $p\otimes K^k$ to $L_p$ for general $p$.
+\end{lemma}
+\begin{proof}
+Choose $r+1$ general points as the coordinate points $e_i$,
+$0\le i\le r$, and make one further general point the
+point with all coordinates one. Use the corresponding direct
+sum to coordinatize $U$. Identify each summand with $K^k$
+so that the last plane is the diagonal, possible because
+all its projections are isomorphisms. The condition on a
+line is closed where the first two planes are disjoint and
+the three planes defined, by minors. It therefore holds
+also for such specializations, since the incidence of
+collinear triples is irreducible.
+
+For a general point with coordinates $c_i$ the component
+in summand $j$ of a vector of its plane is obtained from
+the one in summand $i$ by a matrix $R_{ji}(c_j/c_i)$.
+Indeed project to the two summands. Writing the point as
+a combination of $c_i e_i+c_j e_j$ and the remaining
+coordinate points and using the line condition repeatedly
+shows the projection lies in the plane of that two-coordinate
+point. This plane is a graph over either summand, and the
+entries of its matrix vary rationally. These operations
+are defined for general choices. In particular, with the
+projective frame general, each of the finitely many partial
+coordinate sums with coefficients one is in the domain,
+and planes at distinct such points are transverse whenever
+a pair is used. This follows by varying the frame by a
+general projective transformation. Thus $R_{ji}(1)=I_k$.
+
+For three distinct indices,
+\[
+             R_{mi}(uv)=R_{mj}(u)R_{ji}(v)
+\]
+by reading the three components in succession. Setting
+either ratio to one shows all matrices are given by the
+same rational matrix $R$. Use three coordinate places.
+The point $(1,u+v,1)$ is on the line joining $(1,u,0)$
+and $(0,v,1)$. Comparing its first and third components
+in the two summands gives
+\[
+                         R(u+v)=R(u)+R(v).
+\]
+An additive rational function in characteristic zero is
+linear, for instance by differentiating in the first
+argument. As $R(1)=I_k$, we have $R(t)=tI_k$. This is
+the claimed isomorphism in these projective coordinates.
+Undo the change of frame by its defining linear map.
+\end{proof}
+
+\subsection{Recovering the matrices}\label{s:matrices}
+Choose a general $x$ origin and center again, leaving $xt$
+unchanged. Let $x_1',\ldots,x_r'$ together with the origin
+be a general affine frame. The $r$ spaces $W_{0x_i'}$ of
+Lemma~\ref{l:chords} sum directly to $E$. Indeed for each
+$y$ the values of $G$ at the frame points are in the sum,
+as $G(0,y)=0$. For a general pair of points the values
+on their line are contained in the span of their columns
+as $y$ ranges freely, by the chord lemma and its last
+assertion. Interpolate successively on lines from the
+frame points to fill a dense set of the affine space.
+At each stage the pair of endpoints is general before
+fixing the frame and the interpolation parameters. The
+sum therefore contains all columns at all points, and
+the dimensions give directness.
+
+Fix general $y_0$ and put $B(x)=G(x,y_0)$. For generic $x$
+the columns span $W_{0x}$, so
+\[
+                          G(x,y)=B(x)R_x(y).
+\]
+For a second general $x'$ the difference lies in
+$\im(B(x)-B(x'))=W_{xx'}$. As the two sets of columns
+of $B(x),B(x')$ are jointly independent, comparing their
+coefficients gives $R_x(y)=R_{x'}(y)$. Thus there is just
+one matrix $R(y)$, polynomial by using a fixed left inverse
+at a general $x$.
+
+In $E\oplus K^k$ take the graphs of $B(x)$, viewed as
+maps from $K^k$ to $E$. For three general collinear points,
+the difference from the first matrix to the third has
+columns in the image of the difference from the first
+to the second. This is exactly containment of the third
+graph in the sum of the other two. The direct sum assertion
+for the frame gives directness of $r+1$ general graphs.
+Apply Lemma~\ref{l:projective} on the projective completion.
+It follows that these graphs are the column spaces of
+\[
+        \begin{pmatrix} A_0+\sum x_i A_i\\
+                         C_0+\sum x_i C_i\end{pmatrix},
+\]
+where the block matrix with columns $\binom{A_i}{C_i}$,
+$0\le i\le r$, is invertible. The description holds at
+zero as well by regularity, so $A_0=0$ and $C_0$ is
+invertible. Normalize $C_0$ to the identity by a common
+right multiplication and identify $E$ with $K^{rk}$ by
+the resulting $A_1,\ldots,A_r$. This proves the formula
+for $B$ in \eqref{form}. Since $B(x)$ is polynomial, each
+entry of the matrix inverse multiplied by each $x_i$ is
+polynomial. The variables have no common factor, so the
+inverse is polynomial. Its determinant is a unit, giving
+the stated determinant condition. Restricting to lines
+through zero gives the equivalent nilpotence condition
+by the characteristic polynomial.
+
+\subsection{Terms lost in differentiation}\label{s:lost}
+In these coordinates write $F=(xt,f)$. From $f_z=B(x)R(y)$
+we have
+\[
+                         f(x,t,z)=B(x)h_0(t,z)+g(x,t)
+\]
+with $h_0(t,0)=0$ and $g(x,0)=g(0,t)=0$. Indeed apply a
+fixed left inverse at general $x$ to the difference
+$f(x,t,z)-f(x,t,0)$ to obtain $h_0$, then differentiate
+to check equality. Here $(h_0)_z=R$ has nonzero determinant.
+
+For a general line $L$ project the second block modulo
+$W_L$. Along the line $B(x)$ is constant in this quotient.
+For $x,a$ on the line the rectangular difference of the
+$h_0$ term disappears. Also $P$ vanishes in the quotient.
+After multiplying the direction by $t-u$, this means that
+the projected rectangular difference of $g$ satisfies
+\[
+             \big((\lambda-\lambda_0)\partial_\lambda
+                        -(t-u)\partial_t\big)\R g=0,
+\]
+where $\lambda,\lambda_0$ parametrize $x,a$ on the line.
+The assertion holds identically in those parameters and in
+$t,u$. To see that the projection is legitimate, first
+take a generic pair on $L$ and generic $y$, for which
+$\im Q=W_L$. The identity then extends polynomially.
+
+In the Taylor expansion about every such corner only mixed
+terms with equal exponents can remain. In particular the
+mixed derivatives of orders $(2,1)$ and $(1,2)$ vanish at
+every corner. Thus, writing $g=\sum_{j\ge1}g_j(x)t^j$,
+each $g_j$ for $j>1$ is constant modulo $W_L$ on the line
+and $g_1$ is affine there modulo $W_L$.
+
+For $j>1$ first use lines through the chosen general origin.
+Then $g_j(x)=B(x)c_j(x)$ generically. Using a line between
+two general points and the joint independence of the two
+matrices' columns as above shows $c_j$ is constant. Absorb
+these terms into $h_0$. For $g_1$ subtract its linear part
+at zero, using the retained rows $xt$. Its value and first
+derivative now vanish there, so on each general line
+through zero its projection modulo $W_L$ vanishes.
+Consequently $g_1(x)=B(x)c(x)$ for a rational column $c(x)$.
+The assertions on lines through the chosen origin follow
+also by specializing the two points on any line where the
+difference matrix has rank $k$. The affine and constant
+tests are identities in minors there.
+
+On a general line the common projection of $B(x)$ modulo
+$W_L$ is injective on $K^k$. Indeed $W_L$ is the image of
+$B(x)-B(x')$ for two general points on the line, and their
+columns are jointly independent. It follows that $c$ is
+affine on a general line. Hence $c$ is affine, since all
+second directional derivatives vanish in characteristic
+zero. Absorb its constant term times $t$ into $h_0$ to
+obtain \eqref{form}.
+
+\subsection{Verification of the converse}\label{s:verify}
+Conversely the graphs in \eqref{form} are images of
+$(1,x)\otimes K^k$ under a single linear isomorphism.
+Thus for each line $L$ through $a,x$ the image of
+$B(x)-B(a)$ is a fixed $k$-plane $W_L$ along that line
+for $x\ne a$. With $x$ generic the $z$ columns of the
+difference span $W_L$. The first $r$ rows recover the
+$t$ direction in addition and give rank $r$ in $x$.
+Modulo $W_L$ the entire second difference block equals
+\[
+                         (t-u)B(a)T(x-a).
+\]
+It is unchanged by scaling $x-a$ and $t-u$ inversely.
+Thus the last kernel test $P\in\im Q$ holds and the
+joint rank is $r+k$. Finally all columns of $F_z$ together
+span the second block, so the $rk$ entries there are
+independent even modulo the retained entries. This proves
+Theorem~\ref{t:form}.
+
+\section{What can and cannot be kept}\label{s:end}
+For $k=2$ one may take
+\[
+             C_1=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+               \qquad C_i=0\ (i>1).
+\]
+With $T=0$ and $h=z$, the two further entries for each $i$
+are $x_i(z_1-x_1z_2)$ and $x_i z_2$. The map of the second
+argument inside each product depends on the first argument.
+For any $k$, strictly upper triangular matrices of linear
+forms work, with no commutativity condition.
+
+In the incidence model of \cite{alt,third} take independent
+$u,v,Z$ and the two observations
+$(u,Z)$ and $(v,Z+F(u,v))$. For the attempt to retain
+$(2,1,1)$ and $(1,2)$ inside two copies of $(2,2,1,1,1)$,
+the outer two-edge ranks are two in both directions and the
+three-edge rank is three. The number of independent mixed
+entries must be five. If the smaller observation is obtained
+by keeping both $u$ variables, just one coordinate $t$ of
+$v$, and the same two linear combinations of the output
+coordinates on both sides with shift depending just on
+$u,t$, its two-edge rank in $u$ requires exactly the
+invertibility hypothesis of Theorem~\ref{t:bound}. It follows
+that such retention is impossible, at \emph{any} polynomial
+degree in characteristic zero. Keeping one column of a
+two-by-two matrix of products works with four entries
+\cite[Section 5]{third}. This distinguishes a failure of
+the entire indicated procedure from failure of a particular
+choice of rows. The theorem does not exclude other subfields
+or more general incidences.
+
+\subsection*{Exact checks}
+Run \texttt{many\_rectangles\_check.py} with SymPy. For the
+rank-one derivative in Section~\ref{s:choose}, at $u=0$
+take $x-a$ the first basis vector and $t=1,\ldots,r$.
+The directions span for $1\le r\le8$ in the check.
+For $r=2$, $s=2,3,4$, examples including the quadratic
+correction and two noncommuting generators have respectively
+$4,6,8$ independent entries and joint ranks $3,4,5$.
+The code checks a symbolic kernel vector and exhibits
+the required lower ranks by rational evaluation.
+
+\begin{thebibliography}{9}
+\bibitem{alt}
+\emph{Successive dimensions of a field intersection},
+\href{https://github.com/Jason1649/Math/blob/e113b239f/research/necessary-methods/alternation.tex}{\texttt{alternation.tex}}.
+\bibitem{third}
+\emph{What can a third field retain?},
+\href{https://github.com/Jason1649/Math/blob/e113b239f/research/necessary-methods/retention.tex}{\texttt{retention.tex}}.
+\end{thebibliography}
+\end{document}

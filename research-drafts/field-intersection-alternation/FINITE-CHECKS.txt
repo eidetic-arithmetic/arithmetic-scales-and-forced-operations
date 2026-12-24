@@ -24,3 +24,20 @@ characteristic 7 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1
 ALL CHECKERS PASSED
 
 Exit status zero. No Lean replay, independent proof audit, or new priority review asserted.
+
+Fresh follow-on replay, December 24, 2026, source snapshot afa985bf31c48634cf01135454516c92f53548d4. Modules compiled from the exact source strings in-process, assertions enabled, no writes. Prior checker modules identical to this package. Python standard library except SymPy for many_rectangles_check.
+
+=== four_steps_check ===
+totals at most 15 {'row sums': 1353, 'products': 56, 'first excluded by termwise test': 21, 'further excluded at step five': 90}
+101 elements, 247 pairs, 4391 ranks attained
+128 elements, 247 pairs, 4391 ranks attained
+=== many_rectangles_check ===
+rank-one derivative, full span for r=1 through 8
+r=2, s=2: 4 rows, joint rank 3
+r=2, s=3: 6 rows, joint rank 4
+r=2, s=4: 8 rows, joint rank 5
+ALL FOLLOW-ON CHECKERS PASSED
+
+=== corners ===
+{'one plane coordinate missing': 84, 'origin': 4236, 'moved': 48}
+Exit status zero for both processes. No general independent proof, Lean or priority review claimed.

@@ -1,0 +1,597 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=.95in,vmargin=.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{16595F}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\join}{\vee}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{1.5em}
+\title[Four steps suffice]{When four steps suffice for a field intersection}
+\date{}
+\begin{document}
+\begin{abstract}
+Replace two algebraically closed fields by subfields so that
+each subfield is independent of the opposite field given
+its subfield. Every rise in the alternating calculation of their
+intersection can only decrease. These inequalities do not
+suffice for the existence of such a restriction. We give an
+exact criterion in characteristic zero when the first costs
+drop from $(r,q+1)$ to $(r,q)$, the smaller pair still sees
+both costs fully at the second step, and the second smaller
+field reaches its final dimension then. A single additional
+test on the fifth rise suffices. The obstruction holds for
+arbitrary fields. All positive cases have simultaneous
+polynomial realizations in every characteristic.
+The proof works on a local incidence. Varying the starting
+point of a two-step path reveals a distribution of vertical
+directions, and forces its local leaves to confine all longer
+paths.
+\end{abstract}
+\maketitle
+
+\section{A fifth rise that cannot occur}\label{s:statement}
+Fix an algebraically closed base $K$. All fields considered
+are algebraically closed of finite transcendence degree over
+$K$, in a common overfield. Write $A\join B$ for the algebraic
+closure of their compositum,
+\[
+ d(A)=\td_K A,\qquad d(A\mid B)=d(A\join B)-d(B),\qquad
+ I(A;B\mid D)=d(A\mid D)-d(A\mid B\join D).
+\]
+We study subfields $X\subseteq A,\ Y\subseteq B$ such that
+\begin{equation}\label{ind}
+              I(X;B\mid Y)=I(Y;A\mid X)=0 .
+\end{equation}
+Thus knowing $B$ tells us no more about $X$ than knowing
+$Y$, and conversely for $A$ and $Y$.
+
+A profile records successive increases of $d(F_0\mid F_i)$
+along the alternating path of labeled copies $F_0,F_1,\ldots$
+of two fields. Each edge has their joint law, meaning the
+original joint field with its two embeddings. Each new edge
+is independent of the past over its shared endpoint. Write
+$a$ for the profile starting at $A$ and $b$ for the profile
+starting at $B$, padding with zeros. The first rises are
+$d(A\mid B),d(B\mid A)$. Recall from \cite[Sections 1--4]{alt}
+that the sums are $d(A)-c,d(B)-c$, where $c=d(A\cap B)$,
+and the possible pairs are exactly the nonnegative integer
+lists, positive up to their first zero and eventually zero,
+satisfying
+\begin{equation}\label{rules}
+ a_{i+1}\le b_i,\qquad b_{i+1}\le a_i,\qquad
+ a_{2j}+a_{2j+1}=b_{2j}+b_{2j+1}\qquad (i,j\ge1).
+\end{equation}
+Call them admissible. Under \eqref{ind} each rise for $X,Y$
+is bounded above by the corresponding one for $A,B$
+\cite[Section 3]{retain}.
+
+\begin{theorem}\label{t:main}
+Suppose $K$ has characteristic zero. Let $1\le q\le r$.
+Given admissible $a,b$ starting with $r,q+1$, there are
+$A,B$ with those profiles and $X,Y$ satisfying \eqref{ind}
+with profiles
+\begin{equation}\label{small}
+                      (r,q,r-q),\qquad(q,r)
+\end{equation}
+if and only if
+\begin{align}
+          & b_2=r,\quad a_2\ge q,\quad a_3\ge r-q ,
+                   \label{term}\\
+          & \text{if }a_2=q+1\text{ and } b_3=1,
+                         \text{ then } b_5=0 .
+                   \label{fifth}
+\end{align}
+All successful cases work in every characteristic with the
+same integral formulas. The intersection ranks of the two
+pairs may be prescribed subject only to
+$0\le d(X\cap Y)\le d(A\cap B)$.
+\end{theorem}
+
+In particular $(2,2,1,1,1)$ in both directions permits the
+individual rises in $(2,1,1)$ and $(1,2)$, yet the restriction
+is impossible. Truncating each outer history to $(2,2,1,1)$
+makes it possible. For $r=q+1$ one can append as many ones
+as desired to $(r,q+1,1)$ and $(q+1,r,1)$, equally on both
+sides. Once two or more ones are appended all these pairs
+are excluded. Even an arbitrarily large allowance in total
+dimension cannot repair the missing compatibility.
+
+The first example arose from an attempt to keep one column
+of a matrix of products and add a fifth output. An obstruction
+for polynomial lists with linear observations was proved in
+\cite[Section 5]{rect}. Here we place no restriction on the
+equations, generators or means of taking subfields. We first
+give the constructions. The additional necessity is proved
+in Sections~\ref{s:local}--\ref{s:four}.
+
+\section{Realizations}\label{s:construct}
+Use independent tuples $u,v,Z$ of lengths $r,q+1$ and the
+number of outputs of a polynomial list $T$, respectively.
+Take the algebraic closures of the fields generated by
+\[
+                        (u,Z),\qquad(v,Z+T(u,v)).
+\]
+Over fixed private variables at the two ends of a path,
+the rank to add to the first rise is the rank of the
+alternating sum of $T$ over independent internal private
+variables \cite[Section 4.1]{alt}. At two edges this is a
+difference with a common variable argument, and at three a
+rectangular difference. We will retain all $u$, the first
+$q$ entries of $v$, and $r$ independent sums of the response
+coordinates on each side whose shifts depend only on the
+retained variables. This gives \eqref{ind} by independence
+of the private variables, as in \cite[Section 4]{retain}.
+
+To give \eqref{small} it suffices that the retained shifts
+have difference ranks $r$ in $u$ and $q$ in the retained $v$.
+Indeed then both first and second rises are correct, and the
+second field has exhausted its entire dimension of $q+r$.
+It has trivial intersection with the first, and \eqref{rules}
+determines the other rises. We may afterwards adjoin $c$
+independent coordinates common to both original fields and
+retain any prescribed number of them on both sides.
+
+\subsection{The case tested at step five}\label{s:prod}
+Suppose $a_2=q+1$ and $b_3=1$. Then $a_3=r-q$. If $b_5=0$,
+write $m=b_4$, so $0\le m\le r-q$. The rules force
+\begin{equation}\label{prod}
+ a=(r,q+1,r-q,\min(1,m),(m-1)_+),\qquad
+ b=(q+1,r,1,m).
+\end{equation}
+Write $v=(t_1,\ldots,t_q,z)$. Put $n=r-q+1$. Use the $r$
+retained rows followed by $m+1$ more,
+\[
+         (u_i t_1)_{i=1}^n,\quad
+         (u_{n+j-1}t_j)_{j=2}^q,\qquad
+         (u_i z)_{i=1}^{m+1}.
+\]
+The two difference ranks for the full list are $r,q+1$.
+The retained ranks are $r,q$. At three edges replace the
+variables by their differences. The first $r$ products
+are independent, and all the new products are multiples of
+their corresponding retained entries by a single free ratio
+$z/t_1$. Hence the rank is $r+1$. At four edges starting
+with $B$ we have two internal $u$ tuples and a single
+internal $v$. Fixing the latter, each $u_i$ contributes
+two independent outputs for $i\le m+1$ and one otherwise.
+Indeed the two successive differences of $(t_1,z)$ are
+generically independent. All outputs are exhausted, giving
+\eqref{prod} by \eqref{rules} and the sums.
+
+\subsection{A simultaneous choice of rows}\label{s:sums}
+Otherwise take the construction of \cite[Section 4]{retain}.
+We recall what is needed. Its $r$ left positions have lengths
+at least one, with $l=a_2-b_3$ of length exactly one.
+The right positions have $a_2$ positive lengths, $l$ of
+length one, the others at least two. Equal counts of length
+one on the two sides are paired. Call the distinguished
+variables $u_*,v_*$, with the same length $h$, the lesser
+of the two maximum lengths. Its rows include
+\[
+ u_*v_*,\qquad u_i v_*\ \ (i\ne *,\ L_i\ge2),\qquad
+ u_*v_j\ \ (j\ne *,\ L_j\ge2),\qquad
+ u_i v_*+u_*v_j\ \ (\text{other short pairs}).
+\]
+Here $L$ is the length on the respective side. These are
+distinct output positions.
+
+If $a_2=q$, omit the unique right position of length zero.
+Otherwise $a_2=q+1$ and \eqref{term} implies $b_3\ge1$.
+Here $b_3\ge2$ since we have already treated equality to
+one. Omit a nondistinguished right position of length at
+least two. In either case put the omitted position last.
+Keep $u_*v_*$ and the rows for the other short pairs.
+Keep also each remaining left single product $u_i v_*$.
+Add each retained right single product $u_*v_j$ into a
+different one of those left single products. This is
+possible since $r\ge q$ and we have already accounted for
+equally many positions on both sides. The resulting $r$
+sums have the desired ranks. With the other argument fixed,
+first recover the distinguished variable from the first
+row, then each remaining variable from its own row with a
+nonzero coefficient. The same calculation applies to the
+differences. This includes $h=1$, when the first product
+already belongs to a short pair.
+
+\section{From fields to small motions}\label{s:local}
+It remains to prove \eqref{fifth}. Assume from now on
+that \eqref{small} holds and
+\begin{equation}\label{hyp}
+        a_1=r,\quad b_1=q+1,\quad a_2=q+1,\quad
+        b_2=r,\quad b_3=1 .
+\end{equation}
+Replace $K$ by $X\cap Y$, which lies in both larger fields.
+This leaves all profiles unchanged. In particular
+$d(X)=2r,\ d(Y)=r+q$. We work locally over the complex
+numbers. We detail why this computes the desired ranks.
+
+\begin{lemma}\label{l:local}
+Realize the inclusions by a diagram of varieties with smooth
+dominant maps on suitable opens, using the locus of a tuple
+of generators up to algebraic closure for each field. Near a
+general incidence one can compute the path ranks by taking
+successive local fibres of the two projections from the joint
+locus. With the first point fixed the generic differential
+rank at the last point equals the sum of the rises for that
+last type through the given step.
+\end{lemma}
+\begin{proof}
+Include the generators of $X,Y$ in those of $A,B$, respectively.
+For a fixed path length form the fibre product of copies of
+the joint locus over the shared vertices. At a repeated
+general edge all projections used in the gluing are smooth.
+The local product is smooth there, of dimension the sum of
+the edge dimensions less the internal vertex dimensions.
+
+The labeled independent path has this same dimension and
+its locus contains the repeated-edge diagonal. For the latter
+assertion, take the tensor product of the labeled edge fields
+over the alternating algebraically closed vertex fields.
+It injects into the field of the independent path by successive
+independent gluing \cite[Section 3]{alt}. It also maps to the
+original joint field by multiplying the copies using their
+original labels. Every polynomial identity on the independent
+path therefore holds on repeating the edge. This identifies
+the unique component at that smooth point, without assuming
+geometrically integral fibres for the chosen generators.
+
+Projection to the first point is smooth locally. In
+characteristic zero the generic differential rank of the two
+endpoints less the dimension of the first point is their
+conditional transcendence degree in the indicated direction.
+Reversal of independent paths gives the formula. We can
+perform these computations in complex charts even for a
+large base field. The finitely many loci, maps, components
+and open conditions needed for any finite collection of
+lengths descend to the algebraic closure of a finitely
+generated extension of $\mathbb Q$ in $K$. This smaller
+field embeds in $\C$, and dimensions and the generic ranks
+of the minors are unchanged. Lengths through six will suffice.
+\end{proof}
+
+\subsection{The local incidence}\label{s:chart}
+Use coordinates $y$ on the smaller second space $\Y$ and
+$z=(y,v)$ on the full second space $\B$, with $v$ of
+dimension $n+1$. On the first side use $(p,\xi)$ on the
+smaller space, each of length $r$, and $(p,\xi,w)$ on
+$\A$, with $w$ of dimension $n$. These dimensions agree
+because $d(A)-d(B)=r-q-1$. Choose $p$ independent over
+$Y$. By \eqref{ind} it remains independent over $B$,
+and $d(A\mid B)=r$. The two incidences can therefore be
+written locally as
+\begin{equation}\label{chart}
+       \xi=h(p,y),\qquad w=f(p,z).
+\end{equation}
+Indeed the smaller joint locus has local parameters $p,y$,
+and the larger has $p,z$, by separability. Locally take
+coordinates $y=(t,\eta)$ with $t$ of length $q$ and $h_\eta$
+invertible. This uses the full dimension of $(p,\xi)$.
+Use subscripts on $h,f$ for derivatives. For fixed $p$ write
+\[
+ D_p(y)=\ker h_y(p,y),\quad
+ H_p(z)=\ker\dd_z(h(p,y),f(p,z)),\quad
+ K_p(z)=\ker f_v(p,z)
+\]
+with the last kernel viewed vertically in $T_z\B$.
+The projection $\pi:z\mapsto y$ sends $H_p$ onto $D_p$,
+by $d(Y\mid A)=q$ from \eqref{ind}. Thus $H_p$ is a
+$(q+1)$-plane, $D_p$ a $q$-plane and $K_p$ a line.
+The planes $H_p$ are tangent to the leaves obtained by
+fixing a point of $\A$ with that $p$.
+
+All spans and choices below can be taken in small connected
+charts. We shrink around general points so that the generic
+dimensions used for holomorphic subbundles are constant.
+In particular take the spans
+\begin{equation}\label{bundles}
+       S_y=\sum_e D_e(y),\qquad L_z=\sum_e K_e(z),
+                 \qquad P_z=\sum_e H_e(z)
+\end{equation}
+over the nearby parameters. Finite choices realizing each
+maximum rank give local frames. Taking a smaller open set
+of parameters does not change a span, by the identity
+theorem. Write $\ell=\dim L_z$.
+
+For fixed $z$ and generic $p,e$ we have
+\[
+                             H_p(z)\cap H_e(z)=0 .
+\]
+Indeed the two-edge path from $\A$ to $\A$ is obtained by
+varying $z$ in the first leaf and choosing $e$ freely.
+Its endpoint has rank $r+q+1$ by \eqref{hyp}. Since $e$
+is part of that endpoint, the derivative at fixed $e$ is
+injective on $H_p$. In particular $K_p,K_e$ are distinct
+and $\ell\ge2$.
+
+\subsection{A family of two-step images}\label{s:images}
+Start at $z_0=(y_0,v_0)$ in $\B$, choose $p$, and move to
+$z$ on the same leaf, so
+\[
+             h(p,y)=h(p,y_0),\qquad f(p,z)=f(p,z_0).
+\]
+At a generic such path put
+\[
+ M=h_p(p,y)-h_p(p,y_0),\qquad N=f_p(p,z)-f_p(p,z_0).
+\]
+The matrix $M$ is invertible. The smaller two-step path
+fills $\Y$ locally by its profile $(q,r)$. In the equation
+$h_y\dot y+M\dot p=0$, all $\dot y$ are therefore possible,
+and $h_y$ is onto. These smaller paths are generic also
+under the larger choices by \eqref{ind}, or directly by
+solving for $v$ using the full row rank of $f_v$.
+
+For fixed $z_0$ the nearby endpoints form a submanifold
+$U$ with tangent space $E\subseteq T_z\B$ given by
+\begin{equation}\label{E}
+             f_z(p,z)\dot z=N M^{-1}h_y(p,y)\dot y .
+\end{equation}
+Indeed the first equation determines $p$ near the given
+choice, and the second equation cuts out the submanifold
+by the implicit function theorem. Here $f_z$ means the
+derivative in all coordinates of $z$. The space $E$
+projects onto $T_y\Y$ with vertical kernel $K_p$ and
+contains $H_p$. Different paths can give different spaces
+at the same $z$.
+
+For generic $e$, appending the step to $\A$ with parameter
+$e$ gives endpoint rank $r+a_2+a_3=2r+1$ by \eqref{hyp} and
+\eqref{rules}. It equals
+$r+\dim E-\dim(E\cap H_e)$. Consequently
+\begin{equation}\label{meet}
+       \dim(E\cap H_e)=q,\qquad
+         \dd\pi(E\cap H_e)=D_e,\qquad H_e\subseteq E+K_e.
+\end{equation}
+The middle equality uses the distinct vertical lines.
+It follows that
+\begin{equation}\label{P}
+         P_z=(E\cap\dd\pi^{-1}S_y)+L_z,\qquad
+             P_z\cap\ker\dd\pi=L_z .
+\end{equation}
+Indeed \eqref{meet} gives containment from left to right
+for generic $e$ and hence on taking spans. The left side
+contains $L_z$ and projects onto $S_y$, and the right side
+has vertical kernel exactly $L_z$. In particular $E\cap P_z$
+projects onto $S_y$.
+
+
+\section{The missing directions}\label{s:variation}
+An identity of dimensions at a single two-step image leaves
+open what repeated paths can do. We will vary the start of
+that image without moving the endpoint. This works even if
+the instantaneous directions $D_e$ fail to span $T_y\Y$.
+
+\begin{lemma}\label{l:span}
+Fix generic $p,y_0$. As $y$ varies on $h(p,y)=h(p,y_0)$,
+the spaces $M^{-1}h_y(p,y)S_y$ span $\C^r$.
+\end{lemma}
+\begin{proof}
+Parametrize the leaf by $t$. For a fixed $t$ direction let
+$V(p,y)$ be its lift to $D_p(y)$ using $h_\eta^{-1}$.
+Differentiating $h_y V=0$ in $p$ at fixed $y$ shows
+\[
+          (\partial_V h_p)\dot p=-h_y(\partial_{\dot p}V).
+\]
+Every derivative on the right inside the parentheses lies in
+$S_y$, since $V(e,y)\in S_y$ for all $e$. Thus all columns
+of every $t$ derivative of $M$ lie in $h_y S_y$.
+If a fixed row $\lambda$ annihilates the indicated spaces,
+then $\partial_t(\lambda M^{-1})=0$ in every direction.
+Hence $\lambda=\lambda_0 M$ with $\lambda_0$ constant on an
+open set. Continue this last identity to $y=y_0$, where
+$M=0$. This gives $\lambda=0$.
+\end{proof}
+
+\begin{lemma}\label{l:vary}
+At a generic $z$ fix generic $p$ through it. Among the
+two-step images coming in through this $p$, two already
+satisfy
+\begin{equation}\label{vary}
+       (E\cap P_z)+(E'\cap P_z)=P_z,\qquad
+                   \dim(E+E')\ge r+q+\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep $p,z,y_0$ fixed and vary $v_0$ along the curve
+$f(p,y_0,v_0)=f(p,z)$. Its tangent is $K_p(z_0)$.
+The lifts in \eqref{E} of a given $\dot y$ are unique
+modulo $K_p(z)$. The difference of two lifts belongs to
+$\ker\dd\pi/K_p(z)$, identified with $\C^n$ by $f_v(p,z)$.
+Differentiate the lift along a nonzero tangent $k_0$ at the
+start. In this identification the change is the linear map
+\begin{equation}\label{change}
+     R(\dot y)=-(\partial_{k_0} f_p)(p,z_0)
+                              M^{-1}h_y(p,y)\dot y .
+\end{equation}
+For each general $e$, \eqref{meet} permits both lifts of a
+vector in $D_e$ to be taken in $H_e$. Their difference lies
+in $K_e$ modulo $K_p$. Thus
+\begin{equation}\label{change-line}
+                      R(D_e)\subseteq f_v(p,z)K_e(z).
+\end{equation}
+The assertion follows by differentiating the difference
+in the fixed quotient. The generic intersections in
+\eqref{meet} persist on a neighborhood.
+
+The matrix $\partial_{k_0} f_p$ is nonzero at a generic
+start. Otherwise $(\partial_p f_v) k_0=0$ for all $p$
+directions. Differentiating $f_v k_0=0$ for a local choice
+of generator shows that the kernel line $K_p(z_0)$
+is constant in $p$, contradicting the disjointness above.
+By Lemma~\ref{l:span}, $R$ is therefore nonzero on $S_y$
+for a general path. Here one may first fix $p,z_0$, vary
+$y$ and lift it to $z$ on the same leaf, before regarding
+$z$ as the fixed endpoint. Both descriptions parametrize
+the same smooth two-step germ, interchanged by reversal.
+
+For generic $e$, $R(D_e)$ is now nonzero. Since the right
+side of \eqref{change-line} is a line, we have equality.
+Taking spans gives
+\[
+                        R(S_y)=f_v(p,z)L_z.
+\]
+Its dimension is $\ell-1$. Thus a small finite change of
+the start gives a difference of lifts on $S_y$ of that
+full rank. Indeed the leading coefficient of a suitable
+minor of the difference is a nonzero minor of $R$, and
+\eqref{P} bounds the rank from above. This proves the
+first assertion of \eqref{vary}. In particular $E+E'$
+contains $L_z$ and projects onto $T_y\Y$, which proves
+the second.
+\end{proof}
+
+\section{Why longer paths cannot escape}\label{s:four}
+For a holomorphic distribution $P$ of constant rank, the
+bracket of sections modulo $P$ at $z$ depends only on their
+values at $z$. Denote this alternating bilinear map by
+$\mathcal L_z:\bigwedge^2 P_z\to T_z\B/P_z$. It vanishes
+on a pair of directions if those directions extend along a
+submanifold to sections of $P$ tangent to the submanifold
+and their bracket there belongs to $P$.
+
+\begin{lemma}\label{l:levi}
+The vertical distribution $L$ is involutive, and
+$[L,P]\subseteq P$ for local sections.
+\end{lemma}
+\begin{proof}
+On $U$ the tangent spaces $E$ have one-dimensional vertical
+kernels, contained in $L$ by \eqref{P}. Take a local vertical
+generator on $U$, and a lift on $U$ of any local section of
+$S$ on $\Y$. Both are in $P$ along $U$. Their bracket is
+vertical since the first projects to zero and the second
+is projectable. It is tangent to $U$, so lies in its
+vertical kernel. Such sections along $U$ extend locally
+as sections of $P$ by expanding in a frame. We have proved
+\[
+                \mathcal L_z(K_p,E\cap P_z)=0 .
+\]
+Use Lemma~\ref{l:vary} with the same
+$p$ to get $\mathcal L_z(K_p,P_z)=0$. Spanning over $p$
+gives the bracket inclusion. Brackets of vertical fields
+are vertical, so \eqref{P} gives involutivity of $L$.
+\end{proof}
+
+\begin{proposition}\label{p:long}
+Every sufficiently local path of any fixed even length
+starting at a general point of $\B$ has its endpoint in a
+submanifold of dimension $r+q+\ell$. The rank at four
+edges is exactly this dimension.
+\end{proposition}
+\begin{proof}
+Use holomorphic Frobenius coordinates for $L$, and let
+$\rho:\B\to\overline{\B}$ be the local submersion forgetting
+the $\ell$ leaf coordinates. The projection to $\Y$ factors
+through $\rho$. Moreover $P$ descends to a distribution
+$\overline P$ on $\overline{\B}$. Indeed choose a frame for
+its image modulo the leaf directions, normalized to the
+identity on independent rows. Differentiating in the leaf
+coordinates keeps the projected columns in their span by
+Lemma~\ref{l:levi}. Their normalized rows differentiate to
+zero, so the derivatives vanish. By \eqref{P}, $\overline P$
+projects isomorphically onto $S$.
+
+Take a two-step image $U$ coming into the starting point
+from a general nearby point. It is a submersion over $\Y$
+with one-dimensional vertical fibres tangent to $L$.
+Thus $\rho(U)$ is locally the graph of a section over
+$\Y$. This graph is tangent to $\overline P$ in every
+direction of $S$, by \eqref{P}. Its inverse image under
+$\rho$ has dimension $r+q+\ell$ and is tangent to $P$
+in the sense that it contains $P$ at every one of its
+points. In particular it contains the local motions in
+every $H_e$ starting on it, by uniqueness of integral
+curves of local frames. This confines any fixed finite
+number of two-step motions after shrinking the
+neighborhood. The incoming $U$ used to construct the
+section need not be one of the subsequent motions.
+
+Conversely take a four-edge path with middle point $z$
+and endpoint starts chosen as in Lemma~\ref{l:vary}.
+Its rank with first point fixed is $\dim(E+E')$.
+To see this, the two-step relation is smooth near these
+choices. Eliminate $p$ by equating $h$ and then equate $f$.
+The resulting $n$ equations have full rank $n$ in each endpoint
+separately by reversal. The middle point can vary in $E$.
+In the second relation this produces $\dim E-\dim(E\cap E')$
+extra final directions beyond those available at fixed
+middle point, since $E'$ is precisely the kernel there.
+The resulting rank is at least $r+q+\ell$ by the second part
+of \eqref{vary}. Even at these special choices it cannot
+exceed the generic rank on the local path space. This
+proves equality.
+\end{proof}
+
+Apply Lemma~\ref{l:local} to paths of lengths four and
+six. They have the same endpoint rank, so $b_5=b_6=0$.
+This proves \eqref{fifth} and completes the proof of
+Theorem~\ref{t:main}. The argument recovers the actual
+dimension $\ell=b_4+2$ of the span of the lost lines.
+It does not require the smaller two-step image to fill
+its space by first derivatives at a coincident pair.
+
+
+\section{Two checks on the argument}\label{s:tests}
+\subsection{When the velocities miss almost everything}
+The condition that $S_y$ span $T_y\Y$ would lose examples
+for every $r>1$. Take $q=1$, with the list
+\[
+       H(u,t)=M(t)u,\qquad M(t)_{ij}=
+            \frac{t^{i+j-1}}{i+j-1}\quad(1\le i,j\le r),
+                \qquad T=(H,u_1z)
+\]
+in characteristic zero, retaining $H$. This uses the
+example of \cite[Section 2]{rect}. The difference
+$M(t)-M(t')$ is generically invertible, since at $t=1,t'=0$
+it is a real positive definite Gram matrix. Varying $t,z$
+gives two dimensions for the whole list of differences.
+The rectangular image already has rank $r+1$ from varying
+$u,z$, so these are the case $m=0$ of \eqref{prod}.
+Yet on writing the second smaller point as
+$y=(t,\eta)$, a leaf is $\eta=\xi+M(t)p$. The velocities
+$(1,M'(t)p)$ span just two dimensions, since $M'(t)$
+has rank one. Lemma~\ref{l:span} recovers all $r$ parameter
+directions.
+
+\subsection{Reproducing the finite comparisons}
+Run \texttt{four\_steps.py} on two comma-separated lists to
+see the shifts and the sums to retain, or an obstruction.
+The check \texttt{four\_steps\_check.py} enumerates admissible
+pairs with both sums at most fifteen, $1\le q\le r$,
+$b_2=r$ and $a_2\ge q$. Of these, 21 fail the remaining
+termwise test, 90 more fail \eqref{fifth}, and 1,409
+succeed. For the 247 successful cases with sums at most
+eleven it differentiates the actual alternating sums on
+both sides of the restriction through the first zero.
+All 4,391 target ranks are attained over each of the fields
+with 101 and 128 elements. These are checks on the
+construction. The new obstruction uses characteristic zero
+both for generic differential ranks and to pass from
+infinitesimal confinement to actual local sections.
+
+\begin{thebibliography}{9}
+\bibitem{alt}
+\emph{Successive dimensions of a field intersection},
+\href{https://github.com/Jason1649/Math/blob/b6a478760/research/necessary-methods/alternation.tex}{\texttt{alternation.tex}}.
+\bibitem{retain}
+\emph{What can a third field retain?},
+\href{https://github.com/Jason1649/Math/blob/b6a478760/research/necessary-methods/retention.tex}{\texttt{retention.tex}}.
+\bibitem{rect}
+\emph{Many rectangles, one list of polynomials},
+\href{https://github.com/Jason1649/Math/blob/b6a478760/research/necessary-methods/many-rectangles.tex}{\texttt{many-rectangles.tex}}.
+\end{thebibliography}
+\end{document}
