@@ -1,0 +1,829 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154D63}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/3f04f973b39d6f09fbd4911ab025059948f72b05/#1}{#2}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Stab}{Stab}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{2em}
+\title{\small\scshape Tensor Galois Theory\quad / \quad Companion study\\[14pt]
+\LARGE\upshape The Galois Theory of Forced Operations\\[6pt]
+\large From a field at infinity to the arithmetic inside a successful move}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A singular direction of a ternary cubic can force a field before one has thought of multiplying anything. We ask the converse question about methods. Given a successful rational operation, how much arithmetic did its inventor have to discover, even unwittingly? For a balanced family of conjugate subspaces, one operation separating expansion from contraction recovers the center of the algebra preserving the family. The center is the intersection of all such generated algebras. A determinant test can certify the balance itself. For an arithmetic found only on a quotient we give an exact lifting test on two balanced layers. It distinguishes copying a unit onto hidden coordinates from separating the original directions. We then prove that regular critical cubic flats split in every dimension. Finally we apply the effective truncated Vojta inequality to dyadic scales and moving rational planes. This gives an effective exceptional-space theorem for real algebraic forms and a computable last height outside the critical space.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+
+\section{What had to be invented?}
+
+Suppose we are minimizing a polynomial at lattice points. Far away there is room to take a step toward home. Why should there be an \emph{integral} step that does this without making the score worse? With a rational direction we can clear denominators. With an irrational direction the small error of a fixed step can be magnified without bound. The temptation is to seek a better approximation to the step.
+
+In the first example the right response was much stranger. The step had to change with the point, and one could do it by multiplying. The equations that made the direction troublesome already contained a multiplication table. Later one had to find a unit, take a power of it, move the origin, and check where the new point landed. There is considerable freedom in these later acts. How early in the argument does freedom end?
+
+Here is a test I would put to a purported theory of invention. Erase the explanation from the successful algorithm. Keep a matrix it used, stripped even of the names of its coordinates. Can we recover the field? Can we prove that another inventor, using another matrix, would have had to recover the same thing? Can we tell when the field thus recovered belongs to a \emph{reading} of a point and cannot do the job on the point itself?
+
+These questions give three different experiments. Start with the equations and derive an arithmetic. Start with an operation and recover an arithmetic. Compare the two on the very same vector space. The last qualification matters. It is quite easy to win the first two experiments separately and give a false answer to the third.
+
+\section{The multiplication table before the field}
+
+We recall the local argument of \emph{Infinity and Finite Search}, \S2 [F]. Let $C$ be a rational homogeneous ternary cubic with an interior singular direction
+$d=(1,\alpha,\beta)$ whose entries are rationally independent. Suppose $v\mapsto D_v C$ is injective. These are the alternatives left in the original reduction after testing rational dependence and a missing derivative. Consider the map to the six rational quadrics
+\[
+     (v,w)\longmapsto D_vC+X_1(w\cdot X).
+\]
+In its kernel evaluation at $d$ kills the derivative and gives $w\cdot d=0$. Thus $w=0$ and then $v=0$. The map is onto. Evaluate \emph{every} monomial $X_iX_j$ using the inverse. Its value belongs to
+$V=\langle 1,\alpha,\beta\rangle_{\Q}$. The six solves give all products in this basis. Multiplication by a nonzero element is injective on $V\subset\R$, hence onto. This proves division.
+
+There is a second consequence of the same inverse. Every rational quadric vanishing at $d$ is a unique $D_vC$. At zero quadratic drift the quadratic term of the inhomogeneous polynomial can therefore be absorbed by a rational translation, changing the linear and constant terms. The translation determines an arithmetic obligation later on. We must preserve the translated lattice.
+
+For clarity, take the three conjugate columns $d_i$ of $d$. They form a basis by separability. In $X=\sum t_i d_i$, singularity at each axis kills all monomials containing a square, leaving $\kappa t_1t_2t_3$. Galois permutation makes $\kappa$ rational and the $t_i$ of rational $X$ are the conjugates of a single field element (use the trace-dual basis). Three real places would allow both signs arbitrarily near the first axis. Local nonnegativity leaves one real place and a complex pair. Now the two transverse coordinates contribute a squared modulus. Multiplication by a positive norm-one unit with real value $T>1$ expands the axis by $T$ and contracts its normal plane by $T^{-1/2}$. A suitable power preserves the lattice and coset, by taking units of its multiplier order and passing to a congruence subgroup. Inverse powers give the candidate descent. Lower terms and the cone still get a vote.
+
+\heading{An actual refusal}
+For $N=x^3+2y^3+4z^3-6xyz$, $p=(1/2,0,0)$, and score $8N(X+p)$, [F, \S3] gives
+\[
+ M=\begin{pmatrix}1&2&2\\1&1&2\\1&1&1\end{pmatrix},
+ \qquad X\longmapsto M^{-4}(X+p)-p .
+\]
+Four is the first positive exponent respecting this coset. The successive points are
+\[
+ (8000,6350,5040)\longrightarrow(36,29,23)
+ \longrightarrow(0,0,0)\longrightarrow(-4,-1,3).
+\]
+Every score is one. The last arrow leaves the orthant. A theory that recovers the field perfectly can still be wrong about the last arrow.
+
+\heading{Why dimension three was so generous}
+For a full independent list of $r$ coordinates including $1$, let $m_2=\dim(V^2/V)$ where $V^2$ spans pairwise products. Let $q_2$ count independent vanishing quadrics left after quotienting by the $r$ independent derivatives. Evaluation gives [F, \S9]
+\[
+             m_2+q_2=\binom{r+1}{2}-2r=\frac{r(r-3)}2 .
+\]
+At three both defects vanish. At five the pair $(4,1)$ occurs, at six $(1,8)$ occurs. For an isolated ordinary direction at critical drift with fixed positive slack, length $T$ and normal widths $T^{-1/2}$ give the band volume exponent $(3-r)/2=-(m_2+q_2)/r$. The same exponent appears for a linear symmetry $B$ of $C$ taking $d$ to $\lambda d$, $\lambda>0$. On the normal quotient the Hessian identity gives $\lambda\bar B^t H\bar B=H$, so $|\det B|=\lambda^{(3-r)/2}$. Above three this forbids the old unimodular expansion. The volume calculation alone gives no last lattice point.
+
+\heading{Where does the field act?}
+If $L=\Q(V)$ is finite, the multipliers $H=\{a\in L:aV\subseteq V\}$ form a field by the same injectivity argument. They give precisely the rational matrices satisfying $Bd=ad$ in the independent coordinates. Thus $[H:\Q]$ divides both $r$ and $[L:\Q]$. Five coordinates whose pairwise products span a degree-nine field have only scalar multipliers [O, \S3]. A faithful unital linear action of the whole field needs at least nine dimensions. This is a warning against asking first for the biggest field one can generate.
+
+The opposite economy occurs for sums of pure cubic norms in a shared variable [B]. Each block has coordinates $(x,y_i,z_i)$ and norm
+$x^3+p_i y_i^3+p_i^2 z_i^3-3p_i xy_i z_i$ for distinct primes $p_i\ne3$. In the positive weighted critical case treated there, rational lower terms lead to separate shifted readings $x-b_{i0}$ even when there is no common rational point on the critical line. The small block clocks can do work for which assembling the entire compositum would be an expensive distraction.
+
+\section{What Tensor Galois contributes}
+
+In the first manuscript [T] the tensor is a question one can put to several arguments at once. Its stabilizer records what the answer cannot distinguish. Fixing the permitted constructions is essential. For example, distinguishing orientation while retaining all rotations in dimension $n\ge3$ costs $\binom n{\lfloor n/2\rfloor}$ in the worst flattening rank of the volume tensor in the setting of [T]. A bit of information and the cost of obtaining it are different quantities.
+
+Here the trilinear form $c$ polarizing $C$ provides a supply of questions $c(x,a,b)$. The operands $a,b$ may themselves be confined to a space discovered by testing where the original method fails. We also have a second tensor, the action $B\otimes x\mapsto Bx$. Asking for the operations respecting several subspaces is imposing zero blocks on this tensor. Its center will distinguish the pieces on which every admissible change of basis must agree about scalars.
+
+This changes the quantifier. The usual reconstruction asks what a family of tests determines. Here we ask what \emph{every successful answer to an operational demand} necessarily makes recoverable. The answer depends on the demand. The identity preserves the cubic, all the sites and the lattice. It tells us almost nothing. Requiring the two directions of time to have different growth rates changes that answer completely.
+
+\heading{Input from the obstruction investigation}
+We use [O, \S\S4,10--15] in the following setting. A regular singular flat $U$ has $c(U,U,M)=0$ and positive definite normal Hessian on the chosen regular patch. In the irrational case of [O], a fixed rational linear recurrence escaping in a lattice coset at bounded upper score with limiting directions in the prescribed regular region forces three conjugate sites in direct sum on their span. Genuine overlap blocks this recurrence even at a larger fixed budget. Yet [O, \S\S7,12] exhibits the different possibility of a finite alphabet of moves with no eventually periodic solution. A word and a repeatedly usable word answer different questions.
+
+At height $T$ the basic tube is
+\[
+          \|x\|\le MT,\qquad \operatorname{dist}(x,U)\le MT^{-1/2}
+\]
+(here $M$ is a bound). In the full-frame theorem of [O, \S11], independent coset columns filling the ambient dimension at arbitrarily high scales force the decomposition below. We first use that decomposition alone. Later we give an independent way of recognizing it from one matrix.
+
+\section{Recovering the arithmetic from a single move}
+
+Let $M$ now denote a finite dimensional rational space. Work in a finite Galois extension $N\subset\C$ over which all subspaces in question are defined, enlarging it as necessary. A transitive Galois set $\Omega$ of $h=3k$ labels indexes conjugate subspaces $U_s\subset M_N$ with $U_0$ defined over the reals. Repetitions are allowed. Call this family \emph{balanced} here if
+\[
+ D_I=\bigcap_{s\in I}U_s\quad (|I|=k),\qquad
+ M_N=\bigoplus_I D_I,\qquad U_s=\bigoplus_{I\ni s}D_I .       \tag{1}
+\]
+Omit zero summands. A slot means one nonzero $D_I$. Define
+\[
+ \mathcal B=\{b\in\End_\Q(M): bU_s\subseteq U_s\text{ for every }s\},
+ \qquad E=Z(\mathcal B).
+\]
+All algebras generated below contain the identity. Preserving sites is weaker than preserving $C$. In particular $\mathcal B$ is an algebra even though the invertible symmetries of $C$ generally do not form a vector space.
+
+\begin{prop}[Arithmetic from the sites]\label{center}
+Over $N$, $\mathcal B$ is the product of the full endomorphism algebras of the slots. Consequently
+\[
+                  E\simeq\prod_{[I]}N^{\Stab(I)},                 \tag{2}
+\]
+one factor per orbit of slots. The projections $P_s$ acting by $1_{s\in I}$ on $D_I$ generate $E_N$ over $N$.
+\end{prop}
+\begin{proof}
+Preserving the sites preserves their intersections, and (1) proves the converse. The linear equations are Galois stable, so the split solution space descends (its unique reduced row echelon basis is fixed). Centrality is again linear. The center consists of scalar tuples, and an equivariant tuple on an orbit is specified by one scalar fixed by its stabilizer. Finally the projection onto $D_I$ is
+\[
+             e_I=\prod_{s\in I}P_s\prod_{s\notin I}(1-P_s).
+\]
+\end{proof}
+
+\begin{defn}
+A rational endomorphism $g$ separates $U_0$ if it preserves $U_0$, has every eigenvalue there of modulus $>1$, and has every eigenvalue on the quotient of modulus $<1$. No diagonalizability is required.
+\end{defn}
+
+\begin{thm}[The unavoidable algebra]\label{recover}
+For every separator of a balanced family,
+\[
+       E\ \subseteq\ \Q[g]\ \subseteq\ \mathcal B,\qquad
+       E=\bigcap_{g\ {\rm separates}\ U_0}\Q[g].                 \tag{3}
+\]
+There is a single invertible separator generating exactly $E$. Every separator does so when the slots are lines. From a promised separator alone one recovers the distinct sites, the slots and the embedded rational algebra $E$.
+\end{thm}
+\begin{proof}
+Rationality transports invariance of $U_0$ to every site. Thus $g$ acts blockwise. In a normal splitting field factor the minimal polynomial into powers of linear factors. By the Chinese remainder theorem choose a polynomial equal to one modulo the full powers belonging to expanding roots and zero modulo the others. Its value at $g$ projects onto the expanding generalized eigenspace. By (1) this is exactly $P_0$, with kernel the complementary sum of slots. The complementary sum is important. An image by itself would not usually specify a projector.
+
+Conjugate the \emph{matrix} $P_0$ over $\Q$. The slots permute and we obtain all $P_s$ in $N[g]$. We do not assert that conjugation respects absolute values. Proposition \ref{center} and descent now give the inclusions. This is also an algorithm. In the absence of labels take the distinct conjugate projectors and their simultaneous zero-one eigenspaces. Two different supports cannot become equal by dropping duplicate projectors. This recovers the slots. Computing the rational members of their scalar algebra recovers $E$. The original names and multiplicities of repeated labels are extra data.
+
+For existence, $2P_0+\tfrac12(1-P_0)$ lies in $E_\R$ since complex conjugation fixes the physical site and permutes its complementary slots. Approximate this element in a rational basis of $E$ by an element of $E$. Strict separation and invertibility persist. The first inclusion makes its generated algebra all of $E$, proving the intersection assertion. On lines $\mathcal B=E$.
+\end{proof}
+
+In the rank-three case there are three axes. The orbit of a single axis gives the original cubic field. Even the fourth power imposed by the offset preserves enough information to reconstruct it. In fact, a separator in the center has pairwise distinct scalar values on distinct slots. Otherwise all polynomials in it would agree there, contradicting (3) after scalar extension.
+
+\begin{cor}[What a program for a move contains]\label{word}
+If a product of rational matrices separates $U_0$, the algebra of the letters contains $E$. If $g$ is an invertible separator, every positive power recovers at least $E$.
+\end{cor}
+\begin{proof}
+The product and the powers in question are separators. Apply (3).
+\end{proof}
+The individual letters need not preserve any site. Also, algebraic access allows subtraction and rational linear combinations that a physical or integral repertoire may forbid. This lower bound concerns what can be decoded from the program. It gives no bound on the number of permitted acts needed to implement what was decoded.
+
+\heading{A larger example}
+Take the direct sum of multiplication by $1+\theta+\theta^2$ for $\theta^3=2$ and by $4+3\eta+2\eta^2$ for $\eta^3=3$ (positive real roots). Both have norm one. Their inverses are $\theta-1$ and $\eta^2-2$, respectively. The expanding real plane chooses one axis from each triple. There are nine conjugate choices. Indeed, over the field of cube roots of unity the classes of $2$ and $3$ are independent modulo cubes by valuations above $2$ and $3$ (ramification indices one and two). More explicitly, if $\eta$ were in the first cyclic cubic extension, a generator would send it to a cube root of unity times itself. Its eigenlines are spanned by $1,\theta,\theta^2$, contradicting those valuations. Thus each axis occurs in three planes, and the six axes are the slots. The important computation can be made without computing the compositum at all. The two characteristic polynomials are distinct irreducible cubics, so the Chinese remainder theorem recovers the two block identities and the product of the two fields from the one matrix. It takes six rational dimensions to record this algebra. An algorithm asking for a single primitive element of the compositum would be answering a different question.
+
+\section{When the move certifies the decomposition}
+
+Can we recognize (1) without being promised it? A rational change of scale can have an expanding subspace with complicated conjugates. The tensor gives a sharp extra restriction. Here the number of labels $h$ is arbitrary. Assume $0\ne U_0\ne M_N$, $c$ is rational symmetric trilinear, $c(U_0,U_0,M_N)=0$, and its radical $\{v:c(v,M_N,M_N)=0\}$ is zero. These last hypotheses hold for the full regular flat with no rational direction in [O]. Indeed the radical is rational and is contained in the kernel of the regular Hessian, hence in $U_0$.
+
+\begin{thm}[One finite certificate]\label{cert}
+Let a separator $g$ preserve a full lattice bijectively. Let $a$ and $b$ be the largest eigenvalue moduli on $U_0$ and on its quotient respectively. Put $j=\lfloor(h-1)/3\rfloor$. If
+\[
+                         a^j b^{h-j}<1,                         \tag{4}
+\]
+then $3\mid h$ and (1) holds. In particular (3) follows. No invariance of $c$ under $g$ is needed.
+\end{thm}
+\begin{proof}
+Form the expanding projector as before. All its conjugates commute since they are polynomials in $g$. Their images are the sites. If two have the same image they agree, since commuting projections onto the same space agree. Thus there is a well-defined projector for each label. Split into simultaneous eigenspaces $L_I$ with ones precisely at $I\subseteq\Omega$, now of arbitrary size. Group those of size $i$ into $M_i$. This sum descends to a rational invariant space. By transitivity and counting memberships, the fraction of its dimension lying in $U_0$ is $i/h$ whenever $M_i\ne0$.
+
+The lattice intersected with $M_i$ is full there and invariant in both directions. Its determinant in absolute value gives
+\[
+                 1\le (a^i b^{h-i})^{\dim M_i/h}.
+\]
+Since $a>b$, (4) excludes every $i<h/3$. On the other hand $c(L_I,L_J,L_H)$ can be nonzero only for pairwise disjoint supports. Two arguments sharing a site kill the form by conjugate singularity. Every nonzero slot must occur in some nonzero triple by the radical hypothesis. Three disjoint supports of size at least $h/3$ must all have size exactly $h/3$. Thus they partition $\Omega$, and intersections of $h/3$ sites are exactly the corresponding simultaneous eigenspaces.
+\end{proof}
+
+For $a\ll T$ and $b\ll T^{-1/2}$ the left side of (4) is $O(T^{(3j-h)/2})$, which tends to zero. The strict inequality is testable with algebraic numbers. When it fails we have no negative verdict. The proof explains the exponent. The lattice keeps supports from being too small and the cubic keeps them from being too large. Neither argument imposes equality by itself.
+
+\heading{Two frames as an experiment}
+In the matched sequence of [O, \S11], rational column frames $X_l$ have repeated pulled-back cubic and matched site permutation. Relative to a fixed reference frame, $g_l=X_lX_*^{-1}$ preserves the sites. The estimates there give least expansion $\gg T$ on the physical site and quotient norm $O(T^{-1/2})$. Thus a single sufficiently separated matched pair recovers (2) by Theorem \ref{recover}, using balance from [O]. Arbitrary frames drawn from two bands do not have the matching property. A rational frame ratio need not preserve a lattice, so one cannot silently substitute Theorem \ref{cert} in this argument.
+
+Conversely the congruence units of [O, \S11] act by slot scalars with the required rates. In that construction the partition triples make the three scalars multiply to one on every nonzero coefficient of $c$. Where these units apply, (3) remains exact even after restricting to separators preserving the score and the lattice coset. Indeed the restricted class still contains a central separator. The rational approximation in Theorem \ref{recover} alone would never justify this stronger conclusion.
+
+\section{When the arithmetic belongs to a reading}
+
+Points may keep arriving while we fail to assemble independent columns. The decisive change in [O, \S\S13--16] is that we can say something across \emph{all} late bands in this case. For rational $F$ maximize $3\dim(F_\R\cap U_0)-\dim F$ and take the largest maximizer $W$. Theorem 13.1 of [O] puts all sufficiently late tube points in this one computable space. Its proof uses the Subspace Theorem. Computing $W$ and computing when it takes over are separate problems.
+
+Suppose $W$ meets the regular patch. Put $S_s=W_N\cap U_s$, retaining repeated labels. Over the complex numbers maximize
+\[
+          \frac{\sum_s\dim(F\cap S_s)}{h\dim F},\qquad 0\ne F\subset W_\C ,
+\]
+and let $A$ be the sum of the minimal maximizing spaces. Theorem 14.1 of [O] gives maximum $1/3$, rational $A$, and a remarkable pair of balanced spaces. One is $A$ itself. The other is the image in
+\[
+ \Phi: W\longrightarrow \operatorname{Sym}^2 A^*,\qquad
+ \Phi(x)(a,b)=c(x,a,b),\qquad J=\im\Phi,\quad K=\ker\Phi,\quad R=A\cap K.
+\]
+Give $J$ the sites $\Phi(S_s)$. If $W$ fails (1), $J$ is nonzero and smaller, and $R\ne0$. Section 15 of [O] also splits $R$. It does not give us license to assume $K=R$.
+
+Consider all pairs $a,b\in A$ as admissible probes. Then
+\[
+ C(x+a+b)-C(x+a)-C(x+b)+C(x)
+      -C(a+b)+C(a)+C(b)=6\Phi(x)(a,b).
+\]
+So $J$ is exactly the quotient by agreement under these experiments. Every summary sufficient for the experiments determines $\Phi(x)$ on its domain. If the summary is linear on $W$, its kernel lies in $K$, hence its rank is at least $\dim J$. The set of allowed probes is doing work here. At a cone boundary one may be unable to perform the seven evaluations.
+
+For $r\in R$ the same reading gives
+\[
+           C(x+r)=C(x)+3c(x,x,r)+3\Phi(x)(r,r).
+\]
+Indeed $c(r,r,r)=0$. All translates with the same reading share the quadratic coefficient on $R$. They need not share the linear coefficient.
+
+\begin{cor}[Recovery on the quotient]\label{quot}
+Let $g_l$ be the scalar normalizations on $J$ in [O, \S15], so the possible readings in band $l$ lie in $g_l\mathcal F$ for a fixed finite set $\mathcal F$ once the points lie in $W$. For all sufficiently large $l$, $\Q[g_l]=E_J$. Even the algebra generated by the successive updates from any fixed starting band contains $E_J$.
+\end{cor}
+\begin{proof}
+The moduli are comparable to $2^l$ on physical slots and $2^{-l/2}$ on the others, so $g_l$ is eventually a central separator. For fixed $m$ the product of updates is $g_lg_m^{-1}$, again eventually a central separator.
+\end{proof}
+This identifies what the finite repertoire constructed there remembers. An arbitrary list of visited values need not determine the operators. If only one vector is observed, an entire invariant complement could go untested.
+
+\section{Lifting through invisible coordinates}
+
+Suppose someone hands us exactly the right multiplication on $J$. What else must we invent in order to perform it upstairs? Consider any rational exact sequence with conjugate sites
+\[
+             0\longrightarrow K\longrightarrow W
+                       \xrightarrow{\pi} J\longrightarrow0,
+ \qquad K_s=K_N\cap S_s,\quad J_s=\pi S_s .
+\]
+Choose a rational linear section. Each $S_s$ consists of $(u,v)$ with $v\in J_s$ and $u\bmod K_s=\phi_s(v)$ for a unique linear $\phi_s:J_s\to K_N/K_s$. A section of vector spaces always exists. One respecting every site may fail to exist.
+
+\begin{prop}[General linear test]\label{linear}
+Given site-preserving rational $X$ on $K$ and $Y$ on $J$, a rational lift preserving every $S_s$ exists precisely when a single map $B:J\to K$ satisfies
+\[
+            B|_{J_s}\bmod K_s=\phi_sY-\bar X_s\phi_s
+                      \quad\text{for every }s,                    \tag{5}
+\]
+where $\bar X_s$ acts on $K_N/K_s$. Solvability over $N$ suffices. With only $Y$ prescribed this is still a linear problem.
+\end{prop}
+\begin{proof}
+Apply $\left(\begin{smallmatrix}X&B\\0&Y\end{smallmatrix}\right)$ to $(u,v)\in S_s$ and reduce the first component modulo $K_s$. This gives (5) in both directions. Average a solution over the Galois group. The constraints are affine and permuted by the group. When $X$ varies include the linear conditions $XK_s\subseteq K_s$.
+\end{proof}
+
+Assume now that $K$ and $J$ are balanced for the same labels, as when $K=R$ above. Write their slots as $K_H,J_I$ with $|H|=|I|=k$. The block $J_I\to K_H$ of $\phi_s$ is visible precisely for $s\in I\setminus H$. For two such labels put
+\[
+                \Delta_{st,HI}=\phi_{s,HI}-\phi_{t,HI}.          \tag{6}
+\]
+Changing the section by $L:J\to K$ subtracts $L_{HI}$ from every visible entry of that block. Thus (6) is intrinsic. It compares two prescriptions for the \emph{same} missing coordinate.
+
+\begin{thm}[The obstruction to a common lift]\label{lift}
+A pair $(X,Y)$ lifts if and only if
+\[
+                     X_H\Delta_{st,HI}=\Delta_{st,HI}Y_I          \tag{7}
+\]
+for every visible pair. The following conditions are equivalent.
+\begin{enumerate}
+\item All differences (6) vanish.
+\item A rational section carries every $J_s$ into $S_s$.
+\item $W$ with its given sites is balanced.
+\item Some pair of separators on $K,J$ lifts to a site-preserving operation on $W$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The right side of (5) must give one value of $B_{HI}$ wherever visible. Subtracting the demands gives (7). Conversely take their common value, using zero for unobserved blocks, and descend.
+
+With all differences zero use the common $\phi_{s,HI}$ as the change of section, again descending. A compatible section kills every graph and gives the direct sum configuration, hence (1). If $W$ is balanced then $K_H$ lies in the corresponding intersection slot of $W$. Because these spaces exhaust $K$, choose complements slot by slot. They give a compatible section over $N$ and averaging preserves compatibility. A compatible section also lifts a pair of separators by direct sum.
+
+Finally suppose a difference is nonzero. Conjugate its indices so that $s$ becomes the physical label. The source slot is now expanding and the target contracting. There is no nonzero intertwiner between these matrices. The minimal polynomial of the source annihilates the image under an intertwiner and is invertible on the target. This contradicts (7).
+\end{proof}
+
+\begin{cor}
+If $h=3$ the two balanced layers always split compatibly. If $h=6$ only disjoint supports can conflict.
+\end{cor}
+\begin{proof}
+A difference needs $|I\setminus H|\ge2$.
+\end{proof}
+
+Draw vertices for the two sets of slots, joining $H$ to $I$ when some difference is nonzero. For scalar actions (7) says exactly that the scalars agree on each connected component. The admissible diagonal pairs form a finite product of fields obtained by descent on components as in (2). An edge identifies two scalars that a separator of the whole space would have to distinguish.
+
+\begin{thm}[How much hidden room suffices?]\label{room}
+Fix a central separator $Y$ on $J$. For each $H$ put
+\[
+        L_{HI}=\sum_{s,t\in I\setminus H}\im\Delta_{st,HI}
+                      \ \subseteq K_H.
+\]
+Allow any site-preserving $X$ on $K$. Then $Y$ lifts if and only if, for each $H$, the sum of the $L_{HI}$ over distinct $I$ is direct. If $Y$ is invertible, an invertible lift is possible whenever a lift exists. If $X$ must be scalar on each slot, the criterion becomes at most one neighbor per hidden vertex.
+\end{thm}
+\begin{proof}
+The scalar values $y_I$ are distinct by (3). Equation (7) puts $L_{HI}$ in the $y_I$ eigenspace of $X_H$, proving necessity. Conversely let $X_H$ act with these values on the direct sum and by one on a complement. Choose the complement equivariantly by averaging a projection onto the sum over the stabilizer and transporting around the orbit. The average still maps into the sum and is the identity on it. Now (7) applies and invertibility follows from the diagonal blocks. For scalar $X_H$ two distinct required values are impossible, and one or none is immediate.
+\end{proof}
+
+In fact all the invertible central operations then lift coherently. Use the same complements, acting by one on unused space. For each block take $F_{HI}$ to be the mean of its visible entries, zero if none. Then $B=FY-XF$ works by (7). These lifts are conjugates of the diagonal actions by the \emph{same} shear with upper block $F$, hence respect products. Acting by one on unused space need not respect addition. Nor does the shear give a compatible section when any difference survives.
+
+\heading{A small experiment}
+Over a splitting field take nine labels with $H=789$, $I=123$, $I'=456$, abbreviating sets by their digits. Use one-dimensional visible slots. Give the three visible graph entries on each source the values $(0,v,0)$ and $(0,w,0)$ respectively. If $v=w\ne0$, two distinct scalars would have to act on the same line. If $v,w$ are independent, a hidden matrix can copy both, although no scalar can. Neither case permits a simultaneous separator on the two layers. This is a local diagram for the linear test. Realizing it in a regular cubic would require the other conjugate blocks, the singularity equations and the positive normal Hessian together.
+
+\section{The price of discovering what one has done}
+
+There is a sharp cost even in the generous model where rational linear combinations of observations are free. Ask for the ability to apply \emph{every} central operation to the same unknown input $v$, using a consecutive record $v,gv,\ldots,g^m v$ and fixed linear combinations of the recorded vectors with scalar coefficients. Put $d=\dim_\Q E$, the number of geometric slots.
+
+\begin{prop}[Consecutive observations]
+For a central separator the least universal $m$ is $d-1$. On a particular rational input the least $m$ for spanning $Ev$ is $d_v-1$ for $v\ne0$, where $d_v$ counts the slots with nonzero projection of $v$. For any separator the universal cost is at least $d-1$ and at most $\deg(\min_g)-1$, with $\min_g$ the minimal polynomial.
+\end{prop}
+\begin{proof}
+For uniform coefficients the span of $m+1$ matrices must contain $E$. The upper bound follows by reduction modulo the minimal polynomial and (3). In the central case its degree is $d$. For one input, over $N$ the nonzero projected vectors are independent, and powers have the Vandermonde coefficient matrix on their distinct scalars. Ranks descend.
+\end{proof}
+
+There is a useful qualification. Given a known central separator and a rational input, a missing orbit stays missing forever. No amount of repetition replaces an unasked question. Conversely one rational input meeting every slot and its first $d-1$ iterates span its entire central orbit space. The next iterate supplies the minimal relation. This recovers the abstract algebra and its action on that span, not its unknown embedding on unused multiplicities. For example two copies of the same cubic representation still have central degree three. A single history can span only three of the six dimensions. This is the point of insisting in Tensor Galois VII and XI on which questions share one frame.
+
+Another price has nothing to do with the degree of a field. In Theorem \ref{room} each forced eigenvalue needs its own independent space inside $K_H$. If the dimensions of the images add to more than $\dim K_H$ there is an immediate impossibility. Even equality of the dimensions does not suffice if two of the images meet. Counting separate victories on the visible and hidden problems would miss this obstruction.
+
+\section{The next invention and the last height}
+
+The original problem was finite search. A field, a group of units, a finite alphabet and a finite list of readings in each band can all coexist with an unfinished search. Infinitely many finite lists still leave infinitely many places for the first good point to hide.
+
+\heading{The next cubic calculation}
+Start with a candidate nonsplit critical $W$. In the case $K=R$ write down (6) before searching for units. For each $s$ take the generators of $K_s$ and the graph lifts of a basis of $J_s$. For every pair $p,q$ of these generators impose $c(p,q,e_i)=0$ for all basis elements $e_i$ of $W$. For fixed graphs these are linear constraints on the symmetric cubic. Impose also the proposed kernel by $c(K,A,A)=0$ and test the rank of the resulting reading on $J$. At a fixed physical $d_0$ test positive definiteness of $c(d_0,-,-)$ on a complement of $S_0$. A nonzero positive semidefinite combination annihilating the entire linear family of candidate normal forms rules out strict positivity by the trace pairing. In this last test one must use the linear family before imposing open rank conditions.
+
+There is a useful reduction even before the positivity test. For $h=6$ only disjoint pairs $H,I$ survive, with a unique remaining pair of labels. In the cubic, coefficients on three genuine intersection slots require a partition. Graph lifts are not genuine intersection slots. Substitute the two different lifts into the same singularity identities and subtract them. Explicitly, for $s,t\in I$, $v\in J_I$, choose lifts $p_s,p_t$ in their respective sites. For every $q\in S_s\cap S_t$,
+\[
+                    c(p_s-p_t,q,W)=0 .
+\]
+The projection of the difference to $K_H$ for $H$ avoiding $s,t$ is prescribed by (6). Hence the image of the map
+\[
+ K_N\cap\{z:c(z,S_s\cap S_t,W_N)=0\}
+       \ \longrightarrow\ K_N/(K_s+K_t)                         \tag{8}
+\]
+must contain the whole simultaneous difference on $J_s\cap J_t$. In fact $K_s+K_t$ is in the displayed kernel, so the test is independent of lifts. If (8) has zero image for every pair, the two-layer configuration splits. This gives a concrete place for the cubic to eliminate a formally possible obstruction. This was the question at the end of the first version. Sections 10--12 settle it in all dimensions.
+
+\heading{When no move is available}
+The other arithmetic of infinity is the arithmetic of quantities that must vanish. On the quotient outside $W$, a rational homogeneous polynomial of degree $e$ with at most $b$ axial factors in each term is $O(T^{(3b-e)/2})$ on the projected tube. If $3b<e$, fixed denominators force eventual zero effectively. A finite collection whose only common admissible zero is the origin certifies the onset of confinement [O, \S16]. A polynomial may also force a smaller exceptional set on which the calculation can start again. The septic analysis in [F, \S\S10--19] illustrates the difficulty of the residual boundary. Controlling a generic direction does not control a visit near a divisor where the estimate degenerates.
+
+A later argument in [F, \S\S20--23] now gets past that boundary for the entire shifted septic tube. Using the effective truncated Vojta inequality, for six independent coordinates $d=(1,d_1,\ldots,d_5)$ in a septic field, a fixed real algebraic shift $a$ with first entry zero, $x\in q^{-1}\mathbb Z^6$, $T=x_0\ge2$ and $\|x-Td-a\|_\infty\le BT^{-1/2}$, it gives for $B\ge1$ and rational $\epsilon>0$
+\[
+                   T\ll_\epsilon q^{42/5+\epsilon}B^{22/5+\epsilon}.
+\]
+This is a bound on every visit, even a solitary one. See [V] for the height theorem.
+
+The trick is to take the exterior product of \emph{one tangent space} of the locus under examination. At dimension $j$ in the determinant calculation, the fraction using a distinguished direction is $(j+1)/7$, leaving transverse weight $j-(j+1)/7$. At width exponent $1/2$ this gives
+\[
+          \tfrac12\big(j-(j+1)/7\big)-(j+1)/7=(4j-3)/14 .
+\]
+For $j\ge2$ the tight ratios occur at $j=2$. A separate curve argument keeps the two exponents small. What supplies the joint observation here is the tangent geometry of the possible locus. No second integral point has been presumed. This suggests trying the same determinant on the possible loci of \emph{lifts} of a reading, where one must first prove uniform height control as the reading changes.
+
+The temptation is to tensor several visits to obtain new negative exponents. One must first prove that the visits exist and that their indices are coupled. A determinant on six independent columns cannot exclude a single late point. A determinant on a point and five of its iterates can do so only after proving that those iterates are available with the required height, integrality and independence. This is exactly where the original field argument earned its keep. It supplied the other observations from the first one.
+
+\heading{A question worth risking}
+For each residual problem can one derive, from its equations, either an effective vanishing certificate, a legal return to a bounded region, or a proper space of readings with a strictly simpler remaining search? To give a decision procedure the last alternative must include an effective onset, a decreasing measure of difficulty and a way of deciding which bands need inspection. Decreasing the dimension inside a band alone does not meet this demand. Sections 15--18 give an effective alternative in the regular homogeneous setting.
+
+The more ambitious Galois question is to classify all successful ways of furnishing the missing observations. A linear separator is one answer. A tuple of partial operations, chosen according to the point and never repeating periodically, may be another. What replaces the intersection in (3) when the programs have different state spaces? One proposal is to compare them through the answers they can produce to the same continuation experiments on the original point. Before taking an intersection one must identify a common domain, specify the cost of obtaining the answers, and prove that every successful program can supply them. If two successful programs have no such nontrivial common experiment, that failure would delimit the whole enterprise.
+
+The enduring surprise of the ternary example is that a question about taking something away led to multiplication. At first the direction appeared only as the reason we could not subtract. At the end one could hand the resulting move to someone who had never seen the polynomial and ask that person to recover the field. The two reconstructions meet. In higher dimension they can meet first on something that the point tells us about itself. The next question is what the point must retain, beyond that answer, in order to be moved.
+
+
+\part*{The obstruction disappears}
+\addcontentsline{toc}{part}{The obstruction disappears}
+
+\section{A change of question that closes the lifting problem}
+
+We change the strategy of \S9. We kept trying to force a contradiction out of \emph{one} bad pair of lifts. The contradictions have to be added before they become visible. With the right choice of representatives their sum is a squared norm.
+
+Here is the result for the original problem. As in \S6 let $U_0$ be an algebraic real subspace with no nonzero rational vector, $c$ a rational symmetric cubic tensor with $c(U_0,U_0,V)=0$, and $W$ the largest rational maximizer of $3\dim(F_\R\cap U_0)-\dim F$. Retain every conjugate label. Assume $W$ meets a regular direction $d_0\in U_0$ where $c(d_0,-,-)$ has kernel $U_0$ and is positive definite on the quotient. Write $S_s=W_\C\cap U_s$.
+
+\begin{thm}[Splitting at every regular critical flat]\label{complete}
+The entire configuration $(W,S_s)$ satisfies (1), in every dimension. In particular $3\dim S_0=\dim W$. In the construction of \S6,
+\[
+                  A=W,\qquad K=R=0,\qquad \Phi:W\simeq J .
+\]
+The central arithmetic on the readings transports to the original points in $W$. The site units of [O] can be chosen there to preserve the cubic and the induced lattice coset. There is no nonsplit regular critical example under these hypotheses.
+\end{thm}
+
+In particular one may stop the search for a counterexample with six labels. The test in \S7 remains useful for arbitrary configurations. Here even its hypothesis that the kernel splits is unnecessary. We give a proof from the maximality defining $W$. It bypasses the intermediate reading theorem.
+
+\heading{The two facts about the cubic that we will spend}
+On $W$ the restricted form $c(d_0,-,-)$ has kernel exactly $S_0$ after complexification, by real positivity. Its common tensor radical is rational and lies in $S_0$, hence vanishes. Also every infinitesimal similitude $B$ of the restricted tensor preserves $S_0$. Indeed write
+\[
+   \partial_B c(x,y,z)=c(Bx,y,z)+c(x,By,z)+c(x,y,Bz)=\lambda c(x,y,z).
+\]
+Putting $x=y=d\in S_0$ gives $2c(Bd,d,z)=0$ for all $z$. The kernel at $d$ equals $S_0$ on a nonempty Zariski open subset of $S_0$, by the nonzero minor at $d_0$ and singularity on the entire site. Thus $Bd\in S_0$ on a spanning set. This holds at every conjugate site by conjugating the statement about minors. We have proved preservation even for complex $B$, without conjugating a chosen real metric.
+
+The first fact prevents dimension from disappearing. The second forces a symmetry found in provisional coordinates to respect the \emph{actual} sites. Between them lies a purely multilinear argument.
+
+\section{Putting all errors in the same coordinates}
+
+Let $M$ be a complex vector space with a finite nonempty list of subspaces $S_s$, possibly repeated. For any nonzero quotient $M/F$ define its slope by the mean dimension of the images of the sites divided by $\dim(M/F)$. On a subspace use intersections instead of images. Suppose all nonzero quotients have slope at least $\alpha$, including $M$ itself. There is no group action in the next construction.
+
+\begin{prop}[A normalized system of graphs]\label{gauge}
+There are coordinates $M=\bigoplus_{i=1}^m M_i$, a Hermitian metric making the pieces orthogonal, block diagonal orthogonal projectors $P_s$ and strictly upper block triangular maps $D_s$ such that
+\[
+ \begin{aligned}
+ \sum_s P_s|_{M_i}&=h\mu_i\,1_{M_i},\qquad \mu_i\ge\alpha,\\
+ D_s&=(1-P_s)D_sP_s,\qquad \sum_s D_s=0,\\
+ S_s&=(1+D_s)\im P_s .                                       
+ \end{aligned}\tag{9}
+\]
+Here $h$ is the number of labels. The graph maps need not vanish for a general list.
+\end{prop}
+\begin{proof}
+In the current quotient take a nonzero subspace of largest slope and, among those, one of smallest dimension. Its slope $\mu_i$ is at least that of the current quotient, hence at least $\alpha$. Record this piece, quotient by it, and continue. Images in a quotient of a quotient are the images from the original list. This gives a flag with successive pieces $M_i$. Every nonzero proper subspace within a piece has strictly smaller slope for the induced sites. Indeed within a piece these sites are intersections with the current images. Choose a linear splitting of the flag.
+
+Here are details of the metric step, also used in [O, \S14]. In a piece of dimension $r$ write $B_s$ for matrices of bases of the induced sites. Minimize
+\[
+                 \sum_s\log\det(B_s^* H B_s),\qquad H>0,\quad\det H=1 ,
+\]
+with empty determinants one. For $r=1$ the conclusion is immediate. For an escaping sequence take ordered eigenvalue logs $\lambda_1\ge\cdots\ge\lambda_r$ and a convergent subsequence of unitary eigenframes. In the limiting frame choose successive independent rows of each $B_s$ from the top. Their full minors stay bounded away from zero along the subsequence. The total number of selected rows through position $j<r$ equals the total site dimension minus the total intersection dimension with the last $r-j$ coordinates. It strictly exceeds $h\mu_i j$. Cauchy--Binet bounds the objective below by the sum of the selected logs up to a constant. Summation by parts and $\sum\lambda_j=0$ bound this below by a positive multiple of $\lambda_1-\lambda_r$ minus a constant. Hence a minimum exists. Varying $H$ as $H^{1/2}\exp(tZ)H^{1/2}$ for traceless Hermitian $Z$ shows the sum of orthogonal projectors in this metric is scalar. Its trace gives $h\mu_i$. Take their direct sums over the pieces to obtain $P_s$.
+
+The projection from $S_s$ to $\im P_s$ induces the identity on each graded site in the flag coordinates, hence is an isomorphism. Its inverse is the graph of a strictly upper block map $D_s$, extended by zero on the orthogonal complement. We still have to arrange the sum in (9). Merely subtracting the mean of the graphs would change the problem.
+
+For a block from $M_j$ to $M_i$, $i<j$, change the splitting by a common shear with block $L:M_j\to M_i$. Taking inverse coordinates, the graph changes at this block by
+\[
+           -T_s L=-(1-P_{s,i})L P_{s,j},
+\]
+where $P_{s,i}$ denotes restriction to the piece. Other changes involving a pre-existing strictly upper block have larger gap than $j-i$. To see this, project the transformed graph back to its domain and invert the induced unitriangular domain map. Its correction to the range graph is multiplied by a strictly upper block. Thus previously treated smaller gaps are undisturbed.
+
+Each $T_s$ is an orthogonal projector on the Hilbert space of rectangular matrices with the Hilbert--Schmidt inner product. The current $D_{s,ij}$ lies in its image. Therefore
+\[
+     \im\Big(\sum_s T_s\Big)=\Big(\bigcap_s\ker T_s\Big)^\perp
+                      =\sum_s\im T_s
+\]
+contains $\sum_sD_{s,ij}$. Solve $(\sum_sT_s)L=\sum_sD_{s,ij}$. Proceed by increasing gap. This proves (9) in a single coordinate system.
+\end{proof}
+
+For two layers with diagonal sites this is exactly subtraction of the average over the labels that see a block. In higher length the averages affect later blocks. The order of the calculation is essential.
+
+\section{Why the discrepancy must be a symmetry}
+
+Let $t$ be a covariant tensor of order $b$ on $M$. Its arguments need not be interchangeable. Write $\partial_B$ for insertion of $B$ summed over all arguments. Say that $t$ has weight at most $p$ at a site if it vanishes whenever any $p+1$ arguments belong to that site, with the rest arbitrary. Fix $0<p<b$ and $\alpha=p/b$.
+
+\begin{thm}[Exact weight and the hidden symmetries]\label{weight}
+Suppose every quotient has slope at least $p/b$ and $t$ has weight at most $p$ at every site. In the coordinates of (9),
+\[
+             \partial_{P_s}t=p\,t,\qquad \partial_{D_s}t=0
+                         \qquad\text{for every }s.              \tag{10}
+\]
+Every piece with $\mu_i>p/b$ is invisible in each argument of $t$.
+\end{thm}
+\begin{proof}
+Put $N_s=\partial_{P_s}$ and $Z_s=\partial_{D_s}$ on the tensor space with its induced Hermitian metric. The $N_s$ are self-adjoint, with integer weights counting arguments in $\im P_s$. The $Z_s$ raise that weight by exactly one wherever nonzero. In fact insertion on covariant tensors reverses the commutator, so
+\[
+ [N_s,Z_s]=\partial_{D_sP_s-P_sD_s}=Z_s,\qquad \sum_s Z_s=0 .
+\]
+No commutation between different $P_s$ is assumed. As $D_s^2=0$, pulling $t$ back by $1+D_s$ gives $\exp(Z_s)t$. The hypothesis is precisely that this has no $N_s$-weight above $p$.
+
+Give a component on $M_{i_1}\times\cdots\times M_{i_b}$ degree $i_1+\cdots+i_b$. The $N_s$ preserve degree. Each $Z_s$ strictly raises it, since a strictly upper map sends inputs to earlier pieces. Write $t_n$ for the component of degree $n$. We prove in increasing degree that $N_st_n=p t_n$ and $(Z_st)_n=0$ for all $s$.
+
+Assume the assertions below $n$. The degree $n$ part of $\exp(Z_s)t$ is exactly
+\[
+                    t_n+z_s,\qquad z_s=(Z_st)_n.
+\]
+Indeed every term of order at least two uses a lower-degree component of $Z_st$, already zero. Each $z_s$ has weight $p+1$ for $N_s$, by the lower-degree weight assertion and the commutator. At the first degree $z_s=0$. If $Q_s$ projects orthogonally to weights above $p$ for $N_s$, the site equation is $Q_st_n=-z_s$. Hence
+\[
+      \sum_s\|Q_s t_n\|^2
+       =\Big\langle t_n,\sum_s Q_s t_n\Big\rangle
+       =-\Big\langle t_n,\sum_s z_s\Big\rangle=0 .              \tag{11}
+\]
+Every $z_s$ vanishes. Each $t_n$ now has weights at most $p$ for each site.
+
+On the other hand $\sum_sN_s$ on the component indexed by $(i_1,\ldots,i_b)$ is the scalar $h\sum_\nu\mu_{i_\nu}\ge hp$. Thus
+\[
+ hp\|t_n\|^2\ \le\ \sum_s\langle t_n,N_s t_n\rangle
+                         \ \le\ hp\|t_n\|^2 .
+\]
+Equality kills every component using a piece of excess slope. For each $s$ it also kills all weights below $p$, since the weights above $p$ have already been removed. This closes the induction.
+\end{proof}
+
+Equation (11) answers the question posed by the bad lifts. Their first possible collective effect has mean zero. The same effect is the negative of a list of orthogonal projections of one tensor. The two descriptions are compatible only if the effect vanishes. Thereafter the next-order correction is again first order. This explains why no bound on the length of the hidden filtration is required.
+
+\begin{thm}[Intrinsic sites split]\label{intrinsic}
+In Theorem \ref{weight} suppose the common radical is zero and every infinitesimal similitude of $t$ preserves all the actual sites. Then $D_s=0$, the $P_s$ commute, and the sites split into intersections with supports of size $hp/b$. In particular this number is integral for $M\ne0$.
+\end{thm}
+\begin{proof}
+Every slope equals $p/b$ by the radical hypothesis. By (10), $P_s$ preserves $S_s$. Applying it to $u+D_su$ gives $u$. Both are in the graph and project to the same vector, so $D_su=0$. Now $P_s$ preserves $\im P_t$ for every $t$. Self-adjointness gives invariance of its orthogonal complement as well. Thus these projectors commute. Their sum is $(hp/b)1_M$. Simultaneous eigenvectors have exactly that many ones, proving the intersection description.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{complete}]
+Use $M=W_\C$, $b=3$, $p=1$. For completeness the quotient inequality is needed over $\C$, even though $W$ was found over $\Q$. On complex subspaces of the ambient space put
+\[
+                   f(F)=\sum_s\dim(F\cap U_s)-h\dim F/3 .
+\]
+This is supermodular. The sum of two maximizers is a maximizer, so there is a unique largest. It is defined over $\Q$ by the rank conditions and conjugation invariance, as in [O, \S13]. On rational subspaces $f$ is $h/3$ times the original objective. Thus $W_\C$ maximizes $f$. For $F\subset W_\C$, $f(W_\C)-f(F)\ge0$ says exactly that the quotient has slope at least $1/3$.
+
+The two facts proved in \S10 give the remaining hypotheses of Theorem \ref{intrinsic}. Thus (1) holds. Each slot line has slope $1/3$ and is a minimal maximizing subspace, since the sum of the site projections is $(h/3)1$ and restricting their traces to any subspace bounds its total intersection dimension. Hence $A=W$. The kernel of the full reading is the tensor radical, already zero. The slots descend as a permuted family since they are intersections of the original sites. The arithmetic assertions now follow from \S4 and the site-unit construction of [O, \S11] applied on $W$.
+\end{proof}
+
+The metric and the flag can be discarded. The final spaces are algebraic intersections. Neither the choice of an extremizing metric nor successive numerical approximations to that metric enter the arithmetic algorithm.
+
+\section{What fails without regularity}
+
+One might suspect that the tensor radical condition did all the work. Consider the rational five-dimensional space $X\oplus Y\oplus Z$ with $X=Y=\Q^2$ and $Z=\Q$. Set
+\[
+                   C(x,y,z)=z(x_1y_2-x_2y_1).
+\]
+Take six labelled sites
+\[
+               X,\ X,\ \{(u,u,0)\},\ \{(-u,u,0)\},\ Z,\ Z .
+\]
+The two braces denote planes as $u$ varies. Each site is singular by differentiation, and the five partial derivatives are independent. Every quotient has slope at least $1/3$. Indeed filter by $X$, then $X\oplus Y$, then the whole space. On each graded piece exactly two sites fill the piece and the others vanish. For any subspace its intersections with the six sites inject on each grade into the intersections of the graded subspace with the graded sites. Thus the total intersection dimension is at most twice its dimension, with equality on the whole space. Subtraction gives the quotient bound.
+
+The two graph planes have zero intersection and meet none of the other sites nontrivially. The pair intersections span only $X\oplus Z$. There is no splitting. The two opposite errors are the two signs of the shear $(x,y,z)\mapsto(x+ay,y,z)$, which really does preserve $C$. The graph planes move under that symmetry. On a nonzero point of either plane the normal kernel of the polarized form has dimension three instead of two. This example is a list of complex or rational sites for the linear theorem, with no claim of transitive arithmetic conjugacy. It exhibits precisely the ambiguity that the regular kernel excludes.
+
+\heading{An extension to higher tensors}
+For a symmetric tensor of order $b$, the intrinsic condition in Theorem \ref{intrinsic} follows if at a generic $d$ of each site the map
+\[
+                  v\longmapsto t(d^p,v,-,\ldots,-)
+\]
+has kernel exactly the site. Here $d^p$ means $p$ repeated arguments. Apply the infinitesimal equation with $p+1$ inputs equal to $d$. All terms except the $p+1$ identical ones vanish. This gives the same preservation argument as in \S10. One can even use a family of tensors of the same order and cutoff, with joint kernel and joint infinitesimal stabilizer. Use the same graphs for every tensor and apply (11) separately. The common radical must vanish. Thus an additional experiment can enforce splitting even if no single tensor recognizes the sites by itself.
+
+\section{Erase the sites as well as the operation}
+
+Until now the site or the successful matrix was supplied. Suppose we retain only the rational cubic on $W$. Can we find where to look for the operations? Define the linear Lie algebra and its center by
+\[
+  \mathfrak g=\{B:\partial_B c\in\C c\},\qquad
+  \mathfrak z=\{B\in\mathfrak g:[B,H]=0\ \text{for all }H\in\mathfrak g\}.
+\]
+Both are computed by rational linear equations. This center is distinct in definition from the associative center in (2).
+
+\begin{thm}[Finite recovery from an unmarked cubic]\label{erase}
+In the setting of Theorem \ref{complete}, every canonical site projector belongs to the finite set
+\[
+            \mathcal P(c)=\{P\in\mathfrak z:P^2=P,\ \partial_Pc=c\}.
+                                                               \tag{12}
+\]
+There are at most $2^{\dim W}$ candidates over $\C$. Every candidate gives a singular subspace $\im P$. The entire list can be computed from the coefficients. Retaining candidates with a real image of dimension $\dim W/3$, a regular positive normal direction, no rational line in the image, and a balanced orbit of images recovers exactly the possible physical sites for this full-space problem.
+\end{thm}
+\begin{proof}
+Every $B\in\mathfrak g$ preserves all the sites by \S10, hence each intersection slot. Consequently it commutes with each canonical projector, and (10) places the latter in (12). All members of (12) commute and are diagonalizable. In a common eigenbasis each is a zero-one diagonal matrix. This proves finiteness and gives the bound. A cubic component on inputs from the image and kernel of $P$ has weight equal to the number of image arguments, so exactly one is required. Two image arguments therefore kill the polarized tensor.
+
+Solve the finite polynomial system (12) over the algebraic numbers. One can instead diagonalize the commuting center by successive generalized eigenspaces of a basis, enumerate zero-one choices on those joint spaces, and test (12). On each joint space a linear combination of the basis matrices has a single eigenvalue, so an idempotent there is scalar. Real descent and the kernel and positivity tests use linear and real algebraic elimination. To exclude a rational line expand algebraic linear equations over a rational basis of the coefficient field. Conjugate the images and test (1) directly. A retained image has exactly the required singularity and regularity. Balance makes the whole space a largest maximizer by the projection trace bound used above, so Theorem \ref{complete} applies to it. Conversely that theorem gives every listed test for the original physical site.
+\end{proof}
+
+For a retained candidate its canonical projection can be recomputed from the orbit of images. In fact it equals the original candidate. Every member of $\mathfrak g$ respects these sites and therefore their slots. A blockwise idempotent with this image is identity on the slots inside the image and zero on the rest. This also shows how to recover the rational arithmetic. Generate the split scalar algebra by the conjugates of the candidate and descend it. If several physical sites pass, keep the alternatives. The bare cubic need not identify which end of the feasible cone the optimization problem singled out.
+
+\heading{The smallest calculation}
+For $C=X_1X_2X_3$ the infinitesimal equation forces every off-diagonal entry to vanish, by comparing monomials with a square. The center is the diagonal algebra. Equation (12) asks for zero-one entries summing to one. The three axes have reappeared from the coefficients alone. Over a cubic field norm the same computation in embedding coordinates descends to a field. The actual coordinate axes of the split product over $\Q$ would fail the irrationality test.
+
+\heading{How to avoid using the answer as input}
+If the ambient problem has a specified algebraic flat, compute $W$ by the incidence maximum first. If only a rational cubic is given and the sought regular critical flat fills the ambient space in the sense $W=V$, (12) needs no preliminary site data. In the general ambient problem one can first decompose the geometric singular locus and take its linear components. A regular flat is such a component. At a regular point the differential of the gradient has kernel of dimension equal to that of the flat, so the local dimension is bounded above by that dimension and the contained flat attains it. The finitely many components and their linearity are computable by polynomial decomposition. Filter by the real and rational tests and repeat on each resulting $W$. This procedure finds regular ends under the stated assumptions. Singular directions on nonlinear components remain a separate problem.
+
+\section{What can actually be done at infinity}
+
+The stronger splitting removes the ambiguity within every sufficiently late band. It is worth stating the quantitative consequences because a finite list of \emph{readings} had left open the possibility of an increasing number of points sharing one reading.
+
+\begin{thm}[Finite templates for the points]\label{templates}
+Fix the setting of Theorem \ref{complete}, a rational lattice coset $\Lambda$ and a tube constant $M>0$. Work at $T=2^l$, $l\ge0$. There is an effectively constructible finite set $\mathcal F\subset W\cap\Lambda$ and a computable sequence $g_l$ of rational automorphisms of $W$ preserving $C|_W$ and $W\cap\Lambda$ such that
+\[
+ \{x\in\Lambda:\|x\|\le MT,\ \operatorname{dist}(x,U_0)\le MT^{-1/2}\}
+                  \ \subseteq\ g_l\mathcal F                     \tag{13}
+\]
+for all sufficiently large $l$. For points in $W$ this holds at every band. There is an effective finite set containing all $g_{l+1}g_l^{-1}$. Each sufficiently late $g_l$ generates $E_W$ over $\Q$. Constants for computation are taken algebraic or replaced by supplied rational upper bounds.
+\end{thm}
+\begin{proof}
+Use [O, \S13] for eventual confinement. An empty induced coset gives the empty set, with the same construction on a difference lattice. Otherwise solve for a base point and its full difference lattice in $W$. In $W$ the distance to $S_0$ is bounded by a fixed multiple of distance to $U_0$ by the fixed angle on the complementary space.
+
+For clarity recall the unit argument of [O, \S\S11,15]. Take the field of a physical label with its $h$ embeddings, including conjugate pairs. Use the mean-zero logarithmic vector with entries $1-1/h$ at that label and $-1/h$ elsewhere, multiplied by $(3/2)\log T$. The label is real. For a unit $u$ act on slot $I$ by
+\[
+                           \chi_I(u)=\prod_{s\in I}s(u).
+\]
+The target log modulus sums to $\log T$ on physical slots and $-\tfrac12\log T$ on the others. Use norm-one units. The characters are equivariant, and their product on any nonzero tensor triple is one since the supports partition the labels. The operators are rational with integral eigenvalues in the sense of algebraic integers, as are their inverses. A finite generating set of the unit group and its inverses generates a finite $\mathbb Z$-module of commuting operators by their monic equations. Acting on a lattice gives a stable over-lattice. Taking a congruence subgroup on a finite quotient of this lattice preserves the desired lattice and offset, after including the offset in the over-lattice and choosing a modulus whose multiples lie in the difference lattice.
+
+Dirichlet's unit theorem gives a full logarithmic lattice in the conjugation-invariant mean-zero space. In a basis for the subgroup, round the coefficients for band one multiplied by $l$, with uniformly bounded error. Rational approximations of error below $1/4$ before rounding suffice. Successive exponent differences are bounded effectively, giving the finite update list. The slot moduli have the stated sizes within constant factors, regardless of phases. Thus $g_l^{-1}x$ is in a fixed bounded box in $W$ for every point of the tube there. Enumerate its coset points. Theorem \ref{recover} applies to each sufficiently large central separator.
+\end{proof}
+
+\begin{cor}[Counting and first return]\label{count}
+In every dimension, the number of tube candidates in a height band is eventually bounded by a constant. The count through height $H$ in dyadic bands is $O(1+\log H)$. The same conclusions hold for bounded upper cubic score in a compact regular patch where the normal Taylor estimate applies. For a prescribed upper score, unbounded visits with limiting directions confined to a compact subset of an open regular patch yield a sequence with bounded successive height ratios and at least geometric growth in that patch at one fixed score. Hence the logarithmic upper bound is sharp there whenever such visits exist.
+\end{cor}
+\begin{proof}
+Equation (13) bounds the count by $|\mathcal F|$ after confinement. In regular directions write $x=u+z$ in the axial and complementary spaces. The expansion $C(x)=3c(u,z,z)+C(z)$ gives a uniform lower bound by a positive constant times $\|u\|\|z\|^2$ for small relative transverse displacement, by compactness. Thus the tube applies.
+
+For the last assertion take one sufficiently late point in $W$ with axial projection inside the open patch. The compact return argument of [O, \S\S11--12] approximates the positive ideal dilations on all slots within any fixed relative tolerance, including phases, at log times with bounded gaps. Indeed the log moduli and phases modulo the congruence units form a compact group on the norm-one component, and a one-parameter subgroup returns to a neighborhood of the identity with bounded gaps by a finite cover of its closure. Take returns in separated intervals to ensure a lower growth factor of two and a finite upper factor. Apply them to this one point. The projection stays inside the patch and the transverse part tends to zero. Counting this sequence gives the lower bound in the open patch.
+\end{proof}
+
+\heading{The operation on the actual input}
+Fix a compact axial direction set strictly inside a permitted open cone and require only a return to that open cone. There is one computable rational coset automorphism on $W$ that halves the norm of every sufficiently large point in the corresponding tube with those axial directions, preserving its homogeneous cubic score. Indeed choose one return with scale above eight and sufficiently small relative errors in the fixed slot coordinates. The inverse differs on the axis from a positive scalar contraction by an arbitrarily small relative operator error, accounting for the condition number of the slot basis. On the complement its norm is a fixed constant. There the input is $O(T^{-1/2})$ while the axial norm is comparable to $T$ in a height band. Thus both the cone margin and the halving hold beyond an effective threshold inside $W$. Enumerate candidate units and positive rational scales until strict return inequalities hold. Existence follows from compact return, so a bound on the first return time is unnecessary for this algorithm.
+
+A single descent with margin suffices to disqualify a \emph{least-norm} optimizer there. It need not be iterable in the same compact set. It is defined on $W$, with no assertion about extending the cubic symmetry to the rest of the ambient lattice. If a rational translation reduces the score exactly to a homogeneous cubic plus a constant, use the translated coset. With residual linear or quadratic terms one must check their changes separately.
+
+\heading{When this is a stopping theorem}
+If $W=V$, or if confinement to $W$ has an effective onset, the preceding exclusion is effective for this end. In particular when the projection of $U_0$ to $V/W$ is zero, discreteness of the projected lattice gives effective confinement immediately. With several such ends covering all large candidates and an effective threshold for entry into that cover, the least-norm argument reduces the minimum to a finite search, assuming an attained minimum and the stated feasibility margins. These hypotheses cannot be discarded just by invoking the logarithmic count.
+
+\part*{Making the last exception effective}
+\addcontentsline{toc}{part}{Making the last exception effective}
+
+\section{Give the moving plane its own arithmetic clock}
+
+We now remove the ineffective onset left in \S15. The argument also works when the regular patch misses $W$. It uses the effective truncated Vojta inequality of OpenAI [V, Theorem A]. The other starting point is the comparison of a short subspace with its quotient in [D, \S16]. There the varying quantity is a finite congruence. Here it is the real metric. The following choice of extra coordinates is decisive.
+
+A height band is ordinarily written in the margin of the calculation. Put it \emph{inside the point} to which the height theorem is applied. Record the band by a power of two. Its height can be arbitrarily large while its contacts with zero and infinity outside the prime two are empty. Keep the rational subspace of short vectors as the other coordinate. The short vectors themselves can now be forgotten. Differentiating the subspace costs the ratio across the gap. Differentiating the band in logarithmic coordinates costs a constant.
+
+We prove the assertion with several scales at once. Let $A$ be a fixed invertible real algebraic $n$ by $n$ matrix. For $t=(t_1,\dots,t_n)$ a tuple of powers of two with arbitrary integer exponents, put
+\[
+ G_t=\operatorname{diag}(t_i) A,\qquad
+ \|v\|_t=\|G_tv\|_2,\qquad L(t)=\sum_i|\log t_i|.
+\]
+Let $\lambda_i$ be the successive minima of $\mathbb Z^n$ in this norm. At a strict gap after $k$, $0<k<n$, let $E$ be the unique rational $k$-plane spanned by the vectors of norm at most $\lambda_k$. The following conclusion is uniform in all the dyadic exponents.
+
+\begin{thm}[Effective finite list across a gap]\label{gap}
+Given $A,k$ and rational $\delta>0$, one can compute a finite list of rational $k$-planes containing every such $E$ for which
+\[
+                      \log(\lambda_{k+1}/\lambda_k)
+                              \ge \delta L(t).                   \tag{14}
+\]
+Only strict gaps are included. The list can contain unused planes.
+\end{thm}
+
+\heading{The height theorem used below}
+On a smooth projective integral variety $Y/\Q$, with reduced geometric normal crossings boundary $D$ and big line bundle $B$, [V, Theorem A] computes for each rational $\epsilon>0$ a proper closed exceptional set and a constant such that off that set, for rational points,
+\[
+       h_{K_Y+D}\le N^{(1)}_S(D)+\epsilon h_B+C_\epsilon .         \tag{15}
+\]
+Use the rational field, degree bound one and a finite set of excluded places including two and the primes of bad models. We use the theorem on successive closed loci, with a fresh resolution on each. The boundary in (15) will consist \emph{only} of the inverse image of the torus boundary. Adding the exceptional divisors above the interior to the boundary indiscriminately would invalidate the argument.
+
+\subsection{The cost of turning the plane}
+
+At a rational plane use the Euclidean subspace and quotient norms induced by $\|\cdot\|_t$ and the integral tangent lattice
+\[
+ \mathcal H_E=\operatorname{Hom}(E_\mathbb Z,\mathbb Z^n/E_\mathbb Z),
+            \qquad E_\mathbb Z=E\cap\mathbb Z^n .
+\]
+The target is identified with the projected lattice in the real quotient. The integral structure is intrinsic. The saturated sublattice is a direct summand over $\mathbb Z$, and graph coordinates in an adapted integral basis give exactly this tangent lattice on the Grassmannian.
+
+\begin{prop}[Cost of one nonzero derivative]\label{turn}
+Write $R=\lambda_{k+1}/\lambda_k$. For $R>2k$ every nonzero element of $\mathcal H_E$ has Hilbert--Schmidt norm at least $R/2$ in the induced metrics. For fixed $r\ge1$ every nonzero vector of $\bigwedge^r\mathcal H_E$ has norm at least $c_{n,r} R^r$ with an effective positive constant.
+\end{prop}
+\begin{proof}
+Take $k$ independent vectors of length at most $\lambda_k$ in $E$. Lift a nonzero projected vector to the integer lattice and subtract integer combinations of these short vectors to round the coefficients of its orthogonal component in $E$ to within $1/2$ of zero. The resulting lift has length at most the projected length plus $k\lambda_k/2$ and must have length at least $\lambda_{k+1}$. A nonzero homomorphism is nonzero on some one of the short vectors, giving the first assertion.
+
+For the exterior assertion one elementary justification is as follows. For a Euclidean lattice of rank $m$ select independent vectors at its successive minima. Their sublattice has bounded index and the normalized columns have determinant bounded below in absolute value, both by Minkowski's second theorem. The normalized inverse matrix thus has bounded norm by cofactors. Coordinates of a nonzero integral exterior vector in the selected exterior basis have a nonzero coefficient of absolute value at least the inverse $r$th power of the index. Rescaling the columns and using the normalized inverse bound gives the asserted estimate, also for nondecomposable vectors.
+\end{proof}
+
+\subsection{A moving real norm with a fixed algebraic model}
+
+Work in $X=\mathbb G_m^n\times\operatorname{Gr}(k,n)$ over $\Q$. Fix an integral closed locus $Z$ of dimension $j>0$ meeting this open ambient space, and take a smooth projective model $Y$ mapping to its closure in $(\mathbb P^1)^n\times\operatorname{Gr}(k,n)$. In addition resolve the map
+\[
+                           (t,E)\longmapsto G_tE
+\]
+to the Grassmannian, including all conjugates of the coefficients of $A$. Take the joint graph with permutation descent over a finite normal field, then a resolution over $\Q$ making the reduced inverse image $D$ of the coordinate zeros and poles normal crossings. The maps to transformed planes are already regular on $X$ over the coefficient field. Work on an effective dense smooth open where the original map to $Z$ is an isomorphism and the projection to the original Grassmannian has its generic differential rank. All discarded subloci will be treated by induction.
+
+Write $f$ for the original Grassmannian map. The differential on the logarithmic tangent bundle is the joint map
+\[
+ \Psi=(d\log t_1,\ldots,d\log t_n,df):
+ T_Y(-\log D)\longrightarrow\mathcal O_Y^n\oplus f^*T_{\operatorname{Gr}} .
+                                                               \tag{16}
+\]
+It is globally regular. Indeed each $t_i$ has divisor supported on $D$, and the ordinary tangent map of $f$ can be restricted to logarithmic tangent vectors. On the open it is injective on tangent spaces by the embedding of $Z$.
+
+Give the source a fixed continuous algebraic bundle metric at infinity. Give the first target its ordinary Euclidean norm and the second the Hom metric at $(t,E)$ above. Then
+\[
+                              \|\Psi\|\ll_Z 1                   \tag{17}
+\]
+uniformly on the open real points in question. To check the delicate second component, identify the moving norm by the isometry $G_t$. The differential of the transformed plane on a vector $v$ equals the transported $df(v)$ plus the infinitesimal action of $\operatorname{diag}(d\log t_i(v))$ on $G_t E$. The latter action is restriction to the plane followed by quotient, of norm bounded by a fixed multiple of the logarithmic derivatives. The differential of the transformed map is bounded on the compact resolved real model in its fixed Grassmann metric. Subtracting gives (17). No bound for a condition number of $G_t$ has been used.
+
+\heading{The determinant and its sign}
+At a rational lift $P$ let $w$ generate the rank-one lattice of the determinant of the logarithmic tangent at $P$ from integral models. More precisely use the integral unit lattices at good primes and any fixed model norms at the remaining primes. Over $\Q$ choose a rational generator of their intersection, using lattice norms there. Then
+\[
+                       h_{K_Y+D}(P)=\log\|w\|_\infty+O_Z(1).
+\]
+Indeed the determinant of the logarithmic tangent is the dual of $K_Y+D$. Its primitive generator has finite norms one, and the height of its line is minus the logarithm of its archimedean norm. This accounts for the sign.
+
+The image $\bigwedge^j\Psi(w)$ has bounded denominators in the exterior lattice of $\mathbb Z^n\oplus\mathcal H_E$. At good primes this follows from (16) on the model and properness. In particular the logarithmic differentials are integral even at a prime of contact with the boundary. At the finitely many other places clear a fixed denominator for the bundle maps. If the generic rank of $df$ is $r>0$, the component with $r$ factors from $\mathcal H_E$ and $j-r$ torus factors is nonzero on the chosen open. This follows by taking a basis first of $\ker df$, on which the torus map is injective, and extending it. A nonzero torus coordinate of this component gives a nonzero exterior lattice vector up to the fixed denominator. Proposition \ref{turn} and (17) prove
+\[
+                  h_{K_Y+D}(P)\ge r\log R-O_Z(1)
+                            \qquad (R>2k).                       \tag{18}
+\]
+In particular, a single changing plane direction suffices even when most tangent directions change only the scales.
+
+\heading{Effectivity of the comparisons}
+One can use a projective embedding of the model and present $K_Y+D$ by a difference of globally generated bundles as in [V]. For the determinant use the dual induced norms. The logarithmic tangent can be metrized by a globally generated twist of its dual and the projective metric, giving equivalent determinant norms. The comparison is bounded effectively by finite algebraic bundle charts on the compact real model, or by real elimination. At finite places spread out the morphisms, bundle isomorphisms and generating sections, clearing denominators on finite affine covers. Equivalently extend bundles on a projective integral model by coherent lattices modulo torsion and compare two extensions of the same generic bundle by multiplying their inclusions by fixed integers. Pulling back to a local integral point and taking the image in the generic fibre preserves these inclusions. The same argument compares the determinant lattice to the chosen height presentation. Thus the bounded terms can be enlarged to computable constants. One may also use the last clause of [V, Theorem A] in positive dimension for the additive constant of (15).
+
+\subsection{Descent of the moving planes}
+
+\begin{proof}[Proof of Theorem \ref{gap}]
+Take $B$ the pullback of the external product of the coordinate hyperplane bundles and the Pl\"ucker bundle. It is big by birationality onto the closure. For the points under consideration
+\[
+             h_B(P)=L(t)+h_{\rm Pl}(E)+O(1)\le C_0(1+L(t)).
+\]
+Indeed $\lambda_k\le\|G_t\|$ by the coordinate basis, and $k$ independent short vectors have ordinary length at most $\|G_t^{-1}\|\|G_t\|$. Their exterior product represents $E$. This gives a computable $C_0$. Outside the excluded primes each $t_i$ is a unit. By the chosen boundary the truncated count in (15) is zero. Precise contacts with the moving plane cost nothing.
+
+Start with $X$. On each locus with $r>0$, use (15) with $\epsilon C_0<\delta/2$. Equations (14) and (18) give an effective bound on $L(t)$ off the proper closed exceptions. If $R\le2k$, (14) gives such a bound directly. Only finitely many tuples remain at bounded $L(t)$, and the planes can be found by finite lattice enumeration. Push the closed exceptions down by the projective map, include the discarded lower-dimensional loci, and repeat. A proper closed subset upstairs has smaller dimension and its image cannot fill the original locus. Decompose into integral components over $\Q$. In characteristic zero, if $r=0$, the image of the plane map is zero-dimensional, giving a finite computable set of planes of which we retain the rational ones. The same applies at dimension zero. The dimension drops on each recursive branch. This finishes the proof.
+\end{proof}
+
+The arithmetic clock can be attached even when the original problem has no unit group. The powers of two are auxiliary data for a proof. They need not carry feasible lattice points to feasible lattice points. That distinction is why this construction remains available after a genuine recurrence has been disproved.
+
+\section{A real Subspace Theorem and the last height in every rank}
+
+The gap argument has a consequence outside cubics. We include the reduction explicitly because an effective conclusion here is strong. It is the ability in [V] to compute the exceptional set itself, followed by the Grassmannian calculation on that very set, that gives this strength.
+
+\begin{thm}[Real algebraic forms, effective exceptional spaces]\label{real}
+Let $L_1,\ldots,L_n$ be independent real algebraic linear forms in $n\ge2$ variables. For rational $\eta>0$ one can compute finitely many proper rational subspaces covering all nonzero integer solutions of
+\[
+             \prod_i |L_i(x)|\le H^{-\eta},\qquad
+                          H=\max(2,\|x\|_\infty).                \tag{19}
+\]
+This assertion concerns one real place.
+\end{thm}
+\begin{proof}
+Use their matrix as $A$. Put $b_i=\max(|L_i(x)|,H^{-m})$ for an integer $m>n+\eta$. If no factor was clipped the product is bounded as in (19). If any was clipped it is at most $H^{-m}(C H)^{n-1}$ for an effective fixed $C\ge1$. Choose dyadic $t_i$ with $1/2<t_i b_i\le1$. Hence $L(t)\le C_1\log H$, $\lambda_1\le\sqrt n$, and
+\[
+           |\det G_t|\gg H^\eta .
+\]
+Independent vectors at the minima give $\prod_i\lambda_i\ge|\det G_t|$ by the integer determinant and Hadamard. Thus $\lambda_n\gg H^{\eta/n}$. Above an effective threshold there is a gap of ratio at least $H^{\eta/(2n^2)}$ between successive entries in the list $\max(\lambda_i,\sqrt n)$. At this index $k$ the actual ratio is at least as large, and $\lambda_{k+1}>\sqrt n$. The short plane therefore contains $x$. Apply Theorem \ref{gap} with a positive rational $\delta\le\eta/(2n^2 C_1)$ for each possible $k$. Cover the bounded remainder by its individual lines.
+\end{proof}
+
+As a check on the quantifiers take $L_1=p-\xi q$, $L_2=q$ with $\xi$ a real algebraic irrational. For $q>0$ and $|\xi-p/q|<q^{-2-\epsilon}$ one has $H\ll_\xi q$ and (19) with $\eta=\epsilon/2$ at large $q$. Each output line fixes one rational slope, whose distance from $\xi$ is effectively positive. This gives an effective bound for $q$. Merely bounding the \emph{number} of output lines would not give this consequence.
+
+\begin{thm}[Effective removal of every strictly deficient quotient]\label{last}
+Let $L$ be an algebraic real subspace in a rational space $B$, with
+\[
+          3\dim(F_\R\cap L)<\dim F
+                  \quad\text{for every nonzero rational }F\subset B .
+                                                               \tag{20}
+\]
+For any bounded-denominator lattice and fixed positive constant $M$, there is a computable $T_0$ such that
+\[
+             \|y\|\le MT,\qquad \operatorname{dist}(y,L)\le MT^{-1/2},
+             \qquad T>T_0
+                 \quad\Longrightarrow\quad y=0 .                \tag{21}
+\]
+\end{thm}
+\begin{proof}
+Clear denominators once. Within a rational subspace $F$ of dimension $r$ take integer lattice coordinates and write $b=\dim(F_\R\cap L)$. By a fixed angle comparison the distance within $F$ to this intersection is $O_F(T^{-1/2})$. Choose $r-b$ independent algebraic forms annihilating the intersection and complete them to a basis of forms on $F$. The product is
+\[
+                     O_F(T^{(3b-r)/2})\ll_F T^{-1/2}.
+\]
+Since the coordinate height is at most $C_F T$, this is at most $H^{-1/4}$ above an effective threshold, even if the projection is very small compared to $T$. In dimension at least two apply Theorem \ref{real} and repeat on its finitely many proper subspaces. In dimension one the intersection is zero, and discreteness gives the threshold directly. Take the maximum over the finite tree.
+\end{proof}
+
+\begin{cor}[Effective confinement and the regular alternative]\label{finish}
+For every algebraic $U_0$ the onset in the fixed-container theorem of [O, \S13] is effective. If $U_0$ is a singular flat as in \S10 and a compact regular section is prescribed, either its directions miss $W$ and all visits near that section eventually cease, or $W$ meets the section and the entire point admits the effective template description of Theorem \ref{templates}. In the second case a single descent with the margins in \S15 has an effective threshold on the original tube.
+\end{cor}
+\begin{proof}
+Project to $V/W$, with $L$ the image of $U_0$. For any rational $F$ downstairs the left side minus the right side in (20) equals the original objective at its preimage minus the objective at $W$. This is strictly negative for $F\ne0$ by largest maximality. A projected rational coset has bounded denominators. Equation (21) applies. In the disjoint case compactness gives a positive angular separation, effective for closed semialgebraic sections with algebraic data. Take a neighborhood smaller than that separation. In the meeting case apply Theorems \ref{complete} and \ref{templates} and the one-step estimate of \S15.
+\end{proof}
+
+For an irrational isolated line with $r$ independent coordinates and $r>3$, (20) holds in its rational span. Every proper rational subspace misses the line. Thus (21) gives a last height directly, without any bound on the degree of the coordinates. The rank-three case is exactly where strictness is lost and multiplication can take over. The homogeneous proof can be strengthened by one additional variable.
+
+
+\subsection{Moving denominators, algebraic shifts and the price of width}
+
+In fact the extra scale coordinates let us keep the shift and vary the denominator. Fix a real algebraic vector $a$ in the ambient rational space of dimension $n$ and a rational width exponent $\beta>0$. For each nonzero rational direction space $F$ put $r=\dim F$, $b=\dim(F_\R\cap L)$ and suppose
+\[
+              e_F=\beta(r-b)-b>0 .
+\]
+Choose rational $p,q$ bounding respectively $(r+1)/e_F$ and $(r-b)/e_F$ from above for all such $F$. Only dimension pairs matter. One may take the maximum over all pairs with positive $e_F$, even if some pairs cannot occur.
+
+\begin{thm}[Uniform shifted last height]\label{shift}
+For each rational $\epsilon>0$ there is an effective $C_\epsilon$ such that for $m\ge1$ integral, $B\ge1$, $T\ge2$,
+\[
+ x\in m^{-1}\mathbb Z^n,\quad \|x\|\le MT,\quad
+ \operatorname{dist}(x,a+L)\le BT^{-\beta}
+ \quad\Longrightarrow\quad
+ x\in a+L\quad\text{or}\quad T\le C_\epsilon m^{p+\epsilon} B^{q+\epsilon}.
+                                                                    \tag{22}
+\]
+The exact affine space contains at most one rational point. It is computable by linear equations.
+\end{thm}
+\begin{proof}
+Work recursively in a fixed rational affine space $u+F$, starting with the whole space. In dimension zero test the point directly. Two disjoint affine spaces have positive distance, so the disjoint case gives $T\ll B^{1/\beta}$, absorbed by $q\ge1/\beta$. Otherwise select an algebraic point $a'$ of the intersection. Within $u+F$ the distance to $a'+(F_\R\cap L)$ is at most a fixed multiple of the original distance. Take a rational basis matrix $D$ of $F$ and write $x=u+Dv$. In fixed coordinates $mv$ has bounded denominators independently of $m$.
+
+In $r+1$ variables use the last coordinate $m$, together with $r$ forms on $(mv,m)$ obtained by homogenizing a basis of linear forms on $v$ translated to the coordinates of $a'$. Take $r-b$ of those to annihilate the intersection direction. These are independent real algebraic forms. After clearing the fixed denominators their product in absolute value is at most
+\[
+              C_F\,m^{r+1} B^{r-b} T^{-e_F}.
+\]
+The integer input height is $O_F(mT)$. If $T>m^{p+\epsilon}B^{q+\epsilon}$, then
+\[
+ m^{r+1}B^{r-b}\le T^{e_F(1-\gamma)},\qquad
+ \gamma=\min\{\epsilon/(p+\epsilon),\epsilon/(q+\epsilon)\}>0.
+\]
+Also $mT\le T^{1+1/(p+\epsilon)}$. Hence above a computable constant the product is at most a fixed negative power of input height. Use Theorem \ref{real}. Slicing its proper linear exceptions at last coordinate one, after dividing by the common scale, gives only proper rational affine subspaces or the empty set. Repeat with the same $p,q,\epsilon$. All changes of coordinates are fixed at their nodes, so the finite tree is independent of $m,B$. Finally a rational direction in $L$ would violate strictness on its line. Solving the equations for a rational point by coefficient expansion proves the last assertion.
+\end{proof}
+
+\heading{A numerical gain on the original test}
+For a line spanned by $n$ rationally independent algebraic coordinates, $b=0$ on every proper rational direction space and $b=1$ on the whole space. Thus for $\beta>1/(n-1)$ we may take
+\[
+ p=\max\left\{\frac{2}{\beta},\frac{n+1}{(n-1)\beta-1}\right\},
+ \qquad q=\frac{n-1}{(n-1)\beta-1}.
+\]
+On the shifted septic tube of [F], $n=6$ and $\beta=1/2$. If $B T^{-1/2}>1$ then $T<B^2$. Otherwise the required norm bound is automatic. With the first coordinate normalized as in \S9 the exact affine exception is one fixed point at most. We obtain
+\[
+                       T\ll_\epsilon
+                         m^{14/3+\epsilon}B^{10/3+\epsilon}.     \tag{23}
+\]
+This improves both exponents $42/5,22/5$ of the earlier determinant calculation. No field-degree condition beyond algebraicity and independence enters this deduction. The same proof gives a computable confinement to a single rational affine translate of $W$ for a fixed algebraic shift in the projected problem, or a last height if no rational translate survives. It does not turn an irrational shift into a symmetry of the original lattice.
+
+
+
+\subsection{An effective threshold for copying a specified point}
+
+While this proof was being completed, [O, \S\S17--19] obtained the same cubic splitting conclusion by a different argument using strictness of a filtered map and a missing shear. That proof gives the retraction by linear equations for a supplied site. It also proves a stronger counting asymptotic in a pointed rational cone, with positive logarithmic coefficient exactly for infinite budgets. Our proof by (11) applies to tensors of arbitrary order and cutoff. The effective onset in Corollary \ref{finish} now gives a further conclusion for the cones of [O]. Compare [F, \S\S24--28] for recurrence of values with congruences in a broader optimization problem.
+
+\begin{cor}[Effective end of isolated successes]\label{isolated}
+Let a rational homogeneous cubic be nonnegative on a closed pointed rational polyhedral cone. Assume its nonzero zeros there lie on a single algebraic singular flat $U_0$ without rational directions and are regular with positive normal form and kernel $U_0$. Fix a rational lattice coset and an upper budget. One can compute $H_*$, independent of any requested modulus, such that \emph{every} feasible point $x$ of that budget above $H_*$ has arbitrarily large copies of its exact score in its own relative face interior, congruent to $x$ modulo any prescribed positive integer in the difference lattice. For each $x$ and modulus the copies meet every sufficiently large multiplicative band of some bounded ratio. In particular if the budget is finite, $H_*$ bounds its last point.
+\end{cor}
+\begin{proof}
+Work in each rational face span with the intersected lattice coset. Faces missing all unit zeros have an effective positive lower bound on the unit section of the cubic. For the others, restriction preserves regularity by positivity. On the complement of small neighborhoods of the zeros the same compact lower bound applies. In those neighborhoods the normal estimate of \S15 gives an effective tube, at scales comparable to norm. These compact estimates can be found by real elimination. Use Corollary \ref{finish} in that span, discarding the case of a missed regular section. The resulting threshold is effective.
+
+On the surviving $W$ use the canonical axial projection $P_0$ of (1). Write the strict face rows as rational forms $\ell$. On the given coset each positive row value is bounded below by a computable positive constant by fixed denominators. Yet $|\ell(x-P_0x)|\ll\|x\|^{-1/2}$ with computable constants. Increase the threshold so that every strict row is positive on $P_0x$. Thus the projected point is in the same relative interior. This does not furnish a uniform angular margin, but each individual point now has one.
+
+For the requested modulus take the lattice coset through $x$ modulo that multiple of the difference lattice in $W$. Apply compact returns as in Corollary \ref{count} inside the corresponding congruence subgroup, with the point's own margin. This supplies the copies at unchanged score. All thresholds imposed on the original point preceded the choice of modulus. Take the maximum over the faces.
+\end{proof}
+
+This is a one-sided stopping result of practical importance. One point above the threshold certifies infinitude with its score and all its residues. Searching below the threshold alone cannot certify that no such point exists. The effective threshold for a point that has no copies and the first height at which a repeatable score appears are different quantities.
+
+
+\section{What has been closed}
+
+For homogeneous cubics on the algebraic regular flats considered here, the following sequence now terminates. Compute $W$. Remove all points outside it above a computable threshold. On a compact regular section missed by $W$ this ends the matter. Otherwise recover the splitting, the arithmetic and the entire point from the quadratic readings. In an allowed open region with a compact interior margin, compute one contracting return and exclude all sufficiently high candidates there from being least-norm minimizers. This conclusion does not require a periodic escape or a guess about the field.
+
+There are three distinct recoveries. In \S4 the move gave back its arithmetic. In \S14 the unmarked tensor gave back the possible sites. In \S16 the failure of a fixed certificate of confinement gave us a new object to follow, a plane together with the logarithmic scales at which it was selected. In the first two arguments the arithmetic belongs to the problem. In the third we deliberately furnish the proof with extra arithmetic whose cost we can bound. This is a distinction a theory of invention ought to preserve.
+
+The remaining global questions have changed. What forces descent at a degenerate boundary where the kernel grows? What controls residual inhomogeneous terms that are amplified by the inverse unit? Can one decide the first visit at an exact budget without any open margin? Can one compute useful small thresholds instead of an exception tree? These are outside the regular homogeneous conclusion. In particular no general decision procedure for arbitrary cubic inequalities follows here.
+
+The original question about invention also survives in a sharper form. Which auxiliary records can be added at negligible arithmetic cost while forcing an otherwise invisible change to be expensive? In the proof above the dyadic coordinates have zero truncated contact away from one prime. One changing plane direction then forces a positive multiple of their height. Finding such a pair of estimates for another problem would reproduce the original move at a different level. The thing invented need no longer be a field acting on the points. It can be a way of making an explanation of their escape answer to arithmetic.
+\section*{Sources and scope}
+\addcontentsline{toc}{section}{Sources and scope}
+Repository links below freeze the sources at \texttt{3f04f973}. The proofs in \S\S10--14 use the critical metric argument of [O] and a simultaneous normalization of graphs. Sections 16--17 apply [V] with degree bound one. No priority claim is intended for these tools.
+
+\smallskip\noindent [F] \src{papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/Infinity-and-Finite-Search.tex}{\emph{Infinity and Finite Search}}, especially \S\S2--3, 9--23. The cubic reduction and replay are recalled from this investigation.
+
+\smallskip\noindent [O] \src{research/tensor-galois/obstruction-to-operation/Obstruction-to-Operation.tex}{\emph{What Does an Obstruction Tell You to Invent?}}, especially \S\S3--4 and 10--19. See its independent cubic splitting argument in \S17 and density theorem in \S19.
+
+\smallskip\noindent [B] \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic/affine-rays/blocks.tex}{\emph{When the lower terms force their own affine clocks}}, shared-variable norm blocks.
+
+\smallskip\noindent [T] \src{research/tensor-galois/Tensor-Galois.tex}{\emph{Tensor Galois I}}, \S\S1--5, and the \src{research/tensor-galois/README.md}{series guide} for Parts VII, VIII and XI. The observation cost here counts consecutive iterates with scalar recombination. It is different from the flattening cost of Part I.
+
+
+\smallskip\noindent [D] \src{research/tensor-galois/diophantine/Tangent-Tensors.tex}{\emph{What a Short Tangent Forces}}, \S16. The short-plane comparison there motivates (16)--(18).
+
+\smallskip\noindent [V] OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L253-L281}{\emph{Vojta's conjecture and strong Bombieri--Lang}}, Theorem A, 2026.
+\end{document}

@@ -15,7 +15,7 @@ e94ed29087d060d9aca0d4b14bb0acbb2de1e1e4ba0ec1d9455ca58a8cb252c8  ./Lean/Arithme
 ad207d5ad1502a73395371e2bfbfccbd0a277c4b1ee271d4f4fc24a66d51e104  ./Lean/lake-manifest.json
 922edb3deddaf86b3c09ef0f3d4769f24637976cdbcee578922a9acecdb93929  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-7bb6a2025ddc620ded9236b4b5e8adef69663f2f0186548d82324728454bae42  ./README.md
+3fb347d05034341b41d523045aed4113ec24b896155ad8ee42081a00603bb9a7  ./README.md
 a10e51a392243a3c4fec945279c74de1ee57175d547c6e49099744c15d8300b4  ./papers/arithmetic-scales-and-forced-operations/Arithmetic-Scales-and-Forced-Operations.pdf
 914d137684fef7e551682ac46cd7c59b2ec107666e045f11e5a5ab1f771d6148  ./papers/arithmetic-scales-and-forced-operations/Arithmetic-Scales-and-Forced-Operations.tex
 c32e73dcea8264f7193e37bcf3c3b9f888f919a54c389f7721674eeed704e314  ./papers/arithmetic-scales-and-forced-operations/PROOF-AUDIT.md
@@ -23,3 +23,11 @@ c32e73dcea8264f7193e37bcf3c3b9f888f919a54c389f7721674eeed704e314  ./papers/arith
 41e9639f036d60f1d0cf3213a5b83dec619c372c5d147ff4247b6a9d3daa36e9  ./scripts/check_scales.py
 961523b9c43c86cbb3c2148bdfdc33b680b1156e946d09a617f1704deff6b86a  ./scripts/scales-checks.txt
 a8901bc58d0093eb098a972a4f76ced442371a9a18007b23e4bfcc00b3e28c3a  ./scripts/verify.sh
+6e000446c4385e6ac7fa10af2e90188b3e30f56ee908ad63b9556fb0d4b4acd2  ./research-drafts/forced-operations/APPENDIX.md
+a12294935f0de450b745a889b2b7188d720dee53f4d4923b9123bfae8439e333  ./research-drafts/forced-operations/Forced-Operations.pdf
+0de62a2ff4b9bb0de58e5e7aab3fba11a4a2aac6679557a09024536ee6c9ce6c  ./research-drafts/forced-operations/Forced-Operations.tex
+869887e56f29a5b0c539694b2a17d056a1792562f93148da1f54f4b5ee3ede5e  ./research-drafts/forced-operations/README.md
+3896c52681998688cb5cefd884fe0e003fed36c89a2b84388f086381445d032e  ./research-drafts/forced-operations/SHA256SUMS
+b81228736d65fe1ea605f4a21c2f8c8e4ea7330ea9d4414fb68c03c3ef49b381  ./research-drafts/forced-operations/SOURCE-BLOBS.tsv
+5a973b823f57c758f55f5d555be6dc1d3975c6755e9d9e7a9aa9e3da954ff022  ./research-drafts/forced-operations/check.py
+dbf97f48d2e0659ed00daed0936d09630f410829e0c0990a520cce4ad29f1edb  ./research-drafts/forced-operations/checks.txt

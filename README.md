@@ -85,3 +85,7 @@ Assisted by OpenAI Astra and Anthropic Claude.
 ---
 
 Part of the `eidetic-arithmetic` release series.
+
+## Related research draft — December 2026
+
+[The Galois Theory of Forced Operations](research-drafts/forced-operations/README.md): original working manuscript and exact example-check artifacts, preserved separately for review. See the draft guide for scope, arithmetic assumptions, and verification boundaries.
