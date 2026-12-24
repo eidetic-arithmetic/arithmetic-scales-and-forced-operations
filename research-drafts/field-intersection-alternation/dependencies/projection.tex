@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\meet}{\wedge}
+\newcommand{\join}{\vee}
+\setlength{\emergencystretch}{1.5em}
+\title{When may one discard the outside world?\\
+\large The least enlargement preserving every continuation budget}
+\author{Jason Gray mathematics programme}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a lattice of information states priced by rank increments,
+a proposed internal universe admits a conservative projection
+of every method exactly when it has zero modular defect against
+all external states. The maximum defect equals the worst extra
+cost of projecting a single step, attained on a continuation
+that asks for the entire internal universe. There is a least
+enlargement with zero defect, including for simultaneous prices.
+For ordinary algebraically closed fields of finite transcendence
+degree every proper field of rank at least two requires enlargement
+to the entire ambient field. Requiring closure under a derivation
+instead gives proper examples of arbitrarily large rank. Thus the
+operations allowed to a competitor can determine whether a useful
+internal theory exists at all.
+\end{abstract}
+
+\section{A necessity criterion}
+
+Let $\mathcal L$ be a complete lattice of available information
+ordered by inclusion, with bottom $0$. Write $X\meet Y$ for the
+greatest information shared by two states and $X\join Y$ for
+their joint closure. Let $r$ be a bounded strictly increasing
+nonnegative integer rank with $r(0)=0$ and
+\[
+ r(X)+r(Y)\ge r(X\meet Y)+r(X\join Y).
+\]
+All increasing steps are allowed and cost their rank increments.
+The statements apply in particular to flats of a finite-rank
+matroid and to closed field lattices of bounded transcendence
+degree. They do not presume that all mathematical operations
+are priced in this fashion.
+
+Fix an internal state $E$. A conservative projection maps each
+$X$ to a state below both $E$ and $X$, and retains each internal
+observation already present, meaning $A\le E,X$ implies
+$A\le\pi(X)$. These requirements force $\pi(X)=E\meet X$
+by the universal property of the meet. Equivalently one may
+require a monotone deflationary retraction onto $[0,E]$.
+Now impose a substantive additional demand. Every transition
+$X\le Y$ must project to a transition of no greater cost.
+
+\begin{theorem}\label{price}
+Put $p(X)=X\meet E$, $j(X)=X\join E$, and
+\[
+ D_E(X)=r(X)+r(E)-r(p(X))-r(j(X)).
+\]
+For a fixed starting state $X$, the maximum over $Y\ge X$
+of the extra charge for projecting $X\le Y$ is exactly $D_E(X)$.
+It is attained at $Y=j(X)$. More generally
+\[
+ \underbrace{r(p(Y))-r(p(X))}_{\text{internal cost}}
+ -\underbrace{(r(Y)-r(X))}_{\text{actual cost}}
+      =D_E(X)-D_E(Y)-[r(j(Y))-r(j(X))].
+\]
+Consequently the following are equivalent.
+\begin{enumerate}
+\item Every calculation can be projected conservatively without
+increasing any individual charge.
+\item From every supplied state $X$, obtaining $E$ costs exactly
+as much as from $X\meet E$.
+\item $E$ is modular for $r$, meaning $D_E(X)=0$ for every $X$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Subtraction gives the identity. Submodularity and monotonicity
+bound its right side by $D_E(X)$, with equality for $Y=j(X)$.
+Obtaining $E$ from $X$ costs $r(j(X))-r(X)$ since the join is
+the least successful final state. Starting from $p(X)$ costs
+$r(E)-r(p(X))$. Their difference in the latter minus former
+order is exactly the defect. The assertions follow.
+\end{proof}
+
+In particular a single family of continuation questions, always
+asking for the full $E$, tests the entire projection principle.
+The quantity is independent of how the supplied state was reached.
+An externally prepared state can have no visible internal
+information and still buy a large discount on the next call.
+
+\begin{corollary}\label{hull}
+For any proposed observations $A$ there is a least state $H$
+containing $A$ which admits a conservative projection preserving
+every individual budget. The assertion also holds for a family
+of ranks satisfying the hypotheses, requiring preservation
+simultaneously for all of them.
+\end{corollary}
+\begin{proof}
+Take the meet of all admissible states containing $A$. The top
+state qualifies. Projections for two states commute and compose
+to the projection for their meet. Each successive projection is
+contractive on increasing pairs for all the prices, so their
+composition is too. Arbitrary meets reduce to finite meets by
+choosing a finite partial meet of least rank. The empty family
+of prices is trivial.
+\end{proof}
+
+This is the familiar intersection property of modular flats
+in geometric lattices, expressed as a minimality result about
+methods. In a finite supplied lattice one can compute $H$ by
+testing all candidate states against all starts. The same
+composition proof works for a cost on comparable pairs with
+no rank formula if the lattice has finite height, though the
+single continuation test of Theorem~\ref{price} needs proof
+for each different cost law.
+
+There is an operational way to see what the enlargement must
+add. For any admissible $B\ge A$, the continuation from $X$
+to $X\join A$ projects at no extra cost. Its projected endpoint
+contains $A$, so
+\[
+ r(A\join (X\meet B))-r(X\meet B)
+       \le r(X\join A)-r(X).
+\]
+Thus the new internal universe has to expose enough of each
+supplied state to account for the discount. In particular if
+$X\meet A=0$ and $D_A(X)>0$, then $X\meet B$ must be nonzero.
+This does not prescribe which new observation provides it.
+
+\section{A sharp obstruction for unrestricted field information}
+
+Let $K\subset\Omega$ be algebraically closed fields of
+characteristic zero with $\td_K\Omega=N<\infty$. Take all
+algebraically closed intermediate fields, intersection and
+algebraic closure of compositum, with $r=\td_K$. Submodularity
+follows by taking transcendence bases over the intersection.
+
+\begin{theorem}\label{sharp}
+Every proper field $E$ of positive rank $d$ has
+\[
+                         \max_X D_E(X)=d-1 .
+\]
+For $d\ge2$ the least enlargement in Corollary~\ref{hull}
+is $\Omega$. There is a state of rank $d$ sharing just $K$
+with $E$ from which one additional unit suffices to recover $E$.
+The worst sum of positive individual projection overruns on
+a whole increasing calculation is also $d-1$.
+\end{theorem}
+\begin{proof}
+Choose a transcendence basis $x_1,\ldots,x_d$ of $E/K$ and
+$t$ transcendental over $E$. Put
+\[
+                 X=\acl K(x_1+t,x_2+t^2,\ldots,x_d+t^d).
+\]
+Its rank is $d$ and its join with $E$ has rank $d+1$.
+For the intersection use the derivation with $Dt=1$ and
+$Dx_i=-i t^{i-1}$ extended by zero on remaining basis elements
+and uniquely over algebraic extensions. It kills $X$. For
+$u\in X\cap E$ this gives
+\[
+                    0=-\sum_{i=1}^d i t^{i-1}\partial_{x_i}u .
+\]
+Each coefficient belongs to $E$ and $t$ is transcendental over
+it. Thus all partials vanish, forcing $u\in K$ by separability
+and algebraic closedness. This realizes the asserted discount.
+Conversely if $E\nleq X$ then $r(j(X))-r(X)\ge1$, giving the
+upper bound. If $E\le X$ the defect is zero. Applying the same
+calculation to every proper enlargement proves the hull claim.
+
+On any chain the total increase of projected ranks is at most
+$d$. If a positive overrun occurs, the actual charge of at
+least one such step is at least one. The sum of positive
+overruns is therefore at most $d-1$, attained on
+$K\le X\le X\join E$.
+\end{proof}
+
+The same obstruction works in infinite ambient rank if one tests
+projection on all finite-rank transitions. For any proper $E$
+of rank at least two, use two independent elements of $E$
+and one outside parameter. The proof of trivial intersection
+continues to hold by extending the two chosen elements to a
+basis of $E$ and setting the derivation zero on the rest.
+Indeed inside the rank-three field generated by the two elements
+and the parameter the intersection with $E$ is just the closed
+field of those two elements, by independence of the parameter
+over $E$. Thus the two-variable argument applies there.
+
+\section{How operations restore the projection}
+
+Restrict the lattice to algebraically closed differential
+fields in a common differential overfield with no new constants.
+For a Picard--Vessiot extension $L/K$ put $E=\acl L$.
+For any finite-rank closed differential state $X$, restriction
+of the group of $LX/X$ gives a connected group $J$ with
+$L^J=L\cap X$. The fixed field dimension formula gives
+\[
+ r(X\join E)-r(X)=\dim J=r(E)-r(E\meet X).
+\]
+For the last equality observe that
+$\td(LX/X)=\dim J=\td(L/(L\cap X))$. A transcendence basis
+of $L$ over $L\cap X$ therefore stays independent over $X$.
+Consequently $E\cap X=\acl(L\cap X)$, since any element of
+$X$ transcendental over $L\cap X$ remains transcendental on
+adjoining that basis and then taking algebraic closure. Hence every
+defect vanishes on finite-rank inputs. The same proof works
+for the strongly normal extensions of \cite{ab}. This is
+precisely the monotone excess accounting needed in
+\cite{fields}, now obtained from the single continuation test.
+
+For an explicit comparison take $K=\overline{\mathbb C(t)}$
+and $d+1$ exponential functions of rationally independent rates.
+Take $E$ generated up to algebraic closure by the first $d$ and
+$\Omega$ by all of them. Both lattices have exactly the same
+base, ambient field, target and transcendence-degree price.
+The ordinary field lattice has maximal discount $d-1$ on this
+target. The differential lattice has discount zero. In the first
+case every proper proposed enlargement still fails when $d\ge2$.
+In the second the target itself suffices. What counts as an
+available observation has determined whether the target admits
+an autonomous calculation.
+
+The companion \href{hull.pdf}{on Galois closure} computes the least
+enlargement given affine symmetry data. A remaining question is
+to compute it from equations for the observations without being
+handed a normal extension. Normality is sufficient here. Rank-one
+states already satisfy the rank test for elementary reasons.
+A converse would need to take account of this distinction.
+\begin{thebibliography}{9}
+\bibitem{fields} Jason Gray mathematics programme,
+\href{methods.pdf}{When a solution must recover a flag}.
+\bibitem{common} Same programme,
+\href{common.pdf}{Everything every method must already know}.
+\bibitem{ab} Same programme,
+\href{abelian.pdf}{Necessary methods beyond linear differential equations}.
+\end{thebibliography}
+\end{document}

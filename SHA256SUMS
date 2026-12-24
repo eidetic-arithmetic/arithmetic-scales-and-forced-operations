@@ -15,7 +15,7 @@ e94ed29087d060d9aca0d4b14bb0acbb2de1e1e4ba0ec1d9455ca58a8cb252c8  ./Lean/Arithme
 ad207d5ad1502a73395371e2bfbfccbd0a277c4b1ee271d4f4fc24a66d51e104  ./Lean/lake-manifest.json
 922edb3deddaf86b3c09ef0f3d4769f24637976cdbcee578922a9acecdb93929  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-3fb347d05034341b41d523045aed4113ec24b896155ad8ee42081a00603bb9a7  ./README.md
+ac000edd2fefc80865503c0129888f95beaee5ab155efcf04c250ac73a266ba3  ./README.md
 a10e51a392243a3c4fec945279c74de1ee57175d547c6e49099744c15d8300b4  ./papers/arithmetic-scales-and-forced-operations/Arithmetic-Scales-and-Forced-Operations.pdf
 914d137684fef7e551682ac46cd7c59b2ec107666e045f11e5a5ab1f771d6148  ./papers/arithmetic-scales-and-forced-operations/Arithmetic-Scales-and-Forced-Operations.tex
 c32e73dcea8264f7193e37bcf3c3b9f888f919a54c389f7721674eeed704e314  ./papers/arithmetic-scales-and-forced-operations/PROOF-AUDIT.md
@@ -31,3 +31,16 @@ a12294935f0de450b745a889b2b7188d720dee53f4d4923b9123bfae8439e333  ./research-dra
 b81228736d65fe1ea605f4a21c2f8c8e4ea7330ea9d4414fb68c03c3ef49b381  ./research-drafts/forced-operations/SOURCE-BLOBS.tsv
 5a973b823f57c758f55f5d555be6dc1d3975c6755e9d9e7a9aa9e3da954ff022  ./research-drafts/forced-operations/check.py
 dbf97f48d2e0659ed00daed0936d09630f410829e0c0990a520cce4ad29f1edb  ./research-drafts/forced-operations/checks.txt
+87b1c649194d24f908da692b843dff16fd9edc4b6eb35c65c0b2cd0239e545dc  ./research-drafts/field-intersection-alternation/alternation.pdf
+f98ce886c1148ccbd1fd5467a8b47e3d241f058e5bdea9871764dccd3fd9c04c  ./research-drafts/field-intersection-alternation/alternation.tex
+c3df908b6fa2e1c70a77382e3b78bdf5e97d8f08b6cdc5aecde0412a62740796  ./research-drafts/field-intersection-alternation/alternation_check.py
+114498b4051313adda52d263905feb7445cfee402c39bddd093744227a580c5a  ./research-drafts/field-intersection-alternation/incidence.py
+f030c4a30783405c4d86f4f25789446427411844477cb81c67e7eb4c7e83db0c  ./research-drafts/field-intersection-alternation/incidence_check.py
+531fb3d99eadf8fdff5f7dfb462a412c8d4e5e134c43439397b662d4e7786e3e  ./research-drafts/field-intersection-alternation/dependencies/projection.pdf
+bc0cde0cf8c8649f505e625420bb5ed870b30187ca3bbb72a3d99be81c7c9690  ./research-drafts/field-intersection-alternation/dependencies/projection.tex
+798392c89be1efc9e7f7b865cc60ebef4e55742854eda344ad441177dee8fbb9  ./research-drafts/field-intersection-alternation/dependencies/mixed-excerpt.tex
+f91fd7802529d5b995668590ae6a7299c65f253b53c0b8d051e9ab7a29b712a0  ./research-drafts/field-intersection-alternation/dependencies/period-parameter-excerpt.tex
+c3e49dfd658652ede67a9f1c8561b875963565e0a03bfe4ac6cba0f65ba64532  ./research-drafts/field-intersection-alternation/README.md
+7d6bd94ad67609ce5b3d0658232e354cd432f5ab05c70470984ab0f7659c04e6  ./research-drafts/field-intersection-alternation/FINITE-CHECKS.txt
+c7d9e42ac52d6c2cc59ef217c55895958c3d1ad1bf7ee82c05ed31e98ab463c9  ./research-drafts/field-intersection-alternation/SOURCE-BLOBS.tsv
+5c7d3c5ca305e4e732f90599fe6b27fe9c57b646d179bd3cc15f4a547ae397f9  ./research-drafts/field-intersection-alternation/SHA256SUMS

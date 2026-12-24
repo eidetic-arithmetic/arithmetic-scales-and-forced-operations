@@ -1,0 +1,17 @@
+Fresh in-process replay of the exact source modules with Python 3 assertions enabled (no file writes), December 24, 2026.
+
+alternation check:
+profiles 579 by defect [(0, 81), (1, 49), (2, 121), (3, 144), (4, 109), (5, 57), (6, 17), (7, 1)]
+101 elements, 4454 endpoint ranks attained
+128 elements, 4454 endpoint ranks attained
+incidence check:
+characteristic None by attained degree [(0, 81), (2, 263), (3, 196), (4, 34), (5, 5)] unresolved 0
+characteristic 0 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1)] unresolved 0
+characteristic 2 by attained degree [(0, 81), (2, 263), (3, 196), (4, 34), (5, 5)] unresolved 5
+characteristic 3 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1)] unresolved 0
+characteristic 5 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1)] unresolved 0
+characteristic 7 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1)] unresolved 0
+101 elements, 4454 ranks attained, 0 reweighted
+128 elements, 4454 ranks attained, 7 reweighted
+
+Exit status zero. No Lean replay or proof audit asserted.

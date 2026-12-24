@@ -93,3 +93,5 @@ Part of the `eidetic-arithmetic` release series.
 ## Related research draft — December 2026
 
 [The Galois Theory of Forced Operations](research-drafts/forced-operations/README.md): original working manuscript and exact example-check artifacts, preserved separately for review. See the draft guide for scope, arithmetic assumptions, and verification boundaries.
+
+[Successive dimensions of a field intersection](research-drafts/field-intersection-alternation/README.md): exact two-direction rank-profile classification, integral polynomial realizations, sharp degree budgets, quadratic criteria and cubic obstructions, with the original manuscript and finite checks. Research draft; full proof audit remains separate.

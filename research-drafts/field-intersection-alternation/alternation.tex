@@ -1,0 +1,1597 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{135E64}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\loc}{loc}
+\newcommand{\join}{\vee}
+\newcommand{\Om}{\Omega}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\Delta}
+\newcommand{\cl}[2]{\mathcal C_{#1}(#2)}
+\setlength{\emergencystretch}{1.5em}
+\title[Successive dimensions of a field intersection]{Successive dimensions of a field intersection}
+\date{}
+\begin{document}
+\begin{abstract}
+To recover what two algebraically closed fields have in common,
+start from a point generating one field up to algebraic closure.
+Alternately retain only equations expressible over the other
+field and over the first. The first rise in dimension is the
+cost of adjoining the point to the other field. All subsequent
+rises sum to the modular defect. The final equations recover the
+intersection up to algebraic closure. We classify exactly which
+two sequences of rises can occur in the two directions. Every
+allowed pair is realized by two polynomial maps with integer
+coefficients working in every characteristic. Thus the same
+total defect can disappear in one step in one direction and
+require two in the other. We also give a field
+intersection formula for group actions. For polynomial
+incidences we find the sharp worst degree and characterize
+exactly the profiles attainable with quadratics.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{s:answer}
+
+Let $K\subseteq A,B\subseteq\Om$ be algebraically closed fields
+of arbitrary characteristic, with $A,B$ of finite transcendence
+degree over $K$. Write $r(X)=\td_K X$, $C=A\cap B$, and
+$A\join B=\acl(AB)$ inside $\Om$. The discrepancy
+\begin{equation}\label{defect}
+ \D=r(A)+r(B)-r(A\join B)-r(C)
+\end{equation}
+measures exactly how much more it costs to acquire $A$ from
+$C$ than from $B$, counting one per transcendence degree.
+This is also the worst possible overrun for a continuation
+starting from $B$ and projected to $A$ by intersection
+\cite[Theorem 1.1]{projection}. The number is symmetric.
+The successive steps by which it is incurred need not be.
+
+For an affine algebraic set $V$ over $\Om$ write
+$\cl{F}{V}$ for the smallest algebraic set defined over $F$
+containing $V$. Take a finite tuple $\xi$ with
+$A=\acl K(\xi)$ and form
+\begin{equation}\label{chain}
+ V_0=\{\xi\},\qquad
+ V_1=\cl B{V_0},\quad V_2=\cl A{V_1},\quad
+ V_3=\cl B{V_2},\ \ldots .
+\end{equation}
+Record $a_i=\dim V_i-\dim V_{i-1}$ for $i\ge1$.
+Reverse
+the roles to get $b_i$ starting from a tuple generating $B$
+up to algebraic closure. We include trailing zeros.
+
+\begin{theorem}[Alternating descent]\label{t:descent}
+The varieties in \eqref{chain} are irreducible. The first
+unchanged dimension ends the procedure. The terminal variety
+is the locus over $C$ of the input tuple. The coefficients of
+a reduced Gr\"obner basis of its ideal, adjoined to $K$ and
+algebraically closed in $\Om$, give exactly $C$. Moreover
+\[
+ a_1=\td_B(A\join B),\qquad
+ \sum_{i\ge2} a_i=\D .
+\]
+The entire sequence is independent of the chosen generators.
+There are at most $1+\D$ strict enlargements. The bound is sharp
+for every nonnegative integer $\D$.
+\end{theorem}
+
+\begin{theorem}[Classification]\label{t:profiles}
+Two eventually zero sequences of nonnegative integers occur
+as $(a_i),(b_i)$ if and only if the following hold.
+\begin{enumerate}
+\item Each sequence is positive up to its first zero and
+zero thereafter, allowing the empty positive part.
+\item For every $i\ge1$,
+\[
+                    a_{i+1}\le b_i,\qquad b_{i+1}\le a_i.
+\]
+\item For every $j\ge1$,
+\[
+             a_{2j}+a_{2j+1}=b_{2j}+b_{2j+1}.
+\]
+\end{enumerate}
+Every such pair is realized with $C=K$, in every characteristic,
+by the same two integral polynomial maps evaluated on independent
+indeterminates over $K$. One may prescribe $r(C)$ separately.
+\end{theorem}
+
+In particular the two stopping indices differ by at most one.
+The nonzero increments need not decrease. For example
+$(1,5)$ and $(5,1,4)$ are possible together. Each pair
+$(a_i,b_i)$ constrains the \emph{opposite} increment next.
+
+\begin{example}\label{ex:lines}
+Let $P=(s,z)$ be a generic point of affine six-space, with
+$z$ a five-vector. Pick an independent generic slope vector $v$.
+The line with slope $v$ through $P$ has intercept $w=z-sv$.
+Take $A=\acl K(P)$ and $B=\acl K(v,w)$. The first enlargement
+of $P$ is its line. The lines through a fixed point sweep out
+a dense set in affine space. Thus the increments are $1,5$.
+In the reverse direction all lines through the known point
+give dimension five. Allowing the point to range along the
+original line gives dimension six, since another such line
+generically has a unique intersection point with the original.
+A further enlargement gives all lines in this chart, of
+dimension ten. We justify this interpretation by independent
+generic choices in Section~\ref{s:walk}.
+\end{example}
+
+\section{Descent of equations}\label{s:descent}
+All varieties are reduced. An algebraically closed field is
+essential to the following simple iteration.
+
+\begin{lemma}\label{l:desc}
+If $V$ is irreducible and $F$ is algebraically closed, then
+$\cl F V$ is irreducible and its ideal is generated over $\Om$
+by $I(V)\cap F[T]$. A variety defined over both $A$ and $B$
+is defined over $C$.
+\end{lemma}
+\begin{proof}
+The contraction is prime and remains prime on extension to
+$\Om$, by geometric integrality over an algebraically closed
+field. Its zero set is the required smallest variety.
+For descent fix a monomial order. The reduced Gr\"obner basis
+of an ideal defined over a subfield has its coefficients there,
+since the reduced basis computed over that subfield remains
+reduced and a basis after scalar extension. Uniqueness puts
+each coefficient in both fields, hence in $C$.
+\end{proof}
+
+The coefficient argument is also used to descend a particular
+locus in \cite[lines 1408--1420]{period}. Stabilizing alternating
+products of algebraic subgroups is an earlier special mechanism
+\cite[lines 138--152]{mixed}. For arbitrary fields we can
+alternate the contractions themselves. In each degree bound
+$D$ the operation on equations is just
+\[
+  I(\cl F V)_{\le D}
+   =\operatorname{span}_{\Om}\bigl(I(V)_{\le D}\cap F[T]_{\le D}\bigr).
+\]
+Indeed the kernel of evaluation in the coordinate ring on
+this finite-dimensional space commutes with scalar extension.
+One cannot in general choose $D=1$.
+
+\begin{proof}[Proof of Theorem~\ref{t:descent} except for independence and sharpness]
+The chain is increasing, and each strict enlargement raises
+dimension by Lemma~\ref{l:desc}. It stays inside
+$\loc_C(\xi)$, the zero set of the equations over $C$ satisfied
+by $\xi$. At equality the current variety is defined over both
+fields, including at the very first equality since $V_0$ is
+defined over $A$. It is therefore defined over $C$, and must
+be all of $\loc_C(\xi)$. The first dimension is $\td_B B(\xi)$,
+the last $\td_C C(\xi)$. Their difference is \eqref{defect}.
+
+If $C_0$ is generated over $K$ by the terminal reduced basis
+coefficients, $C_0\subseteq C$ and $\td_{C_0}C_0(\xi)=\td_C C(\xi)$.
+For the upper bound use the equations of the same dimension
+over $C_0$. The reverse inequality follows by base extension.
+As $A$ is algebraic over $K(\xi)$, the tower formula now gives
+$\td_{C_0}C=0$. Algebraic closedness of $C$ finishes the proof.
+\end{proof}
+
+\subsection{Keeping the chosen algebraic branch}\label{s:effective}
+There is a finite implementation in a usual exact algebraic
+model. Suppose we are given the joint locus of the two tuples
+over $K$, with polynomial elimination, geometric irreducible
+decomposition and arithmetic on specified algebraic elements
+of the function field available. Identify the ambient field
+needed in the iteration with an algebraic closure of that
+joint function field.
+
+To take a step for $F=\acl F_0$, where $F_0$ is generated by
+the corresponding input tuple over $K$, first contract to
+$F_0[T]$. This is ordinary elimination. Put the finitely many
+current coefficients into a finitely generated extension of
+$F_0$ with its defining relations, clear denominators, and
+localize at the nonzero elements of its coordinate domain.
+Equivalently use a transcendence basis as parameters and a
+finite tower of algebraic extensions, keeping the relations
+of the actual tower. One concrete way to contract is to take
+a reduced basis over that extension and make its coefficients
+regular on an affine open model by inverting finitely many
+denominators. The monic basis leaves the standard monomials
+linearly independent over the coefficient field, so division
+over this open model detects the same zero remainders.
+Eliminating its coordinates gives precisely the desired kernel.
+
+Now factor the resulting variety geometrically and retain
+the component containing the \emph{current variety}. Indeed
+$I(V)\cap F[T]$ is a prime over the contraction to $F_0[T]$.
+Such primes are incomparable by integrality, so it is minimal,
+and it is the unique minimal prime contained in $I(V)\cap F[T]$.
+Components over $F$ stay irreducible over $\Om$. Containment
+can be checked by reduction modulo $I(V)$. This also works
+with inseparable extensions, taking radicals. Thus the result
+is effective given the indicated operations. The bound on steps
+does not estimate the cost of elimination or factoring.
+
+\section{Reversing a chain of generic choices}\label{s:walk}
+We will use finite paths of labeled copies
+\[
+                     X_0,\ X_1,\ \ldots,\ X_k
+\]
+of $A,B,A,B,\ldots$ or $B,A,B,A,\ldots$. Consecutive
+vertices have the original joint field, with the original
+embeddings of their labels. For precision, take one copy of
+$A\join B$ on every edge, identifying the copies of their
+common endpoint by their labels. At each new edge take a
+generic independent copy over the shared vertex field.
+These paths may be built in a larger algebraically closed
+overfield of $K$.
+
+Here independence over a shared algebraically closed field $F$
+means additivity of transcendence degree over $F$. Such a
+join exists and is unique up to isomorphism of the labeled
+fields followed by algebraic closure. To see this, tensor the
+two fields over $F$, take the fraction field and close
+algebraically. The tensor product is a domain by geometric
+integrality on finitely generated subfields. Any independent
+placement realizes this tensor product injectively. A relation
+in the kernel on finitely generated subalgebras would lower
+the dimension of their product, and independence passes to
+subfields by extending transcendence bases.
+
+In particular the rank of the whole path is the sum of the
+edge ranks minus the sum of the internal vertex ranks. Conversely
+this identity forces independence at each gluing, since the
+individual rank bounds all have the same direction. Reversing
+the path or taking a subpath therefore gives the same construction
+in the resulting orientation. The past and the future are
+independent over any separating vertex, including after passing
+to the algebraic closures of the two parts.
+
+For fields write $r(P\mid Q)=r(P\join Q)-r(Q)$ and
+\[
+ I(P;Q\mid R)=r(P\mid R)-r(P\mid Q\join R).
+\]
+This last quantity is symmetric and nonnegative by the
+transcendence basis inequality. Write $I(P;Q)$ when $R=K$.
+
+\begin{lemma}\label{l:rank}
+On a path starting with $A$,
+\[
+                      \dim V_k=r(X_0\mid X_k).
+\]
+On a path starting with $B$ the reverse construction has
+the same formula.
+\end{lemma}
+\begin{proof}
+In fact, the locus over $X_k$ of the tuple at $X_0$ is $V_k$
+transported by the endpoint labels. The assertion holds at
+$k=0$. For the induction step identify the last edge with
+the original joint field. By independence over $X_{k-1}$,
+adjoining the last edge to $X_{k-1}$ introduces no new
+equations for the initial tuple beyond scalar extension.
+Indeed the previous irreducible locus stays irreducible and
+its generic point has not dropped dimension. Contracting to
+$X_k$ now gives exactly the next operation in \eqref{chain}.
+The dimension assertion follows since the initial tuple
+generates $X_0$ up to algebraic closure.
+\end{proof}
+
+This proves the independence assertion of Theorem~\ref{t:descent}.
+For two arbitrary fields one cannot assume the joint locus
+of two small generating tuples is geometrically integral over
+each marginal function field. Labeled copies over algebraically
+closed vertex fields keep the correct component even then.
+
+\begin{proof}[Necessity in Theorem~\ref{t:profiles}]
+An unchanged step ends either sequence. For $i\ge1$ we have
+\[
+ a_i=I(X_0;X_{i-1}\mid X_i),
+\]
+since $r(X_0\mid X_{i-1}\join X_i)=r(X_0\mid X_{i-1})$.
+For $i=1$ this uses $X_{i-1}=X_0$. Thus on a path of
+length $i+1$ starting with $A$,
+\[
+ \begin{aligned}
+ a_{i+1}
+ &=I(X_0;X_i\mid X_{i+1})\\
+ &\le I(X_0\join X_1;X_i\mid X_{i+1})\\
+ &=I(X_1;X_i\mid X_{i+1})=b_i .
+ \end{aligned}
+\]
+The inequality is monotonicity and the equality on the last
+line uses independence of $X_0$ and the future over $X_1$.
+In detail, conditioning the future on $X_1\join X_0$ instead
+of $X_1$ changes neither the rank of $(X_i,X_{i+1})$ nor
+that of $X_{i+1}$. Reverse $A,B$ for the other inequality.
+
+On an odd-length path reversal starts at the opposite type
+and preserves $I(X_0;X_k)$. For $k=2j+1$ this gives
+\[
+           r(A)-\sum_{i=1}^k a_i=r(B)-\sum_{i=1}^k b_i .
+\]
+Subtract the identity at $k-2$ to get the required pair sums.
+\end{proof}
+
+\section{Realizing every pair}\label{s:construct}
+\subsection{A polynomial incidence}
+Take independent indeterminates $z,u,v$ of lengths
+$D,\alpha,\beta$, respectively. For a polynomial vector
+$T(u,v)$ of length $D$ take the two fields generated up to
+algebraic closure by
+\begin{equation}\label{maps}
+              (z,u),\qquad (w,v)=(z+T(u,v),v).
+\end{equation}
+The same tuple $(u,v)$ is independent of $w$. The joint rank
+is $D+\alpha+\beta$, so the first increments are $\alpha,\beta$.
+We will arrange that $D=\D$, or equivalently that the
+intersection is $K$.
+
+On a path of length $k\ge1$ take independent tuples $s_i$
+at the vertices, of type $u$ on each $A$ and $v$ on each $B$.
+Choose the $D$-vector at one vertex generically and independently.
+Transport it along the edges, adding $T$ going from $A$ to $B$
+and subtracting it going back. Always feed the variables in
+$u,v$ order. The rank formula of Section~\ref{s:walk} holds
+by independence of the tuple variables. To include labels of
+algebraic elements, extend each edge embedding over the
+previous vertex field. This is possible because the fresh
+variables on the new edge are transcendental over that field.
+The initially chosen $D$-vector may equivalently be taken at
+either end, since translation by a function of all the $s_i$
+preserves its independence.
+
+Let $R_k$ be the transcendence degree of the alternating sum
+of the $k$ edge values of $T$ over $K(s_0,s_k)$. The endpoint
+formula becomes
+\begin{equation}\label{rank}
+ r(X_0\mid X_k)=
+ \begin{cases}\alpha+R_k&\text{starting at }A,\\
+               \beta+R_k&\text{starting at }B.
+ \end{cases}
+\end{equation}
+The task is to control the dependence of this sum on the
+\emph{internal} vertices.
+
+\subsection{One variable on each side}\label{s:core}
+Reserve a pair of scalar coordinates $u,v$ and $h$ output
+coordinates. Use
+\[
+          T_1=uv,\qquad T_j=u^jv+uv^j\quad (2\le j\le h).
+\]
+
+\begin{lemma}\label{l:curve}
+This block contributes $\min(h,k-1)$ to $R_k$ in either
+orientation. A minor in the internal variables has a leading
+coefficient equal to $1$ or $-1$ over $\Z$.
+\end{lemma}
+\begin{proof}
+Both $h$ and $k-1$ are upper bounds. Put $l=\min(h,k-1)$.
+Use the first $l$ outputs and differentiate with respect to
+$s_1,\ldots,s_l$ in this block. The variable $s_{l+1}$ enters
+only column $l$ of the resulting Jacobian. There the entry in
+row $j$ has degree $j$ in $s_{l+1}$ with leading coefficient
+$\pm1$. For $j>1$ the other summand in the differentiated
+edge has degree one, and row one uses $uv$ only.
+The coefficient of $s_{l+1}^l$ in the determinant is therefore
+up to sign the preceding minor of size $l-1$. Induct to the
+empty determinant. This proves nonvanishing in every
+characteristic. The indicated outputs are algebraically
+independent over the endpoint field. For instance, after
+extending that field to its algebraic closure the rank of
+the differentials cannot exceed transcendence degree, and
+the minor is still nonzero.
+\end{proof}
+
+In particular with one such block of length $h$ and no
+other variables, both sequences have $h+1$ ones. The
+conditional rank eventually reaches the whole rank $h+1$,
+so $C=K$ by descent. This gives the sharp bound in
+Theorem~\ref{t:descent}, including $h=0$ by taking independent
+one-dimensional fields.
+
+\subsection{Sharing a pair of coordinates}\label{s:shared}
+Separate blocks as in Lemma~\ref{l:curve} alone would give
+equal increments in the two directions. We next keep one
+such block fixed, of length $h\ge 2J-1$ for some $J\ge1$.
+Denote its two scalar coordinates by $u_*,v_*$. We may
+add as many further scalar coordinates as we wish on either
+side. For a new $u$ of length parameter $j$, $0\le j\le J$,
+append the $j$ output coordinates
+\begin{equation}\label{side}
+                u v_*,\ u v_*^2,\ \ldots,\ u v_*^j .
+\end{equation}
+For a new $v$ use $v u_*^i$, $1\le i\le j$. A scalar with
+$j=0$ is simply private and does not occur in $T$.
+
+\begin{lemma}\label{l:one}
+For each added scalar the contribution to $R_k$ is
+$\min(j,m)$, where $m$ is the number of internal vertices of
+its type along the path. These contributions add to those
+of all the separate blocks in Lemma~\ref{l:curve}.
+\end{lemma}
+\begin{proof}
+Treat a new $u$ and put $c(t)=(t,t^2,\ldots,t^j)$. Given
+the values of $v_*$, the edge sum in \eqref{side} is affine
+in the $m$ internal $u$ values. Its columns, up to a common
+sign, are
+\[
+                     c(t_{i+1})-c(t_i),\qquad 0\le i<m,
+\]
+where $t_0,\ldots,t_m$ are successive $v_*$ values.
+The first $\min(j,m)$ differences are independent by the
+ordinary Vandermonde determinant with a constant row added
+to the evaluations. This works also when one or both end
+values belong to the base field, since they were chosen as
+independent indeterminates. The same reasoning applies with
+the roles exchanged.
+
+If $k\le2J$, the distinguished block has rank $k-1$.
+Consequently \emph{all} its internal scalars are algebraic
+over its outputs and the end values. Adjoining them does
+not change rank. The remaining calculation is a direct sum
+of the affine maps just computed, on disjoint variables.
+If $k\ge2J+1$, both types have at least $J$ internal
+vertices. Even after fixing the distinguished scalars each
+added list has full output rank, which is also the upper
+bound without fixing them. All other separate blocks involve
+disjoint variables. This proves additivity.
+\end{proof}
+
+Thus a new $u$ of parameter $j$ contributes one to $a_i$
+at $i=1,3,\ldots,2j+1$ and to $b_i$ at $i=2,4,\ldots,2j$,
+and zero elsewhere. A new $v$ exchanges the two lists.
+The first contribution includes the first term of
+\eqref{rank}. A separate block of length $h$ contributes
+one to both sequences up to and including $h+1$.
+
+\subsection{Reading the construction off the increments}\label{s:realize}
+\begin{proof}[Sufficiency in Theorem~\ref{t:profiles}]
+Write $p_j=a_{2j+1}$ and $q_j=b_{2j+1}$ for $j\ge0$. For
+$j\ge1$ set
+\[
+           l_j=a_{2j}-q_j=b_{2j}-p_j\ge0 .
+\]
+The equality is the pair-sum condition and the inequality is
+the bound by the preceding opposite term. In particular
+\[
+ x_j=p_j-p_{j+1}-l_{j+1},\qquad
+ y_j=q_j-q_{j+1}-l_{j+1}\qquad(j\ge0)
+\]
+are nonnegative as well, since $p_{j+1}+l_{j+1}=b_{2j+2}$
+and $q_{j+1}+l_{j+1}=a_{2j+2}$.
+
+Allocate $l_j$ separate blocks of length $2j-1$, and $x_j$
+more $u$ coordinates and $y_j$ more $v$ coordinates of
+parameter $j$. This arithmetic gives exactly the required
+increments. At $2j+1$ in the first sequence one counts
+$\sum_{i>j}l_i+\sum_{i\ge j}x_i=p_j$. At $2j$ for $j\ge1$
+one counts $\sum_{i\ge j}(l_i+y_i)=q_j+l_j$.
+The second sequence exchanges $p,q$ and $x,y$. In particular
+the numbers of coordinates are $\alpha=a_1,\ \beta=b_1$, and
+the total output length is
+\[
+             D=\sum_{j\ge1}(2j-1)l_j+
+                   \sum_{j\ge1}j(x_j+y_j)=\sum_{i\ge2}a_i .
+\]
+
+It remains to supply the distinguished pair. When $D=0$
+only private scalars are needed. Otherwise let $J$ be the
+last positive index among the $l_j,x_j,y_j$. If $l_J>0$
+use one block of length $2J-1$. If $l_J=0$, then both
+$x_J$ and $y_J$ must be positive. Indeed at $2J,2J+1$
+the two ordered pairs are $(y_J,x_J)$ and $(x_J,y_J)$.
+A zero followed by a positive term is forbidden. Replace
+one added coordinate of each type and parameter $J$ by a
+single separate block of length $2J$. Its contributions are
+the sum of the two it replaces. We now have a distinguished
+pair in either case.
+
+Apply Lemmas~\ref{l:curve} and \ref{l:one}. By \eqref{rank}
+the increments are realized, and the terminal rank starting
+at $A$ is $\alpha+D=r(A)$. Thus $C=K$. Adjoining the same
+independent variables to both fields adds their number to
+the rank of the intersection and leaves every increment
+unchanged, either by base extension of the path calculation
+or directly in \eqref{chain}.
+\end{proof}
+
+\subsection{Small checks}\label{s:checks}
+The standard-library script \texttt{alternation\_check.py}
+lists ordered pairs of compositions of totals at most eight,
+including the empty composition, and filters only by the three
+necessary conditions. There are 579 pairs. Their counts by
+defect $0$ through $7$ are
+\[
+                    81,\ 49,\ 121,\ 144,\ 109,\ 57,\ 17,\ 1 .
+\]
+It constructs the polynomials and differentiates the actual
+alternating sums at finite-field points in each orientation.
+For each of $\F_{101}$ and $\F_{128}$, all 4,454 required
+ranks through the first zero were attained. These are checks
+on the construction. The determinant proof works over all
+characteristics simultaneously.
+
+\section{What polynomial translations can hide}\label{s:translation}
+
+The first question behind this work was whether a hidden
+parameter $t$ can make the fields generated by $x_i$ and
+$x_i+t^i$ have only $K$ in common after algebraic closure.
+Checking rational functions on the two lists does not by
+itself address their algebraic branches. The derivation in
+\cite[lines 156--171]{projection} kills \emph{every} such
+branch in characteristic zero. With a different choice of
+powers one can work in every characteristic.
+
+\subsection{The full intersection}\label{s:group}
+Let $M$ be an irreducible affine variety over $K$, with a
+regular action of an algebraic group $G$. Let $S\subset G$
+be a nonempty irreducible subvariety. Take independent generic
+points $x\in M$, $s\in S$, set $y=sx$, and use
+\[
+ A=\acl K(x),\qquad B=\acl K(y),\qquad
+ H=\overline{\langle S^{-1}S\rangle}.
+\]
+Here $H$ is the Zariski closure of the subgroup generated by
+all $s_1^{-1}s_2$ with $s_i\in S(K)$.
+Let $K(M)^H$ mean the field of rational functions fixed by
+$H(K)$. Evaluate this field at the generic point $x$.
+
+\begin{theorem}\label{t:mask}
+In this situation
+\[
+             A\cap B=\acl\big(\operatorname{ev}_x(K(M)^H)\big)
+\]
+where the expression inside the closure denotes evaluation of
+the invariants only. The even varieties $V_{2i}$ for $x$
+are the closures of $(S^{-1}S)^i x$ and the odd varieties
+$V_{2i+1}$ are the closures of $(S^{-1}S)^i S^{-1} y$.
+In particular the terminal variety is $\overline{Hx}$ and
+\[
+ \D=\dim\overline{Hx}-\dim\overline{Sx}.
+\]
+The dimensions of the images are taken for generic $x$.
+\end{theorem}
+
+\begin{proof}
+An independent generic $s$ takes a generic $x$ to a generic
+$y$ independent of $s$, by the isomorphism $(s,x)\mapsto
+(s,sx)$. Build a path using an independent generic $S$-value
+on every edge. Starting from either end gives the same generic
+law, since the product of the edge actions is invertible. In
+particular, over the current vertex the next one has its
+generic conditional locus independently of all earlier vertices.
+Passing to the algebraic closures of the vertex fields is
+legitimate here. The map from the new independent $S$-value
+to the neighbor gives an irreducible image over the closed
+vertex field, and stays generic in this image after adjoining
+the past. Extend the labeling of the current vertex to the
+new edge using this generic point. Thus these are paths of
+Section~\ref{s:walk}, including for actions with stabilizers.
+Reading the products back from the far endpoint proves the two
+formulas for $V_i$.
+
+The even products increase since $1\in S^{-1}S$ and their
+union is dense in $H$. Stabilization therefore gives the
+terminal locus. The first rise equals the dimension of
+$\overline{S^{-1}y}$ for generic $y$, which equals that of
+$\overline{Sx}$ for generic $x$ by equality of the two
+marginal ranks. This proves the formula for the defect.
+
+Let $\eta\in A\cap B$. Its two monic minimal polynomials
+over $K(x)$ and $K(y)$ remain irreducible over
+$K(x,s)=K(y,s)$. Indeed $S$ is geometrically integral,
+so these extensions are linearly disjoint from algebraic
+extensions of the respective bases. Equivalently, tensoring
+with a finite extension of the base still gives a domain.
+The two polynomials have the common root $\eta$ and thus
+coincide. This step applies even to inseparable polynomials.
+It is the common-coefficient argument of
+\cite[lines 138--144]{mixed} with regularity supplied by the
+independent parameter.
+
+Each coefficient now has the form $f(x)=g(sx)$ with
+$f,g\in K(M)$. This rational identity holds for every fixed
+$s\in S(K)$ as an identity in $x$, by clearing denominators
+and using that each action is an automorphism. Therefore
+$f(s_1^{-1}s_2 x)=f(x)$ and $f$ is invariant under $H$,
+again by density and clearing denominators. Conversely any
+invariant $f$ satisfies $f(x)=f(s_0^{-1}y)$ for a fixed
+$s_0\in S(K)$. It belongs to both rational fields. Their
+common elements are therefore exactly the evaluated invariants,
+and the coefficient argument gives the claimed algebraic
+intersection.
+\end{proof}
+
+For the additive group $M=G=\A^d$ write $h=\dim H$ and
+$w=\dim S$. Then $r(C)=d-h$, the first rise is $w$, and
+$\D=h-w$. Both directions have the same profile, since
+negating exchanges the two alternating products up to
+translation. For a curve with $w=1$, all rises through $h$
+are one. More generally, every nonincreasing finite list of
+positive rises can occur for additive translations. Use a
+product of curves spanning disjoint groups of coordinates,
+one curve of span $j$ for every drop of one between positions
+$j$ and $j+1$. Examples of every span follow below.
+
+\subsection{The degree price in any characteristic}\label{s:degree}
+Consider $y=x+f(t)$ in dimension $d\ge1$, where $t$ is a
+tuple of $m$ independent parameters over $K(x)$ and $f$
+has total degree at most $L\ge1$. Take $S$ to be the closure
+of its image. For the characteristic $p$ define
+\[
+ N_p(L,w)=\binom{L+w}{w}-
+ \begin{cases}
+ 1 & p=0,\\[2pt]
+ \displaystyle\binom{\lfloor L/p\rfloor+w}{w} & p>0 .
+ \end{cases}
+\]
+The first term counts monomials including the constant.
+
+\begin{theorem}\label{t:degree}
+At fixed image dimension $0\le w\le\min(d,m)$ the largest
+possible dimension of the difference subgroup $H$ is
+$\min(d,N_p(L,w))$. Thus the greatest possible discount at
+fixed first rise $w$ is
+\[
+                         \min(d,N_p(L,w))-w.
+\]
+The least degree permitting trivial intersection with $w$
+independent directions is the least positive $L$ with
+$N_p(L,w)\ge d$, with value infinity when none exists.
+The same bound for $h$ holds when extra parameters are
+available and the image still has dimension $w$.
+\end{theorem}
+
+\begin{lemma}\label{l:add}
+A proper closed subgroup of $\A^d$ under addition is
+annihilated by a nonzero additive polynomial. In characteristic
+zero such polynomials are linear forms. In characteristic
+$p>0$ they are sums of terms $c_{ij}X_i^{p^j}$.
+\end{lemma}
+
+\begin{proof}
+Choose a nonzero polynomial $P$ of least degree vanishing
+on the subgroup. Then $P(0)=0$ and
+$P(X+Y)-P(X)-P(Y)$ vanishes on its square and has smaller
+degree in each set of variables. First specialize $Y$ in
+the subgroup and use minimality in $X$, then apply minimality
+to each coefficient as a polynomial in $Y$. This proves
+additivity. It suffices to classify the restrictions to
+each coordinate line. A positive power $n$ is additive
+exactly when all intermediate binomial coefficients vanish
+in the field. In positive characteristic, writing $n=p^j m$
+with $p\nmid m$, the coefficient of $T^{p^j}$ in
+$(1+T)^n=(1+T^{p^j})^m$ is nonzero, so $m=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:degree}]
+Choose $m-w$ parameters forming a transcendence basis over
+$K(f(t))$ and pass to the algebraic closure of the field
+they generate over $K$. The dimension of the image over
+this new base is still $w$, so the image is dense in the
+same $S$ after extension. All remaining expressions are
+polynomials of degree at most $L$ in $w$ variables. This
+reduction requires no separability. The difference subgroup
+is unchanged after this base extension by the stabilized
+products of Theorem~\ref{t:mask}.
+
+Subtract the constants from $f$. Project $H$ onto $h$ selected
+coordinates with dense image, choosing a transcendence basis
+among the coordinate functions. Such a basis exists since $H$
+is irreducible, being the stabilized closure of products of
+irreducible varieties. The corresponding polynomials
+$f_1,\ldots,f_h$ admit no nonzero additive relation by density.
+For $p=0$ this gives the result immediately by linear
+independence in the space without constants.
+
+For $p>0$ and every $q\ge0$ the $h(q+1)$ polynomials
+$f_i^{p^j}$ with $0\le j\le q$ are linearly independent,
+since any dependence is an additive relation. Write each
+nonzero exponent vector of total degree at most $L$ as
+$p^l e$, where $e$ has some entry prime to $p$.
+There are $N_p(L,w)$ possible $e$ and
+$l\le\lfloor\log_p L\rfloor$. Counting all monomials in
+the indicated Frobenius powers therefore gives
+\[
+ h(q+1)\le N_p(L,w)(q+1+\lfloor\log_p L\rfloor).
+\]
+Let $q$ tend to infinity.
+
+For equality take the coordinate monomials $t_1,\ldots,t_w$
+first, then as many further distinct monomials of the counted
+kind as needed, padding by zeros. In characteristic zero take
+any distinct nonconstant monomials. There is no nonzero
+additive relation among the chosen monomials, since even
+their Frobenius powers have distinct exponent vectors in
+positive characteristic. They vanish at zero, so
+Lemma~\ref{l:add} gives the full subgroup in these coordinates.
+The image has dimension $w$ as required.
+\end{proof}
+
+\begin{corollary}\label{c:one}
+For one parameter the least degree hiding $d$ independent
+coordinates is $d$ in characteristic zero and
+\[
+                       d+\left\lfloor\frac{d-1}{p-1}\right\rfloor
+\]
+in characteristic $p>0$. In particular the maximum saving
+$d-1$ and the worst total of positive overruns along a chain
+in \cite[lines 144--181]{projection} hold in every
+characteristic for any proper target of positive finite rank $d$.
+\end{corollary}
+
+\begin{proof}
+Use the first $d$ positive powers, skipping multiples of $p$
+in positive characteristic. The last exponent is the displayed
+integer. A proper closed field admits an external transcendental
+$t$ since it is algebraically closed. Apply the construction
+to a transcendence basis of the target, and take the closed
+field of the shifted tuple. Its intersection with the target is
+$K$ and their join costs one from the shifted field. Conversely
+a field not containing the target must pay at least one for
+the join. If it contains the target there is no saving.
+On a finite increasing chain the total increase of the projected
+ranks is at most $d$, and any positive overrun requires at least
+one actual rank. This bounds their sum by $d-1$ and the same
+two-step construction attains it.
+\end{proof}
+
+In finite ambient rank this also gives the whole ambient
+field as the least adequate enlargement for any rank $d\ge2$
+in \emph{every} characteristic. Apply the corollary to each
+proper enlargement. The lattice argument of
+\cite[lines 60--112]{projection} only uses submodularity.
+
+\section{All the information left by a fixed list}\label{s:twists}
+Let the shift be a tuple of rational functions $f_i$ on an
+irreducible variety $T$ over $K$, evaluated at an independent
+generic point. Use $S$ equal to the closure of the image.
+The next result determines the entire intersection without
+assuming that the functions are monomials or even polynomials.
+
+Work modulo constants in $K(T)/K$, and let $V$ be the span
+of the functions. In characteristic $p>0$ write $\Phi$ for
+the injective semilinear map $g\mapsto g^p$ on this quotient.
+Set
+\[
+             U= V\cap\sum_{j\ge1}\Phi^j V .
+\]
+This is a union of increasing finite-stage subspaces of $V$.
+In characteristic zero set $U=0$.
+
+\begin{theorem}[Visible coordinates]\label{t:all}
+Put $h=\dim V-\dim U$. Then $\dim H=h$.
+Select $h$ of the functions giving a basis modulo $U$.
+For each remaining index $l$ there is an additive polynomial
+$P_l$ using its coordinate and just the selected ones, nonconstant
+in coordinate $l$, with $P_l(f)$ constant. The exact field is
+\[
+               A\cap B=\acl K\big(P_l(x):l\text{ unselected}\big).
+\]
+In characteristic $p>0$ one also has
+\[
+      h=\lim_{q\to\infty}\frac{1}{q+1}
+                       \dim\sum_{j=0}^q\Phi^j V.
+\]
+\end{theorem}
+\begin{proof}
+In characteristic zero these are elementary linear relations.
+For $p>0$ put $W_q=\sum_{j=0}^q\Phi^j V$. Since $K$ is
+perfect, $\dim\Phi W_q=\dim W_q$. Hence for $q\ge1$
+\[
+       \dim W_q-\dim W_{q-1}
+             =\dim V-\dim(V\cap\Phi W_{q-1}).
+\]
+The latter intersection eventually equals $U$ by finite
+dimension and monotonicity. This proves the limit.
+
+All Frobenius powers of the selected functions are independent
+modulo constants. In any dependence take the common Frobenius
+power out of all terms until at least one term is unshifted.
+Its part of order zero would give a nontrivial combination
+in $U$. Consequently the projection of $H$ on the selected
+coordinates is dense by Lemma~\ref{l:add}. On adjoining one
+more coordinate the corresponding powers cannot stay independent,
+by the limit just proved. Some dependence gives $P_l$,
+necessarily involving that coordinate. Since $P_l(f)$ is
+constant, $P_l$ vanishes on $H$. These equations make the
+unselected coordinates algebraic over the selected ones on
+$H$, so $\dim H=h$.
+
+Each $P_l(x)=P_l(y)-P_l(f)$ belongs to both fields. The
+$d-h$ values are algebraically independent, even given the
+selected $x$ coordinates, by their separate nonconstant
+dependences on the remaining coordinates. The common field
+has rank $d-h$ by Theorem~\ref{t:mask}. Taking algebraic
+closures now proves equality.
+\end{proof}
+
+For example, for $f_i=t^i$ with $1\le i\le d$ in
+characteristic $p>0$, use all indices prime to $p$. The
+remaining $\lfloor d/p\rfloor$ coordinates of the common
+field may be taken to be
+\[
+                         x_{pj}-x_j^p,\qquad 1\le j\le d/p.
+\]
+These are independent by triangularity in increasing order.
+Even knowing that the masks move all the ordinary linear
+coordinates would miss this field.
+
+\subsection{A pole budget instead of a degree budget}\label{s:poles}
+Let $T$ now be normal projective and let $D$ be an effective
+Weil divisor bounding all poles. Write $\ell(D)=\dim L(D)$,
+where $L(D)$ consists of zero and the rational functions with
+$\operatorname{div}(g)+D\ge0$.
+
+\begin{corollary}\label{c:poles}
+With $d$ shifts chosen freely in $L(D)$, the maximum dimension
+of the subgroup generated by their differences is
+\[
+ \min\left(d,\ \ell(D)-
+      \begin{cases}
+        1 &p=0,\\
+        \ell(\lfloor D/p\rfloor)&p>0 .
+      \end{cases}\right)
+\]
+In particular on the projective line, $d$ distinct allowed
+simple poles permit shifting $d$ coordinates with trivial
+intersection in every characteristic.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{t:all} to a basis of $L(D)$ modulo
+constants. For $p>0$ a function in $L(D)$ that is a sum of
+positive Frobenius powers and a constant is a $p$th power.
+Its root lies in $L(\lfloor D/p\rfloor)$ by the valuation
+inequalities, and every such root works. This computes
+$\dim U=\ell(\lfloor D/p\rfloor)-1$. Any smaller family
+is a linear image, so cannot improve the dimension. The
+selected functions attain it, using fewer or padding by zeros
+as needed. On the line take $1/(t-a_i)$ for distinct $a_i$.
+\end{proof}
+
+\subsection{A finite reduction even with gaps in the powers}\label{s:algorithm}
+A single equality of two successive increments of $\dim W_q$
+need not certify the limit. For $t,t^{p^m}$ the first $m$
+lists of twists are disjoint before the first overlap.
+Here is a finite alternative in terms of the pole spaces.
+It also straightens the entire subgroup using reversible
+polynomial transformations.
+
+\begin{proposition}\label{t:straight}
+Assume $p>0$. With poles bounded as above one can transform
+the $d$ coordinates by a polynomial automorphism of the
+additive group so that the first $h$ shifts generate the full
+difference subgroup of $\A^h$ and the remaining shifts are
+constant. If the largest pole allowance at any prime is
+$M\ge1$, take $m=\lfloor\log_p M\rfloor$. After computing
+bases of the pole spaces and resolving Frobenius powers as
+below, at most $d(m+1)$ elementary row changes suffice.
+\end{proposition}
+\begin{proof}
+Write $Y_i=L(\lfloor D/p^i\rfloor)/K$. Thus $Y_{m+1}=0$
+by normality and projectivity. We have
+\[
+                      Y_i\cap\Phi Y_0=\Phi Y_{i+1}.
+\]
+Choose a complement $L$ of $\Phi Y_1$ in $Y_0$ adapted to the
+decreasing filtration $Y_i$. This is ordinary basis extension
+starting with the smallest spaces. Thus
+$Y_i=(L\cap Y_i)\oplus\Phi Y_{i+1}$. Expand each function
+recursively in the basis $e$ of $L$ and its Frobenius powers
+through order $m$. These vectors across all orders are
+independent modulo constants by the unshifted-term argument
+of Theorem~\ref{t:all}.
+
+For each nonzero row let $r_i$ be its largest order and $c_i$
+its coefficient vector on $\Phi^{r_i}e$. Regard $c_i$ as
+a vector over $K$. If the vectors $c_i^{p^{-r_i}}$ are
+independent, no nonzero additive relation among these rows
+can exist. Indeed at the highest total order of a relation
+the leading coefficients would be dependent after a common
+inverse Frobenius.
+
+Otherwise take a dependence and in it choose a row $i$
+with maximal $r_i$. Raising the dependence to that order
+expresses $c_i$ as a linear combination of the vectors
+$c_j^{p^{r_i-r_j}}$ for the other participating rows.
+Subtract the same combination of the corresponding Frobenius
+powers of rows $j$ from row $i$. This implements an elementary
+additive automorphism on coordinates, inverted by addition.
+It lowers $r_i$, treating a constant row as order $-1$. The
+sum of $1+r_i$ can decrease at most $d(m+1)$ times.
+After permuting coordinates the nonconstant rows therefore
+generate all their coordinate directions by Lemma~\ref{l:add}.
+The automorphism preserves the dimension of the subgroup,
+which finishes the proof.
+\end{proof}
+
+\section{The price of a long delay}\label{s:price}
+Return to the two maps in \eqref{maps}. We first compute the
+defect of any such pair. We then find the least degree
+sufficient for \emph{every} pair of profiles of a given defect.
+
+\subsection{Rectangles}\label{s:rect}
+Take $\alpha,\beta\ge1$ and write
+\[
+ R(u,v)=T(u,v)-T(u,0)-T(0,v)+T(0,0),\qquad z'=z+T(u,0).
+\]
+Changing $w$ to $w'=w-T(0,v)+T(0,0)$ gives $w'=z'+R(u,v)$.
+Neither field changes. Let $H_R$ be the closed additive
+subgroup generated by the values of $R$.
+
+\begin{theorem}\label{t:rect}
+For the incidence \eqref{maps},
+\[
+ \D=\dim H_R,\qquad
+ C=\acl K\big(P_l(z'):l\text{ unselected}\big),
+\]
+where the polynomials of Theorem~\ref{t:all} are computed on
+the list $R$. At total degree at most $L$ the maximum defect is
+\[
+ \min(D,M_p(L,\alpha,\beta)),\qquad
+ M_p(L,\alpha,\beta)=
+ \begin{cases}
+ M(L) & p=0,\\
+ M(L)-M(\lfloor L/p\rfloor)&p>0 ,
+ \end{cases}
+\]
+where
+\[
+ M(L)=\binom{L+\alpha+\beta}{\alpha+\beta}
+       -\binom{L+\alpha}{\alpha}-\binom{L+\beta}{\beta}+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Starting at $(z',u)$, a two-edge move changes $u$ to $a$ and
+adds $R(u,b)-R(a,b)$ to $z'$. The even varieties are the
+closures of the images of all such successive moves, by
+Section~\ref{s:construct} read back from the far endpoint.
+In particular they include the results of specializing the
+new parameters, since the maps are polynomial. Each image is
+contained in $(z'+H_R)\times\A^\alpha$. Using $b=0$ we may
+change $u$ freely. Moving from $a$ to zero with middle value
+$b$ adds $R(a,b)$, and reversing subtracts it. Thus the union
+of these images is dense in the displayed product. By
+stabilization the dimension is $\alpha+\dim H_R$, proving
+the defect formula.
+
+Since $R(0,0)=0$, its values and their differences generate
+the same group. Theorem~\ref{t:all} computes its dimension
+and supplies $D-\dim H_R$ independent values $P_l(z')$.
+Each equals $P_l(w')$ since $P_l(R)=0$. The rank of $C$
+is $D-\D$, proving the field formula.
+
+The number of mixed monomials, those involving both blocks,
+is $M(L)$. In positive characteristic discard exactly the
+monomials whose exponents are all divisible by $p$. The
+remaining monomials have independent Frobenius powers.
+All other mixed monomials are powers of these, so the whole
+list generates a subgroup of dimension $M_p(L,\alpha,\beta)$
+by Theorem~\ref{t:all}. In characteristic zero use linear
+independence. Any $R$ is a linear image of this list, and
+taking as many of the indicated monomials as possible
+attains the bound.
+\end{proof}
+
+\subsection{A sharp bound for every profile}\label{s:minimal}
+Define $L_p(0)=0$. For $n>0$ let $L_p(n)$ be the least
+positive integer $L$ such that
+\[
+                  \binom L2-\binom{\lfloor L/p\rfloor}2\ \ge n,
+\]
+with the second term zero in characteristic zero. This counts
+the available mixed monomials on two scalar variables.
+
+\begin{theorem}\label{t:sharp}
+In characteristic $p$ every pair in Theorem~\ref{t:profiles}
+with longest positive part of length $k\ge1$ has a realization
+\eqref{maps} with $D=\D$ and $\deg T\le L_p(k-1)$.
+At fixed defect $\D$ the least degree working for all pairs
+is exactly $L_p(\D)$. The same conclusions hold with a
+\emph{single integral realization for each pair valid in
+all characteristics} upon replacing $L_p$ by $L_2$.
+\end{theorem}
+
+For instance, with defect 100 the linear-in-defect construction
+of Section~\ref{s:core} uses degree 101. Degrees 15 in
+characteristic zero and 17 simultaneously in every
+characteristic suffice and can be necessary.
+
+\begin{proof}
+At $\alpha=\beta=1$ the initial increments are both one.
+The opposite-term inequalities and the common sum then force
+both profiles to consist of $1+\D$ ones followed by zeros.
+Theorem~\ref{t:rect} gives the stated lower bound and attains
+it for this pair.
+
+To realize an arbitrary pair, retain the bookkeeping of
+Section~\ref{s:realize}. Each separate block of length $h$
+can use any $h$ of the indicated mixed monomials on its
+scalar pair. The preceding observation gives exactly its
+required rank $\min(h,i-1)$ on an $i$-edge path. Each added
+$u$ of parameter $j$ can likewise use any $j$ of the
+monomials in $u,v_*$, and likewise for an added $v$.
+All lengths and parameters are at most $k-1$, and $k-1\le\D$.
+Only the independent contributions in Lemma~\ref{l:one}
+need checking.
+
+Hold the distinguished values fixed as indeterminates. More
+generally, take \emph{any} $j$-vector $F$ vanishing on the
+two axes whose values generate a dense subgroup of $\A^j$.
+Ignoring endpoint constants and an overall sign, we need the
+dimension of the image in the variables $u_i$ of
+\[
+          \sum_{i=1}^m \big(F(u_i,t_i)-F(u_i,t_{i-1})\big).
+\]
+It is $\min(j,m)$. To see this, append the terms one at a
+time, including a new independent $t_i$ each time. If the
+previous image closure $X$ fails to grow in dimension,
+then every new translate of $X$ by a summand equals $X$.
+Indeed the new closure is irreducible and contains $X$
+by setting $u_i=0$. The equality holds for all values of the
+new $t_i$, since inclusion in $X$ is a polynomial condition
+and $X$ was defined before $t_i$ was adjoined. Specializing
+$t_i=0$ and subtracting gives every $F(u_i,t_i)$ in the
+translation stabilizer. Thus $X=\A^j$. Each rise before then
+is exactly one. This proves the required additivity as in
+Lemma~\ref{l:one}.
+
+For simultaneous realization take $L=L_2(k-1)$, ignoring
+$k=1$. Use only monomials of total degree in $(L/2,L]$.
+There are $\binom L2-\binom{\lfloor L/2\rfloor}2$ choices.
+Two such monomials cannot be related by a positive Frobenius
+power in \emph{any} characteristic, by their degrees. Thus
+each list generates its full subgroup. Characteristic two
+gives the matching lower bound. Every output in the construction
+is a single monomial with coefficient one.
+\end{proof}
+
+
+\subsection{Exactly which profiles are quadratic?}\label{s:quadratic}
+For the first nontrivial degree there is a full answer for
+individual pairs, with an obstruction invisible to the final
+rank. Recall the integers $l_j$ of Section~\ref{s:realize}.
+
+\begin{theorem}\label{t:two}
+Among pairs satisfying Theorem~\ref{t:profiles}, those
+realizable in \eqref{maps} with $\deg T\le2$ are exactly those
+for which
+\[
+             l_j=a_{2j}-b_{2j+1}=b_{2j}-a_{2j+1}>0
+             \qquad\text{whenever }a_{2j}+a_{2j+1}>0 .
+\]
+This holds in every characteristic. When possible, one can
+take $D=\D$ and use a list of distinct products $u_i v_j$
+with coefficient one.
+\end{theorem}
+
+\begin{proof}[Necessity]
+After centering we have a bilinear map $R$. Let $S_j$ be
+the closure of sums of $j$ of its values, with $S_0=\{0\}$.
+In \eqref{rank} the odd contribution $R_{2j+1}$ is $\dim S_j$.
+Indeed with fixed end values $u_0,v_j$ the alternating sum is
+\[
+ R(u_0,v_j)+
+     \sum_{i=0}^{j-1} R(u_i-u_{i+1},v_i-v_j),
+\]
+and the $j$ pairs of differences are independent. At $2j$
+with $u_0,u_j$ fixed the sum is
+\[
+ R(u_0-u_j,v_{j-1})+
+     \sum_{i=0}^{j-2} R(u_i-u_{i+1},v_i-v_{j-1}).
+\]
+Here the free variables can be taken to be the $j-1$ pairs
+and $v_{j-1}$. Thus the contribution is the dimension of
+the closure of $S_{j-1}+R(h,\A^\beta)$ for generic fixed
+$h$. The opposite even contribution exchanges the arguments.
+
+Take independent generics $Z$ of $S_{j-1}$ and $u,v$ of the
+two affine spaces. Put $Y=Z+R(u,v)$. The three formulas give
+\[
+ \begin{aligned}
+ a_{2j}&=r(Y\mid u)-r(Z),&
+ b_{2j}&=r(Y\mid v)-r(Z),\\
+ a_{2j}+a_{2j+1}&=r(Y)-r(Z),&
+ l_j&=I(u;v\mid Y).
+ \end{aligned}
+\]
+The last identity uses $r(Y\mid u,v)=r(Z)$ and independence
+of $u,v$. Ranks of tuples mean ranks of the fields they generate.
+
+Suppose $l_j=0$. Adjoin a fresh generic scalar $\lambda$.
+Replacing $(u,v)$ by $(\lambda u,\lambda^{-1}v)$ leaves $Y$
+unchanged and gives the same joint locus. In particular
+\[
+ r(\lambda u,v\mid Y)
+ \le r(\lambda u\mid Y)+r(v\mid Y)
+ =r(u,v\mid Y)=r(\lambda u,v\mid Y,\lambda).
+\]
+Equality forces $\lambda$ to be transcendental even over
+$K(Y,\lambda u,v)$, since it was independent of $Y$.
+But $Y-\lambda^{-1}R(\lambda u,v)\in S_{j-1}$. We may
+specialize $\lambda^{-1}$ to zero while holding $Y,\lambda u,v$
+fixed, by polynomial identity. Hence $Y\in S_{j-1}$ and
+the pair of increments vanishes.
+\end{proof}
+
+\begin{proof}[Sufficiency]
+View a list of products as a set of cells of the rectangular
+matrix $uv^{\mathsf T}$. Then $S_j$ is the closure of the
+projection of all matrices of rank at most $j$ onto the
+chosen cells. The even formula with first argument fixed
+uses the projection of
+\[
+      h t^{\mathsf T}+M,\qquad \operatorname{rank} M\le j-1
+\]
+for a fixed generic column $h$ and free row $t^{\mathsf T}$.
+
+Write $r=a_2,\ s=b_2,\ l=l_1$. We may stop if $r+s=0$.
+Otherwise $1\le l\le\min(r,s)$, $s\le\alpha$, $r\le\beta$.
+Select $l-1$ isolated cells on disjoint rows and columns.
+On a separate $(s-l+1)$-by-$(r-l+1)$ rectangle select
+its first row and first column. On the interior rectangle
+of size $(s-l)$-by-$(r-l)$ repeat the rule for the next pair
+of even increments and the next $l_j$. This fits because
+\[
+                  b_4\le a_3=s-l,\qquad a_4\le b_3=r-l
+\]
+and the same inequalities hold at every subsequent stage.
+Use no other cells.
+
+For disjoint blocks of rows and columns all contributions
+add. Indeed a sum of $j$ outer products may be specified
+independently on the separate blocks by concatenating the
+factors. This applies also to a first fixed generic column.
+Thus the isolated cells contribute $l-1$ at every path
+length at least two. In the rectangle the first even
+contribution is the number of columns, since the first row
+is recorded and the fixed column has a nonzero first entry.
+Reversing gives the number of rows.
+
+For the odd contribution at $2j+1$, $j\ge1$, write the
+matrix on the rectangle as
+\[
+                  \begin{pmatrix}c&x\\y&N\end{pmatrix}.
+\]
+On the dense open set $c\ne0$ its rank is at most $j$
+precisely when $N-yx/c$ has rank at most $j-1$. The observed
+border is free and the interior therefore adds the odd
+contribution two steps earlier for the recursive list.
+
+For the even contribution at $2j$, $j\ge2$, normalize the
+fixed column to $(1,h')^{\mathsf T}$ in block notation.
+Subtracting its multiples of the first row, the condition is
+\[
+                   \operatorname{rank}[\,y-h'c,\ N-h'x\,]\le j-1.
+\]
+Indeed any such matrix is the sum of the fixed column times
+the first row and a matrix of rank at most $j-1$. The
+border is free. Given its generic value, the first column
+$d=y-h'c$ of the residual is generic. Thus $N-h'x$ must
+be the sum of $d$ times a free row and a matrix of rank at
+most $j-2$, by passing to the quotient by $d$. This gives
+exactly the even contribution two steps earlier, including
+when the interior is empty. Transposition proves the other
+orientation.
+
+Consequently the first two contributions after length one
+are $r,r+s-l$ in the first orientation and $s,r+s-l$ in the
+second. At each further length add to $r+s-l$ the corresponding
+recursive contribution two steps earlier. These are exactly
+the required partial sums. The number of observed cells is
+$\sum_{j\ge1}(a_{2j}+b_{2j}-l_j)=\D$.
+\end{proof}
+
+For instance with $\alpha=\beta=2$ and $\D=2$, the equal
+profiles $(2,2)$ allow two isolated cells. The equal profiles
+$(2,1,1)$ fail the strict test, even though there is room
+for four independent products. Degree three is then necessary
+and sufficient by Theorem~\ref{t:sharp}.
+
+\subsection{The number of variables that matter}\label{s:slice}
+The last lower bound from Section~\ref{s:rect} uses
+$\alpha=a_1,\beta=b_1$. Sometimes these numbers include
+many irrelevant variables. Both second increments can be
+used instead.
+
+\begin{proposition}\label{t:slice}
+Suppose $\D>0$ in \eqref{maps}. Restrict $u,v$ to independent
+general affine subspaces of dimensions $s=b_2,r=a_2$,
+respectively. This leaves both profiles from position two
+onward unchanged. Consequently at degree $L$,
+\[
+                          \D\le M_p(L,b_2,a_2).
+\]
+In particular the least degree for a pair with $a_2=b_2=1$
+is exactly $L_p(\D)$, regardless of the first increments.
+\end{proposition}
+
+\begin{proof}
+For a map of affine space to a variety with image of
+dimension $r$, restriction to a general affine $r$-plane
+preserves the image closure. Indeed through a generic point
+take a general plane of that dimension. Each successive
+hyperplane through the point cuts the fiber dimension there
+by one until the point is isolated, by avoiding each positive
+dimensional local component. The point is generic on the
+resulting general plane, so its image has the required
+dimension there. This uses no differential test.
+
+For a generic pair $u',u''$ the map
+$v\mapsto T(u',v)-T(u'',v)$ has image dimension $r$
+by the two-edge formula \eqref{rank}. Apply the preceding
+observation to it and to the reversed map of image dimension
+$s$. Choose the two planes generically and take the end
+parameters of a path generically on them. Before fixing the
+planes these end parameters are still jointly generic in
+the original spaces. Indeed at most two of each type are
+needed, and both plane dimensions are positive.
+
+Hold the planes and endpoints fixed. In the alternating sum
+first restrict all internal $v$ variables. Given the $u$
+values each such variable occurs separately as one difference
+of the indicated form. For a generic choice of the internal
+$u$ values, every neighboring pair of $u$ values is generic
+over the parameters of the $v$-plane. Hence none of the
+individual image closures changes, so the sum has the same
+image closure. Next restrict all internal $u$ variables
+given generic restricted $v$ values. Every neighboring pair
+of $v$ values is jointly generic over the parameters of the
+$u$-plane, again because a general positive-dimensional plane
+with two general marked points gives a generic pair of points.
+The same argument applies. Passing from a generic fiber to
+the full image closure in either step is valid because the
+unrestricted choices in that step are dense. This proves
+equality of $R_k$ in both orientations for each $k$.
+Only finitely many ranks through the first zero need checking.
+By constructibility of fiber dimensions these generic
+equalities hold on a common nonempty open set of plane
+parameters. Theorem~\ref{t:rect} on the slices proves the
+bound, and Theorem~\ref{t:sharp} proves the last assertion.
+\end{proof}
+
+\subsection{The fastest profiles at a degree bound}\label{s:fast}
+There is also a simultaneous way to maximize every partial
+sum at fixed $\alpha,\beta,L$ and allowed defect $\D$. Compute
+\eqref{rank} in each direction using the list of \emph{all}
+mixed monomials of total degree at most $L$. Replace every
+$R_k$ by $\min(\D,R_k)$. These are sharp upper bounds, all
+attained by the same general linear projection of the list
+to $\D$ outputs. Indeed pure terms contribute only endpoint
+constants and any other list is a linear image. A general
+projection to $\D$ coordinates preserves the smaller of
+$\D$ and the dimension of each image closure. This follows
+by choosing independent coordinate functions up to that
+number and using the generic fiber dimension theorem, or by
+linear Noether normalization. Again only finitely many
+conditions are needed, including the terminal one. The
+calculation can use elimination even in small characteristic.
+
+\medskip
+The accompanying \texttt{incidence.py} takes the two lists
+of rises, tests admissibility and the quadratic criterion,
+and writes down a monomial realization and lower and upper
+bounds for its minimum possible degree.
+
+
+\section{A cubic obstruction and the first exact degrees}\label{s:cubic}
+The space of cubics is already large compared with the
+number of allowed profiles in small rank. Counting its
+monomials alone gives a false picture of the delay. We give
+two obstructions and three constructions that settle every
+pair with both sums at most eight.
+
+\subsection{Crossing planes}\label{s:planes}
+\begin{theorem}\label{t:planes}
+In characteristic different from two, a cubic incidence
+with $a_2=b_2=2$ and $a_3=b_3=1$ has defect at most four.
+Here and below cubic means $\deg T\le3$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{t:slice} take the two input spaces $U,V$
+to be planes. We can take the output space $E$ to be the
+linear span of the values of the centered map. Its dimension
+equals $\D$, since distinct mixed monomials of degree at
+most three have disjoint Frobenius orbits. Write
+\[
+       R(u,v)=L(u,v)+Q(u,u,v)+P(u,v,v)
+\]
+with $Q,P$ trilinear and symmetric in their repeated input
+types. At a generic point $(u,v)$ let
+\[
+ C(x,y)=L(x,y)+2Q(u,x,y)+2P(x,v,y)
+\]
+be the mixed derivative. All spaces in the proof can be
+taken over the algebraic closure of the field of this point.
+
+Given end values $u-x,v-y$, the three-edge formula
+\eqref{rank} gives image dimension three as the internal
+values $u,v$ vary. In fact up to a constant and sign the map
+is the rectangular difference on these four inputs.
+Its two derivative images are
+\[
+ A_y=\operatorname{im}\big(C(\cdot,y)-P(\cdot,y,y)\big),
+ \qquad
+ B_x=\operatorname{im}\big(C(x,\cdot)-Q(x,x,\cdot)\big).
+\]
+Here $x,y$ are independent generics over $u,v$.
+Both are planes. Indeed with the two $v$ values fixed, the
+quadratic map in $u$ has image dimension two by $b_2=2$,
+and likewise for $v$. A quadratic map on a plane of image
+dimension two has generic derivative of rank two in these
+characteristics. Otherwise the linear span of its affine
+family of derivatives consists of matrices of rank at most
+one, by homogenizing the minors. Such a space either has
+a common image line or a common kernel line, since a sum
+of two rank-one matrices with independent factors on both
+sides has rank two. The first forces image in an affine line,
+the second dependence on one coordinate, as degree at most
+two has no nonconstant terms with zero derivative.
+Also $C(\cdot,y)$ and $C(x,\cdot)$ have rank two generically,
+by shifting $v$ by $-y/2$ and $u$ by $-x/2$ in the formula
+for $C$.
+
+The planes $A_y,B_x$ meet in a line or coincide, since the
+combined derivative has rank at most three. Together both
+families span $E$, by varying the scales of $x,y$ to separate
+degrees and polarizing $Q,P$. Suppose $\dim E\ge5$. We use
+the following elementary alternative. Either one family is
+constant or there is a single line contained in every
+generic member of both families.
+
+Indeed if the span of one family is proper and some generic
+member of the other goes outside it, that member meets the
+span in just a line. The line belongs to all members of the
+first family and is unique if that family is nonconstant.
+This gives the alternative except when both families span
+$E$. In that case two disjoint planes in the first family
+would confine the second family to their four-dimensional
+sum. Hence planes of the first family meet one another.
+Choose two distinct such planes. A member outside their
+three-dimensional sum must contain their common line.
+Such members form a dense open set in the irreducible
+parameter space of the first family, since it spans $E$.
+Containment of the line is closed by minors, so all the
+first planes on the rank-two locus contain it. A member
+of the second family avoiding the line would now confine
+all first planes to its sum with the line, which is impossible.
+
+It follows that $W=\operatorname{im}(C:U\otimes V\to E)$
+has dimension two. In the constant case, say $B_x$ is fixed,
+let $x$ tend to zero along rays. Every $C(x,\cdot)$ then
+has image in the fixed plane. In the other case the same
+limits give a common line $c$ in both kinds of slices of
+$C$. Modulo $c$ every generic slice in either argument has
+one-dimensional image. The lines agree for generic $x,y$
+by evaluating at $(x,y)$, so they are independent of $x,y$.
+This proves the assertion about $W$ in both cases.
+
+Write bars for projection modulo $W$. Every variation $D$
+of $C$ in the base point satisfies $\bar D|_{\ker C}=0$.
+Indeed $C+tD$ has rank at most two, so one may differentiate
+its three-rowed minors at $t=0$ in bases adapted to $C$.
+Thus there are linear maps in the indicated parameters
+\[
+ \overline{P(z,y,w)}=B(y)C(z,w),\qquad
+ \overline{Q(x,z,w)}=A(x)C(z,w),
+ \qquad A(x),B(y):W\longrightarrow E/W .
+\]
+If $B_x$ is constant, then $\bar Q=0$ and $\bar A_y$ has
+dimension at most one. Hence $B(y)$ has rank at most one,
+since $C(\cdot,y)$ surjects onto $W$. Two basis values of
+$y$ now span at most two dimensions of images, giving
+$\dim E\le4$. The other constant case is symmetric.
+
+Finally suppose there is a common line $c$. Each $B(y)$
+kills $c$. To see this, for fixed generic $y$ the maps
+$C(\cdot,y)-tP(\cdot,y,y)$ have $c$ in their images.
+The preimage of a fixed generator of $c$ is regular at
+$t=0$ by an invertible minor. Project modulo $W$, divide
+by $t$ and set $t=0$. This proves the claim, and $A(x)$
+kills $c$ as well. For a nonzero scalar bilinear form $M$
+representing $C$ modulo $c$ we have
+\[
+                 \overline{P(z,y,w)}=b(y)M(z,w).
+\]
+Symmetry in $y,w$ implies all $b(y)$ lie on one line or
+vanish, by fixing $z,w$ with $M(z,w)\ne0$. Likewise
+$\bar Q$ spans at most one dimension. Again $\dim E\le4$,
+the required contradiction.
+\end{proof}
+
+\subsection{A rank-one covariance}\label{s:cov}
+Take a scalar $u$ and a two-vector $v$.
+Write $m(v)=(v,vv^{\mathsf T})$, using each entry of the
+symmetric matrix just once. Consider three lists
+\[
+          T_5=u m(v),\qquad T_6=(T_5,u^2v_1),\qquad
+          T_7=(T_5,u^2v).
+\]
+Here $v_1$ means the first \emph{coordinate}. In the
+following calculations $V_i$ denotes an entire vector
+at a successive vertex.
+\begin{proposition}\label{t:cov}
+In every characteristic the partial ranks $R_k$ of
+\eqref{rank} for $T_5,T_6$ are
+\[
+\begin{array}{c|ccccc}
+ k&2&3&4&5&\text{later}\\ \hline
+ T_5&(2,1)&3&(4,4)&5&5\\
+ T_6&(2,1)&3&(5,4)&6&6
+\end{array}
+\]
+where a pair lists the two orientations. Moreover every cubic
+with $a_2=2,b_2=1,\D=6$ has $R_4=5$ in the first orientation.
+\end{proposition}
+\begin{proof}
+At two edges the bounds from the parameter counts are
+immediate equalities using just $uv$. At three edges $T_5$
+gives, after translating the end vector to zero and removing
+endpoint constants, a free scalar times $m(V_0)$. This has
+dimension three, the full internal rank. Translating all
+vector arguments merely adds a linear combination of the
+first moments and constants to the second moments.
+
+At four edges starting on the vector side the end vectors
+can be taken to be zero and $(1,0)$ by an affine change.
+For $T_5$ we obtain $a m((1,0))+b m(V_1)$ with arbitrary
+$a,b,V_1$. The second linear entry and its square-moment
+entry recover $b$ and the second coordinate of $V_1$.
+The mixed entry recovers the first coordinate. Then $a$
+is known. This gives the full rank four.
+
+For the other orientation with four edges let
+$d_i=u_i-u_{i+1}$ for $i=0,1$, $h=d_0+d_1$, and $z=V_0-V_1$.
+With $u_0,u_2$ fixed write
+\[
+ \mu=\sum d_i V_i,\quad S=\sum d_i V_iV_i^{\mathsf T},
+ \qquad b=\sum (u_i^2-u_{i+1}^2)V_i .
+\]
+Then
+\[
+      hS-\mu\mu^{\mathsf T}=d_0d_1zz^{\mathsf T},\qquad
+      b-(u_0+u_2)\mu=d_0d_1 z .
+\]
+Given $d_0,d_1$ the pair $\mu,z$ is free, as $h\ne0$.
+Thus $\mu,S$ have rank four, since a two-vector's symmetric
+square has rank two as a parameter list. Adding the first
+entry of $b$ recovers $d_0d_1$ by squaring the corresponding
+residual and dividing by the top left covariance entry.
+This raises the rank to five.
+
+At five edges translate the end vector to zero. The extra
+terms from translation of the $u^2v$ entries depend only
+on the endpoints, by telescoping. We now have the same
+formulas with $u_2$ free. But $h=\mu^{\mathsf T}S^{-1}\mu$
+by factoring $S$ with the invertible matrix $[V_0,V_1]$.
+This adds exactly one to each preceding rank. The two lists
+have reached full dimension.
+
+For the last claim use Proposition~\ref{t:slice}. Every
+centered cubic here is a linear image of $T_7$, of rank
+six as a linear map since $\D=6$ and the monomials have
+disjoint Frobenius orbits. At four edges $T_7$ gives an
+irreducible variety of dimension five. A projection with
+one-dimensional kernel can lower this dimension only if the
+whole variety is invariant under translations by that kernel.
+Indeed a positive-dimensional generic fiber is dense in its
+affine line, and invariance extends by closure.
+
+No nonzero translation $(d,E,f)$ works. At every fixed
+$\mu$ the possible covariances are dense in the whole cone
+of symmetric matrices of rank at most one. Thus addition of
+\[
+                   hE-d\mu^{\mathsf T}-\mu d^{\mathsf T}-dd^{\mathsf T}
+\]
+must carry this cone into itself. Only the zero matrix
+does so, since adding an independent rank-one direction to
+a nonzero rank-one symmetric matrix gives rank two. Varying
+$\mu$ gives $d=0$ even in characteristic two by the off-diagonal
+entry, and then $E=0$. The residual of $b$ must lie in the
+image line of each generic covariance by the two-column
+minors. Hence $f=0$.
+\end{proof}
+
+\subsection{The finite classification}\label{s:eight}
+\begin{corollary}\label{c:eight}
+For both sums of increments at most eight, the minimum
+degree of $T$ in \eqref{maps} is determined by the following
+rules. They apply in characteristic zero, in each odd
+characteristic and to the least degree of a single integral
+construction working in all characteristics.
+\end{corollary}
+\begin{proof}
+Use degree zero if the defect vanishes. Otherwise take the
+lower bound from Proposition~\ref{t:slice}, increased to three
+when Theorem~\ref{t:two} excludes quadratics. For the upper
+bound use that theorem when possible, and otherwise apply
+Theorem~\ref{t:sharp} with the actual length of each block
+or added list in place of $k-1$. For simultaneous realization
+use characteristic two for both bounds.
+
+The finite comparison is included in
+\texttt{incidence\_check.py}. For clarity, loop over the empty
+composition and all compositions of each integer one through
+eight, independently in both positions. Discard violations
+of Theorem~\ref{t:profiles}. The bounds agree for 553 of the
+579 ordered pairs. In the other 26 they are three and four.
+Replacing the first increments by $b_2,a_2$ respectively
+and allowing reversal leaves just the following six, with
+digits denoting increments.
+\[
+\begin{array}{cccl}
+ \text{first}&\text{second}&\text{degree}&\text{reason}\\ \hline
+ 12111&21211&3&T_5\\
+ 12121&21212&3&T_6\\
+ 121111&212111&4&\text{Proposition~\ref{t:cov} at four edges}\\
+ 22111&22111&4&\text{Theorem~\ref{t:planes}}\\
+ 221111&221111&4&\text{Theorem~\ref{t:planes}}\\
+ 22211&22211&3&(T_5,u'v_1)
+\end{array}
+\]
+Here $u'$ is one further scalar. In the last row the added
+entry gives one extra rank whenever there is an internal
+scalar-side vertex, since its coefficient on an internal
+$u'$ is a nonzero difference. Unused variables restore
+the original first increments. For the two rows using
+Theorem~\ref{t:planes}, characteristic zero suffices for
+the simultaneous lower bound. The table does not decide
+these two rows over characteristic two alone.
+\end{proof}
+
+For these input sizes $L\le5$ in the upper bound, so
+primes larger than five give the same counts as
+characteristic zero. In simultaneous mode the numbers of
+pairs by least degree $0,2,3,4,5$ are $81,263,196,34,5$.
+In characteristic zero the last two counts are $38,1$.
+The script also differentiates the final simultaneous
+constructions at points over $\F_{101}$ and $\F_{128}$.
+All 4,454 endpoint ranks in each field were attained.
+In characteristic two seven checks used a further change
+of variables. Raise the first coordinate on each side at
+every vertex to the eighth power, then remove common
+Frobenius powers from individual output rows when possible.
+Both operations preserve transcendence degree since the
+corresponding extensions are algebraic. An ordinary derivative
+can miss even the full rank of a single square.
+
+\section{What the final rank leaves out}\label{s:end}
+Two tuples can generate the same terminal defect with
+different numbers of intermediate rises. In fact, for every
+partition of $\D$ into weakly decreasing positive parts
+$d_1,\ldots,d_j$, take equal sequences in both directions
+with first term $d_1$ and subsequent terms $d_1,\ldots,d_j$.
+Even the additive construction realizes them. Thus a potential
+for all continuations can be exactly right about the total
+price and silent about the stages at which that price appears.
+
+Theorem~\ref{t:sharp} gives the exact worst degree at fixed
+defect and Theorem~\ref{t:two} decides degree two on each
+pair. Section~\ref{s:cubic} settles the small pairs in the
+stated characteristics. The least degree remains open beyond
+these tests. A different question is to determine what is
+possible for three fields when all three pairs of profiles
+are prescribed simultaneously.
+
+\begin{thebibliography}{9}
+\bibitem{projection}
+\emph{When may one discard the outside world?}
+\href{https://github.com/Jason1649/Math/blob/bc768749e/research/necessary-methods/projection.tex}{\texttt{necessary-methods/projection.tex}}.
+\bibitem{mixed}
+\emph{When the price of continuation forces every translate}.
+\href{https://github.com/Jason1649/Math/blob/bc768749e/research/forced-closure/mixed.tex}{\texttt{forced-closure/mixed.tex}}.
+\bibitem{period}
+J. Gray,
+\emph{Schanuel's inequality over the field of all ordinary periods}.
+\href{https://github.com/Jason1649/Math/blob/bc768749e/research/period-recovery/relative-schanuel-audit/Relative-Schanuel-and-Exponential-Support.tex}{Section on the least field of period parameters}.
+\end{thebibliography}
+\end{document}
