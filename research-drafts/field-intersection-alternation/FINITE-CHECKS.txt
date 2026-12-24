@@ -1,17 +1,26 @@
-Fresh in-process replay of the exact source modules with Python 3 assertions enabled (no file writes), December 24, 2026.
+Fresh in-process replay, December 24, 2026, source snapshot 029b317d54bc2ca29053ee3330da086334bdbab5. Exact Python source modules, standard library only, assertions enabled (no file writes).
 
-alternation check:
+=== alternation_check ===
 profiles 579 by defect [(0, 81), (1, 49), (2, 121), (3, 144), (4, 109), (5, 57), (6, 17), (7, 1)]
 101 elements, 4454 endpoint ranks attained
 128 elements, 4454 endpoint ranks attained
-incidence check:
+
+=== incidence_check ===
 characteristic None by attained degree [(0, 81), (2, 263), (3, 196), (4, 34), (5, 5)] unresolved 0
 characteristic 0 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1)] unresolved 0
-characteristic 2 by attained degree [(0, 81), (2, 263), (3, 196), (4, 34), (5, 5)] unresolved 5
+characteristic 2 by attained degree [(0, 81), (2, 263), (3, 196), (4, 34), (5, 5)] unresolved 0
 characteristic 3 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1)] unresolved 0
 characteristic 5 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1)] unresolved 0
 characteristic 7 by attained degree [(0, 81), (2, 263), (3, 196), (4, 38), (5, 1)] unresolved 0
 101 elements, 4454 ranks attained, 0 reweighted
 128 elements, 4454 ranks attained, 7 reweighted
 
-Exit status zero. No Lean replay or proof audit asserted.
+=== retention_check ===
+{'budgets': 11288, 'defects': 23856, 'profiles': 579}
+(2, 2, 2) {2: (0, 0)}
+(2, 1, 1, 1, 1) {2: (0, 0), 3: (0, 0)}
+101 elements, 4454 endpoint ranks attained
+128 elements, 4454 endpoint ranks attained
+ALL CHECKERS PASSED
+
+Exit status zero. No Lean replay, independent proof audit, or new priority review asserted.

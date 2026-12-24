@@ -120,7 +120,7 @@ def bounds(a, b, p, simultaneous=False, use_cubic=True):
         cells = cubic(a, b)
         if cells is not None:
             return 3, 3, cells
-        if defect >= 5 and a[1:3] == b[1:3] == (2, 1) and (simultaneous or p != 2):
+        if defect >= 5 and a[1:3] == b[1:3] == (2, 1):
             lower = max(4, lower)
         for x, y in ((a, b), (b, a)):
             if defect == 6 and x[1] == 2 and y[1] == 1 and sum(x[1:4]) != 5:

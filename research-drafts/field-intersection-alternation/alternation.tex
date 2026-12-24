@@ -1292,11 +1292,11 @@ pair with both sums at most eight.
 
 \subsection{Crossing planes}\label{s:planes}
 \begin{theorem}\label{t:planes}
-In characteristic different from two, a cubic incidence
+In every characteristic, a cubic incidence
 with $a_2=b_2=2$ and $a_3=b_3=1$ has defect at most four.
 Here and below cubic means $\deg T\le3$.
 \end{theorem}
-\begin{proof}
+\begin{proof}[First proof, in characteristic different from two]
 By Proposition~\ref{t:slice} take the two input spaces $U,V$
 to be planes. We can take the output space $E$ to be the
 linear span of the values of the centered map. Its dimension
@@ -1505,8 +1505,8 @@ minors. Hence $f=0$.
 \begin{corollary}\label{c:eight}
 For both sums of increments at most eight, the minimum
 degree of $T$ in \eqref{maps} is determined by the following
-rules. They apply in characteristic zero, in each odd
-characteristic and to the least degree of a single integral
+rules. They apply in every characteristic and to
+the least degree of a single integral
 construction working in all characteristics.
 \end{corollary}
 \begin{proof}
@@ -1543,9 +1543,9 @@ entry gives one extra rank whenever there is an internal
 scalar-side vertex, since its coefficient on an internal
 $u'$ is a nonzero difference. Unused variables restore
 the original first increments. For the two rows using
-Theorem~\ref{t:planes}, characteristic zero suffices for
-the simultaneous lower bound. The table does not decide
-these two rows over characteristic two alone.
+Theorem~\ref{t:planes}, see Section~\ref{s:allplanes}
+for the missing characteristic-two argument. Thus the table
+also decides every row in characteristic two alone.
 \end{proof}
 
 For these input sizes $L\le5$ in the upper bound, so
@@ -1564,6 +1564,283 @@ Both operations preserve transcendence degree since the
 corresponding extensions are algebraic. An ordinary derivative
 can miss even the full rank of a single square.
 
+\subsection{Moving the corner of a rectangle}\label{s:allplanes}
+Here is a second proof of Theorem~\ref{t:planes} which also
+covers characteristic two. We prove a stronger statement
+about polynomials on two planes. No separability hypothesis
+is needed.
+
+\begin{theorem}\label{t:moving}
+Let $F(x,y)$ be a list of mixed polynomials of degree at most
+three on two planes over an algebraically closed field.
+Suppose their linear span has dimension at least five.
+If for generic fixed $a,b$ the map
+\begin{equation}\label{drect}
+ (x,y)\longmapsto F(a+x,b+y)-F(a,b+y)-F(a+x,b)+F(a,b)
+\end{equation}
+has image dimension at most three, then $F$ depends on
+just one linear form on one of the planes.
+\end{theorem}
+
+Mixed means that every monomial uses both planes. Write
+\[
+            F=L+Q+P,\qquad
+   \deg_{x,y}L=(1,1),\quad
+   \deg_{x,y}Q=(2,1),\quad \deg_{x,y}P=(1,2)
+\]
+for the bihomogeneous parts. Take the output space $E$ to
+be the span of all coefficient vectors. Thus $\dim E\ge5$.
+Write $E_A$ for the span from part $A$ and $r_A=\dim E_A$.
+The assertion about one plane means, after possible exchange,
+that each part of bidegree $(i,j)$ is of the form
+$H_i(x)\ell(y)^j$ for the \emph{same} nonzero linear form
+$\ell$. We call this dependence on one $y$ coordinate.
+
+\begin{proof}[Proof of Theorem~\ref{t:moving}]
+\textit{Taking the parts in any order.}
+The dimension bound holds at every fixed corner and survives
+specialization of the coefficients. Indeed independence of
+any four output polynomials means independence of all their
+distinct formal monomials after substitution. For each
+finite list this is detected by a nonvanishing minor at the
+special value, hence also at the generic value. Also replacing
+$F$ by \eqref{drect} preserves the condition at all corners,
+since taking a further rectangular difference simply moves
+the corner. Its coefficient span is unchanged, as the move
+is reversible on mixed polynomials.
+
+Choose any order $A,B,C$ of the parts. Scale $x,y$ by
+$t^m,t^n$ so that the weights of the parts increase strictly
+in this order. This is possible since after subtracting
+$m+n$ their weights in the order $L,Q,P$ are $0,m,n$.
+Split
+\[
+             0\subseteq E_A\subseteq E_A+E_B\subseteq E
+\]
+by choosing complements. Divide each block of the output by
+$t$ to the weight of its first contributing part, ignoring
+empty blocks. At zero the list has three separate blocks
+\begin{equation}\label{blocks}
+              A,\qquad B\bmod E_A,\qquad C\bmod(E_A+E_B).
+\end{equation}
+All these lists have the same total coefficient rank and
+still obey the dimension bound at every corner. We first
+analyze lists whose parts are already in separate blocks.
+
+\smallskip
+\textit{Two free scales.}
+Suppose at least two blocks are nonzero. At $a=b=0$ scaling
+the two arguments gives two independent scales on any two
+nonzero blocks, because the bidegrees are linearly independent
+over $\mathbb Q$. In detail write $x=s(1,u), y=t(1,v)$.
+Over $K(u,v)$ two chosen nonzero entries, one in each block,
+are algebraically independent monomials in $s,t$ times
+nonzero coefficients. Hence all ratios within the separate
+blocks together have transcendence degree at most one.
+This includes any further rational function of the entries
+of weight zero. At least one ratio is nonconstant, since the
+total rank is at least five.
+
+In particular $r_L\le2$. Indeed the projective image of
+any block has dimension at most one. If it varies with an
+argument in which the block is linear, holding the other
+argument fixed generically gives a line in this image.
+Its closure must be that line by irreducibility, and the
+coefficient span has dimension two. This proves the bound
+for $L$. The same bound on $r_L$ applies even before
+separating the blocks, by putting $L$ first in \eqref{blocks}
+whenever it is nonzero. There is then at least one more
+nonzero block, since $L$ alone has at most four coefficients.
+In particular this bound holds for the bilinear part at
+\emph{every} corner.
+
+If $r_Q\ge3$, its projective image therefore depends only
+on $u$. Its two columns, the coefficients of $y_1,y_2$ as
+vector-valued quadratics in $x$, are proportional over the
+rational function field in $x$. Divide one nonzero column
+by the greatest common divisor of its entries. Both columns
+are polynomial multiples of the resulting primitive column,
+by unique factorization. A primitive column of degree below
+two would give span at most two. Thus both multipliers are
+constant and $Q$ is a full triple of quadratics times one
+linear form in $y$, up to output basis. In particular $r_Q=3$.
+The reverse holds for $P$.
+
+\smallskip
+\textit{A single block.}
+If one part alone has rank at least five and the others
+vanish, we may suppose it is $Q$. At $a=(1,0)$ the three
+quadratic differences are
+\[
+            X=(x_1^2+2x_1,\ (x_1+1)x_2,\ x_2^2).
+\]
+They fill a dense set of projective directions. Indeed
+$(X_2/X_3)^2-X_1/X_3=1/x_2^2$ recovers $x_2$ algebraically,
+and then the middle ratio recovers $x_1$. Thus the closure
+of $Xy^{\mathsf T}$ is the entire four-dimensional cone
+of matrices of rank at most one of size three by two.
+Projection to the outputs has kernel of dimension at most
+one. It cannot lower the dimension. Otherwise a generic
+fiber would fill an affine line in the kernel direction,
+making the cone invariant by that direction by closure.
+Applying the translation to zero puts the direction in the
+cone, and adding a rank-one matrix independent in both
+factors gives a contradiction. This excludes a single block.
+
+\smallskip
+\textit{Ratios varying on both planes.}
+Return to the separate blocks. If a ratio depends on both
+$u,v$, every nonconstant ratio does. Indeed a nonconstant
+rational function of $u$ alone is algebraically independent
+of any rational function varying with $v$, and conversely.
+All ranks are then at most two. At least two are two, and all
+three blocks occur.
+
+Consider any rank-two $Q$. The ratio of its two entries
+has degree one in $v$, so together with $u$ it generates
+$K(u,v)$. Every other ratio is algebraic over the field of
+this ratio, hence belongs to that field, which is relatively
+algebraically closed in a pure transcendental extension.
+There is another rank-two block, linear in $x$. Its ratio
+has degree one in $u$. Degrees of rational functions in $u$
+multiply under composition, including inseparable degrees.
+Thus the ratio from $Q$ has degree one in $u$ as well.
+After cancellation the pair from $Q$ is consequently
+\[
+              h(x)\big(M_1(x,y),M_2(x,y)\big)
+\]
+with $h$ linear and $M_i$ bilinear. In coordinates $h=x_1$
+there is a nonzero $x_1x_2$ coefficient in at least one
+entry, since the ratio varies with $u$.
+The corresponding conclusion holds for a rank-two $P$.
+
+In characteristic different from two this mixed variation
+already contradicts the first proof of Theorem~\ref{t:planes}.
+Indeed with either argument fixed generically the other gives
+one projective parameter and a free scale, so the two second
+increments are two. The third partial rank is three by the
+two scales and a ratio at zero, and the rectangular bound.
+Distinct mixed monomials of degree at most three lie in
+distinct Frobenius orbits, so the defect is $\dim E$.
+
+In characteristic two moving $a$ adds to the bilinear outputs
+from a rank-two $Q$ the forms
+\[
+                   (x_1 a_2+x_2 a_1)\ell_0(y)
+\]
+for some fixed $\ell_0\ne0$, by the cross coefficient just
+found. These occupy output coordinates separate from $L,P$.
+If $r_L=2$, a general such form enlarges the scalar span of
+the entries of $L$. Indeed otherwise that span consists of
+all linear forms in $x$ times $\ell_0(y)$ and its ratio varies
+only with $u$. Use $P$ in place of $Q$ if it is the rank-two
+block. If $r_L=1$, both $Q,P$ have rank two. The two planes
+of available forms are distinct, of the displayed kind and
+the reverse kind. Modulo the line of $L$ they have nonzero
+images with sum of dimension at least two. Choose one form
+in each independently modulo that line, by choosing $a$ and
+$b$ separately. Either way the bilinear rank at the new
+corner is at least three, a contradiction.
+
+\smallskip
+\textit{Ratios depending on one direction.}
+By exchanging the arguments, all nonconstant ratios now
+depend on $u$ alone. Indeed two using different directions
+alone would be algebraically independent. Any rank-two
+$L$ or $P$ has all of its entries equal to linear forms
+in $x$ times a common polynomial in $y$. This follows from
+the same primitive-column argument as for $Q$, using that
+the degree in $x$ is one. If there are just two blocks,
+one must be a full triple $Q$ with common factor $\ell(y)$
+and the other has rank two. Move $a$ to $(1,0)$ and set
+$b=0$. The triple recovers $x$ and $\ell(y)$ algebraically
+by the calculation with $X$. The other block would supply a
+fourth parameter unless its common factor were a multiple
+of $\ell(y)$ or $\ell(y)^2$, according to its degree.
+
+Suppose instead that all three blocks occur. Pick nonzero
+entries $q,p,l$ in the respective blocks $Q,P,L$. The
+weight-zero function $qp/l^3$ is algebraic over the field
+of a nonconstant ratio in $K(u)$ and so independent of $v$.
+Regarding the entries as forms in $y$ over $K(x)$, this
+says $q$ is proportional to $l$ and $p$ to $l^2$, by unique
+factorization. At least one of $L,P$ has rank two or $Q$
+has rank three. In each case one of these factors is already
+a fixed linear form in $y$ or its square up to a scalar in
+$K(x)$. Thus all use the same linear form over $K$. This
+proves dependence on just one coordinate on one side for
+every list in separate blocks.
+
+\smallskip
+\textit{Putting the three parts back together.}
+For the original list each part of rank at least two now
+specifies a unique side and a unique linear form up to
+scale, by putting it first in \eqref{blocks}. It could not
+depend on a single coordinate on both sides, since that
+would give rank one.
+
+First, $Q,P$ cannot both have rank three. Otherwise $Q$ is
+a full quadratic triple times $\ell(y)$ and $P$ its reverse
+with a factor $h(x)$. At each corner the bilinear tensor,
+put first in \eqref{blocks}, factors through a single linear
+form on one side. Factoring on the $y$ side is the closed
+condition that the map from the $y$ plane to linear maps
+of $x$ into $E$ has rank at most one. The other side is
+likewise closed. By irreducibility one of these conditions
+holds at all corners, say the $y$ condition. The linear
+span of these tensors still satisfies it. Indeed the tensors
+are affine linear in $a,b$, so their linear span is the
+closure of their scalar multiples.
+The variations from $Q$ alone have common factor $\ell$
+and span two independent maps of $x$ times $\ell$, as seen
+on the $x_1x_2$ coefficient of the full triple. Thus every
+tensor in the span must have that factor, since adding
+rank-one tensors with independent factors on both sides gives
+rank two. The variations from the $y_1y_2$ coefficient of
+$P$ contradict this conclusion.
+
+If parts $A,B$ of ranks at least two specify opposite sides,
+put them first and second, then second and first. The second
+block has rank at most one either way, since its entries
+would depend on a single coordinate on both sides. Hence
+\[
+                 \dim(E_A+E_B)\le\min(r_A,r_B)+1\le3.
+\]
+The same last block in these two orders then has rank at
+least two and would have to use both prescriptions, impossible.
+If they specify the same side but different linear forms,
+the second block vanishes either way since no nonzero form
+can be a multiple of two different pure powers of its full
+degree. Again the last block gives a contradiction.
+
+There is at least one part of rank at least two. All such
+parts now agree. Their ranks together are at most $3+2+2$,
+with only one eligible for rank three. Any part of rank one
+can be placed second after some part of rank at least two
+without disappearing. Otherwise its coefficient line lies
+in every such part's space. With just one such space the
+total dimension would be at most $3+1$, and with two it
+would be at most $3+2-1$. Since the rank-one part survives
+that projection, it too uses the same coordinate. This
+proves the theorem.
+\end{proof}
+
+To finish Theorem~\ref{t:planes} in characteristic two, slice
+as before. The three-edge rank is three, and the coefficient
+rank equals the defect. If that rank were at least five,
+Theorem~\ref{t:moving} would force one of the two second
+increments to be at most one.
+
+The corner hypothesis matters. In characteristic two the
+five entries
+\[
+          x_1 y_1,\quad x_2 y_1,\quad
+          x_1^2 y_2,\quad x_1x_2 y_2,\quad x_2^2 y_2
+\]
+at zero depend on just $x_2/x_1,x_1y_1,x_1^2y_2$.
+Moving $a$ to $(1,0)$ makes the last three recover $x,y_2$
+algebraically and the first gives $y_1$.
+
 \section{What the final rank leaves out}\label{s:end}
 Two tuples can generate the same terminal defect with
 different numbers of intermediate rises. In fact, for every
@@ -1576,8 +1853,8 @@ price and silent about the stages at which that price appears.
 
 Theorem~\ref{t:sharp} gives the exact worst degree at fixed
 defect and Theorem~\ref{t:two} decides degree two on each
-pair. Section~\ref{s:cubic} settles the small pairs in the
-stated characteristics. The least degree remains open beyond
+pair. Section~\ref{s:cubic} settles the small pairs in every
+characteristic. The least degree remains open beyond
 these tests. A different question is to determine what is
 possible for three fields when all three pairs of profiles
 are prescribed simultaneously.

@@ -70,7 +70,7 @@ def table(cases):
             assert lo <= lower <= upper <= hi
             assert upper == max((len(u)+len(v) for u, v in rows), default=0)
         assert before == expected
-        assert left == ({("22111", "22111"): 4, ("221111", "221111"): 1} if p == 2 else {})
+        assert not left
         print("characteristic", p, "by attained degree", sorted(degrees.items()),
               "unresolved", sum(left.values()))
     for bad in (((1, 0, 1), (1, 1)), ((1, 2), (1, 2)), ((1,), (2, 1)), ((-1,), ())):

@@ -1,0 +1,616 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{175962}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\acl}{acl}
+\newcommand{\join}{\vee}
+\newcommand{\D}{\Delta}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\capab}{C_{a,b}}
+\setlength{\emergencystretch}{1.5em}
+\title[What can a third field retain?]{What can a third field retain?}
+\date{}
+\begin{document}
+\begin{abstract}
+Two fields may have more mutual information, measured by
+transcendence degree, than the rank of their intersection.
+How much of this excess can survive if each field is
+replaced by a smaller one? We require that each smaller
+field retain all of its dependence on the opposite side
+through the smaller field on that side. Every rise in the
+alternating computation of the intersection can only
+decrease. We find the sharp total excess that can survive
+at given first rises. One polynomial construction attains
+every budget simultaneously, over every characteristic.
+This gives an exact criterion for three prescribed pairwise
+histories when two pairs are independent over their
+intersections. The rank of the third field can incur an
+unbounded penalty invisible to all the original pairwise
+rank data. We also prescribe its entire history against the
+join of the other two.
+\end{abstract}
+\maketitle
+
+\section{A third field between two observations}\label{s:start}
+Let $K$ be algebraically closed, of arbitrary characteristic.
+All fields are algebraically closed extensions inside a
+common overfield, of finite transcendence degree over $K$.
+Write $r$ for that degree, $A\join B$ for the algebraic
+closure of the compositum, and
+\[
+ \begin{aligned}
+ r(A\mid B)&=r(A\join B)-r(B),\\
+ I(A;B\mid D)&=r(A\mid D)-r(A\mid B\join D),\\
+ I(A;B)&=r(A)+r(B)-r(A\join B),\\
+ \D(A,B)&=I(A;B)-r(A\cap B).
+ \end{aligned}
+\]
+Conditional information is symmetric and nonnegative by
+the transcendence basis inequality. We say a pair is
+\emph{modular} when $\D=0$, equivalently when its members
+are independent over their intersection.
+
+Suppose a middle field $M$ must form modular pairs with
+both $A$ and $B$. It is allowed to retain $x$ dimensions
+in common with $A$ and $y$ with $B$. How small can $M$ be?
+Put $X=A\cap M$, $Y=B\cap M$. Since $M$ contains
+$X\join Y$, it must pay at least
+\[
+                         x+y-I(X;Y).
+\]
+The discount includes the ordinary intersection $X\cap Y$.
+It may also include the defect of $X,Y$. The question
+is whether those further savings are compatible with the
+two modularity requirements.
+
+For instance let $A,B$ have rank six each, join of rank
+eight and intersection $K$. Seek $x=y=4$. For one history
+of the pair the minimum rank of $M$ is six and for another
+it is five, even with all the preceding numbers fixed.
+The difference can grow arbitrarily large. We will give
+the exact test and the examples.
+
+\subsection{What a history records}\label{s:profiles}
+We recall the profile description of \cite[Sections 1--4]{alt}.
+Take a labeled path
+\[
+               F_0,\ F_1,\ \ldots,\ F_k
+\]
+of alternating copies of $A,B$, starting with $A$. Each
+edge has the original joint field, with the indicated labels.
+Glue a new edge independently of the past over their shared
+vertex, using a larger overfield as needed. This is well
+defined by tensor product over an algebraically closed field.
+Set $d_k=r(F_0\mid F_k)$, $d_0=0$, and
+$a_k=d_k-d_{k-1}$. Starting with $B$ gives $b_k$.
+These are exactly the successive rises obtained by taking
+a point generating one field up to algebraic closure and
+alternately retaining just the equations on it defined
+over the other and over the first. In particular
+\[
+ \begin{gathered}
+   a_1=\alpha=r(A\mid B),\qquad b_1=\beta=r(B\mid A),\\
+   c=r(A\cap B),\qquad
+   \sum a_i=r(A)-c,\qquad \sum b_i=r(B)-c,\\
+   \sum_{i\ge2}a_i=\sum_{i\ge2}b_i=\D(A,B).
+ \end{gathered}
+\]
+The possible profiles are exactly pairs of eventually zero
+sequences of nonnegative integers, positive up to their
+first zero, subject to
+\begin{equation}\label{rules}
+ \begin{gathered}
+        a_{i+1}\le b_i,\qquad b_{i+1}\le a_i \quad(i\ge1),\\
+        a_{2j}+a_{2j+1}=b_{2j}+b_{2j+1}\quad (j\ge1).
+ \end{gathered}
+\end{equation}
+The empty positive part is allowed. Call such a pair
+admissible. The rank $c$ can be specified independently.
+When the pair is modular only the first rises can be nonzero.
+
+\subsection{The quantity that controls retention}\label{s:capacity}
+Given admissible $a,b$ and integers $0\le p\le\alpha$,
+$0\le q\le\beta$, put $\capab(p,q)=0$ if $pq=0$.
+Otherwise put
+\begin{equation}\label{capacity}
+ \capab(p,q)=\sum_{j\ge1}
+ \min\left\{\begin{aligned}
+       &\min(p,a_{2j+1})+\min(q,a_{2j}),\\
+       &\min(q,b_{2j+1})+\min(p,b_{2j}).
+ \end{aligned}\right.
+\end{equation}
+The minimum is inside the sum. At each pair of successive
+steps the two directions must account for the same number
+of dimensions.
+
+\begin{theorem}\label{t:capacity}
+Suppose $X\subseteq A,\ Y\subseteq B$ and
+\begin{equation}\label{retain}
+                 I(X;B\mid Y)=I(Y;A\mid X)=0.
+\end{equation}
+Every rise for $X,Y$ is at most the corresponding rise for
+$A,B$. If $p=r(X\mid Y)$ and $q=r(Y\mid X)$, then
+\[
+                         \D(X,Y)\le\capab(p,q).
+\]
+Conversely, for any $a,b,c$ as above, a single pair $A,B$
+with those data admits such $X,Y$ for all $p,q$ in range,
+all $0\le t=r(X\cap Y)\le c$, and every integer defect
+from zero through $\capab(p,q)$. The same formulas with
+integer coefficients work in all characteristics.
+\end{theorem}
+
+A budget by itself gives no lower bound on what an arbitrary
+pair retains. The converse here is an existence assertion
+for one realization of the given profiles.
+We give the application first.
+
+\section{Three fields and the rank of their join}\label{s:triple}
+Prescribe $a,b,c$ for $A,B$ and the ranks
+\[
+   r(M)=n,\quad r(A\cap M)=x,\quad r(B\cap M)=y,\quad
+   r(A\cap B\cap M)=t.
+\]
+All rank data below are nonnegative integers. Require
+both pairs involving $M$ to be modular. This prescribes
+their complete profiles, since it specifies their ranks
+and their intersections.
+
+\begin{theorem}\label{t:third}
+These data are possible if and only if some integer $m$
+satisfies
+\begin{equation}\label{third}
+ \begin{gathered}
+       0\le t\le\min(c,m),\qquad
+       0\le p=x-m\le\alpha,\qquad 0\le q=y-m\le\beta,\\
+       m-t\le\capab(p,q),\qquad n\ge x+y-m .
+ \end{gathered}
+\end{equation}
+One may prescribe $m=I(A\cap M;B\cap M)$.
+For this $m$ put $e=n-(x+y-m)$ and $H=A\join B$.
+All possible joint ranks are
+\begin{equation}\label{total}
+    r(H\join M)=r(H)+e-s,\qquad
+            0\le s\le\min(e,\alpha-p,\beta-q).
+\end{equation}
+\end{theorem}
+
+Thus one may omit $t$ by setting $t=\min(c,m)$ in the
+test, and the smallest possible middle rank uses the
+largest feasible $m$. For unspecified ranks with prescribed
+profiles one may remove the common intersection of all
+three fields by taking it as base. The remaining ranks then
+satisfy the differences fixed by the profile sums.
+
+\begin{proof}
+Modularity gives $I(A;M\mid X)=I(B;M\mid Y)=0$.
+Since $X,Y\subseteq M$ this implies \eqref{retain}.
+Now $r(X\join Y)=x+y-m$ and $\D(X,Y)=m-t$.
+Theorem~\ref{t:capacity} gives the required inequalities.
+
+Conversely take its realization with the specified $t,p,q$
+and defect $m-t$. Write $D=X\join Y$. Then $r(D)=x+y-m$.
+We may take $M$ to be $D$ with $e$ independent indeterminates
+adjoined, closing algebraically throughout. Equation
+\eqref{retain} gives the necessary independence over $X$
+and $Y$, respectively. The intersections are exactly $X,Y$,
+since independent fields over an algebraically closed base
+have just that base in common.
+
+For the last claim $s=I(H;M\mid D)$ is between zero and
+$e$. Also $I(A;M\mid D)=I(B;M\mid D)=0$ by the chain rule.
+Consequently
+\[
+  s\le r(H\mid A\join D)=\beta-q,\qquad
+  s\le r(H\mid B\join D)=\alpha-p .
+\]
+The next proposition constructs every value, even with
+the full profile against $H$ prescribed.
+\end{proof}
+
+\begin{proposition}\label{p:join}
+For each $s$ in \eqref{total}, one may prescribe any
+admissible pair for $H,M$ with first rises $r(H)-r(D)-s$
+and $e-s$ and with defect $d\le s$. Its intersection has
+rank $r(D)+s-d$. These are exactly the possibilities.
+\end{proposition}
+\begin{proof}
+The restrictions are necessary since $D\subseteq H\cap M$
+and $I(H;M)=r(D)+s$. For the construction we use the
+following feature of the realization of Theorem~\ref{t:capacity}
+in Section~\ref{s:rows}. Over $D$ we may take coordinates
+\[
+              U_1,\ldots,U_{\alpha-p},\quad
+              V_1,\ldots,V_{\beta-q},\quad Z
+\]
+independent and generating $H$ up to algebraic closure.
+The $V$ coordinates are independent over $A\join D$ and
+generate $H$ over it. The $U$ coordinates have the
+corresponding property over $B\join D$.
+Take $S_i=U_i+V_i$ for $1\le i\le s$.
+Replace the first $s$ of the $U$ coordinates by $S$ and
+write $R$ for all remaining coordinates other than $S$.
+This is an invertible linear change over every characteristic.
+
+Take $e-s$ fresh parameters $W$ independent over $H$.
+Use the incidence construction of \cite[Section 4]{alt}
+with private arguments $R,W$ for the indicated pair,
+giving $d$ mixed polynomial outputs. Pad it with $s-d$
+zeros and call the list $T$. Put
+\[
+                 M=\acl D(W,S+T(R,W)).
+\]
+Because $H=\acl D(R,S)$ this gives exactly the required
+profile and intersection over $D$. Over $A\join D$ the
+displayed $e$ generators have rank $e$. Indeed at $W=0$
+the last $s$ entries become $S$, independent over $A\join D$
+since the $U_i$ belong to $A$ and the $V_i$ are free.
+Independence persists for indeterminate $W$. To see this,
+clear denominators in a polynomial relation over the
+rational function field in $W$ and extract the part of
+least total degree in $W$. At least one coefficient gives
+a nonzero polynomial relation on the special values.
+This would contradict independence. The same reasoning
+works over $B\join D$. Thus $M$ is independent of $A,B$
+separately over $D$, which gives the original modularities
+by \eqref{retain} and the chain rule.
+\end{proof}
+
+If only the three pairs of profiles are given, there is a
+finite test. Take the common intersection as base, so $t=0$.
+Then $m\le\D(A,B)$, hence $x\le\alpha+\D(A,B)$. Since
+$r(A)-x$ is the given first rise against $M$, this bounds
+$r(A)$ and therefore $c$. For each possible $c$, the profile
+sums now determine every remaining rank. Test consistency
+and \eqref{third}. Adjoining a common independent field
+restores an arbitrary common rank.
+
+\subsection{A difference as large as the first rise allows}\label{s:gap}
+Take $r(A)=r(B)=(k+1)h$, $c=0$, $\alpha=\beta=h$
+with $k\ge1,\ h\ge2$. Consider two pairs of equal profiles,
+\[
+  (h,\underbrace{h,\ldots,h}_{k})\,,\qquad
+  (h,\underbrace{1,\ldots,1}_{kh}).
+\]
+In each case the same sequence is used in both directions.
+Take $x=y=kh+1$. Here $p=q=x-m$ and the middle rank
+is at least $x+p$ with equality available.
+For the first pair $\capab(p,p)=kp$. Thus
+\[
+                   n_{\min}=x+\left\lceil\frac{x}{k+1}\right\rceil .
+\]
+For the second pair $\capab(p,p)=kh$ for every $p\ge1$,
+so $n_{\min}=x+1$. At $k=h-1$ the difference is $h-1$,
+the full range allowed by $1\le p\le h$. In particular,
+$h=k=2$ gives the example at the beginning if one takes
+$x=y=4$ instead of five. The same inequalities give
+$p\ge2$ versus $p\ge1$.
+
+\section{Which inequalities survive a restriction?}\label{s:necessity}
+We prove the first half of Theorem~\ref{t:capacity}.
+For fields along a path use the identity
+\[
+                 a_k=I(F_0;F_{k-1}\mid F_k)
+\]
+and the corresponding formula for $b_k$. Indeed the new
+edge is independent of the past over $F_{k-1}$.
+Let $G_i$ be the copy of $X$ or $Y$ inside $F_i$. The
+condition \eqref{retain} says in either direction that
+\[
+                        I(G_{i+1};F_i\mid G_i)=0.
+\]
+
+\begin{lemma}\label{l:path}
+The $G_i$ themselves form an independent path for the
+smaller pair. Moreover
+\[
+                  I(G_0\join\cdots\join G_{k-1};F_k\mid G_k)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Write $P_i=F_0\join\cdots\join F_i$. By independence of
+the new edge, $I(G_{i+1};P_i\mid F_i)=0$.
+Combining with the last displayed condition gives
+$I(G_{i+1};P_i\mid G_i)=0$ by the chain rule. This proves
+the path assertion by restriction. Applying the same
+argument in reverse gives
+$I(G_i;F_{i+1}\join\cdots\join F_k\mid G_{i+1})=0$.
+For the joint assertion, start with $i=k-1$ and work back.
+When the conditioning already contains $G_{i+1}$ and
+further projected vertices, the additional conditional
+information between $G_i$ and $F_k$ is still zero by the
+chain rule on this last equality. Summing gives the claim.
+\end{proof}
+
+It follows that the $k$th rise for the smaller pair is
+\[
+ I(G_0;G_{k-1}\mid G_k)
+       =I(G_0;G_{k-1}\mid F_k)
+       \le I(F_0;F_{k-1}\mid F_k).
+\]
+The equality follows from the lemma by applying the chain
+rule to both conditional ranks. Reversing the start gives
+both sets of inequalities. The opposite inequalities of
+\eqref{rules} further bound the smaller rises on the first
+side by $p$ at odd indices and $q$ at even ones, with the
+roles interchanged on the second side. Taking the two
+bounds on each common sum gives \eqref{capacity}. If
+one first rise vanishes there is containment of the two
+smaller fields and hence no defect.
+
+\section{One construction for every budget}\label{s:rows}
+We give details of the simultaneous attainment. Independent
+blocks as in \cite[Section 4]{alt} give the right totals,
+but discarding one input of such a block can destroy every
+one of its outputs. We use the same two distinguished
+variables throughout and postpone coupling other variables
+until the last output that needs them.
+
+\subsection{Lengths read from the two profiles}\label{s:length}
+On the $u$ side make $\alpha$ positions and on the $v$ side
+$\beta$ positions. Give them nonnegative integer lengths
+by the two lists of counts
+\[
+\begin{array}{c|ccccc}
+ \text{length at least}&0&1&2&3&4\\\hline
+ u&a_1&b_2&a_3&b_4&a_5\\
+ v&b_1&a_2&b_3&a_4&b_5 .
+\end{array}
+\]
+Continue alternating in this fashion. These counts decrease
+weakly by \eqref{rules}. The numbers of length exactly $2j-1$
+on the two sides are equal, namely
+\[
+               l_j=b_{2j}-a_{2j+1}=a_{2j}-b_{2j+1}.
+\]
+Write $P_j=a_{2j+1}$ and $Q_j=b_{2j+1}$ for the respective
+numbers of length at least $2j$. The desired $j$th common
+sum is $P_j+Q_j+l_j$.
+
+If all lengths are zero, use only private variables.
+Otherwise let $h$ be the lesser of the two maximum lengths.
+It is positive since both second rises are positive.
+If the maxima differ, the smaller one is odd and the larger
+is just one more. Indeed an odd maximum occurs on both sides
+by the equality of exact odd counts. A maximum $2J$ on the
+$u$ side gives $a_{2J+1}>0$, hence $a_{2J}>0$ and a $v$
+position of length at least $2J-1$. Exchange sides for the
+other case. Thus both sides have a position of length
+\emph{exactly} $h$. Put one such position first on each
+side, then sort the others in decreasing order. Match the
+remaining positions of each odd length in their list order.
+
+\subsection{The polynomials}\label{s:incidence}
+Write $u_*,v_*$ for the variables at the two first positions.
+All the variables are independent. Begin a list $T$ with
+the following $h$ rows,
+\[
+                    u_*v_*,\qquad
+          u_*^i v_*+u_*v_*^i\quad (2\le i\le h).
+\]
+For each remaining $u$ of length $L$, include $u v_*^i$
+for $1\le i\le\lfloor L/2\rfloor$. Likewise use $u_*^i v$
+for each remaining $v$. Finally for each matched pair
+$u,v$ of length $2j-1$ include one further row
+\begin{equation}\label{coupled}
+                         u v_*^j+u_*^j v .
+\end{equation}
+The first two positions together supply two rows for each
+$2j\le h$ and a single row if $2j-1=h$. Thus in all there
+are $P_j+Q_j+l_j$ rows for each $j$.
+Take $Z$ independent of $u,v$, one variable for each row,
+and a further independent common tuple $C$ of length $c$.
+Set
+\begin{equation}\label{model}
+           A=\acl K(C,u,Z),\qquad
+           B=\acl K(C,v,Z+T(u,v)).
+\end{equation}
+Here $u,v$ in \eqref{model} are the full lists of variables.
+
+
+\begin{lemma}\label{l:ranks}
+The two profiles of \eqref{model} are $a,b$.
+\end{lemma}
+\begin{proof}
+We include the calculation since the coupling changes the
+individual rows. On an alternating path with $k$ edges take
+independent private variables at all vertices, fixing the
+common tuple and choosing the $Z$ tuple freely at one end.
+Transport it by adding $T$ on the forward edges and
+subtracting it on the reverse edges. This realizes the
+independent path, by \cite[Section 4.1]{alt}. The conditional
+rank at the ends is the first rise plus the rank of the
+alternating sum of $T$ over the endpoint private variables.
+Let $m_u,m_v$ be the counts of internal vertices of the
+two types. They differ by at most one and sum to $k-1$.
+
+The first $h$ rows have rank $\min(h,k-1)$. In their first
+$r=\min(h,k-1)$ rows differentiate in the first $r$
+internal distinguished variables. The next variable enters
+only the last column of this minor, with leading coefficient
+$\pm1$ in degree $r$ at the last row and smaller degrees
+elsewhere. Expansion and induction give a nonzero minor
+over every characteristic, as in \cite[Lemma 4.1]{alt}.
+
+Hold all distinguished variables fixed. A single further
+$u$ with $d$ separate rows gives rank $\min(m_u,d)$.
+Its coefficient columns are, up to signs, differences of
+successive values of
+\[
+                         (t,t^2,\ldots,t^d)
+\]
+at the intervening distinguished $v_*$ values. The first
+$\min(m_u,d)$ columns are independent by the Vandermonde
+determinant with a constant row. The same holds on the other
+side. For a matched pair at $j$, the last row
+\eqref{coupled} adds one exactly when at least one of
+$m_u,m_v$ is at least $j$. Indeed on that side its
+coefficient is then independent of the earlier rows.
+If both counts are smaller, the earlier rows have already
+exhausted all internal variables of the pair. Different
+pairs and separate positions use disjoint variables.
+
+For $k\le h+1$ the fixed internal distinguished variables
+are algebraic over the first rows and the endpoints.
+Thus the contributions add without that conditioning.
+For $k>h+1$ both $m_u,m_v$ are at least
+$\lceil(h+1)/2\rceil$ when $h$ is odd, and at least $h/2$
+when $h$ is even. All further rows are then independent
+even after fixing the distinguished variables, since the
+largest length is $h$ or, for odd $h$, possibly $h+1$.
+
+Consequently on a path starting on the $u$ side, the
+increase at step $2j$ counts $Q_j+l_j$ and that at $2j+1$
+counts $P_j$. Indeed the new internal vertex is of type
+$v$ in the former case, reaching $m_v=j$ first. Reversal
+exchanges $P_j,Q_j$, yielding exactly the other profile.
+\end{proof}
+
+\subsection{Keeping only the rows that fit}\label{s:retained}
+Keep the first $p$ entries of $u$ and the first $q$ of $v$.
+If either is zero, keep no rows. Otherwise both first
+positions are present. A row fits if every variable it
+uses has been kept.
+
+\begin{lemma}\label{l:count}
+The number of rows that fit is exactly $\capab(p,q)$.
+\end{lemma}
+\begin{proof}
+For $2j\le h$ the distinguished input on either side
+has length at least $2j$. Thus among the kept positions
+the numbers of length at least $2j$ are
+\[
+       P'_j=\min(p,P_j),\qquad Q'_j=\min(q,Q_j).
+\]
+The numbers of length exactly $2j-1$ are
+$\min(p,P_j+l_j)-P'_j$ and $\min(q,Q_j+l_j)-Q'_j$.
+The smaller of these two counts is the number of matched
+pairs retained, by the common order of matching. Adding
+$P'_j+Q'_j$ gives precisely the $j$th term of
+\eqref{capacity}.
+
+It remains to check the top level if $h=2J-1$.
+Say $Q_J=0$, with the other case reversed. One matched
+pair has been put first. After it the $u$ list contains
+$P_J$ positions of length $2J$ and $l_J-1$ further positions
+of length $2J-1$, while the $v$ list has $l_J-1$ further
+positions of length $2J-1$. Thus the count including the
+first pair is
+\[
+       1+\min(p-1,P_J)
+              +\min\big((p-1-P_J)_+,\,l_J-1,\,q-1\big)
+       =\min\big(p, P_J+\min(q,l_J)\big).
+\]
+Here $z_+=\max(z,0)$. This is again \eqref{capacity}.
+The asymmetric last level is why the first position on a
+side need not be a longest one.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:capacity}]
+Keep any $d$ fitting rows, with index set $S$. Let $u',v'$
+be the retained private lists and $C'$ the first $t$ common
+entries. Use
+\[
+       X=\acl K(C',u',Z_S),\qquad
+       Y=\acl K(C',v',(Z+T)_S).
+\]
+Since $T_S$ uses only $u',v'$, we have
+$r(X\mid Y)=p$, $r(Y\mid X)=q$. Moreover
+$A\join Y$ over $A$ adds only the $q$ free entries of $v'$,
+and the reverse holds for $B\join X$. This proves
+\eqref{retain}. Any element of $X\cap Y$ lies in $A\cap B$,
+which equals $\acl K(C)$ by Lemma~\ref{l:ranks} and the
+profile sums. The unused common coordinates are independent
+of $X$ over $\acl K(C')$. Hence $X\cap Y=\acl K(C')$
+and the defect is exactly $d$.
+
+Finally over $X\join Y$ the unused private variables,
+unused $Z$ coordinates and unused common coordinates are
+independent generators of $A\join B$. Over $A\join Y$
+one needs only the unused $v$ variables, and over $B\join X$
+only the unused $u$ variables. This proves the coordinate
+assertion used in Proposition~\ref{p:join}.
+\end{proof}
+
+An additional consequence is that all \emph{maximal}
+selections, keeping every fitting row, can be taken nested
+under the coordinatewise order on $p,q,t$. Each of the
+three lists retained at a smaller budget is then a sublist
+at a larger one. No construction needs to anticipate which
+budget will be used.
+
+\section{What the budget does not prescribe}\label{s:checks}
+The first question was how much could survive. A different
+question asks which \emph{profiles} can survive. The proof
+bounds every individual rise but optimizes their sum. For
+example the outer lists
+\[
+                        a=b=(2,2,1,1)
+\]
+have lengths $(3,1)$ on both sides. Our construction uses
+three rows on $u_1,v_1$ and one row $u_2 v_1+u_1 v_2$.
+Retaining just the first $v$ and both $u$'s reaches the
+sharp defect three. But none of the three fitting rows can
+use the second $u$. No two of them can therefore give the
+smaller profiles
+\[
+                    (2,1,1),\qquad (1,2).
+\]
+These profiles are possible. Use all four products $u_i v_j$
+in the outer pair and keep both in the first column. At
+three edges the full rectangular image is the rank-one
+cone of dimension three. At four edges a rank-one matrix
+plus a matrix with fixed column direction fills the plane
+of rows in the quotient by that direction, hence fills
+the whole matrix space. The retained column gives two
+independent outputs on varying $u$, one on varying $v$
+and both by three edges. Thus even exact attainment for
+every budget need not solve the problem of retaining a
+specified sequence by deleting rows.
+
+\subsection*{An observation only the join can use}
+In the slower rank-six example of Section~\ref{s:gap},
+use $x=y=4$, $m=3$ and keep the first three rows with just
+one private variable on each side. The field $D=X\join Y$
+has rank five. Denote the unused private variables by $U,V$
+and take one fresh $W$. Adjoin to $D$ the two values
+\[
+                        W,\qquad U+V+VW
+\]
+to form $M$. Over $A\join D$ these still give two free
+values, since the coefficient of $V$ is $1+W$. Over
+$B\join D$ the coefficient of $U$ is one, giving the same
+answer. Over $H=A\join B$ the increase is just one.
+In coordinates $U+V,V$ the mixed term is $VW$, so the
+pair $H,M$ has profiles $(2,1),(1,1)$ and intersection $D$.
+They share one further unit of information without sharing
+a further element transcendental over $D$.
+
+\subsection*{Finite checks}
+Run \texttt{retention\_check.py} with assertions enabled.
+On all 579 outer profile pairs with sums at most eight,
+the code enumerates admissible smaller pairs bounded at
+every rise. For 11,288 choices of first rises the largest
+defect in this enumeration agrees both with \eqref{capacity}
+and with the number of fitting rows. All 23,856 choices
+including the individual defects occur in the enumeration.
+The program differentiates the actual alternating sums of
+the new outer lists at finite-field points. All 4,454
+target ranks are attained in each of the fields with 101
+and 128 elements. The proof of sharpness for arbitrary
+sizes is the construction above.
+
+\begin{thebibliography}{9}
+\bibitem{alt}
+\emph{Successive dimensions of a field intersection},
+\href{https://github.com/Jason1649/Math/blob/5fa00ca22/research/necessary-methods/alternation.tex}{\texttt{alternation.tex}}.
+\end{thebibliography}
+\end{document}
