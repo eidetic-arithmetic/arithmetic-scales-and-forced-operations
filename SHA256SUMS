@@ -55,7 +55,6 @@ cf995a191e99aa96dc3527bff61fc958cf7f518f77bd72ddf781c51cdfca8703  ./research-dra
 61a8d6b4700b01d5d9641c037366365640d3651f9ed493a54f2a6f7020e8a6b2  ./research-drafts/field-intersection-alternation/many-rectangles.tex
 38e7d6914ae952e40c6230fdae14edff5b0c5ab301b7c463f02d89d9fb27b244  ./research-drafts/field-intersection-alternation/many_rectangles_check.py
 06f49a39f7d5ff46c1fa69d18523da90942008a002b41bd30cb09112153401c9  ./research-drafts/field-intersection-alternation/corners.py
-305b7771b3dcacd6cfdcdc97d706259982d5a60ea66865e3b63d18356e35d8ab  ./README.md
 303085257a5c8bf5eaef88a120a46ea3902a524211eb0322957a89d35875357b  ./research-drafts/forced-operations/continuation-2026-12-26/APPENDIX.md
 3c927e28949e0f530ef91fa39c411987f33d6d912551c72aebc8e8817f8b9aa4  ./research-drafts/forced-operations/continuation-2026-12-26/Arithmetic-Scales.pdf
 81bde8d2a7b45a461983f2e0c990d1a79c02be7b4c599b710675c3e668c577ef  ./research-drafts/forced-operations/continuation-2026-12-26/Arithmetic-Scales.tex
@@ -68,3 +67,11 @@ cf995a191e99aa96dc3527bff61fc958cf7f518f77bd72ddf781c51cdfca8703  ./research-dra
 37efc54f6e354de443075c24e55556ae194bd40fea3701f46594881f04d9f3d9  ./research-drafts/forced-operations/continuation-2026-12-26/SOURCE-BLOBS.tsv
 7a44dfe67cd5187115ab8c09169264cd5679c2074fdc1db970e48347740affe3  ./research-drafts/forced-operations/continuation-2026-12-26/README.md
 d3855377b1c1ec0949bac789422dd1f97d157b16918f44d11e35b077120665af  ./research-drafts/forced-operations/continuation-2026-12-26/SHA256SUMS
+e324956470d79aec214f2ffbb0e0efcdb67f2916a91ae598acb172226e63b414  ./README.md
+30a10effa492bc0c292ac60a83080177f0cff98b25f1b6435e83cffe2655c4d7  ./research-drafts/forced-operations/half-speed-2026-12-26/Arithmetic-Scales.pdf
+e8a6912eeb5752cf081f0cc3485ef6a7a3d633fa09f9a614a763ab4aad0ffe68  ./research-drafts/forced-operations/half-speed-2026-12-26/Arithmetic-Scales.tex
+0f43b3bd07a797e25fb97fb9a4e80ddefbc63a9e28bc779addf76c8b99eaf035  ./research-drafts/forced-operations/half-speed-2026-12-26/check_scales.py
+95bb0a908a32835296735eee7d6dbb6da20a5314ec54fc55aba8c96a17aeba01  ./research-drafts/forced-operations/half-speed-2026-12-26/scales-checks.txt
+103babbf872208e4b949cf02b23ac51f9263ab3a132068f3e1881a2254c4f972  ./research-drafts/forced-operations/half-speed-2026-12-26/SOURCE-BLOBS.tsv
+39bd5834e07f348cae4318ad23aa28f14befcd59f3a1b7703a52bcb0bca29a11  ./research-drafts/forced-operations/half-speed-2026-12-26/README.md
+ed2e17dc258a3db88225e105fc7ab62fe92ed01099ac83329ec21b9f9c5377d6  ./research-drafts/forced-operations/half-speed-2026-12-26/SHA256SUMS

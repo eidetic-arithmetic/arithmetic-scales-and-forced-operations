@@ -97,3 +97,7 @@ Part of the `eidetic-arithmetic` release series.
 [Successive dimensions of a field intersection](research-drafts/field-intersection-alternation/README.md): exact two-direction rank-profile classification, integral polynomial realizations, sharp degree budgets, quadratic criteria and cubic obstructions, with the revised original manuscript and finite checks. The sequel gives sharp dependence-retention capacities and a three-field rank test when two pairs are modular; five previously unresolved characteristic-two small incidence profiles are settled. Further sequels give a characteristic-zero four-step compatibility criterion for a prescribed one-direction loss and a degree-free sharp rectangular-difference bound, with SymPy and exact finite checks. Research drafts; full proof audit remains separate.
 
 - [Forced operations and arithmetic scales, December 26 continuation](research-drafts/forced-operations/continuation-2026-12-26/README.md): comparison groups from switching, sharp finite descent bounds and conditional effective weighted tangent constraints; both exact updated manuscripts and fresh finite replays.
+
+## Additional dated drafts — 26 December 2026
+
+- [Arithmetic scales at half speed](research-drafts/forced-operations/half-speed-2026-12-26/README.md): dated research manuscript, exact source and checker material with explicit verification scope.
