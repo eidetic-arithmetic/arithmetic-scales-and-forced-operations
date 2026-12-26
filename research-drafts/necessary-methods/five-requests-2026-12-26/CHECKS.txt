@@ -1,0 +1,62 @@
+Fresh finite exact-source replay (26 December 2026). No full proof audit or Lean rebuild. All scripts executed from their exact source in memory, with uniform_slack_check imported for companion scripts. Timing output varies.
+
+uniform_slack_check.py [exit 0]
+Group, fixed-field indices and conjugation checks passed.
+Cyclic trace and kernel checks passed.
+Mixed-radix packing checks passed.
+Symmetric-power probe ranks and sample dimension bounds passed.
+Size and error bounds passed (exact error 2799360064737/250000000000000).
+
+
+paired_powers_check.py [exit 0]
+84 exact probe ranks passed, including incomplete last groups
+
+
+forced_frames_check.py [exit 0]
+Trace: rank one averages to rank 5, both witness equations checked
+Trace: rank one averages to rank 9, both witness equations checked
+Trace: rank one averages to rank 17, both witness equations checked
+Only one choice of the five right dimensions (1, 1, 1, 1, 1)
+Distance multiplier <= 2580480002125411906167, constants and both thresholds pass
+
+
+guard_check.py [exit 0]
+p=1, q=1, N=32, field=97: identities passed
+p=1, q=1, N=37, field=149: identities passed
+p=2, q=2, N=64, field=193: identities passed, unguarded control failed as expected
+p=2, q=2, N=67, field=269: identities passed, unguarded control failed as expected
+p=2, q=3, N=83, field=167: identities passed, unguarded control failed as expected
+p=3, q=2, N=83, field=167: identities passed, unguarded control failed as expected
+
+
+slice_check.py [exit 0]
+t=2: 9 pairs over Q, F2, F3, F5; wrong slot order detected
+t=3: 9 pairs over Q, F2, F3, F5; wrong slot order detected
+t=8: 9 pairs over Q, F2, F3, F5 meet the 1/8 and 7/8 bounds
+
+
+crossing_check.py [exit 0]
+h=1 energy=10 cutoff=11 labels=1 inside=13 extended=15 entries=169 off_energy=150 nonzero=0 failures=0 seconds=0.001
+h=2 energy=10 cutoff=12 labels=0 inside=13 extended=18 entries=0 off_energy=0 nonzero=0 failures=0 seconds=0.000
+h=3 energy=10 cutoff=13 labels=1 inside=13 extended=21 entries=169 off_energy=150 nonzero=0 failures=0 seconds=0.001
+h=4 energy=10 cutoff=14 labels=1 inside=13 extended=24 entries=169 off_energy=150 nonzero=0 failures=0 seconds=0.006
+h=5 energy=10 cutoff=15 labels=1 inside=13 extended=28 entries=169 off_energy=150 nonzero=0 failures=0 seconds=0.001
+h=6 energy=10 cutoff=16 labels=1 inside=13 extended=33 entries=169 off_energy=150 nonzero=0 failures=0 seconds=0.003
+h=7 energy=10 cutoff=17 labels=1 inside=13 extended=38 entries=169 off_energy=150 nonzero=0 failures=0 seconds=0.001
+h=8 energy=10 cutoff=18 labels=2 inside=13 extended=43 entries=676 off_energy=600 nonzero=0 failures=0 seconds=0.009
+h=9 energy=10 cutoff=19 labels=2 inside=13 extended=49 entries=676 off_energy=600 nonzero=0 failures=0 seconds=0.018
+h=10 energy=10 cutoff=20 labels=2 inside=13 extended=56 entries=676 off_energy=600 nonzero=0 failures=0 seconds=0.011
+h=11 energy=10 cutoff=21 labels=2 inside=13 extended=64 entries=676 off_energy=600 nonzero=0 failures=0 seconds=0.023
+h=12 energy=10 cutoff=22 labels=3 inside=13 extended=72 entries=1521 off_energy=1350 nonzero=0 failures=0 seconds=0.015
+h=13 energy=10 cutoff=23 labels=3 inside=13 extended=81 entries=1521 off_energy=1350 nonzero=0 failures=0 seconds=0.043
+h=14 energy=10 cutoff=24 labels=3 inside=13 extended=92 entries=1521 off_energy=1350 nonzero=0 failures=0 seconds=0.019
+h=15 energy=10 cutoff=25 labels=4 inside=13 extended=104 entries=2704 off_energy=2400 nonzero=0 failures=0 seconds=0.132
+h=16 energy=10 cutoff=26 labels=5 inside=13 extended=116 entries=4225 off_energy=3750 nonzero=0 failures=0 seconds=0.292
+h=17 energy=10 cutoff=27 labels=5 inside=13 extended=130 entries=4225 off_energy=3750 nonzero=0 failures=0 seconds=0.220
+h=18 energy=10 cutoff=28 labels=5 inside=13 extended=146 entries=4225 off_energy=3750 nonzero=0 failures=0 seconds=0.336
+h=19 energy=10 cutoff=29 labels=6 inside=13 extended=163 entries=6084 off_energy=5400 nonzero=0 failures=0 seconds=0.317
+totals (entries, off-energy entries, operator pairs) [29744, 26400, 176], seconds=1.447
+Negative control with cutoff E+h-1
+h=9 energy=10 cutoff=18 labels=2 inside=13 extended=43 entries=676 off_energy=600 nonzero=22 failures=31 seconds=0.005
+first failure ((0, 1, 2), (0, 1, 2), (0, 0), (10, 10), -2058, 0)
+h=23 energy=10 cutoff=33 labels=9 inside=13 extended=249 entries=13689 off_energy=12150 nonzero=0 failures=0 seconds=0.762

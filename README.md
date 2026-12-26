@@ -101,3 +101,5 @@ Part of the `eidetic-arithmetic` release series.
 ## Additional dated drafts — 26 December 2026
 
 - [Arithmetic scales at half speed](research-drafts/forced-operations/half-speed-2026-12-26/README.md): dated research manuscript, exact source and checker material with explicit verification scope.
+
+- [Five requests, recoverable choices and incidence measurements](research-drafts/necessary-methods/five-requests-2026-12-26/README.md): dated coherent draft bundle, with fixed fractional slack, quasipolynomial measurement dimension via division-algebra compression, and a separate superpolynomial two-cut lower bound. Exact original proof dependencies and six fresh finite replays included.

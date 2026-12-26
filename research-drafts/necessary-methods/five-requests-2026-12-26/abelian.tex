@@ -1,0 +1,683 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\td}{trdeg}
+\newcommand{\Ga}{\mathbf G_a}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\an}{\mathrm{ant}}
+\newcommand{\core}{\operatorname{core}}
+\title{Necessary methods beyond linear differential equations\\
+\large Exact costs for strongly normal fields and forced order in vector extensions}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any differential target inside a strongly normal field, we
+reduce minimum total work at each allowed width to the linear
+group problem and a list of simple abelian varieties. We then
+construct nonlinear differential systems where the total and
+width formulas leave out a necessary order of operations.
+Any complex subspace arrangement can govern when the remaining
+additive directions become accessible. Even at width one the cost of
+withholding named observations of a single scalar system can
+recover any complex-representable matroid. With repeated simple
+factors, deciding two equal budgets on the specified symmetry
+data has the Turing degree of Hilbert's tenth problem over
+$\mathbb Q$. The obstruction and the
+realization both hold against competitors using unrelated
+intermediate functions.
+\end{abstract}
+
+\section{The price of the abelian quotient}
+Work in characteristic zero with one derivation. Let $K$ be an
+algebraically closed differential field and $\Omega$ an
+algebraically closed differential overfield with the same
+constants $C$. Here algebraic closure refers to the underlying
+fields. Fix a strongly normal extension $E/K$ inside $\Omega$,
+with algebraic differential Galois group $G$ over $C$.
+We allow a finite tower starting with $K$ of algebraically closed
+differential subfields of $\Omega$. A call of cost $b$ can pass
+to any such overfield of relative transcendence degree $b$.
+Equivalently one selects $b$ functions whose derivatives are
+algebraic over the preceding field and these functions, then
+takes algebraic closure. This equivalence uses a transcendence
+basis and unique extension of a derivation in characteristic
+zero. The total is the sum and width is the largest cost,
+zero for an empty tower. No analytic search cost is charged.
+
+For any subset of $E$ as target, take the differential field
+it generates over $K$, then its relative algebraic closure in
+$E$. This does not change which towers suffice. Write $E^H$
+for this field. By differential Galois theory $G,H$ are
+connected. For connected algebraic groups $L$ and closed
+connected $S\subseteq L$ define $T_w(L,S)$ as the minimum
+of $\dim L-\dim L_m$ over chains
+\[
+ L=L_0\supseteq L_1\supseteq\cdots\supseteq L_m\subseteq S
+\]
+of connected closed subgroups with successive dimension
+drops at most $w$. A missing chain gives $+\infty$.
+
+\begin{lemma}\label{projection}
+The minimum total at width at most $w$ for the target $E^H$
+is $T_w(G,H)$. Every successful tower projects to a chain
+with no increase in any individual cost. The fixed field of
+each projected subgroup is contained in the corresponding
+intermediate field.
+\end{lemma}
+\begin{proof}
+We give the base-change details for the extension of the
+linear projection argument of \cite[Theorem 1.1]{methods}.
+Use Kolchin's fundamental theorem for strongly normal
+extensions \cite[Chapter VI]{kolchin}, including the algebraic
+group description, dimension formula and fixed field
+correspondence. For a tower field $F$, the extension $EF/F$
+is strongly normal. Indeed a differential embedding over $F$
+into a universal differential field restricts to an embedding
+of $E$ over $K$. After adjoining the universal constants it
+has the same image on $E$ as the inclusion, and hence on $EF$.
+There are no new constants in $EF$.
+
+Restriction embeds $\Gal(EF/F)$ as a closed algebraic
+subgroup $G_F$ of $G$. To recall why restriction here is
+algebraic, use the constant-group description of the strongly
+normal Galois group on adjoining universal constants. The
+action on a generating tuple is definable in differential
+fields in the constant-group coordinates, with the tuple as
+parameters. The condition that two actions agree on generators
+of $E$ thus defines the graph of restriction. By quantifier
+elimination in differentially closed fields it is constructible
+on constants. Indeed derivatives of those coordinates vanish
+and coefficients can be expanded in a basis over constants.
+The resulting constructible subgroup is closed, and bijective
+homomorphisms of algebraic groups are isomorphisms in
+characteristic zero. Equivalently one can use this argument
+over $C$ directly by restricting to $C$-points, expanding the
+finitely many coefficients over $C$. The action description
+used here is the usual one for strongly normal fields
+\cite{kolchin,pillay}. Restriction is injective since $E,F$
+generate the compositum. The group is connected since $F$
+is algebraically closed. In particular
+\[
+ E^{G_F}=E\cap F,\qquad \dim G_F=\td_F EF .
+\]
+For $F\subseteq F'$ the groups are nested by restriction, and
+\[
+ \dim G_F-\dim G_{F'}=\td_F F'-\td_{EF} EF'\le\td_F F' .
+\]
+This gives the asserted projection. Conversely take the
+algebraic closures in $\Omega$ of the successive fixed
+fields of a chain. Their costs are exactly the dimension
+drops by the Galois correspondence and dimension formula.
+\end{proof}
+
+Write $D=\bigcap_{g\in G}gHg^{-1}$ and
+$Q=G/D,\ S=H/D$. Use the Chevalley sequence
+\[
+                1\longrightarrow N\longrightarrow Q
+                    \xrightarrow{\pi} A\longrightarrow 1,
+\]
+where $N$ is connected and affine and $A$ is an abelian
+variety. Let $\lambda(A)$ be the largest dimension of a
+simple isogeny factor of $A$, with $\lambda(0)=0$.
+
+\begin{theorem}\label{main}
+One has $S\subseteq N$. The exact price for every integer
+$w\ge0$ is
+\[
+ T_w(G,H)=
+ \begin{cases}
+ +\infty & w<\lambda(A),\\
+ \dim A+T_w(N,S) & w\ge\lambda(A).
+ \end{cases}
+\]
+In particular for a nontrivial target the least width is
+the maximum of $1$, $\lambda(A)$ and the minimum proper
+parabolic codimensions of the individual simple factors
+of the semisimple quotient of $N$.
+\end{theorem}
+\begin{proof}
+Taking images in $Q$ decreases each drop. Conversely for a
+chain in $Q$ take identity components of preimages. These
+map onto the given connected subgroups and dimensions
+increase by the constant $\dim D$, so the drops are
+unchanged. The terminal preimage is contained in $H$.
+
+Recall the Rosenlicht decomposition \cite[Proposition 3.1]{brion}.
+A connected algebraic group $L$ has a largest anti-affine
+subgroup $L_{\an}$, with only constant regular functions,
+central in $L$ and with affine quotient. In particular
+$S_{\an}$ maps trivially into $Q/Q_{\an}$, hence is central
+in $Q$. Since $S$ contains no nontrivial normal subgroup
+of $Q$, $S_{\an}=1$. Thus $S$ is affine, so maps trivially
+to $A$ since a connected affine algebraic group has no
+nontrivial abelian variety quotient.
+
+Project any chain in $Q$ to $A$ and intersect it with $N$,
+taking identity components in $N$. Dimension of each group
+is the sum of the two dimensions. Each drop is therefore
+a sum of nonnegative drops, and the image chain must reach
+zero. A chain from $A$ to zero with drops at most $w$ exists
+exactly when $w\ge\lambda(A)$. Indeed the simple isogeny
+factors of the successive quotients together give those
+of $A$ by Poincar\'e complete reducibility. Conversely
+take the images of nested partial products under an
+isogeny onto $A$. This proves the lower bound. For equality
+first lift that chain by preimages, reaching $N$, and then
+use an optimal chain from $N$.
+
+Finally $Q=NQ_{\an}$, so every normal subgroup of $N$ is
+normal in $Q$. Thus $S$ contains no nontrivial normal
+subgroup of $N$. Every simple Levi factor is active, and
+the linear width theorem of \cite{methods} applies.
+\end{proof}
+
+\begin{theorem}[Ordered budgets]\label{budget}
+For any abelian subvariety $X\subseteq A$, put
+\[
+ C_X=(\pi^{-1}X)_{\an},\qquad D_X=(C_X\cap N)^\circ .
+\]
+A list of budgets $b_1,\ldots,b_s$ suffices exactly when
+there are descending chains
+\[
+ A=X_0\supseteq\cdots\supseteq X_s=0,\qquad
+ \Lie N=\mathfrak m_0\supseteq\cdots\supseteq\mathfrak m_s
+                  \subseteq\Lie S
+\]
+of abelian subvarieties and Lie subalgebras with
+$\Lie D_{X_i}\subseteq\mathfrak m_i$ for every $i$, and
+\[
+ (\dim X_{i-1}-\dim X_i)
+   +(\dim\mathfrak m_{i-1}-\dim\mathfrak m_i)\le b_i .
+\]
+\end{theorem}
+\begin{proof}
+As before pass to the effective group $Q$. Every connected
+closed subgroup $B$ with image $X$ contains $C_X$. Indeed
+$B_{\an}$ is central in $Q$ since it maps trivially to
+$Q/Q_{\an}$. Now $\pi^{-1}X=NB$, and its quotient by
+$B_{\an}$ is affine. To see this, the image of $N$ is
+affine normal, and the further quotient is a quotient of
+the affine group $B/B_{\an}$. Extensions of affine groups
+are affine. Thus $C_X\subseteq B_{\an}$, and the reverse
+inclusion follows by mapping $B_{\an}$ into the affine
+group $(\pi^{-1}X)/C_X$. The same argument shows that
+$C_X$ surjects onto $X$ since an affine group admits no
+nontrivial abelian variety quotient.
+
+Consequently $B=C_X M$ for $M=(B\cap N)^\circ$, by
+connectedness and dimensions. Conversely any connected
+closed $M\subseteq N$ containing $D_X$ gives such a
+subgroup $C_X M$, since $C_X$ is central. This subgroup
+has dimension $\dim X+\dim M$, with connected kernel
+component $M$. Also $X\subseteq Y$ implies $C_X\subseteq C_Y$
+by the affine quotient characterization. The pairs are
+therefore ordered by componentwise inclusion. Differentiating
+the $M$ chain proves necessity. For sufficiency apply
+simultaneous algebraization \cite[Lemma 2.1 and Theorem 2.2]{methods} in
+$N$ with mandatory lower groups $D_{X_i}$ and terminal
+upper group $S$. The resulting pairs give the required
+chain, since $C_0=1$.
+\end{proof}
+
+If $A$ is isogenous to a product of pairwise nonisogenous
+simple factors there are only finitely many $X$ to consider.
+Given the list with dimensions and inclusions, and the
+affine Lie data including $\Lie D_X$ in algebraic
+coordinates, the remaining tests are finite polynomial
+feasibility tests over an algebraically closed field.
+We impose no algorithmic assumption on recognizing the
+isogeny decomposition from equations of a differential
+system. With repeated simple factors, the list of abelian
+subvarieties itself can be infinite.
+
+\section{An exact chronology controlled by subspaces}
+
+Even if two systems have identical price functions $T_w$,
+the order forced on every successful sequence of calls can
+differ. We construct an entire family and determine exactly
+which nested subgroup data can occur.
+
+Let $A_1,\ldots,A_r$ be pairwise nonisogenous simple complex
+abelian varieties, $d_j=\dim A_j$, and let $V$ be a finite
+dimensional complex vector space, regarded as a vector group.
+Choose subspaces $D_j\subseteq V$ with $\dim D_j\le d_j$.
+Put $A=\prod_j A_j$ and $A_I=\prod_{j\in I}A_j$ in $A$.
+By the classical classification of vector extensions
+\cite[Section 2.2]{brion} choose a commutative extension
+\[
+              0\longrightarrow V\longrightarrow Q
+                 \xrightarrow{\pi} A\longrightarrow 0
+\]
+with class in
+\[
+ \Ext^1(A,V)=H^1(A,\OO_A)\otimes V
+       =\bigoplus_j\operatorname{Hom}
+                   \big(H^1(A_j,\OO_{A_j})^*,V\big)
+\]
+whose $j$th map has image $D_j$. Here each domain has
+dimension $d_j$. In particular there is no restriction on
+the arrangement if the dimensions $d_j$ may grow.
+
+\begin{theorem}\label{chrono}
+The connected closed subgroups of $Q$ are indexed without
+repetition by pairs
+\[
+ (I,W),\qquad I\subseteq\{1,\ldots,r\},\qquad
+              \sum_{j\in I}D_j\ \subseteq W\subseteq V .
+\]
+Inclusion is componentwise, and dimension is
+$\sum_{j\in I}d_j+\dim W$.
+For the full strongly normal system with this group, every
+projected calculation therefore follows a descending chain
+of these pairs from $(\{1,\ldots,r\},V)$ to
+$(\varnothing,0)$. Every such chain is realizable at its
+exact dimension drops. After the indices outside $I$ have
+been removed, the maximum cumulative dimension that can
+have been removed from $V$ is
+\[
+                  \dim V-\dim\sum_{j\in I}D_j.
+\]
+\end{theorem}
+\begin{proof}
+An abelian subvariety of $A$ is $A_I$ for some $I$ by
+complete reducibility and the absence of homomorphisms
+between distinct factors. A connected subgroup $B$ thus
+projects onto $A_I$, and $B\cap V=W$ is a vector subspace.
+Modulo $W$, $B/W$ gives a section over $A_I$. Such a section
+is unique since every homomorphism from $A_I$ to $V/W$ is
+zero. It exists exactly when the extension class over $A_I$
+maps to zero modulo $W$, which says exactly that $W$
+contains all the indicated images. Conversely the inverse
+image of this section under $Q\to Q/W$ is connected and
+has the required data. For nested pairs, taking the larger
+quotient and restricting to the smaller abelian subvariety
+gives the same section by uniqueness, proving inclusion.
+Dimensions are additive, and Lemma~\ref{projection}
+proves the chain claim. The maximum follows by taking
+$W=\sum_{j\in I}D_j$. To reach it with separate small
+steps, first remove the unwanted abelian factors and
+then the vector directions one at a time.
+\end{proof}
+
+For one simple $A$ of dimension $d\ge2$ and $\dim V=1$,
+a nonsplit class forces the first positive projected drop
+to be $d$ or $d+1$. At width $d$ every successful tower
+must first acquire the abelian quotient field and can only
+then remove the vector direction. In the split system one
+can take the vector direction first. Both have least width
+$d$ and total cost $d+1$ at that width. Thus the chronology
+detects extension data invisible to the optimum. With
+one-dimensional $D_j$, observing the maxima in the theorem
+recovers the rank of every subset of a complex linear
+matroid. For prescribed simultaneous labels the criterion
+also specifies precisely which apparent sequences are
+impossible.
+
+\section{Realization by differential equations}
+We verify that the subspace examples occur over a single
+ordinary independent variable. Let $K=\overline{\CC(t)}$
+with $t'=1$. Fix $v\in\Lie Q$ and give the generic point
+$x$ of $Q$ the invariant differential equation
+$\partial x=v(x)$, where the right side denotes translation
+of $v$ to the tangent at $x$. The derivation on $\CC(t,Q)$
+is the sum of $d/dt$ and this invariant vector field.
+
+First suppose $\sum_jD_j=V$. Choose $v$ with nonzero
+component on each $A_j$. The analytic one-parameter subgroup
+$s\mapsto(s,\exp_Q(sv))$ is Zariski dense in $\Ga\times Q$.
+Indeed its closure is a connected subgroup surjecting onto
+$A$ by the nonzero projections. Apply the subgroup
+classification with vector kernel $\CC\oplus V$ and
+images $0\oplus D_j$. The kernel of the closure contains
+$0\oplus V$, and its projection on $\Ga$ is onto. Since
+the abelian quotient admits no nonzero homomorphism to
+$\Ga$, this kernel must be the whole vector kernel.
+A rational constant of the derivation is invariant under
+this analytic flow wherever defined, hence under its
+Zariski closure, and so is constant. Passing to $K(Q)$
+adds no constants, since in an algebraic extension
+constants are algebraic over the previous constants.
+
+If $\sum_j D_j=V_0$ is proper, split off a complement
+$U$ of $V_0$. The classification of extension classes gives
+$Q=Q_0\times U$ with $Q_0$ the preceding case. In a basis
+of $U$ give the added coordinates equations
+\[
+                      u_i'=\frac1{t-a_i}
+\]
+at distinct complex numbers $a_i$. To check constants,
+take a rational invariant on $\CC(t,Q_0,U)$. Continue a
+local solution around $a_i$. The $Q_0$ translation is
+single-valued and the $U$ translation is $2\pi i$ in
+the $i$th coordinate. Thus the invariant rational function
+is periodic in each $u_i$, hence independent of $U$.
+Indeed the invariance follows by meromorphic continuation
+for a dense open set of initial values, and integer multiples
+of a nonzero period are Zariski dense in the additive line.
+The preceding argument for $Q_0$ finishes the check.
+
+In both cases $E=K(Q)$ is strongly normal. In any universal
+differential overfield two solutions differ by a constant
+point of $Q$, by translation invariance and commutativity.
+Conversely each constant translation preserves the equations
+and acts on the generic function field. This gives exactly
+$Q$ as differential Galois group, with the group coordinates
+recovered from the difference of solutions. Take
+$\Omega=\overline E$ or any larger algebraically closed
+differential field with the same constants. The lower bounds
+include competitors introducing unrelated auxiliary functions.
+
+\section{One scalar and the cost of withholding observations}
+
+Take $E=K(Q)$ just constructed. For each $j$ let
+$L_j=K(A_j)\subset E$ by the quotient map $Q\to A_j$.
+These are differential fields because the equations project
+to the indicated factors. Withhold the observations indexed
+by $I$ in the precise sense of requiring $F\cap L_j=K$ for
+all $j\in I$ at the current tower field $F$. Operations and
+available auxiliary functions are otherwise as in Section 1.
+The observations can be acquired after this prefix.
+This experiment prices information recovered on the way to
+a target. It places no privacy condition on the final answer.
+
+\begin{theorem}\label{withhold}
+There is a single $y\in E$ whose differential field over $K$
+is $E$. At any width $w\ge\max(1,d_1,\ldots,d_r)$, among
+prefixes of calculations of $y$ withholding $I$, there is a
+unique largest recovered field $F\cap E$. It is
+\[
+                 E^{B_I},\qquad
+ B_I\ \text{indexed by}\ \left(I,\sum_{j\in I}D_j\right)
+\]
+in Theorem~\ref{chrono}. The minimum remaining total cost
+among those prefixes, even allowing unrelated auxiliary
+functions in the prefix, equals
+\[
+          R(I)=\sum_{j\in I}d_j+\dim\sum_{j\in I}D_j.
+\]
+Both optima occur on a minimum-total-cost calculation.
+\end{theorem}
+\begin{proof}
+Choose $f_0,\ldots,f_s$ generating $\CC(Q)$ as a field
+over $\CC$. Put $y=\sum_{i=0}^s t^i f_i(x)$. Translation
+by a constant point fixes $y$ only if it fixes all the
+$f_i$, by transcendence of $t$ over $\CC(Q)$. This forces
+the identity, so the differential Galois correspondence gives
+the assertion about $y$.
+
+Write $B=G_F$ as in Lemma~\ref{projection}. By the subgroup
+classification the image of $B$ on each $A_j$ is either all
+or zero. In the first case the only rational invariants in
+$L_j$ are in $K$, by transitivity, and in the second case
+$L_j\subseteq F$. Thus withholding $I$ is exactly the
+requirement that the image contain $A_I$. The smallest
+allowable subgroup is $B_I$. The projected chain still
+has to drop from $B$ to zero, so the remaining work is at
+least $\dim B\ge\dim B_I$. For attainment, remove the
+abelian factors outside $I$ one at a time, then reduce $V$
+by single dimensions to the prescribed sum. After that
+prefix remove the remaining abelian factors, then the remaining
+vector group by unit drops. Lemma~\ref{projection} realizes
+the chain, spending precisely the successive dimension losses.
+\end{proof}
+
+In particular choose pairwise nonisogenous elliptic curves,
+which exist in any finite number since each isogeny class is
+countable. Take $D_j$ spanned by the $j$th column of any
+complex matrix, allowing zero columns. Then at width one
+\[
+                 R(I)-|I|=\operatorname{rank}(\text{columns in }I).
+\]
+This realizes every finite complex-representable matroid.
+Conversely every such experiment in this elliptic vector
+extension family gives a complex-representable matroid by
+choosing spanning columns. Neither the least width nor
+the unconstrained total reveals it. For example four nonzero
+columns spanning a plane always give width one and, taking
+$V$ that plane, total six. Withholding two labels leaves
+cost three for proportional columns and four for independent
+ones. The ranks cannot recover all extension parameters.
+Four distinct lines in a plane can vary their cross-ratio
+without changing any of these costs.
+
+\section{Two equal calls encode projective rational points}
+
+The infinite search in Theorem~\ref{budget} can be arithmetically
+substantial. We state this as a reduction on symmetry data.
+For $d\ge2$ fix a simple abelian variety $B_d$ over $\mathbb Q$
+of dimension $d$ with geometric
+$\operatorname{End}^0(B_d)=\mathbb Q$, and a rational basis of
+$H^1(B_d,\OO_{B_d})^*$ before base extension to $\CC$.
+We may use the Jacobian of $z^2=x^{2d+1}-x-1$ by Zarhin
+\cite[Theorem 2.1 and Example 2.2(1)]{zarhin}, taking the
+usual basis of holomorphic forms via the principal polarization
+to identify it with invariant differentials. Simplicity follows by complete reducibility.
+
+\begin{theorem}\label{rational}
+Given homogeneous equations over $\mathbb Q$ in $v\ge2$ variables,
+one can produce integers $d>v$ and $n\ge1$ and a rational array
+specifying a vector extension $Q$ of $B_d^n$ by $V=\CC^v$
+in these bases, such that the full system admits ordered budgets
+\[
+                  ((n-1)d+v-1,\quad d+1)
+\]
+if and only if the equations have a nonzero rational solution.
+Moreover, by increasing the dimensions one can require
+\emph{both budgets to equal half the total dimension}.
+A one-variable input can first be padded with a variable
+forced to vanish. The system can be generated by a single scalar.
+\end{theorem}
+\begin{proof}
+Take $r\ge2$ at least all degrees. In degree-$r$ symmetric
+tensor coordinates $y$, indexed by multisets of $r$ indices,
+impose the linear equations corresponding to every degree-$r$
+monomial multiple of every given equation. Let $W$ be their
+common kernel over $\mathbb Q$. If $W=0$, return the fixed
+negative instance $n=1,d=v+1$ with surjective class map.
+Otherwise set $n=\dim W$, identify $W$ with $\mathbb Q^n$
+by a basis, and let
+\[
+ M(y)_{i,J}=y_{\{i\}\cup J}
+\]
+where $J$ ranges over multisets of size $r-1$ and union adds
+multiplicities. A nonzero rational $y\in W$ has
+$\operatorname{rank}M(y)\le1$ exactly when it is proportional
+to $x^{\otimes r}$ for a nonzero rational solution $x$.
+Indeed the column line is rational, and symmetry puts the
+tensor in this same line in every slot. On a pure power the
+linear constraints test the original equations since some
+coordinate of $x$ is nonzero.
+
+Choose $d>v$ at least the column count and pad $M$ to $d$
+columns with zeros. Use the extension class
+$\gamma(y\otimes u)=M(y)u$ on $\CC^n\otimes\CC^d$.
+By complete reducibility and the endomorphism assumption,
+abelian subvarieties of $B_d^n$ correspond to rational
+subspaces of $\mathbb Q^n$, with dimensions multiplied by
+$d$. In particular a copy up to isogeny is given by a
+rational line $y$. Clearing denominators gives a homomorphism
+from $B_d$ whose pullback class has image $\operatorname{im}M(y)$
+by functoriality of vector extensions. Passing through an
+isogeny does not change that image, since its map on first
+cohomology is invertible.
+
+The two budgets sum to $\dim Q$, so every projected drop
+is exact. The first subgroup has dimension $d+1$, hence its
+abelian image has dimension $d$ since $v<d$ and $d+1<2d$.
+Its vector kernel has dimension one. As in Theorem~\ref{chrono}
+this requires $\operatorname{rank}M(y)\le1$ and conversely
+any such line gives the first subgroup. Then pass directly
+to zero, or split the last call into drops $d,1$ through
+the vector kernel. This also verifies the fixed negative
+instance by the rank obstruction.
+
+For the equal-budget version take the matrix pencil $M(y)$
+above, using the surjective pencil on one variable in the
+fixed negative instance. Fix $w\ge v$. Replace the group
+by a vector extension of $B_{d'}^{2n}$ with kernel
+$V'=V_0\oplus V_1$ of dimensions $w-1,w+1$ respectively.
+Index the multiplicity coordinates by
+$(y,u,z)$ of lengths $n,n-1,1$. Use the following three
+disjoint blocks of columns for the class map evaluated on
+$(y,u,z)$, with targets as indicated.
+\[
+   M(y)\ \text{into }V_1,\qquad
+   [\,y_1 I_{w-1}\ \cdots\ y_n I_{w-1}\,]\ \text{into }V_0,\qquad
+   z I_{2w}\ \text{into }V'.
+\]
+Use a fixed rational coordinate inclusion in the first block.
+Choose $d'>2w$ at least the total column count and pad with
+zeros. No column depends on $u$.
+
+Two calls of size $nd'+w$ require a subgroup of dimension
+$nd'+w$, hence a rational subspace $X$ of dimension $n$
+in the multiplicity space and a vector kernel of dimension
+$w$. The kernel must contain the images for every member
+of $X$, by applying the restriction argument to a basis.
+Thus $z$ vanishes on $X$, and $y$ cannot vanish identically
+since only $n-1$ coordinates $u$ remain. For any member
+with $y\ne0$ the second block fills $V_0$, leaving room
+for at most one dimension from the first block. Conversely
+a rational witness $y$ of rank at most one gives $X$ spanned
+by $(y,0,0)$ and the entire $u$-space, with common image
+of dimension at most $w$. This proves the equivalence.
+
+For differential realization repeat Section 3 with $v$ there
+chosen to project onto a vector in $\Lie(B_d^n)$ outside all
+proper rational subspace factors, and likewise for $2n$
+copies in the equal-budget case. For $m$ copies take the
+multiples $1,\alpha,\ldots,\alpha^{m-1}$ of one nonzero
+tangent vector with $\alpha$ algebraic of degree $m$.
+Their rational linear independence suffices since the
+endomorphism algebra is $\mathbb Q$. The analytic subgroup then
+projects densely, and the kernel argument for the full
+extension uses only the image of the full class map.
+The single scalar construction in Theorem~\ref{withhold}
+is unchanged.
+\end{proof}
+
+
+\begin{theorem}\label{converse}
+For vector extensions of abelian varieties, the full-system
+ordered budget problem on the following supplied symmetry data
+reduces in turn to rational points on projective varieties
+over $\mathbb Q$. Give an isogeny decomposition
+$A\sim\prod_j B_j^{n_j}$ into pairwise nonisogenous simple
+types, dimensions, the rational division algebras
+$D_j=\operatorname{End}^0(B_j)$ by structure constants,
+and the linear actions of bases of $D_j$ on
+$H^1(B_j,\OO_{B_j})^*$ in algebraic coordinates. Give also
+the extension class in these coordinates with algebraic
+entries. The input is promised to represent such a system.
+\end{theorem}
+\begin{proof}
+Enumerate the finitely many dimension patterns for the
+abelian images $X_i$ and vector kernels $W_i$ compatible
+with the budgets, inclusions and endpoints. In the isogeny
+category, $X_i$ is described by right $D_j$-subspaces
+\[
+ U_{ij}=\operatorname{Hom}^0(B_j,X_i)
+      \ \subseteq\ \operatorname{Hom}^0(B_j,A)=D_j^{n_j}.
+\]
+Indeed the sum of images of a right basis recovers $X_i$
+by complete reducibility, and conversely a right independent
+list gives an isogeny from the corresponding power onto
+its image. This also computes its dimension. Use rational
+Grassmannians of the corresponding underlying rational
+dimensions. Stability under right multiplication by the basis
+of $D_j$ and nesting of the spaces are closed conditions,
+so give a projective parameter space over $\mathbb Q$.
+
+Let $\gamma$ denote the extension class. For a rational
+point of these Grassmannians define $T_i$ as the image
+of the map
+\[
+ \bigoplus_j (U_{ij}\otimes_{\mathbb Q}\CC)
+                 \otimes_{\CC}H^1(B_j,\OO_{B_j})^*
+     \longrightarrow V,\qquad f\otimes u\longmapsto
+                            \gamma(f_*u).
+\]
+Here $f_*$ is dual to cohomology pullback. By the isogeny
+description this image is precisely the image of the
+class restricted to $X_i$. Thus $T_i$ are nested.
+It suffices to require $\dim T_i\le\dim W_i$. Indeed choose
+the $W_i$ forwards by extending $T_i$ inside $W_{i-1}$ to
+the prescribed dimension, then use the unique-section
+argument of Theorem~\ref{chrono}. Conversely these rank
+inequalities are necessary by that argument.
+
+Each inequality is a closed degeneracy condition on the
+universal subbundles, defined over a number field. Its
+equations in projective coordinates can be computed by
+minors in Grassmann charts and projective closure, or by
+contracting the corresponding Pl\"ucker vectors to obtain
+spanning columns. For the latter, contracting a nonzero
+decomposable $q$-vector by all basis $(q-1)$-covectors
+spans its $q$-plane, with no columns needed for $q=0$.
+Expanding coefficients in a rational basis of the number
+field gives homogeneous conditions over $\mathbb Q$
+equivalent at rational points. Thus one tests rational
+points on a finite list of projective varieties, reducible
+to one by taking a disjoint union in disjoint projective
+coordinate spaces.
+\end{proof}
+
+\begin{corollary}
+Deciding the ordered budget problem on these supplied
+vector-extension data has the Turing degree of Hilbert's
+tenth problem over $\mathbb Q$. This holds even with two
+equal calls. A decision oracle would also suffice to compute
+all rational points of a rationally defined variety promised
+to have finitely many.
+\end{corollary}
+\begin{proof}
+An oracle for rational solvability of polynomial equations
+decides the projective test of Theorem~\ref{converse} on
+the standard affine charts. Equations may be combined by
+summing squares. Conversely Theorem~\ref{rational} handles
+all projective rational point tests via the equal-call
+oracle. Apply Poonen \cite[Theorem 1.1(i),(ii)]{poonen}
+over $\mathbb Q$ for the two assertions. For the first
+one may also use Robinson's homogeneous reduction noted in
+\cite[Remark 1.2(c)]{poonen}.
+\end{proof}
+
+The two reductions concern exact ordered budgets. They do
+not require a procedure to recognize Galois groups from
+differential equations, and imply no undecidability claim
+for rational points. In the hard family all instances have
+the same transparent width and total formulas of
+Theorem~\ref{main}. It is the requirement to realize the
+specified intermediate dimension that carries the arithmetic.
+
+
+\begin{thebibliography}{9}
+\bibitem{poonen} B. Poonen,
+\href{https://arxiv.org/abs/0712.1782}{Existence of rational points on smooth projective varieties}.
+\bibitem{zarhin} Yu. G. Zarhin,
+\href{https://arxiv.org/abs/math/9909052}{Hyperelliptic Jacobians without complex multiplication}.
+
+\bibitem{methods} Jason Gray mathematics programme,
+\href{methods.pdf}{When a solution must recover a flag},
+\texttt{methods.tex}.
+\bibitem{kolchin} E.~R. Kolchin,
+\emph{Differential Algebra and Algebraic Groups},
+Academic Press, 1973, Chapter VI.
+\bibitem{pillay} A. Pillay,
+\href{https://doi.org/10.1215/ijm/1255985468}{Differential Galois theory I}, \emph{Illinois J. Math.}
+42 (1998), 678--699.
+\bibitem{brion} M. Brion,
+\href{https://arxiv.org/abs/0710.5211}{Anti-affine algebraic groups},
+\emph{J. Algebra} 321 (2009), 934--952.
+\end{thebibliography}
+\end{document}

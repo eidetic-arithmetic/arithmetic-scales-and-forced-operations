@@ -1,0 +1,962 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Forcing a matrix chosen by a rational point},pdfauthor={Jason Gray mathematics programme}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\DD}{\mathcal D}
+\setlength{\emergencystretch}{1.5em}
+\title{Forcing a matrix chosen by a rational point\\
+\large Five requests, division algebras and quasipolynomial measurements}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A measurement can be much easier to specify than to enforce.
+Given any rectangular matrix of homogeneous forms, we force
+the action of that matrix on a common input in the shared
+preparation model, with polynomial dimension overhead at bounded
+aspect ratio. A fixed fraction of extra work is allowed at both
+stages. The proof uses a division algebra in which every nonzero
+error has full rank. A subspace of its multiplication table
+followed by a projection realizes every rectangular matrix at
+once. Combining this with the exterior algebra construction gives
+five requests of quasipolynomial ambient rank for all later linear
+tests of a rational projective point. One later probe can test a
+whole system of equations.
+\end{abstract}
+
+\section{Two questions become one}\label{sec:main}
+
+The model and the projection theorem are those of
+\cite[Section 1]{requests} and \cite[Section 1]{uniform}.
+There are $N$ exponential characters with rationally independent
+rates. A single preparation must allow any one of five alternative
+requests. Its cost and the separate cost of each response are
+measured by transcendence degree. A projected preparation is a
+rational subspace $W$ of the dual of an $N$-space. Every such $W$
+is attainable at cost $\dim W$, and projection never increases
+the preparation cost. The least cost of answering a request
+$U$ from it is
+\[
+ \partial_U(W)=\dim U-\dim(U\cap W)=\rank(U|_{W^\perp}).
+\]
+Here a subspace of the dual can be represented by a matrix of
+independent rows. This reduction includes arbitrary nonlinear
+auxiliaries in the differential model. We work with rational
+spaces throughout. Write
+\[
+ \delta(A,B)=\dim A-\dim(A\cap B),\qquad
+ \Delta(A,B)=\delta(A,B)+\delta(B,A).
+\]
+Changing $W$ changes any deficit by at most the distance $\Delta$.
+
+\begin{theorem}\label{thm:frame}
+Let $Z\subseteq\mathbb P^{v-1}$, $v\ge2$, be cut out by rational
+homogeneous equations of degrees at most $b$. Let $B(x)$ be a
+$p$ by $q$ rational matrix of forms of common degree $d\ge1$
+with $1\le q\le p\le13q$. Put
+\[
+ e=\min\{j\ge\max(b,d):j\equiv d\bmod 2\},\qquad
+ l=v\binom{v+e-2}{e-1}.
+\]
+There are absolute effective constants $\eta,\rho>0$ with the
+following property. For any integer $h_0\ge0$ there are five
+requests of rank $N/2$, preparation budget $N/2$ and response
+budget $N/4$, with $4\mid N$ and
+\[
+              N\le (2+l+p+h_0)^{O(1)}.
+\]
+There is an integer $a_*$ with $R_*=q a_*\ge\rho N$.
+\begin{enumerate}
+\item The exact projected preparations $W_x$ are in bijection with
+$Z(\Q)$, at pairwise distance at least $2R_*$.
+\item Every projected solution after adding
+$\max(h_0,\lfloor\eta N\rfloor)$ to both budgets has distance
+less than $R_*/32$ from a unique, effectively recoverable $W_x$.
+\item For every rational full-row-rank matrix $P$ with $p$ columns,
+chosen afterwards, there is a probe $U_P$ of dimension
+$a_*\rank P$ with
+\begin{equation}\label{eq:measurement}
+             \partial_{U_P}(W_x)=a_* \rank(PB(x)).
+\end{equation}
+An instance has $r$ repetition coordinates, with $r$ arbitrarily
+large across realizations. Independent choices $P_j$ contribute
+$(a_*/r)\rank(P_j B(x))$ each, with the corresponding row counts.
+\end{enumerate}
+The rank bound is for one realization. There are arbitrarily large
+ones. All constructions are effective. The size estimates concern
+dimensions and do not bound coefficient heights or computation time.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+Fix a degree bound $d\ge1$ for questions to be chosen after the
+preparation and put $m=\binom{v+d-1}{d}$. With the same guarantees
+on exact choices and recovery, one can take
+\[
+           \log N=O\big(\log^2(m+1)+\log l+\log(2+h_0)\big)
+\]
+and test any finite list of rational homogeneous equations of
+degrees at most $d$ by a single rank-$R_*$ probe. Even with the
+additional work, the deficit is below $R_*/4$ at a common zero
+and above $3R_*/4$ otherwise. The size is independent of the list.
+For linear questions on an unrestricted projective point and fixed
+$h_0$ this gives $N=\exp(O(\log^2(v+1)))$.
+\end{corollary}
+
+The constants in this paper can be smaller than those in
+\cite{uniform}. There the allowance was $10^{-20}N$ up to rounding.
+The gain here is the dimension bound and the ability to specify
+a matrix. The proof has four parts. A division algebra simulates
+a matrix on many independent columns. We force the correct
+element of that algebra by a trace. We round almost invariant
+rational spaces to modules, including over the division algebra.
+One last subspace restricts the common input to the columns on
+which the simulation is exact.
+
+\section{The scalar information and a failed extension}\label{sec:field}
+
+We give the inputs from \cite{uniform} explicitly to identify the
+relations we need inside a larger algebra. Let $n=2^a+1$ for the
+least $a\ge2$ with $n\ge l^2$. The construction of
+\cite[Section 2]{uniform} gives a Galois number field $K$ of
+degree $k_0=4an^2$ over $\Q$ with group
+\[
+    (C_n\times C_n)\rtimes (C_{2a}\rtimes C_2).
+\]
+Write $c,c'$ for the translations. The order-$2a$ element $g$
+acts on them by $2,2^{-1}$ modulo $n$. The involution $s$
+exchanges them and inverts $g$. The fixed fields
+\[
+ F_0=\Q(i)=K^{\langle c,c',g\rangle},\quad
+ E=K^{\langle c',g\rangle},\quad E'=sE=K^{\langle c,g\rangle}
+\]
+satisfy $[E:F_0]=[E':F_0]=n$, $[EE':F_0]=n^2$.
+In particular $g$ fixes $EE'$ pointwise. The average
+$\mathcal T=n^{-1}\sum_{j=0}^{n-1}c^j$ on $E$ is normalized
+trace to $F_0$. For any $F_0$-linear map $L_0:E\to E'$ one has
+$L_0(X)=\mathcal T(A X)$ for an $A\in EE'$, by trace duality.
+If $gH=H$ and $\mathcal T(H)=0$, then
+\begin{equation}\label{eq:primitive}
+     y=\sum_{j=0}^{n-1}\frac{n-1-2j}{2n}c^j H
+ \quad\text{uniquely satisfies}\quad (1-c)y=H,\quad y=(1+c)gy .
+\end{equation}
+Indeed the displayed primitive has zero average, and so does
+$(1+c)gy$, with the same difference since $gcg^{-1}=c^2$.
+A difference between two solutions would be fixed by $c$ and
+equal to twice its $g$-image. Finite order excludes this.
+The argument works in any rational vector space with these actions.
+
+\subsection{A scalar block of bounded width}
+
+We use the invariant plane of \cite[Sections 3--4]{uniform} with
+the following input, as in the rectangular array of \cite{paired}.
+Use $v$ rows and columns indexed by monomials $x^\nu$ of degree
+$e-1$. The entries $x_i x^\nu$ occupy the first $l$ positions of
+a power basis of $E/F_0$. The corresponding element is $X$.
+The array is determined up to a common rational scalar.
+The unused positions vanish. Identify entries with the same total
+multi-index and impose every defining equation completed to degree
+$e$ by each monomial of the missing degree. These linear conditions
+fit into one zero-output map after row reduction.
+
+For clarity, if the entries are $u_{ij}$ with zero-based indices,
+$\theta$ is the primitive element and $\theta'=s\theta$, the four
+further linear maps are
+\[
+   \sum_{i,j} u_{ij}(\theta')^{b_1 i+b_2 j},\qquad
+       (b_1,b_2)=(1,v),(l,vl),(l,v),(1,vl).
+\]
+Identify the first output with $X'=sX$, forcing the coefficients
+to be rational. Equate the product of the first two to that
+of the last two. Since $n\ge l^2$, separate coefficients
+give all two by two minors. Repeating columns for all orderings
+of each monomial now gives a symmetric tensor whose first
+flattening has rank one when $X\ne0$. Every slot is then in
+the same rational line $\Q x$. This also covers $e=1$.
+The completions impose exactly $x\in Z(\Q)$.
+
+Retain just these five maps in the projective certificate of
+\cite[Section 3.3]{uniform}, omitting the eight outputs for later
+questions and their helpers. The nonzero anchor, descent and
+uniqueness proof uses the same equations for each retained map
+independently. By the invariant-plane construction there is an
+even $D_0\le150000$ and six fixed linear or individually
+semilinear operators on $K^{D_0}$. Their common invariant
+$K$-spaces of dimension $D_0/2$ are in bijection with $Z(\Q)$.
+A distinguished direct summand in each space is the line $K w$
+of certificates. We use the representative given by ordinary
+field actions, unique up to rational scaling. In particular
+$X,X'$ are entries of $w$, both nonzero.
+
+\subsection{Why entrywise traces lose rank}
+
+Suppose we directly replace the output scalar in the certificate
+by a matrix. The following loss is exact.
+
+\begin{proposition}\label{prop:loss}
+For any rectangular $A$ over $EE'$, $X\in E$ and matrix $Z_1$
+over $E'$ of the same shape, with entrywise actions, one has
+\[
+ \min_{Y=(1+c)gY}\rank_K\big((1-c)Y-AX+Z_1\big)
+  =\left\lceil\frac{\rank_{E'}(Z_1-\mathcal T(AX))}{n}\right\rceil .
+\]
+\end{proposition}
+\begin{proof}
+Averaging the residual gives $D=Z_1-\mathcal T(AX)$.
+Rank increases by at most $n$. Conversely let $b_i,b_i'$ be
+dual bases of $E$ for the normalized trace pairing. Write $D$
+as a sum of rank-one matrices over $E'$ in batches of $n$,
+padding the last batch with zeros. Replace each batch
+$\sum_i u_i v_i^{\mathsf T}$ by
+\[
+           \left(\sum_i b_i u_i\right)
+           \left(\sum_j b_j' v_j\right)^{\mathsf T}.
+\]
+The sum $R$ of these replacements has average $D$ and rank at
+most the number of batches. Apply \eqref{eq:primitive} to
+$H=AX-Z_1+R$ to obtain precisely this residual.
+\end{proof}
+
+In particular a matrix with $q$ columns could be exchanged for a
+different one at cost at most $\lceil q/n\rceil$ while keeping
+the second equation exact. This remains true if the substituted
+matrix passes every test on the output alone. We need an algebra
+in which a nonzero residual always costs full rank, together with
+a way to use that algebra to read a possibly singular matrix.
+
+\section{A common input for every matrix}\label{sec:sim}
+
+\subsection{The algebra}
+
+Choose a prime $M>\max(16(p+q),k_0)$ with
+$K\cap F=\Q$ for $F=\Q(\zeta_M)$. We may take
+$M\le16\max(16(p+q),k_0)$. Indeed in the abelianization of
+$\Gal(K/\Q)$ the translations vanish and the image of $g$
+has order at most two. The abelianization is a quotient of
+$C_2\times C_2$. Its cyclic quotients correspond to at most
+three nontrivial quadratic subfields. Cyclotomic fields of distinct
+prime conductors intersect trivially by the cyclotomic degree
+formula. Taking a prime in each of four successive dyadic intervals
+by Bertrand therefore suffices. Put $L=KF$. All the automorphisms
+of $K$ extend fixing $F$.
+
+\begin{lemma}\label{lem:division}
+There is an effective central division algebra $\DD$ over $L$
+with basis $U^i V^j$, $0\le i,j<M$, and relations
+\[
+       U^M=a_0,\qquad V^M=b_0,\qquad VU=\zeta_M UV,\qquad
+                              a_0,b_0\in F^\times .
+\]
+The actions of $\Gal(K/\Q)$ extend coefficientwise, fixing $U,V$.
+\end{lemma}
+\begin{proof}
+Choose a prime of $F$ away from $M$ split completely in $L$,
+for example over a rational prime split completely in $L$
+as in \cite[Section 2]{uniform}. Choose $b_0$ reducing to a
+generator of the residue multiplicative group and $a_0$ of
+valuation one. In the completion the equation $V^M=b_0$
+gives an unramified extension of degree $M$. Indeed if the
+residue field has order $Q_0$, Frobenius multiplies a root by
+$\bar b_0^{(Q_0-1)/M}$ of order $M$. The polynomial is separable
+modulo the prime. The same completion occurs over $L$.
+
+Form the skew polynomial algebra with $U f(V)=f(\zeta_M^{-1}V)U$
+and take the quotient by the central monic relation $U^M=a_0$.
+This gives the stated basis, and commuting with both generators
+shows the center is $L$. Locally, on nonzero elements set
+\[
+           \nu\left(\sum_i U^i f_i\right)
+                     =\min_i\{i/M+\nu(f_i)\},\qquad f_i\in L(V)
+\]
+using the unramified valuation at the chosen place. The minimum
+has a unique index. The commutation preserves valuations and
+a wrap contributes exactly one, so the product has the unique
+lowest contribution from the two minimizing terms. There are
+no zero divisors. Finite dimension gives division, also over
+the original field. The indicated automorphisms preserve the
+relations.
+\end{proof}
+
+\subsection{Linear input and output maps}
+
+Put $b_*=\lfloor M/(16(p+q))\rfloor$, $P_0=b_*p$,
+$Q_1=b_*q$ and $H=P_0+Q_1$, so $16H\le M<32H$.
+We encode arbitrary $P_0$ by $Q_1$ matrices, eventually taking
+$b_*$ copies of our given matrix on the diagonal.
+
+\begin{lemma}\label{lem:guard}
+There are a fixed injection $J:L^{Q_1\times4H}\to\DD$, a fixed
+surjection $\Pi:\DD\to L^{P_0\times4H}$ and a linear map
+$B_0\mapsto d_{B_0}$ into $\DD$, all $L$-linear and defined
+in the displayed bases over $F$, satisfying
+\[
+              \Pi(d_{B_0} J(T))=B_0 T
+\]
+for every $B_0,T$. The input fraction is
+\[
+       \frac{4H Q_1}{M^2}>\frac{q}{256(p+q)}\ge\frac1{3584}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\zeta=\zeta_M$. In a separate split matrix algebra take
+$S e_j=e_{j+1\bmod M}$ and $C e_j=\zeta^j e_j$, starting at zero.
+The vector space isomorphism $\Phi:\DD\to M_M(L)$ sends
+$U^i V^j$ to $S^i C^j$. For fixed $i$ these span one cyclic
+diagonal by Fourier inversion. Because $CS=\zeta SC$, multiplication
+agrees in the two tables whenever neither exponent sum reaches $M$.
+
+The input rows are $0,\ldots,Q_1-1$ and the output rows
+$Q_1,\ldots,H-1$. For $1\le i\le H$, define the polynomial
+$f_i$ of degree less than $Q_1$ by prescribing, for $0\le j<Q_1$,
+\[
+ f_i(\zeta^j)=
+ \begin{cases}
+   (B_0)_{j+i-Q_1,j} & Q_1\le j+i<H,\\
+   0 &\text{otherwise}.
+ \end{cases}
+ \qquad d_{B_0}=\sum_{i=1}^H U^i f_i(V).
+\]
+Let $\Pi$ read the output rows of $\Phi$ in the columns
+$M-8H,\ldots,M-4H-1$. Place $T$ in the input rows and those
+same columns of a zero matrix. Its occupied cyclic diagonals
+$t=(\text{row}-\text{column})\bmod M$ satisfy
+$4H+1\le t\le8H+Q_1-1$.
+
+On each such diagonal add entries in the $Q_1$ rows starting
+at row $4H$, in columns $j=(\text{row}-t)\bmod M$.
+Choose these entries to kill the coefficients at $S^t C^u$
+for $M-Q_1\le u<M$. Each coefficient is $1/M$ times the
+sum of the diagonal entries weighted by $\zeta^{-ju}$.
+The system for the new entries is invertible by the Vandermonde
+determinant on the distinct $\zeta^{-j}$, after scaling each
+column by a nonzero factor. Apply $\Phi^{-1}$ to the resulting
+matrix to define $J(T)$. The construction is linear and retains
+the original data, so $J$ is injective.
+
+No exponent wraps in $d_{B_0} J(T)$. The two exponent sums are
+at most $H+8H+Q_1-1<M$ and $Q_1-1+M-Q_1-1<M$.
+Compute in the split table. The added rows move by at most $H$
+and cannot enter any output row. Each original input entry acts
+exactly as prescribed by its column of $B_0$. This proves the
+identity. Surjectivity of $\Pi$ follows from the vector space
+isomorphism and the input fraction follows from $M<32H$.
+\end{proof}
+
+The projection has deliberately discarded part of the product.
+Nonzero elements still act invertibly on \emph{all} of $\DD$.
+We shall use the entire algebra for certifying equality and
+only the indicated rectangular part for reading a rank.
+
+\section{A certificate over the division algebra}\label{sec:cert}
+
+For a point $x$ take $X$ from the degree $e$ array in
+Section~\ref{sec:field}. Put
+\[
+ B'(x)=\left(\sum_i x_i^2\right)^{(e-d)/2}B(x),
+ \qquad B_0(x)=I_{b_*}\otimes B'(x).
+\]
+Every entry is a rational linear form on the array. Thus
+$d_{B_0(x)}$ is a linear combination of its entries with
+coefficients fixed by $c,g$. If $\beta_i$ are the occupied
+basis elements of $E$ and $\beta'_i$ their normalized trace duals
+from the full basis, replace each entry by $\beta'_i$ in this
+combination to get $A\in\DD$. Then
+\begin{equation}\label{eq:readZ}
+       g(AX)=AX,\qquad \mathcal T(AX)=d_{B_0(x)} .
+\end{equation}
+Here $X$ is taken on the displayed array representative. Rational
+rescaling rescales the output by the same factor.
+
+\subsection{The lines and arrows}
+
+Use right $\DD$-spaces of columns, with coefficients acting on
+the left. Add one source line with generator
+\[
+                 v_0=(w_{\rm in},Z_1,y,u,\text{five helpers}).
+\]
+Constrain its first slots to belong to $w\DD$, where $w$ comes
+from the scalar block. We will implement the constraint by a
+projection. Write $X,X'$ for the indicated slots of $w_{\rm in}$
+until we normalize them.
+
+Use the four involutions
+\[
+       d_0=g^a,\qquad b_1=c d_0,\qquad s,\qquad r_0=sg
+\]
+on $\DD$. Denote the corresponding twisted additive actions by
+$T_\sigma$, and put
+$C_0=T_{b_1}T_{d_0}$, $G_0=T_s T_{r_0}$, composing from the right.
+The required evaluations are
+\begin{align}
+ T_{d_0}X'=T_{b_1}X'&=X',\qquad T_s X'=T_{r_0}X'=X,
+                                              \label{eq:anchors}\\
+ C_0 Z_1=Z_1,\quad G_0 Z_1&=Z_1,\qquad C_0 y=y-AX+Z_1,
+                                      \label{eq:checkd}\\
+ G_0 y=u,\qquad C_0 u&=y-u .\label{eq:checku}
+\end{align}
+Each of the five two-letter evaluations uses one helper for
+the intermediate value.
+
+For each $\sigma$ collect the pairs of right-linear forms
+$(u_i,v_i)$ on the source for which $T_\sigma u_i=v_i$ is
+requested, including the anchor. Give this letter a separate
+target right line. Require that both arrows
+\begin{equation}\label{eq:pair}
+        (v_i,u_i)_i,\qquad(\sigma(u_i),\sigma(v_i))_i
+\end{equation}
+take the source into that line. The second arrow applies $\sigma$
+to evaluated entries, including the coefficients. The scalar
+certificate has $2+3+4+5\cdot5+4=38$ slots in the construction
+above. Thus the five new widths are $46,8,8,6,6$, in source
+and then letter order. Unused slots, if any, can be set to zero.
+
+\begin{lemma}\label{lem:cert}
+For each exact scalar choice the source and the four target
+lines are unique. With $w_{\rm in}=w$ on the array representative,
+$Z_1=d_{B_0(x)}$.
+\end{lemma}
+\begin{proof}
+Whenever the two columns of \eqref{eq:pair} are nonzero, the first
+is the second times a unique $\alpha_\sigma\in\DD^\times$ on the
+right. Thus $T_\sigma(t)=\sigma(t)\alpha_\sigma$ interchanges
+the two entries of every pair. On a nonzero entry this forces
+$\sigma(\alpha_\sigma)\alpha_\sigma=1$. If the columns vanish,
+take $\alpha_\sigma=1$. Every product $T$ has form
+$T(t)=\tau(t)\beta$ and preserves
+\[
+       \mu(t)=|\det_\Q(L_t:\DD\to\DD)|,
+\]
+where $L_t$ is left multiplication. Indeed $\mu$ is multiplicative,
+is invariant under automorphisms, and $\mu(\alpha_\sigma)^2=1$.
+Moreover $T(t)T(z)^{-1}=\tau(tz^{-1})$ for $z\ne0$.
+
+If $w_{\rm in}=0$ and $Z_1\ne0$, then
+$c(y Z_1^{-1})=y Z_1^{-1}+1$, impossible by finite order.
+Thus $Z_1=0$ and $C_0y=y$. If $y\ne0$, put $t=u y^{-1}$.
+We have $c(t)=1-t$, whence $c^2(t)=t$ and odd $n$ gives
+$t=1/2$. But $u=G_0 y$ implies $\mu(t)=1$, whereas
+$\mu(1/2)=2^{-\dim_\Q\DD}$. Now $y=u=0$, and all helpers vanish,
+contradicting the source being a line.
+
+Consequently we may scale the generator on the right to make
+$w_{\rm in}=w$. Reapply the pair argument to this generator.
+Each nonzero anchor forces its multiplier to be one, since
+$X'=sX$ is fixed by $c,g$ and $sgX'=X$. The actions are now
+ordinary. Averaging the equation for $y$ gives
+$Z_1=\mathcal T(AX)$. Formula~\eqref{eq:primitive} gives the
+unique witness and all helpers. Conversely these values satisfy
+every equation. Each target line is uniquely spanned by a nonzero
+column since it contains the anchor pair.
+\end{proof}
+
+\section{Rounding at matched dimensions}\label{sec:round}
+
+Write $e_T(Y)=\dim(Y+TY)-\dim Y$ for the defect of an
+endomorphism on a subspace. It is the rank of $Y\to M/Y$ induced
+by $T$ in the ambient space $M$. In particular
+$e_T(Y')\le e_T(Y)+\Delta(Y,Y')$, by restricting to the
+intersection and comparing the two quotients.
+
+We need to round over two different algebras, with equal rational
+cost for one coordinate in either. A result only for a sparse
+sequence of repetition counts would leave a divisibility problem.
+Here is an extension of \cite[Section 5]{uniform} to every large
+count. Columns below are over the indicated algebra.
+
+\begin{theorem}\label{thm:round}
+Let $A$ be a central division algebra of degree $d_0$ over a
+number field $L_0$ without real places, allowing $A=L_0$.
+Write $l_0=[L_0:\Q]$, $s_0=r d_0$, and suppose
+\[
+             s_0\ge 4(l_0+2)^2+2(l_0+2)+1.
+\]
+There are $168$ matrices over $A$ acting by right multiplication
+on $M_{w,r}(A)$ for every $w$. For every rational subspace $Y$
+there is a right $A$-subspace $S\subseteq A^w$ such that, writing
+$S^r$ for the matrices whose $r$ columns are independently in $S$,
+\[
+             \Delta(Y,S^r)\le5\cdot10^6\sum_j e_{T_j}(Y).
+\]
+All dimensions and defects in this inequality are rational.
+\end{theorem}
+
+\begin{proof}
+Choose $t>0$ with $t^2+t+1=s_0$. Bertrand gives a prime $p_0$
+strictly between $\lfloor t/2\rfloor$ and $2\lfloor t/2\rfloor$.
+Then $p_0>l_0+2$ and $p_0<t<2p_0$. Put $n_0=p_0^2+p_0+1$.
+We have $n_0\le s_0<4p_0^2+2p_0+1\le8\lfloor n_0/2\rfloor$.
+Partition the $s_0$ positions into eight nonempty sets of
+size at most $\lfloor n_0/2\rfloor$. Pad each union of two
+of them arbitrarily to an $n_0$-set $J$. The resulting 28
+sets cover every pair of positions, including diagonal pairs.
+
+Over $\C$ the ambient space becomes
+\[
+    \bigoplus_{\sigma:L_0\hookrightarrow\C}
+          M_{wd_0,s_0}(\C)
+     =\bigoplus_\sigma\C^{s_0}\otimes\C^{wd_0}.
+\]
+Choose conjugate splittings at conjugate places. Right actions
+on the rows act by transposed matrices on the first factors.
+On each $J$ and at each embedding take the six unitary matrices
+of \cite[Section 5.1]{uniform} at $p_0$, extended by the identity
+outside $J$. These act on homogeneous functions on nonzero vectors
+of $\F_{p_0}^3$ using distinct nontrivial multiplicative characters,
+paired by conjugation. On $J$ the representations are irreducible
+and pairwise inequivalent. The six elementary transvections have
+gap $\kappa=10^{-3}$ on the complement of invariants in every
+unitary representation of $\mathrm{SL}_3(\F_{p_0})$.
+
+Approximate the transposes of these models simultaneously to
+operator error $\epsilon=10^{-5}$ by elements of $M_r(A)$.
+A rational basis becomes a real basis of the product of the
+matrix spaces over one place in each conjugate pair. This gives
+the required density and an effective search. Splittings can be
+found over algebraic numbers by searching for matrix units.
+There are six actual operators for each of the 28 sets.
+
+We verify the estimate needed for balancing. Allow arbitrary
+multiplicities $m_\sigma$ in place of $wd_0$ and put
+$\mathcal A=\bigoplus_\sigma I_{s_0}\otimes\End(\C^{m_\sigma})$.
+Write an operator $B$ in blocks between multiplicity spaces.
+Its squared Hilbert--Schmidt distance to $\mathcal A$ is
+\[
+  \sum_{(\sigma,i)\ne(\tau,j)}\|B_{\sigma i,\tau j}\|_{\HS}^2
+   +\frac1{2s_0}\sum_{\sigma,i,j}
+     \|B_{\sigma i,\sigma i}-B_{\sigma j,\sigma j}\|_{\HS}^2 .
+\]
+This is the pairwise variance identity. The sum of the analogous
+squared distances on the compressions to $J$ dominates it, by
+pair coverage and $1/n_0\ge1/s_0$. On each compression the
+distance times $\kappa$ is at most the largest conjugation
+displacement by its six generators, by the gap and the commutant
+description. A compressed displacement is bounded by the full one.
+
+For a rank-$b'$ orthogonal projector $P$ onto $Y$ and a model
+unitary $G$ approximated by $T$, one has
+\[
+ \|GPG^*-P\|_{\HS}^2
+  =2\|(1-P)GP\|_{\HS}^2\le 2 e_T(Y)+2\epsilon^2 b'
+\]
+by using an orthonormal basis adapted to $\ker((1-P)T|_Y)$.
+Summing the 28 maxima gives
+\begin{equation}\label{eq:balanced}
+ \kappa^2 \operatorname{dist}_{\HS}(P,\mathcal A)^2
+       \le 2\sum_j e_{T_j}(Y)+56\epsilon^2 b' .
+\end{equation}
+The same holds for adjoints using the inverse generators.
+
+We specify how \cite[Section 5.2]{uniform} applies. Its products
+are $\bigoplus_\sigma\C^{s_0}\otimes V_\sigma$ with arbitrary
+multiplicity subspaces $V_\sigma$. If a plane of density
+$\lambda\le1/2$ has density at most $\lambda$ on every product,
+the exterior-vector minimization there gives a limiting projector
+with projection onto $\mathcal A$ equal to $\lambda I$. It uses
+only the common first-factor size $s_0$ and the changes of basis
+in the multiplicities. These changes commute with every actual
+operator, preserving all defects. Thus \eqref{eq:balanced}
+at the limit gives
+\[
+       (\kappa^2/2-56\epsilon^2)b'\le2\sum_j e_{T_j}(Y).
+\]
+This gives the constant $5\cdot10^6$. If the density on every
+product is at most $1/2$, cut first at a product of maximal
+density when that exceeds the overall density. On the restriction
+and quotient only the multiplicities change, both densities on
+products are still at most $1/2$, and their defects add to at
+most the original defect for each operator. Induction gives the
+same estimate. These steps hold for the adjoints too.
+
+For an arbitrary plane choose the largest product $I$ maximizing
+$\dim(Y\cap I)-\dim I/2$. It exists by supermodularity. Comparing
+with larger and smaller products gives precisely the half-density
+condition for the image in the quotient and the orthogonal
+complement of $Y\cap I$ inside $I$. Use the original and adjoint
+estimates respectively, as in \cite[Section 5.2]{uniform}. The
+two dimensions add to $\Delta(Y,I)$, proving the bound over $\C$.
+
+The products are the invariant spaces of the entire rational
+right multiplication algebra after scalar extension, by matrix
+units in its split factors. Thus the unique largest maximizer is
+fixed by every automorphism of $\C$ over $\Q$ and descends by
+row reduction. Over $\Q$, right multiplication by matrix units
+isolates and transports any column. The possible first columns
+are closed under right multiplication by $A$. This gives exactly
+the asserted $S^r$.
+\end{proof}
+
+\section{Assembling the spaces}\label{sec:assembly}
+
+We give absolute constants so that rounding losses, including the
+last restriction of the input, can be compared with the rank in
+\eqref{eq:measurement}. We use
+\[
+                   \eta=10^{-42},\qquad \rho=10^{-17}.
+\]
+
+\subsection{Matching the two scalar actions}
+
+Choose $r$ large, and set
+\[
+ R=r[\DD:\Q],\quad r_K=r[\DD:K],\qquad
+ R_*=4H Q_1 r[L:\Q],\quad a_*=4H b_*r[L:\Q].
+\]
+Here $[\DD:K]$ denotes vector space dimension.
+Lemma~\ref{lem:guard} gives $R/3584<R_*\le R$.
+Take $r$ at least $16m$ for Corollary~\ref{cor:all}, sufficiently
+large for Theorem~\ref{thm:round} both over $\DD$ with $r$
+columns and over $K$ with $r_K$ columns, and with
+$R\ge10^{42}(1+h_0)$. In the theorem alone the first condition
+may be omitted.
+
+Repeat the scalar block with $r_K$ columns and each of the
+five division-algebra blocks with $r$ columns. One unit of
+dimension over either algebra thus has rational cost $R$.
+Use all operators and arrows column by column, applying each
+semilinear map to the entire column. At repeated subspaces the
+defect of such an arrow from repeated $S$ to repeated $T$ is
+\[
+             R\dim_A ((fS+T)/T)
+\]
+over the appropriate algebra $A$. A semilinear image is still
+a right subspace.
+
+For the remaining arrow, identify $K^{r_K}$ with $\DD^r$ using
+a fixed $K$-basis of $\DD$ in each repetition. A repeated
+$K$-space $S$ becomes $r$ copies of its scalar extension $S\DD$,
+as one sees by expanding coefficients in this basis. Project the
+division-algebra source onto its $w_{\rm in}$ slots and put
+the result into the distinguished target positions of the scalar
+block, with zeros elsewhere. Even before classifying the scalar
+block the defect at repeated spaces is a multiple of $R$ by the
+same formula with target $S\DD$. Once the scalar block is
+classified, this arrow forces exactly $w_{\rm in}\in w\DD$.
+We shall check these arrows individually.
+
+\subsection{How to restrict a common input}\label{sec:restrict}
+
+The last block $\mathcal V$ is a single copy of the repeated
+division-algebra source ambient space, with one change. In
+each column the slot corresponding to $X'$ must lie in $\im J$.
+The other slots are unrestricted. Thus
+$\dim_\Q\mathcal V=45R+R_*<46R$. Give it one inclusion arrow
+to the first copy of the source. No rounding operator will act
+on $\mathcal V$.
+
+In the exact repeated source a column is $v_0\lambda$, with
+$v_0$ normalized as in Lemma~\ref{lem:cert}. The distinguished
+slot is $X'\lambda$. Since $X'$ is a nonzero central scalar in
+$K$ and $\im J$ is $L$-linear, the slot condition is equivalent
+to $\lambda=J(T)$ for a free matrix $T$. The inverse image
+under this inclusion of the exact source therefore has dimension
+$R_*$. Denote it by $\mathcal V_x$. Its $Z_1$ slot, after applying
+$\Pi$, gives
+\begin{equation}\label{eq:submat}
+                   \Pi(Z_1\lambda)=B_0(x)T .
+\end{equation}
+Forcing the entire inverse image will allow us to read ranks with
+no extra baseline from the discarded columns.
+
+\subsection{A single dimension for the whole choice}
+
+We arrange that the intended spaces together have half the total
+dimension. The following integer weights permit a simple check
+without prescribing dimensions separately.
+
+\begin{itemize}
+\item Take $48\cdot3000$ copies of the scalar block, each with its
+$r_K$ columns. For the source and four letter targets in order
+take $48$ times the numbers
+\[
+                   33,\quad34,\quad36,\quad40,\quad48
+\]
+of copies, each with $r$ columns. Use a cycle of identity arrows
+within the copies of each type. Include one $\mathcal V$.
+Write $L_1$ for the resulting rational ambient dimension and
+\[
+             d_1=48R(3000D_0/2+191)+R_*
+\]
+for the intended dimension. In particular
+$L_1\le[48(3000\cdot150000+2606)+46]R<3\cdot10^{10}R$.
+\item Add two padding blocks of dimensions $L_1-d_1+R$ and
+$d_1+R$. Both are even and at least $R$, so view each as a
+one-row matrix space over $\Q(i)$ and apply
+Theorem~\ref{thm:round} to it. Its rounded options are zero and
+full. Give the second a maximum-rank rational arrow into the first.
+The first should be full and the second empty.
+\end{itemize}
+
+Write $\mathcal A_0$ for the resulting space of dimension
+$2(L_1+R)<6\cdot10^{10}R$. There are fewer than $2\cdot10^5$
+blocks counting copies, $\mathcal V$ and padding.
+
+\begin{lemma}\label{lem:count}
+Suppose all blocks except $\mathcal V$ have been rounded to
+repeated spaces, each cycle is invariant, the padding arrow holds,
+and the total dimension differs from $L_1+R$ by less than $R/2$.
+Then the padding has the intended values, the scalar dimension
+over $K$ is $D_0/2$ and each of the five new dimensions over
+$\DD$ is one.
+\end{lemma}
+\begin{proof}
+Either both padding blocks full or both empty would miss by at
+least $R$. The arrow rules out the remaining wrong case. Within
+each cycle the spaces are equal by containment. Let $a$ be the
+scalar dimension and $m_j$ the five division-algebra dimensions,
+$j=0,\ldots,4$. As $\mathcal V$ contributes between zero and
+$46R$, the integer
+\[
+               3000(a-D_0/2)+\sum_{j=0}^4(32+2^j)m_j-191
+\]
+must be zero. Indeed each unit would cost $48R$. The weighted
+sum lies between zero and
+$33\cdot46+34\cdot8+36\cdot8+40\cdot6+48\cdot6=2606$,
+so $a=D_0/2$ and the sum is $191$. There are at most five
+summands counted with multiplicity. The sum of their offsets
+$2^j$ is $31$ modulo $32$, hence has at least five binary
+ones. There must be exactly five terms, with no carries, one
+of each size.
+\end{proof}
+
+\subsection{The list of operators}
+
+Use one diagonal operator with distinct rational eigenvalues on
+the individual blocks. Use one operator for the disjoint cycles,
+zero elsewhere. Take $168$ block diagonal operators by putting
+the lists of Theorem~\ref{thm:round} together, acting by zero
+on $\mathcal V$. Add the six operators of the scalar construction
+on its first copy. For the first copies of the division-algebra
+blocks add the eight individual arrows of \eqref{eq:pair} and
+the projection into the scalar block. Finally include the
+padding arrow and the inclusion from $\mathcal V$ individually.
+A single arrow is extended by zero on the other blocks.
+Pad by zeros to an even list of $k=192$ operators $T_i$ on
+$\mathcal A_0$. The number of operators is independent of
+the size of the input matrix.
+
+For a point $x$ take the repeated scalar space, the five repeated
+lines of Lemma~\ref{lem:cert}, the subspace $\mathcal V_x$ and
+the indicated padding choice. Their direct sum $I_x$ is an
+invariant subspace of dimension
+$L_1+R$. Distinct points have distance at least $2R$ on a
+single scalar copy.
+
+\section{Five requests and a quantitative recovery}\label{sec:finish}
+
+On $\mathcal B=(\mathcal A_0)^k$ let $J_0$ act by the distinct
+scalars $1,\ldots,k$, and put $C_1$ equal to the forward
+cyclic shift plus $\operatorname{diag}(T_i)$. Set
+\[
+      N=2k\dim\mathcal A_0< 2.4\cdot10^{13} R,\qquad b=N/4.
+\]
+Take as requests the annihilators of the two axes and the graphs
+of $1,J_0,C_1$ in $\mathcal B\oplus\mathcal B$.
+Each request has rank $N/2$. The intended preparation satisfies
+\begin{equation}\label{eq:prep}
+               W_x^\perp= I_x^k\oplus I_x^k .
+\end{equation}
+It has the required dimension and intersects each axis or graph
+in dimension $b$, so it attains the original budgets.
+
+\subsection{Reducing to one nearly invariant space}
+
+Let an arbitrary preparation $W$ obey the budgets with an extra
+$0\le h\le10^{-42}N$ at both stages. Put $F_1=W^\perp$ and
+$f=\dim F_1$. Then $f\ge2b-h$ and
+$\dim(F_1\cap U^\perp)\ge f-b-h$ at every request $U$.
+Write $X_1,X_2$ for the axis intersections. Adding gives
+$f\le2b+2h$. Each axis intersection has dimension between
+$b-2h$ and $b+h$, and $X_1\oplus X_2$ has codimension at most
+$3h$ in $F_1$. Intersecting further with each graph gives
+at least $b-5h$ dimensions of $X_1$ sent into $X_2$.
+The identity graph therefore gives both directed discrepancies
+at most $6h$. The other two operators send all but $12h$
+dimensions of $X_1$ into $X_1$. Hence
+\[
+ \Delta(F_1,X_1\oplus X_1)\le15h,\qquad
+                       e_{J_0}(X_1), e_{C_1}(X_1)\le12h.
+\]
+
+Let $Y_i$ be the component projections of $X_1$. By interpolation
+$\bigoplus_i Y_i=\sum_{j=0}^{k-1} J_0^j X_1$.
+The dimension increments are nonincreasing by the induced
+surjections on successive quotients. Thus the distance to
+$X_1$ is at most $12(k-1)h$, and the $C_1$ defect of the sum
+is at most $12kh$. In particular $e_{T_i}(Y_i)\le12kh$.
+Conjugating $C_1$ by alternating signs and subtracting isolates
+twice the shift since $k$ is even. The shift defect is thus
+$\sum_i\delta(Y_i,Y_{i+1})\le24kh$ with cyclic indices.
+Following the two arcs gives $\Delta(Y_i,Y_1)\le24kh$.
+Writing $Y=Y_1$, we have
+\begin{align}
+       e_{T_i}(Y)&\le36kh=6912h,\notag\\
+ \Delta(F_1,Y^k\oplus Y^k)
+       &\le(15+24(k-1)+48k^2)h\le 2\cdot10^6 h .
+                                                   \label{eq:outer}
+\end{align}
+
+\subsection{Why no other choices survive}
+
+Interpolate once more using the diagonal of the individual
+blocks of $\mathcal A_0$. Passing from $Y$ to the direct sum
+of its block projections costs at most
+$2\cdot10^5\cdot6912h$ in distance. Each of the $192$ operator
+defects on this direct sum is at most $2\cdot10^9 h$.
+Round each block other than $\mathcal V$ by
+Theorem~\ref{thm:round}, leaving the $\mathcal V$ projection
+unchanged. For each of the $168$ block diagonal maps the separate
+defects add to its single defect. Thus the resulting sum $Y'$
+satisfies
+\[
+ \Delta(Y,Y')\le
+   (2\cdot10^5\cdot6912+5\cdot10^6\cdot168\cdot2\cdot10^9)h
+                      \le 2\cdot10^{18}h.
+\]
+Each operator defect at $Y'$ is at most $3\cdot10^{18}h$.
+Also $\left|\dim Y'-(L_1+R)\right|\le3\cdot10^{18}h$
+by \eqref{eq:outer} and $|f-2b|\le2h$. Both bounds are below
+$R/2$ since $h\le 2.4\cdot10^{-29}R$.
+
+All cycles are therefore exact. Each separate containment failure
+on a cycle would already cost at least $R$ by repetition.
+The padding arrow is exact since its only possible nonzero
+defect costs at least $R$. Lemma~\ref{lem:count} now fixes the
+dimensions. The six scalar operators, each of the eight letter
+arrows and the projection to the scalar block are exact by
+divisibility by $R$. The scalar construction gives a point $x$,
+and Lemma~\ref{lem:cert} gives all auxiliary lines uniquely.
+
+Only the $\mathcal V$ projection $V'$ remains. Its dimension
+differs from $R_*$ by at most $3\cdot10^{18}h$, since every
+other block has the prescribed dimension. The inclusion defect
+says $\delta(V',\mathcal V_x)\le3\cdot10^{18}h$ by the inverse
+image description in Section~\ref{sec:restrict}. Therefore
+$\Delta(V',\mathcal V_x)\le9\cdot10^{18}h$. We conclude that
+\[
+ \Delta(Y,I_x)\le 11\cdot10^{18}h,\qquad
+ \Delta(W,W_x)\le (2\cdot10^6+2k\cdot11\cdot10^{18})h
+            \le 5\cdot10^{21}h<R_*/32 .
+\]
+The last strict inequality follows from
+$5\cdot10^{21}\cdot 2.4\cdot10^{-29}<1/(32\cdot3584)$.
+At $h=0$ the distance is zero. Pairwise separation gives
+uniqueness, and enumeration of rational points with an exact
+distance test gives effective recovery on promised inputs.
+
+\subsection{Reading the matrix and paying for the construction}
+
+\begin{proof}[Completion of Theorem~\ref{thm:frame}]
+On the $\mathcal V$ block of one copy of $\mathcal A_0$ in the
+first axis, read the $Z_1$ slots, apply $\Pi$ and multiply each
+result on the left by $I_{b_*}\otimes P$. Use every rational
+coordinate of these outputs as rows, with zeros elsewhere.
+They are independent since the ambient $Z_1$ slots are free,
+$\Pi$ is onto and $P$ has full row rank. Their number is
+$4H b_*r[L:\Q]\rank P=a_*\rank P$.
+By \eqref{eq:submat} their rank on $W_x^\perp$ is
+$a_*\rank(PB(x))$, as the factor in $B'(x)$ is nonzero at
+every rational point. Each repetition can also use its own
+matrix $P$, with the corresponding ranks summed and the factor
+$a_*/r$ per repetition.
+
+Finally $n=O(l^2)$, $k_0=4an^2$, $M=O(p+q+k_0)$ and
+$[\DD:\Q]=k_0(M-1)M^2$. The bounds on $r$ in
+Section~\ref{sec:assembly} are polynomial in $l,p,h_0$.
+The two padding blocks have rational dimension at least $R$,
+more than sufficient for Theorem~\ref{thm:round} over $\Q(i)$.
+The bound on $N$ follows. Also $N\ge R\ge10^{42}(1+h_0)$,
+and $R_*/N>1/(3584\cdot2.4\cdot10^{13})>10^{-17}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all}]
+Apply \cite[Theorem 1.1]{cross} to the $m$ degree-$d$
+monomials. Its frame $B(x)$ has $q$ columns and $p\le13q$
+rows, full rank and entries of degree $d$. Its probes $P_\alpha$
+have $q$ independent rows and cost at most $q/8$ on a zero
+of the corresponding linear form on monomials, at least $7q/8$
+otherwise. Here cost means $\rank(P_\alpha B(x))$.
+We have $p=\exp(O(\log^2(m+1)))$ and $m\le l$.
+
+Complete each later equation to degree $d$ by all monomials of the
+missing degree. The original list vanishes at a projective point
+exactly when all these completed equations vanish. Choose a row
+basis $\alpha_1,\ldots,\alpha_j$ in the monomial coordinates.
+If $j=0$, take $R_*$ independent rows on the empty padding block
+of one copy. Otherwise choose $r$ distinct rational values of $t$
+and at each repetition use $P_\alpha$ for
+$\alpha=\sum_{i=1}^j t^{i-1}\alpha_i$. All these forms are
+nonzero. At a common zero the deficit is at most $R_*/8$.
+Otherwise at most $j-1$ evaluations vanish, so for $r\ge16m$
+the deficit is at least $(15/16)(7/8)R_*$. The $R_*/32$
+perturbation leaves both strict thresholds. This works for
+every list at the same recovered point.
+\end{proof}
+
+\section{Scope and further questions}\label{sec:open}
+
+The construction transfers the size question to the measurement.
+For example, a polynomial-sized crossing in the sense of
+\cite[Corollary 5.2]{cross} would now imply polynomial-sized
+five-request instances for linear questions on projective space,
+at a constant fractional allowance. The converse from that paper
+requires a degree hypothesis. For five arbitrary requests one
+cannot simply assume their family of optimal choices comes with
+a low-degree parametrization.
+
+There is a quantitative cost to the proof. The allowance here is
+much smaller than in \cite{uniform}. Most of the loss is paid to
+separate the auxiliary dimensions and to pass from one approximate
+invariance to another. The trace loss in Proposition~\ref{prop:loss}
+has a different character. Even a perfect second equation permits
+the loss to grow with the input field. Repeating that same check
+cannot repair this failure.
+
+The accompanying \texttt{guard\_check.py} tests the multiplication
+and both coordinate changes in small finite fields containing
+the required roots of unity. It also tests removal of the added
+rows. Only the formulas of Lemma~\ref{lem:guard} are being tested
+in these fields. Division is proved over number fields in
+Lemma~\ref{lem:division}. The accompanying
+\texttt{forced\_frames\_check.py} checks the dimension count,
+budget inequalities and small trace examples.
+
+\begin{thebibliography}{9}
+\bibitem{requests}
+Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/main/research/necessary-methods/requests.pdf}
+{Four possible requests and a fifth}, 2026.
+
+\bibitem{uniform}
+Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/main/research/necessary-methods/uniform-slack.pdf}
+{Five requests with a fixed fraction of excess work}, 2026.
+
+\bibitem{paired}
+Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/main/research/necessary-methods/paired-powers.md}
+{Smaller preparations for tests chosen afterwards}, 2026.
+
+\bibitem{cross}
+Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/main/research/necessary-methods/crossing-probes.pdf}
+{Reading a point by rank}, 2026.
+\end{thebibliography}
+\end{document}

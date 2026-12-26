@@ -1,0 +1,981 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Five requests with a fixed fraction of excess work},
+pdfauthor={Jason Gray mathematics programme}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{1.5em}
+\title{Five requests with a fixed fraction of excess work\\
+\large Uniform recovery of a rational point and its polynomial tests}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An analyst prepares once, then has to answer any one of five
+possible requests. For every rational projective locus we realize
+its rational points as the exact choices of preparation. Even with
+the same positive fraction of the ambient rank added to both
+budgets, every successful preparation still identifies a unique
+point. The fraction is independent of the equations. A rank test
+reads any polynomial equality of bounded degree chosen afterwards.
+The proof encodes a long rational vector in a number field, certifies
+an arbitrary linear map by two equations, and rounds almost invariant
+rational spaces uniformly over the field and the multiplicities.
+It is undecidable whether the original budgets suffice or even the
+enlarged budgets fail, under the promise that one of these holds.
+\end{abstract}
+
+\section{What a preparation has to remember}\label{sec:choice}
+
+Even one extra response unit can destroy every individually
+compulsory character. Given a preparation containing the character,
+cut it by a hyperplane missing that character. Every intersection
+dimension drops by at most one. How much of a \emph{choice} can
+survive when a positive fraction of all dimensions can be lost?
+
+Work in the shared preparation model of \cite[Section 1]{requests}.
+Over $\overline{\C(t)}$ take $N$ exponentials
+$z_i=\exp(\lambda_i t)$ with $\Q$-independent rates.
+A request $U\subseteq\Q^N$ asks for $\sum_a z^a$ over an integral
+basis of $U\cap\Z^N$. Preparation and each alternative continuation
+are charged separately by transcendence degree. Algebraic operations
+are free. Stages use algebraically closed differential fields,
+arbitrary nonlinear auxiliaries, chosen branches and no new constants.
+By the projection lemma of \cite{requests} a prepared field has
+a rational character space $W$ of dimension at most its cost,
+every $W$ is attainable at cost $\dim W$, and the least response
+cost is
+\[
+        \partial_U(W)=\dim U-\dim(W\cap U).
+\]
+Thus all our conclusions about projected preparations include
+these competitors. Write
+$\delta(A,B)=\dim A-\dim(A\cap B)$ and
+$\Delta(A,B)=\delta(A,B)+\delta(B,A)$.
+Both obey the triangle inequality. Annihilators preserve $\Delta$.
+
+\begin{theorem}\label{thm:main}
+Let $Z\subseteq\mathbb P^{v-1}$ be given by rational homogeneous
+equations. Fix a degree bound $d\ge1$ and an integer $h_0\ge0$.
+There is an effective construction for arbitrarily large $N$
+divisible by four, with five requests of rank $N/2$, preparation
+budget $N/2$, response budget $N/4$ and an integer $R_*>0$.
+The following hold with $\eta=10^{-20}$.
+\begin{enumerate}
+\item At the original budgets the projected preparations are
+exactly $W_x$ for $x\in Z(\Q)$, in bijection and at pairwise
+distance at least $2R_*$. We have $R_*\ge N/10^7$.
+\item Add $h=\max(h_0,\lfloor\eta N\rfloor)$ to both budgets.
+Every successful $W$ is within $R_*/32$ of a unique $W_x$.
+That point is effectively recoverable from a basis of $W$.
+\item After the requests are fixed, any rational homogeneous
+$f$ of degree at most $d$ gives an effective probe $P_f$
+of rank $R_*$ with
+\[
+ \partial_{P_f}(W)
+ \begin{cases}
+      <R_*/4 & f(x)=0,\\
+      >3R_*/4 & f(x)\ne0 .
+ \end{cases}
+\]
+All probes read the same point.
+\end{enumerate}
+\end{theorem}
+
+The fraction is deliberately conservative. There is no efficiency
+claim. The old construction \cite{slack} allowed order
+$N/(\log N)^2$. Removing the cost of long words in its repetition
+group would still leave a loss depending on the input dimension.
+Here two different arguments eliminate the two losses.
+
+\begin{enumerate}
+\item We allow a growing number field $K$ while bounding both the
+dimension over $K$ and the number of operations. The arithmetic of
+the field has to enforce \emph{rational} data. A single nonzero
+error over $K$ can then occupy a fixed fraction of the rational
+space. Sections~\ref{sec:field}--\ref{sec:planes} do this.
+\item Six matrices on $H=K^r$ force an approximately invariant
+rational space in $H^D$ close to $H\otimes_K S$ at a cost independent
+of $K,r,D$. Section~\ref{sec:round} proves this by balancing
+subspaces before using a unitary gap.
+\end{enumerate}
+Section~\ref{sec:five} combines these statements.
+Section~\ref{sec:read} uses the eight possible residues of an
+exponent to read the point with the stated thresholds.
+
+\section{A linear map in two equations}\label{sec:field}
+
+Put $n=2^a+1$ with $a\ge2$. The following construction only needs
+a number field with the displayed group and no real embeddings.
+We include the proof to make the field step explicit.
+
+\begin{lemma}\label{lem:field}
+There is an effective Galois extension $K/\Q$ containing $i$
+with group
+\[
+ \Gamma=(C_n\times C_n)\rtimes(C_{2a}\rtimes C_2).
+\]
+Write $c,c'$ for the two translations, $g$ for the generator of
+$C_{2a}$ and $s$ for the last involution. Conjugation by $g$
+acts on the translations by $(2,2^{-1})$ respectively, modulo
+$n$. Conjugation by $s$ interchanges them and inverts $g$.
+In particular $[K:\Q]=4an^2$.
+\end{lemma}
+\begin{proof}
+Here is an elementary split extension construction. Suppose
+$L/\Q$ is Galois with group $B$ and a finite abelian $B$-module
+$M$ of exponent $b$ is generated by the orbit of $u$.
+Put $L'=L(\zeta_b)$, $J=\Gal(L'/\Q)$ and let $\chi$ denote
+the action on $\zeta_b$. Choose a completely split prime
+$p\nmid b$ and $\beta\in L'$ of valuation one at one prime
+over $p$ and zero at all the others, by the Chinese remainder
+theorem. Such primes can be found by search. Indeed a minimal
+polynomial of an integral primitive element has roots modulo
+infinitely many primes by Schur's theorem on polynomial values.
+Away from the index and discriminant these give degree-one primes,
+which suffice in a Galois extension.
+
+Adjoin $r_\tau$ with $r_\tau^b=\tau\beta$ for every $\tau\in J$.
+These extensions have successive degrees $b$. At the prime
+distinguished by $\tau\beta$, the earlier radicals are unramified
+by their unit discriminants there, and the new polynomial is
+Eisenstein. Thus the group over $L'$ has independent generators
+$\epsilon_\tau$ multiplying $r_\tau$ by $\zeta_b$.
+The group $J$ lifts by permuting the radical symbols on the left,
+since their monomials with exponents below $b$ form a basis.
+Conjugation by $\sigma\in J$ sends $\epsilon_\tau$ to
+$\chi(\sigma)\epsilon_{\sigma\tau}$ in additive notation.
+The assignment
+\[
+      \epsilon_\tau\longmapsto\chi(\tau)^{-1}\tau u,\qquad
+      J\longrightarrow B
+\]
+therefore yields a surjection onto $M\rtimes B$. Its kernel fixes
+$L$. Take its fixed field.
+
+Start with $\Q(i)$ and generator $s$. First take $M=C_{2a}$
+with inversion, then $M=C_n^2$ with the indicated action and
+$u=(1,0)$. Since $2^a=-1\bmod n$ the action is well defined.
+The construction uses only finite number field operations.
+This is a special case of the solvable realization problem
+\cite{sw} with the initial quadratic field retained.
+\end{proof}
+
+Write $F_0=\Q(i)=K^{\langle c,c',g\rangle}$,
+$E=K^{\langle c',g\rangle}$ and $E'=sE=K^{\langle c,g\rangle}$.
+The involution $s$ acts on $F_0$ by complex conjugation.
+Both $E,E'$ have degree $n$ over $F_0$ and
+$[EE':F_0]=n^2$ by intersecting the fixing subgroups.
+The $n$ embeddings of $E$ over $F_0$ are the restrictions of $c^j$,
+$0\le j<n$. For every $F_0$-linear map $L:E\to E'$ there
+is an $A\in EE'$ with
+\begin{equation}\label{eq:map}
+             L(X)=\frac1n\sum_{j=0}^{n-1} c^j(A X).
+\end{equation}
+Indeed on $A=b b'$ with $b\in E,b'\in E'$ the right side is
+$b'\Tr_{E/F_0}(bX)/n$. The trace pairing is perfect. In particular
+$g$ fixes $A X$ and $L(X)$. The average cannot implement an
+arbitrary $\Q$-linear map. We will use $s$ separately to force
+rational coefficients.
+
+\begin{lemma}\label{lem:trace}
+Given $X\in E$ and $Z_0\in E'$, the equations in $y\in K$
+\begin{equation}\label{eq:trace}
+       y-cy=A X-Z_0,\qquad y=gy+cgy
+\end{equation}
+have a solution precisely when $Z_0=L(X)$, and then exactly one.
+\end{lemma}
+\begin{proof}
+Average the first equation over $c$ for necessity.
+For the correct output it has a unique solution of zero
+$c$-average, namely
+\[
+        y=\sum_{j=0}^{n-1}\frac{n-1-2j}{2n}\,c^j(A X).
+\]
+Now $(1+c)gy$ has zero average and
+$(1-c)(1+c)gy=g(1-c)y=A X-Z_0$. This proves the second equation.
+A difference of solutions is $c$-fixed, hence also its $g$-image
+is $c$-fixed. It equals twice its $g$-image and must vanish by
+finite order.
+\end{proof}
+
+\section{A rational point in bounded width}\label{sec:encode}
+
+We first specify the linear maps to be certified. We then deal
+with an ambiguity that occurs when only a projective line of
+certificates is available.
+
+\subsection{One quadratic checks every minor}
+
+Add a coordinate constrained to zero if necessary so $v\ge2$.
+Choose $e$ even, at least $2d$ and at least the degrees of the
+input equations. Put
+\[
+ V=\Q^{m},\quad m=v^e,\quad Y=x^{\otimes e}\in V,\quad
+ \lambda(Y)=(\textstyle\sum x_i^2)^{e/2}.
+\]
+Use ordered tensor coordinates. The last formula specifies a
+rational linear row on $V$ by choosing a representative of each
+monomial. In particular $\lambda(Y)\ne0$ on rational projective
+points. Our long input will have degree $7e$ so that we can read
+seven successive powers of the same data later.
+
+Set
+\[
+       L=1024m,\qquad M=\dim\Sym^L V=\binom{L+m-1}{m-1}
+\]
+and choose the least $n=2^a+1\ge M$. Thus $M\le n<2M$.
+In fact $M\ge1024^{m-1}\ge m^{14}$ by the product formula,
+the case $m=4$ and induction, since $(5/4)^{14}<1024$.
+Take the field in Lemma~\ref{lem:field}. Fix a primitive element
+$\theta$ of $E$ over $F_0$ and put $\theta'=s\theta$.
+
+Let $p=v$, $q=v^{7e-1}$ and $l=pq=m^7$.
+Regard the first $l$ coefficients in $F_0$ of $X\in E$ in the power basis
+of $\theta$ as a $p$ by $q$ matrix $u$, using index $i+pj$ starting
+at zero. Require the following rational linear equations.
+\begin{itemize}
+\item All remaining coefficients vanish.
+\item The tensor $u$ of order $7e$ with this first flattening
+is symmetric in all slots.
+\item Every defining polynomial multiplied by every monomial
+completing its degree to $7e$ annihilates $u$.
+\end{itemize}
+Take a basis of the rows. There are at most $n$, so these tests
+are a single $F_0$-linear map $E\to E'$ with prescribed output
+zero.
+
+Next use four maps to $E'$ given by
+\[
+ B_{\alpha,\beta}=\sum_{i,j}u_{ij}(\theta')^{\alpha i+\beta j},
+ \qquad (\alpha,\beta)=(1,p),(l,pl),(l,p),(1,pl).
+\]
+Use the \emph{same coordinate} for $B_{1,p}$ and $X'=sX$.
+Once the unused coefficients vanish, this requires
+\[
+  \sum_{i,j}u_{ij}(\theta')^{i+pj}
+       =\sum_{i,j}\overline{u_{ij}}(\theta')^{i+pj}.
+\]
+Independence over $F_0$ forces every $u_{ij}$ into $\Q$.
+Conversely this test accepts all rational coefficient lists.
+Require also
+\begin{equation}\label{eq:minors}
+        B_{1,p} B_{l,pl}=B_{l,p} B_{1,pl}.
+\end{equation}
+The coefficient of $(\theta')^{i+pj+lk+plh}$ in the difference
+is $u_{ij}u_{kh}-u_{kj}u_{ih}$. These positions are distinct
+and below $l^2\le n$. This single equation therefore checks all
+minors. If $X\ne0$ the first slot lies in a rational line
+$\Q x$ by rank one. Symmetry puts every slot in that line, so
+$[u]=[x^{\otimes 7e}]$. At least one completing monomial is
+nonzero for each defining degree. We obtain precisely $x\in Z(\Q)$,
+with one rational projective input per point.
+
+\subsection{Eight outputs reserved for later questions}
+
+Write $V_{F_0}=F_0\otimes_\Q V$. Choose an $F_0$-linear map
+$\beta:V_{F_0}\to E'$ such that multiplication induces an
+injection $\beta_L:\Sym^L_{F_0} V_{F_0}\to E'$. To see existence,
+extend scalars from $F_0$ to $\C$. The $n$ components of $\beta$ under
+$E'\otimes_{F_0}\C=\C^n$ can now be arbitrary linear forms.
+Evaluations on such forms span the dual of $\Sym^L V_\C$, since
+a homogeneous polynomial vanishing everywhere is zero.
+Thus some maximal minor of the multiplication map is a nonzero
+polynomial in the original $F_0$-coordinates of $\beta$.
+Search in $F_0$ finds a choice. The induced $\beta_j$ are
+injective for $0\le j\le L$ by multiplying up to degree $L$.
+
+The eight further outputs are
+\begin{equation}\label{eq:outputs}
+       Z_j=\lambda(Y)^{7-j}\beta(Y)^j,\qquad 0\le j\le7
+\end{equation}
+on the representative $u=x^{\otimes 7e}$. Indeed each expression
+is homogeneous of degree $7e$ in $x$ with coefficients in $E'$,
+hence an $F_0$-linear map on the input coefficients. Scaling
+$u$ scales all eight simultaneously. Including the zero test and
+the four minor maps we have thirteen maps of the form
+\eqref{eq:map}, twelve with recorded outputs including $X'$.
+
+\subsection{Preventing false projective solutions}\label{sec:descent}
+
+The equations $cy=v$ and $gy=w$ are not preserved by multiplying
+all coordinates by a common scalar in $K$. We must allow twisted
+actions, then show that every twist can be removed simultaneously.
+The role of odd $n$ in this step is essential to the argument.
+
+Use the four involutions
+\[
+       d_0=g^a,\qquad b_0=c d_0,\qquad s,\qquad r_0=s g.
+\]
+Here $d_0$ inverts $c$. Write $D_0,B_0,S,R_0$ for twisted versions,
+each a scalar times its automorphism. Put $C=B_0D_0$, $G=SR_0$.
+We explain precisely how to require a list of evaluations of
+these symbols on a projective vector $w$.
+
+For each of the four letters $\sigma$, collect all pairs of linear
+forms $(u_i,v_i)$ on $w$ for which the desired evaluation is
+$T_\sigma u_i=v_i$. Require the two vectors
+\begin{equation}\label{eq:twist}
+            (v_i,u_i)_i,\qquad
+            (\sigma(u_i),\sigma(v_i))_i
+\end{equation}
+to have all mutual two by two minors zero, taking the vectors as
+the two rows. The automorphism acts on the coefficients as well
+as the variables. These are bilinear equations on $w,\sigma(w)$.
+Either both rows vanish or a single nonzero multiplier gives
+$T_\sigma=\alpha_\sigma\sigma$ with $T_\sigma u_i=v_i$ and
+$T_\sigma v_i=u_i$ for every $i$. In the latter case
+$\alpha_\sigma\sigma(\alpha_\sigma)=1$ by any nonzero entry.
+In the former take $\alpha_\sigma=1$. Thus each operator is an
+involution preserving absolute field norm. A product is still
+a scalar times its underlying automorphism and preserves absolute
+norm. To ask for $C u=v$ or $G u=v$ we introduce one intermediate
+coordinate for the two successive letter evaluations.
+
+Here is the entire list, in addition to \eqref{eq:minors}.
+Letters act on scalars in $K$. For each trace let $Z_0'$ denote
+its own recorded output or the prescribed zero.
+\begin{align}
+ &S X=X',\quad D_0 X'=B_0 X'=X',\quad R_0 X'=X,
+       \label{eq:anchor}\\
+ &D_0 Z_0'=B_0 Z_0'=Z_0',\qquad G Z_0'=Z_0',
+       \label{eq:fixed}\\
+ &C y=y-A X+Z_0',\qquad G y=u_0,\qquad C u_0=y-u_0
+       \label{eq:checks}
+\end{align}
+with fresh $y,u_0$ for each map. Finally impose
+\begin{equation}\label{eq:comm}
+                C S C S X'= S C S X'.
+\end{equation}
+Use $S X'=X$, so this last condition uses just $C X$, its
+$S$-image and the two intermediate coordinates for the two
+$C$ evaluations. The vector $w$ has width at most
+$2+11+12+13\cdot5+4=94$. The entries are $X,X'$, the eleven
+other outputs, intermediates for all twelve $G$ evaluations, the two unknowns
+and three intermediates per map, and the four final helpers.
+Skip \eqref{eq:fixed} for the prescribed zero.
+
+\begin{lemma}\label{lem:descend}
+The projective $K$-solutions $[w]$ of these ordinary and twisted
+bilinear tests correspond bijectively to $Z(\Q)$.
+\end{lemma}
+\begin{proof}
+First suppose $X=0$. Then $X'=0$ and the helpers in
+\eqref{eq:comm} vanish. If any $Z_0'\ne0$, it is fixed by $C$.
+Dividing the first equation of \eqref{eq:checks} by $Z_0'$ gives
+$(1-c)(y/Z_0')=-1$, impossible by averaging over $c$.
+Thus every output vanishes. If some $y\ne0$, we have $Cy=y$ and
+\[
+             t=\frac{G y}{y},\qquad t+c(t)=1.
+\]
+So $c^2(t)=t$ and odd $n$ forces $t=1/2$. This contradicts
+$|\operatorname{Norm}_{K/\Q}(t)|=1$. Now all entries vanish,
+contrary to projectivity.
+
+Hence $X'\ne0$. By \eqref{eq:anchor}, $B_0,D_0,G$ all fix $X'$.
+In coordinates divided by $X'$ these three operators act as their
+ordinary automorphisms. Therefore \emph{all} relations internal to
+$\langle c,g\rangle$ hold, including $D_0=G^a$. We have
+$S G S=G^{-1}$ from the two involutions defining $G$.
+Since $CX'=X'$, \eqref{eq:comm} says $C(S C S)$ and $(S C S)C$
+agree on $X'$. Their underlying automorphisms agree, hence the
+operators agree on all of $K$. We have obtained the full group
+relations. Indeed $C,S C S$ commute, have orders dividing $n$,
+and are exchanged by $S$. Conjugation by $G$ acts on them by
+$2,2^{-1}$, respectively, since $S$ inverts $G$. These are the
+defining relations of the semidirect product.
+
+The sum of the resulting operators over $\Gamma$ is nonzero by
+linear independence of distinct field automorphisms over $K$.
+Its image consists of common fixed elements. Divide all coordinates
+by a nonzero such element $z$. Every action now becomes ordinary,
+and any two choices of $z$ have rational ratio. Thus $X'\in E'$,
+$X=s X'\in E$, and Lemma~\ref{lem:trace} forces all thirteen
+outputs and witnesses. In particular $B_{1,p}=X'$ now compares
+the two coefficient lists in ordinary coordinates. We recover
+a rational point as above.
+Conversely an input from a point determines the ordinary outputs,
+witnesses and intermediate evaluations uniquely. Scaling that
+input by a rational scalar scales the whole vector. The four
+letter multipliers were unique on the nonzero branch by
+\eqref{eq:anchor}, so this also proves injectivity.
+\end{proof}
+
+\section{Six operators in bounded dimension}\label{sec:planes}
+
+For a field automorphism $\sigma$, a $\sigma$-semilinear map
+is additive and takes $a v$ to $\sigma(a)$ times the image of $v$.
+All these maps are rational linear. We will keep maps of different
+types separate.
+
+\begin{proposition}\label{prop:half}
+There is an even $D\le150000$ and a list of six endomorphisms
+of $K^D$, two linear and four individually semilinear, whose
+common invariant $K$-subspaces of dimension $D/2$ are precisely
+$S_x$ for $x\in Z(\Q)$, in bijection. In one distinguished block
+$S_x$ contains exactly the line $K w$ of Lemma~\ref{lem:descend}
+as a direct summand.
+\end{proposition}
+\begin{proof}
+Write $V_0=K^w$ here with $w$ denoting the width, at most $100$.
+For clarity write $v_0$ for a vector of test coordinates.
+Take five source blocks in $V_0\otimes_K V_0$. The ordinary one
+is the kernel of \eqref{eq:minors} interpreted as a linear row on
+the tensor. Each letter $\sigma$ has its own source block cut
+out by the linear rows of \eqref{eq:twist} on the tensor.
+An intended solution has the ordinary source line
+$K(v_0\otimes v_0)$ and twisted lines
+$K(v_0\otimes\sigma(v_0))$.
+
+Take $2w$ target copies of $V_0$. A diagonal operator gives every
+block a distinct rational eigenvalue, so invariant $K$-subspaces
+split across the blocks. The second linear operator cycles the
+targets. On each source it sends the $w$ coordinate slices retaining
+the first factor into targets $1,\ldots,w$, one per target. On
+the ordinary source it also sends the slices retaining the second
+factor to targets $w+1,\ldots,2w$. All these actions belong to
+one linear map since one can first restrict to any source and
+project to any target. For the source of letter $\sigma$, a
+separate operator sends the second-factor slices, followed by
+$\sigma^{-1}$ entrywise, to targets $1,\ldots,w$, and is zero
+elsewhere.
+
+Prescribe dimension $s_0=2w+5$. The target summands are equal
+by the cyclic shift. Dimension at least two there is too large,
+and zero would kill every source by the slices. Thus the common
+target is a line $K v_0$. The two sets of slice constraints force
+each source into its intended line, as one sees in bases beginning
+with the specified vectors in both factors. The dimension forces
+all five lines to occur. This is equivalent to the projective
+tests and gives a unique subspace for each point.
+
+The present dimension $d_1$ of the ambient space is at most
+$7w^2$. Add two blocks of dimensions $d_1-s_0+1$ and $s_0+1$
+with fresh eigenvalues and extend the second operator by an
+irreducible companion on each and a nonzero map from the second
+new block to the first. Use $t^j-p_0$ in dimension $j$ for a
+rational prime $p_0$ unramified in $K$, by Eisenstein at a prime
+above $p_0$. Extend the four semilinear maps by zero.
+Each padding summand is full or zero. Including the second forces
+both, already too large for dimension $d_1+1$. Including neither
+is too small. Thus precisely the first occurs, leaving $s_0$ as
+required. The ambient dimension is $D=2d_1+2\le140002$.
+\end{proof}
+
+\section{Uniform rational rounding}\label{sec:round}
+
+For an operator $A$ put $e_A(U)=\dim((U+AU)/U)$, the rank of
+$U\to M/U$ induced by $A$ on the ambient space $M$.
+We will use
+\[
+ e_{A+B}(U)\le e_A(U)+e_B(U),\qquad
+ e_A(V)\le e_A(U)+\Delta(U,V).
+\]
+For the second bound restrict first to $U\cap V$ and then compare
+the target quotients.
+
+\begin{theorem}\label{thm:round}
+For any totally imaginary number field $K$, effectively for
+arbitrarily large $r$, there are six matrices $A_j$ over $K$
+on $H=K^r$ with the following property. For every $D\ge1$ and
+every \emph{rational} subspace $U\subseteq H^D$, there is a
+$K$-subspace $S\subseteq K^D$ with
+\begin{equation}\label{eq:round}
+       \Delta(U,H\otimes_K S)\le
+       5\cdot10^6\sum_{j=1}^6 e_{A_j}(U).
+\end{equation}
+Here the $A_j$ act on the first factor and dimensions are rational.
+\end{theorem}
+
+The difficulty is that a spectral gap measures angles, while
+$e_A$ only counts dimensions. An arbitrarily small angle between
+two lines still costs one dimension. We will change coordinates
+in the multiplicity factors until angles can see the loss.
+
+\subsection{Six unitary models}
+
+Take any sufficiently large prime $p>[K:\Q]+2$, put
+$r=p^2+p+1$ and let $\mathcal G=\mathrm{SL}_3(\F_p)$.
+We give the gap estimate we need for the six elementary
+transvections $E_{ij}(1)$, $i\ne j$.
+
+\begin{lemma}\label{lem:gap}
+In every unitary representation of $\mathcal G$, a unit vector
+orthogonal to the fixed space is moved by at least
+$\kappa=10^{-3}$ by some one of the six generators.
+\end{lemma}
+\begin{proof}
+Let $\varepsilon$ be their maximum displacement. For three
+distinct indices $i,j,k$ restrict to the translation group
+$E_{ik}(a)E_{jk}(b)$. Decompose the unit vector into its
+orthogonal character components indexed by
+$(x,y)\in(p^{-1}\Z/\Z)^2$, represented in $[-1/2,1/2)^2$.
+Let $\mu$ be the squared norms of the components and put
+$t=\sqrt{\mu(\{(x,y)\ne0\})}$. The unit translations give
+$\mu(B^c)\le8\varepsilon^2$ for
+$B=\{|x|,|y|\le1/10\}$, since
+$|\exp(2\pi i x)-1|\ge1/2$ for $|x|\ge1/10$ in this interval.
+
+Split $B$ minus the origin into $|x|\le|y|$ and $|x|>|y|$.
+Send the first piece by $x\mapsto x\pm3y$ and the second by
+$y\mapsto y\pm3x$. All four images are disjoint. There is no
+wrapping. The first two images are strictly horizontal, the
+last two strictly vertical, and the signs of the ratios distinguish
+each pair. These actions on characters come from third powers
+or inverse third powers of the two shears on rows $i,j$.
+Each moves the vector by at most $3\varepsilon$. Thus the square
+roots of the masses of a piece and its image differ by at most
+$3\varepsilon$, by orthogonal projection. Compare the Euclidean
+norms of the four square roots before and after the moves to get
+\[
+     t\ge\sqrt{2\mu(B\setminus\{0\})}-6\varepsilon
+        \ge\sqrt2\,t-10\varepsilon .
+\]
+It follows that $t\le25\varepsilon$. Every translation moves
+the vector by at most $2t$. Varying $k$ covers all elementary
+transvections with arbitrary coefficients.
+
+Every group element is a product of at most twenty such
+transvections. Elimination takes at most two additions for
+missing pivots and six for clearing off-diagonal entries.
+The determinant-one diagonal is a product of two embedded
+two by two diagonals of length six each, by
+$w(u)=E_{12}(u)E_{21}(-u^{-1})E_{12}(u)$ and
+$w(u)w(-1)=\operatorname{diag}(u,u^{-1})$ on those rows.
+All group elements therefore move the vector by at most
+$1000\varepsilon$. Averaging gives the result.
+\end{proof}
+
+For each embedding $\iota:K\hookrightarrow\C$ choose a distinct
+nontrivial multiplicative character $\chi_\iota$ of $\F_p^\times$.
+Use conjugate characters for conjugate embeddings, avoiding the
+self-conjugate characters. On the $r$-dimensional space $V_\iota$
+of functions on nonzero vectors in $\F_p^3$ satisfying
+$f(av)=\chi_\iota(a) f(v)$, act by $f(v)\mapsto f(g^{-1}v)$.
+Choose the same representatives of projective lines at every
+embedding. The matrices are monomial unitary.
+An intertwiner has zero entries between distinct lines, as a
+determinant-one matrix can scale one while fixing the other.
+On equal lines the characters must agree, and transitivity makes
+the diagonal constant. Thus these representations are irreducible
+and pairwise inequivalent.
+
+The six generator matrices on the $V_\iota$ are our ideal models
+$G_j$. Choose actual matrices $A_j$ over $K$ simultaneously within
+operator norm $\epsilon=10^{-5}$ of them at every embedding.
+Indeed a rational basis of $K$ becomes a real basis in the product
+over one embedding from each conjugate pair. Approximate the
+entries there within $\epsilon/r$ by rational search. Conjugate
+entries take care of the other embeddings. This step uses absence
+of real embeddings.
+
+After complexification of $H^D$ we work in spaces
+\[
+ \mathcal M=\bigoplus_\iota V_\iota\otimes\C^{d_\iota},
+ \qquad
+ \mathcal A=\bigoplus_\iota 1_{V_\iota}\otimes\End(\C^{d_\iota}).
+\]
+Initially $d_\iota=D$. Allowing them to vary permits restriction
+and quotient. Call $\bigoplus_\iota V_\iota\otimes L_\iota$ a
+product. The commutant of the unitary group action is $\mathcal A$.
+It also commutes with each $A_j$, acting on the first factors.
+Write $\mathcal E$ for Hilbert--Schmidt orthogonal projection
+onto $\mathcal A$. If $P$ projects orthogonally onto a plane $U$
+of dimension $b$, then
+\begin{align}
+ \kappa^2\|P-\mathcal E(P)\|_{\HS}^2
+ &\le\max_j \|G_j P G_j^*-P\|_{\HS}^2 \notag\\
+ &=2\max_j\|(1-P)G_j P\|_{\HS}^2
+ \le 2\max_j e_{A_j}(U)+2\epsilon^2 b .\label{eq:angle}
+\end{align}
+Apply Lemma~\ref{lem:gap} to conjugation. For the last inequality
+use a basis of $U$ adapted to the kernel of $(1-P)A_j|_U$.
+On that kernel leakage for $G_j$ has operator norm at most
+$\epsilon$, and on its complement at most one.
+The same estimate holds for the adjoints of the actual matrices,
+using the inverses of the unitary generators, with the same gap.
+
+\subsection{Balancing and cutting}
+
+\begin{lemma}\label{lem:half}
+If $\dim(U\cap B)\le\dim B/2$ for every product $B$, then
+\[
+            \dim U\le 5\cdot10^6\sum_j e_{A_j}(U).
+\]
+This holds for the list of adjoints too.
+\end{lemma}
+\begin{proof}
+Write $b=\dim U>0$ and $\rho=b/\dim\mathcal M\le1/2$.
+First assume the stronger condition
+$\dim(U\cap B)\le\rho\dim B$ for all products.
+Represent $U$ by a nonzero decomposable exterior vector $\omega$
+of degree $b$. We claim its norm under
+\[
+   T=\bigoplus_\iota 1\otimes T_\iota,\qquad
+                    \prod_\iota|\det T_\iota|=1
+\]
+has a strictly positive infimum. Suppose it tends to zero along
+a sequence. Take singular value decompositions, ignore the left
+unitaries and pass to a subsequence on which the right unitaries
+converge and the ordering of all multiplicity coordinates by
+decreasing singular value is fixed. Each coordinate occurs with
+$r$ rows. In the limiting right-unitary image of the plane, greedily
+select independent coordinate rows in that order, giving a nonzero
+minor. In each initial segment of whole multiplicity coordinates
+of total size $b'$ the number selected is the projection rank,
+at least $\rho b'$ by applying the stronger condition to the
+complementary product. The condition holds in the limit since
+the limiting right unitary preserves products.
+
+Write $a_i$ for the number selected in the $i$th group of $r$
+rows and $\ell_i$ for its log singular value along the sequence.
+The prefix sums of $a_i-\rho r$ are nonnegative with total zero.
+Since $\sum r\ell_i=0$, summation by parts gives
+$\sum a_i\ell_i\ge0$. That minor cannot shrink under the
+diagonals, and before the diagonals its coefficient stays away
+from zero. This proves the claim.
+
+A minimizing sequence of transformed exterior vectors therefore
+has a nonzero convergent subsequence. Its limit is decomposable
+and has minimal norm under any further such transformation, by
+continuity. Let $P_*$ project onto the limit plane. For every
+traceless Hermitian $A\in\mathcal A$, differentiation of log
+norm along $\exp(tA)$ gives $\Tr(P_* A)=0$, by differentiating
+half the log determinant of the Gram matrix of a transformed
+orthonormal basis. Hence $\mathcal E(P_*)=\rho I$.
+The transformations commute with the actual matrices, so all
+the original defects persist along the sequence. Take limits
+of \eqref{eq:angle} using convergence of the projectors. We obtain
+\[
+     \kappa^2 b/2\le\kappa^2 b(1-\rho)
+                  \le 2\max_j e_{A_j}(U)+2\epsilon^2 b.
+\]
+The stated constant follows.
+
+For the general case induct on the ambient dimension. If the
+stronger condition fails, take a nonzero product $B$ maximizing
+$\lambda=\dim(U\cap B)/\dim B$. It is proper and
+$\rho<\lambda\le1/2$. The hypothesis holds for $U\cap B$ in
+$B$ and for the image $\bar U$ in $\mathcal M/B$.
+Indeed every quotient product lifts to a product $B'$ containing
+$B$ and
+\[
+     \dim(U\cap B')-\dim(U\cap B)\le\lambda(\dim B'-\dim B).
+\]
+Identify the quotient with the orthogonal complementary product.
+Each operator preserves both summands, and
+\[
+ e_{A_j|_B}(U\cap B)+ e_{\bar A_j}(\bar U)\le e_{A_j}(U)
+\]
+by intersecting $U+A_j U$ with $B$ and projecting to the
+quotient. The induction estimates add. The argument works
+unchanged for adjoints.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:round}]
+Complexify $U$, preserving ranks. Over products $B$ maximize
+\[
+              \phi(B)=\dim(U\cap B)-\tfrac12\dim B.
+\]
+The values form a finite set. Intersection dimension is
+supermodular and products are closed under sum and intersection,
+so the sum of two maximizers is a maximizer. There is a unique
+largest one $I$. Comparing $I$ with larger products gives the
+hypothesis of Lemma~\ref{lem:half} for the image of $U$ in
+$\mathcal M/I$. Inside $I$ it holds for the orthogonal complement
+of $U\cap I$ too. Indeed for a product $B\subseteq I$, put
+$B'=I\cap B^\perp$ and use $\phi(B')\le\phi(I)$ to get
+\[
+  \dim((U\cap I)^\perp\cap B)
+       =\dim B-\dim(U\cap I)+\dim(U\cap B')\le\tfrac12\dim B.
+\]
+Use the adjoint list inside $I$, since
+$e_{A^*}(V^\perp)=e_A(V)$ by transposing the off-diagonal block.
+Use the original list on the quotient. The two dimensions sum
+to $\Delta(U,I)$ and the two sets of defects sum to at most the
+original defects as above. This proves the estimate over $\C$.
+
+Products are precisely the invariant subspaces of the rational
+algebra $\End_K(H)$ acting on $H^D$ after scalar extension to
+$\C$, by the matrix units in each embedding. Their family is
+thus defined over $\Q$. Every automorphism of $\C$ over $\Q$
+fixes the original plane and permutes this family. Uniqueness
+fixes $I$, which descends to $\Q$ by its reduced row echelon
+form. Invariance under $K$-scalars and matrix units over $K$
+now gives $I=H\otimes_K S$. This proves \eqref{eq:round}.
+\end{proof}
+
+\section{Twelve operators in five requests}\label{sec:five}
+
+Use Proposition~\ref{prop:half} and Theorem~\ref{thm:round} with
+the same $K$. Set $R=r[K:\Q]$. On $H^D=H\otimes_K K^D$ extend
+each $\sigma$-semilinear operator $T$ by
+\[
+          v\otimes w\longmapsto \sigma(v)\otimes T(w)
+\]
+using $\sigma$ entrywise, including the identity for linear maps.
+This is well defined and rational linear. On a product
+$I=H\otimes_K S$ its defect is
+$R\dim_K((S+T S)/S)$, a multiple of $R$. Together with the
+six rounding operators on $H$ we have $k=12$ rational operators,
+denoted by $T_1,\ldots,T_k$ after extension.
+
+On $\mathcal B=(H^D)^k$ let $J$ multiply the blocks by the distinct
+scalars $1,\ldots,k$ and let $C_0$ be the forward cyclic shift
+plus $\operatorname{diag}(T_1,\ldots,T_k)$. Put
+\[
+       N=2kDR,\quad b=N/4,\quad\dim_\Q \mathcal B=2b.
+\]
+In $(\mathcal B\oplus\mathcal B)^*$ use the annihilators of the
+two axes and the graphs of $1,J,C_0$ as the five requests.
+Every $x\in Z(\Q)$ supplies an exact solution
+\begin{equation}\label{eq:exact}
+          W_x^\perp=I_x^k\oplus I_x^k,\qquad
+                        I_x=H\otimes_K S_x.
+\end{equation}
+Indeed the two summands each have dimension $b$ and the graph
+operators preserve $I_x^k$. Distinct points have distance at
+least $2R$ already on one block.
+
+\subsection{Cost of passing to a common block}
+
+Take any solution with an extra $h\ge0$ at each stage.
+Put $F=W^\perp$ and $q_F=\dim F$. For a request $U$,
+$\partial_U(W)=q_F-\dim(F\cap U^\perp)$, by restriction.
+Thus
+\[
+ q_F\ge2b-h,\qquad \dim(F\cap U^\perp)\ge q_F-b-h.
+\]
+Identify the two axis intersections with $X,Y\subseteq\mathcal B$.
+Adding their lower bounds gives $q_F\le2b+2h$, and
+\[
+ b-2h\le\dim X,\dim Y\le b+h,\qquad
+                   \dim F-\dim(X\oplus Y)\le3h.
+\]
+Intersecting each graph further with $X\oplus Y$ gives at least
+$b-5h$ dimensions in $X$ sent into $Y$. For the identity this
+bounds both one-sided discrepancies by $6h$. For either other
+operator lose at most $6h$ further dimensions to land in $X$.
+Consequently
+\[
+ \Delta(X,Y)\le12h,\qquad e_J(X),e_{C_0}(X)\le12h,\qquad
+             \Delta(F,X\oplus X)\le15h.
+\]
+
+Write $Z_i$ for the projections of $X$ to the blocks.
+By interpolation in $J$,
+$Z'=\bigoplus Z_i=\sum_{j=0}^{k-1}J^j X$.
+Each increment of the latter sum is at most $e_J(X)$, since
+$J$ surjects from each successive quotient onto the next.
+With $P=12(k-1)=132$ and $B=12+P=144$,
+\[
+       \Delta(Z',X)\le P h,\qquad e_{C_0}(Z')\le B h .
+\]
+Project the error on each individual block to itself to get
+$e_{T_i}(Z_i)\le B h$. Alternating signs on the blocks give an
+involution $L_0$ preserving $Z'$. Since $k$ is even,
+$(C_0-L_0 C_0 L_0)/2$ is just the shift. Its error is
+$\sum_i\delta(Z_i,Z_{i+1})\le2B h$, cyclically.
+The two directed paths around the cycle therefore give
+$\Delta(Z_i,Z_1)\le2B h$, whence
+\begin{equation}\label{eq:errors}
+             e_{T_i}(Z_1)\le E_0 h,\qquad E_0=3B=432.
+\end{equation}
+
+\subsection{Why the rounding is exact}
+
+The six rounding matrices yield $I=H\otimes_K S$ with
+$\Delta(Z_1,I)\le A h$ for $A=30\cdot10^6 E_0$.
+Every extended defect at $I$ is at most $(E_0+A)h$ and
+\begin{align}
+ \Delta(F,I^k\oplus I^k)&\le T h,\notag\\
+       T&=15+2P+2k(2B+A)=311040007191 .\label{eq:cost}
+\end{align}
+Choose the repetition prime large enough that
+$\lfloor10^{-20}N\rfloor\ge h_0$. With $D\le150000$ we have
+\[
+  \max(T+2,E_0+A)h
+    \le (T+2) 2kD\,10^{-20} R < R/64.
+\]
+Every extended defect vanishes by divisibility by $R$.
+Also $|q_F-2b|\le2h$ forces $\dim_K S=D/2$, since
+$\dim_\Q(I^k\oplus I^k)=2kR\dim_K S$ and $2b=kDR$.
+Proposition~\ref{prop:half} now gives $S=S_x$.
+Taking $h=0$ in the same argument exhausts the exact solutions.
+
+Since $M\le n<2M$, the integer
+\begin{equation}\label{eq:scale}
+             R_*=R M/n
+\end{equation}
+satisfies $R/2<R_*\le R$ and $R_*\ge N/10^7$.
+We have $\Delta(W,W_x)<R_*/32$ and the separation proves
+uniqueness. Enumerating rational points and testing the distance
+recovers $x$ on every promised input. This proves the first
+two parts of Theorem~\ref{thm:main}.
+
+\section{Questions asked after the choice}\label{sec:read}
+
+Let $f$ be a nonzero homogeneous form of degree $j_0\le d$.
+Take a row $\alpha$ on $V=\Q^m$ representing
+\[
+          \alpha(Y)=f(x)^2\big(\textstyle\sum x_i^2\big)^{e/2-j_0}.
+\]
+Then $\alpha(Y)=0$ exactly when $f(x)=0$. Choose $v_*\in V$
+with $\alpha(v_*)=1$ and put $V'=\ker\alpha$.
+In the symmetric algebra on $V$ set, for $0\le j\le7$,
+\[
+   A_j=\bigoplus_{\substack{0\le k\le L-j\\8\mid k}}
+                v_*^k\Sym^{L-j-k} V' .
+\]
+The identity $\sum_j\dim A_j=M$ follows by grouping the
+$v_*$-exponents $k+j$ in $\Sym^L V$ by residue modulo eight.
+
+\begin{lemma}\label{lem:residue}
+The space $\sum_{j=0}^7 Y^j A_j$ in $\Sym^L V$ has dimension
+$\dim A_0<M/7$ if $\alpha(Y)=0$, and dimension $M$ otherwise.
+\end{lemma}
+\begin{proof}
+If $Y\in V'$ the whole sum is already its first term. Otherwise
+$Y=\alpha(Y)v_*+Y'$ with $Y'\in V'$. On the summand indexed
+by $(k,j)$ multiplication by $Y^j$ has leading $v_*$-power
+$k+j$ with nonzero leading multiplier $\alpha(Y)^j$.
+These leading powers occur exactly once from $0$ to $L$, with
+the full corresponding coefficient spaces. Triangularity proves
+the claim.
+
+For the bound put $b_k=\dim\Sym^{L-k}V'$ for $0\le k\le L$.
+These numbers are decreasing. Each $b_{8i}$ with $i\ge1$
+is bounded by the average of the eight terms ending there, hence
+\[
+       \frac{\dim A_0}{M}
+       \le\frac18+\frac{b_0}{M}
+       =\frac18+\frac{m-1}{L+m-1}<\frac17 .
+\]
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Take an $E'$-basis $u_1,\ldots,u_s$ of $K$. On one target copy
+in the first block of the first axis use the eight output positions
+\eqref{eq:outputs}, with entries $w_j\in K$ on each of the $r$
+repetition coordinates. On each coordinate independently take
+as rows
+\[
+      (w_j)\longmapsto \Tr_{K/\Q}\left(\sum_{j=0}^7 a_j w_j\right),
+      \qquad a_j\in\bigoplus_{h=1}^s u_h\,\beta_{L-j}(F_0\otimes_\Q A_j).
+\]
+Use their direct sum as $P_f$, with zero coefficients elsewhere.
+The trace pairing and injectivity of the $\beta_{L-j}$ give
+$\dim_\Q P_f=2rsM=R_*$, since $[E':\Q]=2n$.
+
+Its deficit at $W_x$ is the rank of these rows on $W_x^\perp$.
+On one repetition coordinate the output tuple there is an
+arbitrary common $K$-multiple of \eqref{eq:outputs}, by the
+target summand in Proposition~\ref{prop:half}. The rational
+nonzero factors $\lambda(Y)^{7-j}$ do not affect the individual
+coefficient spaces. Nondegeneracy of the trace pairing, the
+$E'$-basis and the injective multiplication map $\beta_L$ give
+\[
+       \partial_{P_f}(W_x)=2 r s\dim_\Q\left(\sum_{j=0}^7 Y^j A_j\right).
+\]
+Indeed the sum over $F_0$ is the scalar extension of this
+rational sum, with twice its rational dimension.
+For the identically zero polynomial take $R_*$ rows on the
+absent padding block, giving zero deficit at all exact choices.
+Passing from $W_x$ to $W$ changes a deficit by at most
+$\Delta(W,W_x)<R_*/32$. Lemma~\ref{lem:residue} gives the two
+strict thresholds.
+\end{proof}
+
+The small positive baseline in this test has a reason.
+Suppose one required \emph{zero} deficit on the zero set of
+every later form and a deficit at least $\gamma N$ off it,
+even just at exact choices. Take arbitrarily many coordinate
+points and the corresponding coordinate forms. At point $i$
+the preparation would contain all probes except the $i$th.
+Thus the $i$th probe has dimension at least $\gamma N$ modulo
+the sum of the others. Adding the probes in any order contradicts
+the ambient dimension as soon as there are more than $1/\gamma$
+points. A single question specified in advance has no such
+obstruction. In that variant replace the eight reserved outputs
+by a single row for the form times a suitable power of the sum
+of squares, squaring the form if necessary. Equivalently use
+$f^2(\sum x_i^2)^{7e/2-\deg f}$. Restriction to this output
+has rank zero or $R$ on an exact choice.
+
+\section{An undecidable gap}\label{sec:gap}
+
+\begin{corollary}\label{cor:undecidable}
+With the five equal request ranks and the budgets of
+Theorem~\ref{thm:main}, it is undecidable to distinguish
+\begin{enumerate}
+\item feasibility at the original budgets from
+\item failure even with $\lfloor10^{-20}N\rfloor$ extra work
+at both stages,
+\end{enumerate}
+under the promise of one of these cases. Even given an exact
+solution it is undecidable whether every relaxed solution has
+probe deficit below a quarter of the probe rank or some exact
+solution has deficit above three quarters, under this promise.
+\end{corollary}
+\begin{proof}
+Rational polynomial solvability is undecidable by
+OpenAI's theorem \cite{openai}. Poonen's reduction
+\cite[Theorems 1.1 and 1.3, Remark 1.2(c)]{poonen} gives the
+rational projective point question. In particular one can take
+the input affine locus as the open part of its projective closure
+and construct a projective variety whose rational points map
+onto precisely the rational points of that open part.
+Apply Theorem~\ref{thm:main} with $h_0=0$. Every point gives an
+exact solution and every relaxed solution gives a point.
+
+For the second question take the old positive-degree equations
+in $x$, add one coordinate $u$ with $u x_i=0$ for every $i$,
+and use the known point $[0:1]$. A nonzero constant equation
+can first be replaced by the vanishing of all old coordinates.
+Test $f=\sum x_i^2$ with degree bound at least two.
+At the added point it vanishes. At every old rational point
+it is nonzero. The two alternatives now give the stated promise.
+\end{proof}
+
+The decision problem with at most four requests remains decidable
+by \cite{requests}, including at either enlarged budget.
+The gap concerns an unbounded family of finite inputs. In particular
+it does not obstruct an effective decoder on a promised preparation.
+The dominant size cost here is the encoding of simultaneous
+questions. How small can the ambient dimension be if the preparation
+must support all later linear tests on a rational projective point?
+And how large a fraction of waste can five requests tolerate?
+
+\begin{thebibliography}{9}
+\bibitem{requests} Jason Gray mathematics programme,
+\href{requests.pdf}{Four possible requests and a fifth}, 2026.
+\bibitem{slack} Same programme,
+\href{slack.pdf}{Recovering a compulsory choice from an
+inefficient method}, 2026.
+\bibitem{sw} A. Schmidt and K. Wingberg,
+\href{https://arxiv.org/abs/math/9809211}{Shafarevich's theorem on
+solvable groups as Galois groups}, 1998.
+\bibitem{poonen} B. Poonen,
+\href{https://arxiv.org/abs/0712.1782}{Existence of rational points
+on smooth projective varieties}, 2009.
+\bibitem{openai} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026/main.pdf}{Hilbert's tenth problem over the rational numbers},
+result 004, 2026.
+\end{thebibliography}
+\end{document}

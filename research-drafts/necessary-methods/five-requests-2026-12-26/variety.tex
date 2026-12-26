@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\setlength{\emergencystretch}{1.4em}
+\title{A variety of necessary methods for one function\\
+\large Recovering the rational vanishing ideal from compulsory intermediate observations}
+\author{Jason Gray mathematics programme}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every projective set over the rationals occurs as the alternatives
+for a single intermediate field of a two-call nonlinear differential
+calculation. Its rational points classify the actual optimal fields.
+Allow any prescribed additive slack and the set of recoverable
+abelian observations still classifies the rational points. Asking
+which scalar functions every calculation must have at the midpoint
+recovers the equations vanishing on those points. The effect
+already occurs for commutative differential Galois groups. Even
+given an explicit successful choice, deciding whether an observation
+is compulsory has the Turing degree of rational solvability.
+\end{abstract}
+
+\section{The experiment}
+
+Use the model of \cite{aff,ab}. Start at $K=\overline{\C(t)}$
+and allow arbitrary nonlinear algebraic first-order systems with
+free algebraic operations, arbitrary auxiliary functions and no
+new constants. Each call passes between algebraically closed
+differential fields, charged the relative transcendence degree.
+Take two successive calls, and identify methods with the same
+closed field at the end of the first call when working at exact
+cost. With slack we will also study their intersections with a
+specified observation field. The distinction matters even when
+the answer comprises just one function.
+
+Let $Z\subseteq\PP^{v-1}$ be given by homogeneous rational
+equations, with $v\ge2$. Fix $r\ge2$ at least their maximum
+degree and let $\nu_r$ denote the degree-$r$ Veronese map.
+For $S\subseteq Z(\Q)$ write
+\[
+ h_j(S)=\dim_\Q\Span_\Q\{\nu_j(x):x\in S\},
+\]
+using any nonzero vector lifts of the points. This is the
+Hilbert function of the Zariski closure of $S$ in degree $j$.
+
+\begin{theorem}\label{main}
+For every slack $h\ge0$ there is a strongly normal field $E/K$
+generated differentially by one scalar $y$, a distinguished abelian
+quotient observation field $L\subset E$, and an integer $b$
+with $\td_K E=2b$, having these properties.
+\begin{enumerate}
+\item At two budgets $(b,b)$, the possible midpoint fields
+$F$ of calculations of $y$ correspond bijectively to $Z(\Q)$.
+At budgets $(b+h,b+h)$ the possible fields $F\cap L$ still
+correspond bijectively to $Z(\Q)$, by the same rule.
+\item For each homogeneous rational form $f$ of degree $r$,
+a scalar probe $a_f\in L$ satisfies, for every such method,
+\[
+               a_f\in F\quad\Longleftrightarrow\quad f(x)=0
+\]
+where $x$ is its point. Thus the compulsory probes are precisely
+the degree-$r$ rational vanishing ideal of $Z(\Q)$.
+\item For each nonempty subset $S$ of the rational alternatives
+and any corresponding choices $F_x$ at either budget,
+\[
+ \td_K\left(L\cap\bigcap_{x\in S} F_x\right)
+                         =d(n+1-h_r(S)).
+\]
+Here $d,n$ are specified in the construction. At exact budgets
+the larger intersection $\bigcap_{x\in S} F_x$ has transcendence
+degree
+\[
+             d(n+1-h_r(S))+w+c-c\,h_1(S)
+\]
+with $c=h+1$ and $w=cv$.
+\end{enumerate}
+\end{theorem}
+
+All construction data below are rational arrays and the standard
+simple abelian varieties of \cite[Section 5]{ab}. Complexity
+statements use this supplied description and probe coefficients.
+They require no procedure recognizing a group from a black box
+for a differential function.
+
+\section{Constructing and reading the alternatives}
+
+\begin{proof}
+Use the linear space $Y\subseteq\Q^{\binom{v+r-1}{r}}$ given by
+annihilating the coefficient vectors of all degree-$r$ monomial
+multiples of the defining equations. Set $n=\dim Y$. Use unscaled
+monomial coordinates with indices given by multisets. For $y_0\in Y$
+let
+\[
+                   M(y_0)_{i,J}=(y_0)_{\{i\}\cup J},
+                  \qquad |J|=r-1 .
+\]
+Nonzero rational $y_0$ have rank one exactly on the lines
+$\nu_r(x)$ for $x\in Z(\Q)$. Indeed the column line is rational
+and symmetry forces all tensor slots into it, and conversely the
+monomial multiples test the original equations. This is the
+rank-one construction of \cite[Theorem 5.1]{ab}. If $n=0$
+replace $Y$ for the construction by a one-dimensional space
+and $M(y_0)$ by a fixed rank-two matrix times its coordinate.
+In this empty case use $n=1$ from now on, and take all probes
+constant.
+
+Put $c=h+1$, $w=cv$, and use the vector space
+\[
+ V=V_0\oplus V_1\oplus V_2,\qquad
+ \dim V_0=w-c,\quad V_1=\C^v\otimes\C^c,\quad \dim V_2=c .
+\]
+Thus $\dim V=2w$. Choose $d>w+h$ sufficiently large for the
+following columns, and take a simple abelian variety $B_d$ of
+dimension $d$ with geometric rational endomorphism algebra $\Q$.
+As in \cite{ab}, take a commutative vector extension $Q$ of
+$A=B_d^{2n}$ by $V$. In multiplicity coordinates
+\[
+          (y_0,u,z)\in Y\oplus\Q^{n-1}\oplus\Q
+\]
+its class, evaluated along that direction, has disjoint column
+blocks
+\[
+ \begin{array}{ll}
+ M(y_0)\otimes I_c &\text{into }V_1,\\
+ {}[(y_0)_1 I_{w-c}\ \cdots\ (y_0)_n I_{w-c}]
+          &\text{into }V_0,\\
+ z I_{2w} &\text{into }V ,
+ \end{array}
+\]
+where the second row uses coordinates in a basis of $Y$.
+Pad with zeros to $d$ columns. This class has full image by
+the last block.
+
+We recall the precise consequences of \cite[Sections 1--5]{ab}.
+The differential field $E=K(Q)$ with a dense constant translation
+flow has group $Q$ and a primitive scalar $y$ obtained by
+combining rational generators with distinct powers of $t$.
+Take $L=K(A)$ via the quotient. A connected subgroup is determined
+by a rational multiplicity subspace $U\subseteq\Q^{2n}$ of its
+abelian image and a vector kernel $D\subseteq V$. It has dimension
+$d\dim_\Q U+\dim_\C D$. It exists exactly when $D$ contains
+the column images for all vectors of $U$. This follows by killing
+$D$ and requiring the extension over the selected abelian
+subvariety to split. A splitting is unique because maps from
+an abelian variety to a vector group are constant. Inclusions
+are componentwise. In particular sums are given by sums of
+both subspaces, since the image condition is linear.
+
+Set $b=nd+w$. For an arbitrary midpoint $F$, restriction of the
+group of $EF/F$ gives a connected subgroup $J$ with
+$E\cap F=E^J$. Since the final field contains $E$, projection
+of a successful calculation with the slack gives
+\[
+                       b-h\le\dim J\le b+h .
+\]
+The choice $d>w+h$ and $0\le\dim D\le2w$ force
+$\dim U=n$ and $w-h\le\dim D\le w+h$.
+No member of $U$ has $z\ne0$, and some member has $y_0\ne0$.
+Thus $D$ contains $V_0$. Its remaining capacity is at most
+$c+h<2c$, forcing rank one for every nonzero projected $y_0$.
+Two distinct such lines would have distinct column lines, so
+their amplified images together would demand $2c$ dimensions.
+Consequently
+\[
+ U=U_x=\Q\nu_r(x)\oplus\Q^{n-1}\oplus0,\qquad
+ D\supseteq D_x=V_0\oplus(\C x\otimes\C^c)\oplus0
+\]
+for a unique $x\in Z(\Q)$. Conversely these exact pairs give
+subgroups $J_x$ of dimension $b$ and valid calculations through
+$\acl E^{J_x}$. At exact budgets $D=D_x$, and no foreign
+transcendence is possible by the total dimension. This proves
+the first field classification. For any allowance of slack the
+intersection $F\cap L$ is exactly the subfield of $K(A)$ fixed
+by the abelian subvariety of $U_x$, distinguishing these choices.
+
+Given $f$, take its coefficient row on $Y$ and extend it by
+zero on the other summands. Clear denominators to get an integer
+row defining $\pi_f:A\to B_d$. If zero take $a_f=0$.
+Otherwise let $a_f$ be the pullback of a fixed nonconstant
+rational function on $B_d$. The image of the subvariety of
+$U_x$ under $\pi_f$ is zero if $f(x)=0$ and all of $B_d$
+otherwise. In the second case a nonconstant rational function
+cannot be invariant under every translation. This proves the
+probe assertion, including against unrelated auxiliary functions.
+
+Finally the sum of the $U_x$ over $S$ has dimension
+$n-1+h_r(S)$, and the sum of the $D_x$ has dimension
+$w-c+c h_1(S)$. Intersecting fixed fields corresponds to the
+generated subgroup, here a finite sum even for infinite $S$
+since the dimensions stabilize. For exact budgets the same
+transcendence degrees hold after intersecting the algebraic
+closures. Indeed the minimal polynomial over $E$ of any element
+common to those closures has coefficients algebraic over each
+fixed field. Connectedness puts them in the fixed fields
+themselves. The dimension formulas follow.
+\end{proof}
+
+\section{Necessity with a known successful calculation}
+
+\begin{corollary}
+Even promised feasibility with a specified successful midpoint,
+deciding whether a designated probe occurs in every midpoint has
+the Turing degree of Hilbert's tenth problem over $\Q$ on this
+family. The promise and the conclusion hold for any chosen
+nonnegative integer slack.
+\end{corollary}
+\begin{proof}
+Given a homogeneous system defining $Z$, embed $Z$ in the
+hyperplane $t_0=0$ of a larger projective space and add one
+disjoint rational point $[1:0:\cdots:0]$. This is described by
+the old positive-degree equations in the old coordinates together
+with $t_0x_i=0$. Constant inconsistent systems can be handled
+directly. The new point supplies a known midpoint. Use
+$f=(\sum_i x_i^2)^a$ in a sufficiently large even degree $r=2a$.
+This probe is compulsory precisely when the original system has
+no rational projective point. Conversely an escaping rational
+point is a rational solution of the defining equations and
+$f\ne0$, tested on affine charts with an inverse variable.
+Use \cite[Theorem 1.1 and Remark 1.2(c)]{poonen} to pass between
+projective rational points and arbitrary rational solvability.
+The assertion is a reduction in both directions and does not
+decide whether either problem is computable.
+\end{proof}
+
+Thus a full list of compulsory probes in a degree is the
+annihilator of the rational Veronese span. Varying the degree
+recovers the homogeneous ideal of the rational Zariski closure.
+Algebraic points over larger fields cannot simply be substituted
+for the rational ones. For example, compare a known isolated
+rational alternative together with the smooth conic
+$x_1^2+x_2^2+x_3^2=0$ to the same construction with a split
+conic. The complex conics are isomorphic. Only the latter
+adds any rational alternatives. The continuation budget is
+what turns this arithmetic distinction into a compulsory
+intermediate observation.
+
+\begin{thebibliography}{9}
+\bibitem{aff} Jason Gray mathematics programme,
+\href{methods.pdf}{When a solution must recover a flag}.
+\bibitem{ab} Same programme,
+\href{abelian.pdf}{Companion on strongly normal fields and abelian extensions}.
+\bibitem{poonen} B. Poonen,
+\href{https://arxiv.org/abs/0712.1782}{Existence of rational points on
+smooth projective varieties}, 2009.
+\end{thebibliography}
+\end{document}

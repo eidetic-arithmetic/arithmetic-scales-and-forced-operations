@@ -1,0 +1,812 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Reading a point by rank},pdfauthor={Jason Gray mathematics programme}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\PT}{\operatorname{PT}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pr}{\operatorname{pr}}
+\setlength{\emergencystretch}{1.5em}
+\title{Reading a point by rank\\
+\large Hyperplane incidence, two matrix cuts and a finite exterior algebra}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can one prepare a subspace before knowing which hyperplane
+will be asked about, then read incidence from an intersection
+dimension with room for a fixed fraction of errors?
+We give homogeneous linear matrices of quasipolynomial size over
+every field. The construction keeps every exterior monomial below an
+energy cutoff. It uses one intermediate index per state in each of two
+matrix products. Permuting even disjoint coordinate triples equivariantly
+would cost exponential dimension in characteristic zero.
+For bounded degree over the rationals, polynomial size is equivalent
+to a linear bound on partial transpose rank at suitable polynomial
+aspect ratios. The converse separates different orders of contact
+with the incidence divisor.
+\end{abstract}
+
+\section{An observation made after a choice}\label{sec:start}
+
+Consider a point $[x]$ and a nonzero form $\alpha$ on a vector
+space of dimension $m$. The point is chosen first. A single
+subspace $S_x$ must serve for all subsequent questions
+$\alpha(x)=0$. We read the rank of a probe $P_\alpha$ on $S_x$.
+In the notation of \cite{uniform}, the preparation is the annihilator
+$W_x=S_x^\perp$ and the deficit of the row space $U_\alpha$ is
+\[
+ \dim U_\alpha-\dim(U_\alpha\cap W_x)=\rank(P_\alpha|_{S_x}).
+\]
+This separates two questions. How much space does a measurement
+need? Can five requests force every successful preparation to be
+close to one of the intended $W_x$? This paper answers the first
+question up to the size bounds below. The forcing assertion in
+\cite{uniform} uses different subspaces.
+
+\begin{theorem}\label{thm:read}
+For each $m\ge2$ there are matrices of integral linear forms
+$B_x$ of size $N\times D$ and $P_\alpha$ of size $D\times N$ with
+\[
+        N\le 13D,\qquad N=\exp(O(\log^2(m+1))).
+\]
+Over every field, on nonzero inputs each matrix has rank $D$ and
+\begin{equation}\label{eq:threshold}
+ \rank(P_\alpha B_x)\ \begin{cases}
+      \le D/8 & \alpha(x)=0,\\
+      \ge 7D/8 & \alpha(x)\ne0 .
+ \end{cases}
+\end{equation}
+Both frames are homogeneous of degree one. In particular
+$S_x=\im B_x$ and $U_\alpha$ are defined on the entire projective
+spaces.
+\end{theorem}
+
+If two $D$-planes have intersection of codimension $b$ in each,
+the two ranks of a fixed probe differ by at most $b$. Any distinct
+points are separated by a form, so their planes have such
+codimension at least $3D/4$. Even an arbitrary change of the
+preparation by subspace distance less than $D/8$ leaves the true
+and false deficits below $D/4$ and above $3D/4$, respectively.
+Here distance is the sum of the two codimensions of the intersection.
+For half-dimensional preparations, append a fresh summand of dimension
+$N$ to the dual ambient space and add a fixed $D$-plane in it to
+each $W_x$, extending the probes by zero.
+
+The positive allowance at incidence is essential. With zero rank
+there and rank at least $\gamma N$ elsewhere, $P_{e_i^*}$ would
+kill every $S_{e_j}$ except $S_{e_i}$. Each coordinate plane would
+then contribute at least $\gamma N$ dimensions modulo all the others.
+This forces $m\le 1/\gamma$.
+
+\subsection*{The intermediate problem}
+
+For $r>0$ write $\PT(m,r)$ for the minimum $a+b$ in an identity
+\begin{equation}\label{eq:cross}
+           X_iY_j+Z_jW_i=\delta_{ij}I_r,\qquad 1\le i,j\le m.
+\end{equation}
+The first product goes through dimension $a$ and the second through
+dimension $b$. We specify the field when it matters. The four-index
+array $\delta_{ij}\delta_{pq}$ is the identity matrix in row $(i,p)$,
+column $(j,q)$. Its two summands have ranks at most $a,b$ in
+the cuts $(i,p)\mid(j,q)$ and $(j,p)\mid(i,q)$, respectively.
+Conversely rank factorizations give the displayed matrices.
+This is partial transpose rank of the identity, in the convention
+of summing the two costs \cite{rz}. Multiplying by $\alpha_i x_j$
+and summing gives
+\begin{equation}\label{eq:form}
+          X(\alpha)Y(x)+Z(x)W(\alpha)=\alpha(x)I_r .
+\end{equation}
+Only one product has its variables in the order we want.
+Section~\ref{sec:slice} uses the other order to make the rank
+\emph{small} at incidence.
+
+Here is the scale we will need. We count in twice the usual
+energy units. Let $p(h)$ count partitions of $h$ into distinct
+positive odd parts and $Q(E)=\sum_{j=0}^E p(j)$, including
+the empty partition.
+
+\begin{theorem}\label{thm:cross}
+For integers $h>0$, $E\ge0$ and $p(h)>0$, there is an integral identity
+\eqref{eq:cross} with
+\[
+ m=p(h),\quad r=Q(E),\qquad a=b=Q(E+h).
+\]
+Consequently for every $m\ge2$ some $r\le\exp(O(\log^2(m+1)))$
+admits an integral identity with both widths at most $2r$.
+\end{theorem}
+
+The bosonic construction in \cite[Appendix B]{anthropic} and the
+finite fermionic construction in \cite[Sections 3--4]{kh} suggest
+using creation and annihilation to exchange the two orders.
+Khoruzhii's integral crossing keeps a mode index in addition to the
+intermediate state. Pokutta \cite[Theorem 1]{pk} removes the mode
+index by taking both alphabets on exact levels. We take the first
+alphabet on one level and the second on \emph{every} level through
+$E$. Across unequal levels the intermediate state no longer
+determines a common mode. We sum the modes separately on the two
+sides and prove cancellation of all the extra entries. The distinction
+matters when $Q(E+h)$ must be within a constant factor of $r$.
+
+\section{Cancelling between levels}\label{sec:fermion}
+
+Work over $\Z$. The exterior basis vectors $e_I$ are indexed by
+finite subsets of $\{0,1,\ldots\}$ in increasing order, of weight
+$\wt I=\sum_{n\in I}(2n+1)$. Let $c_n$ be exterior multiplication
+on the left by generator $n$ and $d_n$ contraction by its dual.
+Two creators anticommute, as do two contractions, and
+$d_n c_j+c_j d_n=\delta_{nj}I$. Define
+\[
+ \psi_j(z)=\sum_{n\ge0}
+ \left[\binom nj c_n z^{n-j}
+      +(-1)^j\binom{n+j}j d_n z^{-n-1-j}\right]\qquad(j\ge0).
+\]
+These are the divided derivatives of $\psi_0$. Colons around a
+product instruct us to put all creators on the left by signed
+permutation, keeping no scalar terms from the swaps. In any fixed
+entry of such a normal product all contracted generators must
+occur in the original input and all created generators in the final
+output. The entry is a finite Laurent polynomial.
+
+For $A=(a_1<\cdots<a_k)$ of weight $h>0$, set
+$\epsilon_A=(-1)^{\binom{k}{2}+\sum_i a_i}$ and define
+\begin{align}
+ V_A&={:}\psi_{a_1}(1)\cdots\psi_{a_k}(1){:},\label{eq:V}\\
+ U_A&=\epsilon_A [z^{-1}]
+ \sum_{0\le j_i\le a_i}\left(\prod_i\binom{a_i}{j_i}\right)
+ (z-1)^{h-1+\sum_i(j_i-a_i)}
+ {:}\psi_{j_1}(z)\cdots\psi_{j_k}(z){:}.\label{eq:U}
+\end{align}
+The sum uses ordered tuples, including repeated indices.
+The exponent $d=h-1+\sum_i(j_i-a_i)$ is nonnegative.
+If output weight minus input weight is $\Delta$, the normal
+product in \eqref{eq:U} has exponent
+$(\Delta-k)/2-\sum_i j_i$. Consequently
+\begin{equation}\label{eq:band}
+        (U_A)_{IJ}\ne0\ \Longrightarrow\
+        -h\le \wt I-\wt J\le h-2.
+\end{equation}
+The columns of $V_B$ can be infinite. Each entry of $U_AV_B$
+and $V_BU_A$ is a finite sum by \eqref{eq:band}.
+
+\begin{lemma}\label{lem:res}
+For $\wt B=g\le h$, with $\ell$ the length of $B$, one has
+\[
+         U_AV_B-(-1)^{k\ell}V_BU_A=\delta_{AB}I .
+\]
+\end{lemma}
+\begin{proof}
+First keep the $B$-variables at $y$. Commute the annihilators of
+the first normal product past the creators of the second.
+Each use of $d_n c_j=-c_j d_n+\delta_{nj}I$ either makes a
+signed swap or deletes a pair. Thus the sum runs over partial
+matchings of labelled slots across the two products. Unpaired
+slots form one normal product. A pair joining $j$ at $z$ to
+$b$ at $y$ gives the expansion in $y/z$ of
+\begin{equation}\label{eq:kernel}
+           (-1)^j\binom{j+b}{j}(z-y)^{-1-j-b},
+\end{equation}
+by taking the indicated divided derivatives of
+$\sum_{n\ge0} y^n z^{-n-1}=(z-y)^{-1}$. In the reverse order
+the kernel is the negative of the expansion in $z/y$.
+
+For precision, the forward sign moves the matched pairs first,
+each with its $z$-slot before its $y$-slot, then lists the remaining
+slots in their original order. Reordering whole pairs has even
+sign. Reading from reversed blocks incurs $(-1)^{k\ell}$ and
+one reversal for each pair when the same list is used. The minus
+sign in each reverse kernel cancels the latter reversals.
+After the sign in the lemma, the two products therefore subtract
+the two expansions of the same expression. We can put $y=1$
+entry by entry. In the forward product a fixed power of $z$
+in the first normal product fixes the intermediate weight, and
+likewise for the reverse product. This justifies the expansions
+at infinity and at zero without summing an infinite numerical
+series.
+
+For a matching of size $u$ the pole order at $z=1$ before
+multiplying by $(z-1)^d$ is
+$r_0=\sum_{\rm paired}(1+j_i+b_s)$. Counting the unmatched
+slots gives
+\[
+ r_0-1-d=
+ \frac{g-h-(k+\ell-2u)}{2}
+       -\sum_{\rm unpaired} j_i-\sum_{\rm unpaired} b_s .
+\]
+A negative value makes the entry a Laurent polynomial, whose two
+coefficients at $z^{-1}$ agree. The only other possibility is a
+complete matching at equal weight. It leaves the identity and a
+factor $(z-1)^{-1}$, with coefficients $1$ and $0$ at $z^{-1}$
+in the two expansions.
+
+A complete matching $\pi$ has sign
+$(-1)^{\binom k2}\operatorname{sgn}\pi$. The sum over each $j_i$
+can now be made independently. The binomial transform
+\[
+ \sum_{j=0}^a (-1)^j\binom aj\binom{j+b}j
+   =[u^b](1+u)^b(1-(1+u))^a
+   =(-1)^a\binom ba
+\]
+cancels the remaining signs against $\epsilon_A$ and leaves
+$\det[\binom{b_s}{a_i}]$. A nonzero permutation term requires
+$b_{\pi(i)}\ge a_i$ throughout. Equal lengths and weights force
+equality throughout, giving exactly the identity permutation
+when $A=B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cross}]
+Let $F$ and $T$ be the spaces through weights $E$ and $E+h$,
+respectively. Use row and column restrictions in that order and put
+\[
+ X_A=(U_A)_{F,T},\quad Y_B=(V_B)_{T,F},\quad
+ Z_B=(-1)^{h+1}(V_B)_{F,T},\quad W_A=(U_A)_{T,F}.
+\]
+In the first product the row of $U_A$ bounds the intermediate
+weight by $E+h$. In the second its column bounds it by $E+h-2$.
+Since $k\equiv\ell\equiv h\bmod 2$ for equal weight, the lemma
+gives \eqref{eq:cross} integrally.
+
+For the size estimate take the subsets of modes $1,\ldots,L$,
+adjoining mode $0$ exactly when needed to make the weight odd.
+They give $2^L$ distinct sets of odd weight at most $(L+1)^2$.
+Choose $L=O(\log(m+1))$ with $2^L\ge m(L+1)^2$.
+Some odd $h\le(L+1)^2$ has $p(h)\ge m$. Retain $m$ labels.
+
+For $T_0\ge1$ put $u=T_0^{-1/2}$. Then
+\[
+ \log Q(T_0)\le uT_0+\sum_{j\ge0}\log(1+e^{-(2j+1)u})
+ \le uT_0+\frac{1}{e^{2u}-1}e^u\le 2\sqrt{T_0}.
+\]
+If every one of the first $16h$ steps of length $h$ more than
+doubled the count, we would have
+$Q(16h^2)>2^{16h}>\exp(8h)$. Thus some multiple $E<16h^2$
+of $h$ has $Q(E+h)\le2Q(E)$, as required.
+\end{proof}
+
+The upper cutoff can matter even at the vacuum. Take $E=0$.
+The column of $V_A$ at the vacuum through weight $h$ is exactly
+$e_A$, by the triangular creation coefficients. Also $U_A$ kills
+the vacuum since pure creation contributes only nonnegative
+powers. Keeping only weights below $h$ in both products would
+give zero instead of one.
+
+\section{Turning the order around}\label{sec:slice}
+
+\begin{lemma}\label{lem:slice}
+Suppose \eqref{eq:form} holds through spaces of dimensions
+$a,b$, padding the second to $b\ge\max(a,r)$ if necessary.
+With $t=\lceil8b/r\rceil$ there are full homogeneous linear
+frames satisfying \eqref{eq:threshold} with
+\[
+        D=tr b^{t-1},\qquad N\le(11+a/r)D .
+\]
+The construction works over any field and preserves integrality.
+\end{lemma}
+\begin{proof}
+Write $R,A,B$ for the spaces of dimensions $r,a,b$. Set
+$T=B^{\otimes t}$, and let $S_i$ be the same tensor product
+with $R$ replacing $B$ in position $i$. Put $S=\bigoplus_i S_i$.
+The $i$th component of $L_x:T\to S$ is $Z(x)$ on slot $i$.
+On $S_j$ let $H_\alpha:S\to T$ act by $W(\alpha)$ on slot $j$,
+summing the results in $T$. Consider
+\begin{equation}\label{eq:slice}
+        M=L_xH_\alpha-\alpha(x)I_S .
+\end{equation}
+Since $\dim T=b^t\le D/8$, both rank bounds follow immediately.
+The order of the factors is reversed. We change it block by block.
+
+On the diagonal the block is $-X(\alpha)Y(x)$ in slot $i$ by
+\eqref{eq:form}. For $i\ne j$ the block from $S_j$ to $S_i$
+acts by $Z(x)$ at $i$ and $W(\alpha)$ at $j$. Different slots
+commute. First act at $i$, going through the space with $R$
+in \emph{both} slots, and only then act at $j$. Giving each ordered
+pair its own intermediate space and adding the outputs gives
+$M=P_\alpha^0 B_x^0$ of inner width
+\[
+ N_0=ta b^{t-1}+t(t-1)r^2 b^{t-2},\qquad
+ \frac{N_0}{D}=\frac ar+(t-1)\frac rb<\frac ar+8 .
+\]
+For a vector $u$ of length $m$, let $J_u$ be multiplication by
+its coefficient polynomial on polynomials of degree below $D$,
+with target the polynomials of degree below $D+m-1$.
+It is injective for $u\ne0$. Use disjoint extra summands
+\[
+ P_\alpha=[\,P_\alpha^0\ \ J_\alpha^{\mathsf T}\ \ 0\,],
+ \qquad
+ B_x=\begin{bmatrix}B_x^0\\0\\J_x\end{bmatrix}.
+\]
+The product is unchanged and each frame has full rank.
+Equation~\eqref{eq:form} makes $\alpha\mapsto(X(\alpha),W(\alpha))$
+injective. Thus $m\le r(a+b)\le2rb\le D/4$ and
+$N=N_0+2(D+m-1)\le(11+a/r)D$.
+\end{proof}
+
+For Theorem~\ref{thm:read} take $a=b=Q(E+h)\le2r$ as in
+Theorem~\ref{thm:cross}. Then $t\le16$ and the dimension
+remains quasipolynomial. The use of a single tensor slice in
+\eqref{eq:slice} keeps the frames linear in the two inputs
+separately. In particular there is no choice of affine chart,
+even in finite characteristic.
+
+\subsection*{One probe for a whole list}
+
+Over $\Q$ let $x$ now have $v$ coordinates and fix $d\ge1$.
+Apply the theorem to the $m=\binom{v+d-1}d$ distinct monomials
+of degree $d$ evaluated at $x$. Use $8m$ direct copies of the
+same encoding. A finite list of homogeneous equations of degrees
+at most $d$ is simultaneously zero exactly when all its completions
+by monomials to degree $d$ vanish. Choose a row basis
+$\alpha_1,\ldots,\alpha_q$ of the resulting linear tests.
+At $8m$ distinct rational values of $z$ use one probe per copy for
+$\sum_{i=1}^q z^{i-1}\alpha_i$. For $q>0$ these are nonzero forms.
+At a common zero the rank fraction is at most $1/8$. Otherwise at
+most $q-1$ evaluations can vanish, giving rank fraction greater
+than $49/64$. For $q=0$ use the zero-on-data rows in the
+$J_\alpha^{\mathsf T}$ summand, taking $D$ independent rows per copy.
+Thus a single probe of fixed dimension reads a whole later system.
+The two thresholds $1/4,3/4$ survive changes by less than $1/64$
+of the total probe dimension. Neither the encoding nor its size
+depends on the number of equations.
+
+\section{The cost of keeping symmetries}\label{sec:sym}
+
+\begin{theorem}\label{thm:sym}
+Over any field let $S_i$ be subspaces of an $N$-space with
+linear probes $P_i$ such that
+\[
+  \rank(P_i|_{S_i})-\rank(P_i|_{S_j})\ge g>0
+       \qquad(i\ne j).
+\]
+Suppose a linear representation of $(\mathfrak S_3)^k$ permutes
+these subspaces according to $k=\lfloor m/3\rfloor$ disjoint
+triples of indices, among $m$ indices. In characteristic different
+from three,
+\[
+                   N\ge 2^{\lceil kg/N\rceil}.
+\]
+In characteristic three, with independent $\mathfrak S_4$ actions
+on $k=\lfloor m/4\rfloor$ quadruples, one has
+$N\ge3^{\lceil kg/N\rceil}$. Neither assertion needs an action
+on the probes.
+\end{theorem}
+\begin{proof}
+If $T$ sends $S_i$ to $S_j$ then
+$S_i\subset S_j+\im(I-T)$, so $\rank(I-T)\ge g$.
+In the first case take a three-cycle in each triple.
+Over the algebraic closure these commuting operators diagonalize
+simultaneously. Counting with multiplicity, the sum over their
+joint weights of the number of nontrivial coordinates is at least
+$kg$. Some weight therefore has at least $\lceil kg/N\rceil$
+nontrivial coordinates. In each such triple a transposition
+inverts the eigenvalue, changing it and leaving the others alone.
+All independent choices occur, proving the assertion.
+
+In the second case diagonalize the Klein four groups of double
+transpositions. In each group a fixed nonidentity element moves
+one of the subspaces and has rank loss at least $g$ as above.
+Therefore at least $g$ dimensions have nontrivial character on
+that group. Conjugation by the symmetric group permutes all three
+nontrivial characters transitively. The same count applies.
+\end{proof}
+
+It is enough to require that the image $TS_i$ lose at most $b$
+dimensions on intersection with $S_j$ for the specific moves
+in the proof, replacing $g$ by $g-b$. The operators must still
+represent the group. There is also a dual statement for equivariance
+of probe row spaces alone, with the rank comparison made at a fixed
+point while changing the form.
+
+The exponential order in this class is attained. In the exterior
+algebra of an $m$-space take the image of multiplication by $x$
+and probe by contraction by $\alpha$. Both have dimension or rank
+$2^{m-1}$. If $\alpha(x)\ne0$, splitting off $x$ from
+$\ker\alpha$ shows the restriction has full rank. If $\alpha(x)=0$,
+take a second vector on which $\alpha$ is one. Exactly the basis
+monomials containing both vectors contribute, giving $2^{m-2}$.
+Tensoring both maps three times gives fractions $1$ and $1/8$
+at ambient dimension $8^m$, equivariantly under all coordinate
+permutations. This example concerns subspaces and probes. Its
+displayed maps need not be full-column frames.
+
+The incidence predicate itself has all these symmetries. The
+theorem requires an action on a particular realization of it.
+In particular it would be too restrictive to insist on a
+coordinate-free realization as a preliminary step in seeking
+a smaller one.
+
+\subsection*{Why a different cutoff alone may not help}
+
+There is a second, independent obstruction in the construction.
+It applies even to subspaces containing holes in their weight lists.
+
+\begin{proposition}\label{prop:cut}
+Work over $\Q$ at odd $h=2a+1$. Include the singleton label $(a)$.
+Let $F\ne0$ and $T$ be finite-dimensional graded subspaces of the
+exterior algebra in Section~\ref{sec:fermion}, with the monomials
+orthonormal. Suppose
+\[
+           U_{(a)}F+U_{(a)}^*F\subseteq T,\qquad
+           \dim T\le c\dim F,\quad c\ge1 .
+\]
+Then $\dim F\ge 2^{\lfloor (a+1)/(2c)\rfloor}$.
+\end{proposition}
+\begin{proof}
+Writing $D^{[j]}$ for a divided derivative, the singleton operator is
+\[
+ (-1)^a[z^{-1}](z-1)^a D^{[a]}((z-1)^a\psi_0(z))
+   =[z^{-1}](z-1)^a\psi_0(z)
+   =\sum_{n=0}^a(-1)^{a-n}\binom an d_n .
+\]
+The first equality uses integration by parts on Laurent coefficients.
+On a homogeneous input the terms have different weights.
+Grading thus gives $d_n F,c_n F\subseteq T$ for $0\le n\le a$.
+
+Choose a finite set of modes containing all the supports and these
+$a+1$ modes. Order their subsets lexicographically as bit strings.
+Let $A,B$ be the sets of leading monomials of nonzero elements of
+$F,T$, respectively, so their cardinalities are the dimensions.
+Toggling one bit of a leading monomial is realized by creation or
+contraction, killing terms with the opposite bit and preserving
+order on the survivors. In the binary cube this gives
+$A+S\subseteq B$ for the $a+1$ corresponding unit vectors $S$.
+
+We recall the short growth argument of Petridis \cite{pet}.
+Take nonempty $X\subseteq A$ minimizing $K=|X+S|/|X|\le c$.
+For finite $D_0$ expose the translates $X+u$ for $u\in D_0$
+in any order. Let $X_u$ be the part of $X$ contributing new
+points at this step. The new points contributed by $X+S+u$
+number at most
+$|X+S|-|(X\setminus X_u)+S|\le K|X_u|$, since every translate
+of an old point by $S$ is already covered. Summing gives
+$|X+D_0+S|\le K|X+D_0|$. Iterating yields, for $1\le j\le a+1$,
+\[
+           c^j|A|\ge |X+jS|\ge\binom{a+1}j
+                                  \ge ((a+1)/j)^j .
+\]
+Take $j=\lfloor(a+1)/(2c)\rfloor$ if positive.
+\end{proof}
+
+We can include the singleton in our chosen $m$ labels.
+Since $p(h)\le e^{2\sqrt h}$, the bound matches the
+$\exp(\Theta(\log^2 m))$ scale for fixed $c$ under these
+hypotheses. It allows no conclusion for a compression exploiting
+cancellation in the products, for unrelated operators, or for
+subspaces mixing weights.
+
+\section{Recovering the two cuts from a rank drop}\label{sec:jets}
+
+We now work over $\Q$, with $m\ge3$ and $n=m-2$. Use affine
+charts
+\[
+    \alpha=(1,u,z),\quad x=(w,v,1),\quad
+    q=z+w+u^{\mathsf T}v,\qquad u,v\in\Q^n.
+\]
+Suppose $M=P(u,z)B(v,w)$ is a product of rational matrices of
+inner dimension $N$, with generic rank $H$ and rank $H-g$
+generically on $q=0$. An inequality on all rational points in a
+nonempty chart gives the corresponding generic bound because the
+incidence divisor is rational, parametrized by $u,v,w$. Both its
+projections are dominant, so separated denominators are units at
+its generic point.
+
+Let $e_1\le\cdots\le e_H$ be the finite Smith orders at this
+divisor, i.e.\ the orders of the nonzero diagonal entries after
+invertible local row and column operations. Exactly $g$ are
+positive. Put
+\[
+           r_k=\#\{i:e_i=k\},\qquad
+           s_k=\sum_{i=1}^H\min(k,e_i).
+\]
+
+\begin{theorem}\label{thm:reverse}
+For each $k\ge1$ with $r_k>0$,
+\[
+                     \PT(n,r_k)\le kN-2s_k.
+\]
+If a nonzero $H$-minor has numerator of degree at most $dH$ in
+$z$ and $g\ge\gamma N>0$, there is such a $k\le K=\lfloor
+2d/\gamma\rfloor$ with $r_k\ge g/(2K)$.
+\end{theorem}
+
+A sufficient degree hypothesis is that each row of $P$ can be
+cleared by its own common denominator to polynomials of $z$-degree
+at most $d$. Indeed a minor then has a common denominator obtained
+by multiplying its row denominators. Separate degree bounds on
+individual fractions need not give this common bound. One can
+exchange the two sides.
+
+\subsection{A derivative which sees just one order}
+
+Make the substitution $z\mapsto z+t$ and represent multiplication
+modulo $t^k$ by ordinary coefficient matrices. The new product is
+still separated, with inner dimension $kN$. Along $q=0$ its rank
+is
+\[
+                       \ell=kH-s_k .
+\]
+Indeed in the Smith basis the blocks multiply by $t^{e_i}$ up
+to units, as in the line calculation of \cite{contact}.
+The derivative in $z$ induces a map from kernel to cokernel of
+rank exactly $r_k$. To see this, use the local factorization
+with $q+t$ in place of $q$, holding $u,v,w$ fixed. The
+derivatives of the invertible outer matrices disappear in the
+induced map. On a block of order $0<e<k$, multiplication by
+$et^{e-1}$ sends $(t^{k-e})$ into $(t^e)$. At $e=k$ it has
+rank one. At $e>k$ it vanishes. Units and identically zero blocks
+contribute nothing. This is where characteristic zero is used.
+
+All these ranks can be attained at one rational point of $q=0$.
+Only finitely many nonvanishing conditions are needed there.
+Translate that point to zero, absorbing the linear terms of
+$u^{\mathsf T}v$ separately into $z$ and $w$, so the formula for
+$q$ is unchanged. This change preserves the separation and the
+normal derivative.
+
+\subsection{Mixed derivatives factor in two orders}
+
+For the moment take any separated product $PB$ of inner width
+$D_0$ with a chosen invertible pivot of size $\ell$ at a point.
+Use constant row and column operations to arrange, at that point,
+\[
+       P_1B_1=I_\ell,\qquad P_2B_1=P_1B_2=0,
+\]
+where the subscripts divide $P$ into row blocks and $B$ into column
+blocks. Its Schur complement is
+\[
+       S=P_2B_2-P_2B_1(P_1B_1)^{-1}P_1B_2.
+\]
+The off-pivot blocks vanish at the point, so a mixed differentiation
+there gives exactly
+\begin{equation}\label{eq:schur}
+ S_{u_i v_j}
+  =P_{2,u_i}(I-B_1P_1)B_{2,v_j}
+     -P_2 B_{1,v_j}P_{1,u_i}B_2 .
+\end{equation}
+The two widths are at most $D_0-\ell$ and $\ell$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:reverse}]
+Apply \eqref{eq:schur} to the coefficient matrices, now denoted
+by $P,B$, with $D_0=kN$ and pivot of full incident rank $\ell$.
+In a neighborhood of the chosen point $S=qF$ with $F$ regular,
+since $S$ vanishes on $q=0$. At the origin,
+\[
+          S_{u_i v_j}=\delta_{ij}F(0),\qquad
+          F(0)=S_z(0).
+\]
+The latter is the induced normal derivative in pivot coordinates.
+Fixed left and right maps compress it to $I_{r_k}$.
+
+We can save dimension in the first product of \eqref{eq:schur}.
+At the origin
+$P_2B_2=P_{2,u_i}B_2=P_2B_{2,v_j}=0$, by the value and first
+tangent derivatives of $S$. Hence $(I-B_1P_1)B_{2,v_j}$ lands in
+$\ker P_1\cap\ker P_2$, and $P_{2,u_i}$ kills $\im B_2$ there.
+Use the quotient
+\[
+                 (\ker P_1\cap\ker P_2)/\im B_2 .
+\]
+Its dimension is $kN-\ell-\rank P_2-\rank B_2$, since the
+pivot rows are independent modulo the other rows. Each full
+factor has rank at least $kH$, by dominance of the projections
+and invertible constant minors before passage to coefficients.
+Therefore each of $\rank P_2,\rank B_2$ is at least $kH-\ell=s_k$.
+Adding back the other width $\ell$ proves the stated bound.
+
+Finally the sum of all orders is at most the order of the specified
+minor, hence at most $dH$. Fewer than $g/2$ positive orders can
+exceed $K$, since $H\le N$ and $g\ge\gamma N$. Pigeonholing proves
+the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:equivalence}
+Over $\Q$ the following polynomial-size assertions are equivalent,
+with constants independent of $m$.
+\begin{enumerate}
+\item Separated rational matrices of inner dimension
+$N=m^{O(1)}$ have generic rank drop at least $\gamma N$ on
+incidence for some $\gamma>0$, with the minor condition of
+Theorem~\ref{thm:reverse} for some fixed $d$.
+\item For each $m$ some $r=m^{O(1)}$ has $\PT(m,r)=O(r)$.
+\item Everywhere full homogeneous linear frames satisfy
+\eqref{eq:threshold} with $N=m^{O(1)}$ and $N=O(D)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:reverse} with $m+2$ coordinates for the
+first implication. The chosen $r_k$ is at least $\gamma N/(2K)$
+and at most $N$. Lemma~\ref{lem:slice} gives the second implication
+with bounded $t$. The third assertion implies the first with
+$d=1$ by taking any nonzero maximal minor.
+\end{proof}
+
+\section{When contact orders grow}\label{sec:border}
+
+Allow the factors of \eqref{eq:cross} to have Laurent series
+entries in $t$, requiring the sum to be regular and equal to the
+desired identity at $t=0$. Call the least total width the
+\emph{border cost}.
+
+\begin{proposition}\label{prop:border}
+For every single positive order $k$ with $r_k>0$, the border cost
+at $(n,r_k)$ is at most $N$, without any degree bound.
+\end{proposition}
+\begin{proof}
+In the original product choose a pivot of size
+$\ell=\#\{i:e_i<k\}$ with determinant of minimum order, using
+the empty pivot if necessary. Its order is $\sum_{i\le\ell} e_i$.
+Take the Schur complement $S$ over the fraction field. Every
+$j$-minor of $S$ is a bordered minor divided by the pivot
+determinant. Its order is therefore at least
+$\sum_{i=\ell+1}^{\ell+j}e_i$ for $j\le H-\ell$.
+In particular $S=q^k F$ with $F$ regular at the generic divisor.
+The elimination multipliers are integral there by Cramer's rule
+and minimality of the pivot order, so the Smith orders of the
+original matrix are the union of those of the pivot and $S$.
+Since $S$ has all orders at least $k$, the $r_k$ orders equal
+to $k$ all belong to $S$. The reduction of $F$ has rank $r_k$.
+
+Recenter at a rational point where this rank holds, $F$ is regular,
+and the pivot determinant divided by its prescribed power of $q$
+is a unit. At $u=v=0$, $w=0$, $z=t$ one gets
+\[
+     t^{1-k} S_{u_i v_j}
+           = k\delta_{ij} F(0)+O(t).
+\]
+Use \eqref{eq:schur} at this Laurent series point. The elimination
+operations are frozen during differentiation. Subtracting fixed
+multiples of the pivot rows and columns from the other rows and
+columns leaves the Schur complement unchanged as a function.
+The two widths sum to $N$. Absorb the normalizing scalar on one
+side of each product and compress $kF(0)$ to the identity.
+\end{proof}
+
+\subsection*{A large drop dispersed over many orders}
+
+Let $m\ge3$, $D=m^2$, $s=m$ and $N=\dim\Sym^D\Q^m$. Multiply
+by $x^s$ from degree $D-s$ to $D$ and then differentiate $s$
+times in direction $\alpha$. The two ranks off and on incidence
+are the dimensions in degrees $D-s$ and $D-2s$, respectively.
+Indeed, in the first case choose $x=X$, $\alpha=\partial_X$ up
+to a scalar. In the second take $x=X$, $\alpha=\partial_Y$.
+Thus
+\[
+        \frac{g}{N}\longrightarrow e^{-1}-e^{-2},\qquad
+        \max_{k\ge1}r_k=O(N/m).
+\]
+For the first limit use
+$\dim\Sym^{D-j}\Q^m/N=\prod_{i=0}^{j-1}(D-i)/(D+m-1-i)$.
+
+For the second assertion use the normal arc
+$\alpha=\partial_Y+t\partial_X$. This reads the generic orders.
+Indeed the linear group is transitive on incident pairs of nonzero
+vectors and forms, and the map is equivariant. For each size the
+minors divided by their common power of $q$ cannot all vanish
+at any such pair, since they do not all vanish generically.
+Fix a monomial in the other $m-2$ variables. If the remaining
+binary degree in the source is $L-1$, this block after constant
+factorial row and column scalings is $(tI+J_L)^s$, where $J_L$
+has ones on its first superdiagonal. In fact, with $Y$-exponents
+$i,j$ on output and input, the nonzero entries are
+\[
+ \frac{(L-1-j+s)!\,j!}{(L-1-i)!\,i!}
+             \binom{s}{j-i}t^{s+i-j}.
+\]
+The minimum order of a $p$-minor is $p\max(0,s-L+p)$.
+Every nonzero term has order $ps+\sum\text{rows}-\sum\text{columns}$.
+Use the first $p$ rows and shift the columns by $\min(s,L-p)$
+to attain the bound. In the Cauchy--Binet expansion through the
+$s$ bidiagonal factors all minors have nonnegative coefficients,
+and one may shift all $p$ positions together in each of the chosen
+steps. Taking successive differences of the minimum orders shows
+that every positive order occurs at most once in a block.
+The number of blocks is $\binom{D-s+m-2}{m-2}=O(N/m)$.
+
+This example defeats extraction from just the most frequent
+order. It has large ambient dimension itself. Whether many orders
+can be combined at a total cost proportional to $N$ remains open
+here. Simply scaling each Smith row by $t^{1-e_i}$ can introduce
+poles from the mixed derivatives of the changing bases in
+columns of smaller order.
+
+\section{What would reduce the dimension?}\label{sec:outlook}
+
+For a first lower bound, fixing the two $r$-indices equal in
+\eqref{eq:cross} gives $I_m$ as a sum of matrices of ranks at most
+$a,b$. Thus $a+b\ge m$. Fixing the other two indices gives
+$a+b\ge r$. Theorem~\ref{thm:cross} puts the cost within a constant
+factor of $r$ once $r$ is sufficiently large. The open interval is
+substantial. Can this happen already at $r=m^{O(1)}$?
+
+There are two distinct ways to try to compress the exterior model.
+One can preserve both $U$-images and adjoint images, or preserve
+only the \emph{difference of two products}. Proposition~\ref{prop:cut}
+rules out the first strategy for graded truncations with a singleton.
+A stronger candidate would replace the two intermediate projections
+by low-rank operators $C_1,C_2$ chosen together. For a fixed
+outside projection $F$ and a common finite inside cutoff one must have
+\[
+ F\big[U_A(I-C_1)V_B-(-1)^h V_B(I-C_2)U_A\big]F=0
+                         \quad\text{for every } A,B .
+\]
+The equations are linear in $C_1,C_2$. The two rank constraints
+are the hard part. The first finite diagnostic is whether this
+affine space contains any joint saving beyond deleting states
+unused by either product. A successful local compression would
+still need a family at growing weights.
+
+A separate problem is to force the new linear frames by a bounded
+number of requests. In \cite{uniform} the output of a field-valued
+line can be multiplied by arbitrary field elements when measuring
+it. In \eqref{eq:slice} the entries in different slots have to act
+on the \emph{same tensor}. Merely storing a field element containing
+the entries of $B_x$ does not certify the subspace $\im B_x$.
+One should first ask for a bounded list of relations forcing this
+common input, with a rank loss bounded independently of the tensor
+dimensions.
+
+\paragraph{Finite checks.}
+The accompanying \texttt{crossing\_check.py} expands signed
+exterior monomials over the integers. At $E=10$ it checks
+$43\,433$ entries for $1\le h\le19$ and $h=23$, including
+$38\,550$ between different levels. Reducing the cutoff to $18$
+at $h=9$ causes $31$ failures. The separate
+\texttt{slice\_check.py} builds both factorizations of
+\eqref{eq:slice}, checks the coefficients and frame ranks, and
+deliberately permutes one intermediate basis in just one factor.
+These are finite checks on the formulas. The general assertions
+are proved above.
+
+\begin{thebibliography}{9}
+\bibitem{anthropic}
+Anthropic, \href{https://github.com/anthropics/formal-math/blob/main/eth/paper.pdf}
+{bosonic crossing construction}, Appendix B, 2026.
+
+\bibitem{kh}
+K.~Khoruzhii,
+\href{https://lemmata.iol.berlin/crossing-decomposition}
+{Crossing Decomposition for Subquadratic Noncommutative Circuits},
+Lemmata, 2026, Theorem 2 and Lemma 1.
+
+\bibitem{pk}
+S.~Pokutta,
+\href{https://lemmata.iol.berlin/energy-shell-crossings}
+{Exact-energy crossing decompositions and balanced fusion},
+Lemmata, 2026, Theorem 1.
+
+\bibitem{rz}
+B.~Rossman and D.~Zhu,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.113}
+{Multi-Quadratic Sum-Of-Squares Lower Bounds Imply
+$\mathrm{VNC}^1\ne\mathrm{VNP}$}, ITCS 2026, Definition 3.4
+and Lemma 3.5.
+
+\bibitem{pet}
+G.~Petridis,
+\href{https://arxiv.org/abs/1101.3507}{New Proofs of
+Pl\"unnecke-type Estimates for Product Sets in Groups}, 2011.
+
+\bibitem{contact}
+Local algebras research program,
+\href{https://github.com/Jason1649/Math/blob/main/research/local-algebras/contact.tex\#L400-L408}
+{The order of a multivariable determinant}, 2026.
+
+\bibitem{uniform}
+Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/main/research/necessary-methods/uniform-slack.pdf}
+{Five requests with a fixed fraction of excess work}, 2026.
+\end{thebibliography}
+\end{document}

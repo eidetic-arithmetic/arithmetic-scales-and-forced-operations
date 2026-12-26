@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{1.5em}
+\title{Recovering a compulsory choice from an inefficient method\\
+\large Five requests with almost linear excess work}
+\author{Jason Gray mathematics programme}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One extra unit of response budget destroys every compulsory
+nonconstant character in a shared preparation problem. Yet five
+requests can still force the choice of a rational point on any
+prescribed projective locus, even with an additive allowance of
+order $N/(\log N)^2$ at both stages, where $N$ is the ambient
+character rank. A rank test reads each polynomial equality of
+the chosen point with a gap. We use three short generators of a
+finite matrix group and a submodular averaging argument that
+rounds near invariance over the rationals.
+\end{abstract}
+
+\section{What survives slack}
+
+Use the shared preparation model of \cite{req}. Recall its exact
+linear interpretation. A field prepared before a request has
+a projected rational character space $W\subseteq\Q^N$, of
+dimension at most the preparation cost. Every $W$ is attainable
+at this cost. A request $U$ for the sum of exponentials of an
+integral lattice basis costs exactly
+$\dim U-\dim(W\cap U)$ to finish. The intersection dimension is
+the transcendence degree of the information shared with the
+request field. These assertions hold even for arbitrary nonlinear
+first-order differential calculations without new constants.
+
+Given any feasible preparation, increasing all response budgets
+by one allows the deletion of any one prescribed nonzero
+character. Take a hyperplane of the preparation space avoiding
+that character if necessary. Consequently the common field
+after this relaxation is just the base field. This failure of
+individual necessity motivates a different question. Can an
+entire geometric choice still be forced and read with certainty?
+
+For subspaces use
+\[
+  \delta(A,B)=\dim A-\dim(A\cap B),\qquad
+  d(A,B)=\delta(A,B)+\delta(B,A).
+\]
+Both satisfy the triangle inequality by passing through the
+triple intersection. The distance $d$ is preserved by taking
+annihilators.
+
+\begin{theorem}\label{main}
+Given any rational projective locus $Z$ and an integer $h_0\ge0$,
+one can construct five equal-dimensional requests on $N$
+characters with common response budget $b$ and preparation
+budget $2b$, and an integer $r$, with the following properties.
+\begin{enumerate}
+\item The exact preparations $W_x$ are indexed bijectively by
+$x\in Z(\Q)$. They have pairwise distance at least $2r$.
+\item Increase both budgets by
+$h=\max(h_0,\lfloor N/\lceil\log_2 N\rceil^2\rfloor)$.
+Every feasible projected preparation is within $r/4$ of a
+unique $W_x$. That point can be recovered effectively from
+a basis of the preparation.
+\item For each rational homogeneous polynomial $f$ in the
+chosen Veronese degree, there is a probe space $P_f$ such that
+\[
+ \dim P_f-\dim(W\cap P_f)
+ \begin{cases}
+ <r/4& f(x)=0,\\
+ >3r/4& f(x)\ne0.
+ \end{cases}
+\]
+\end{enumerate}
+Thus feasibility with these relaxed budgets and the universal
+low-deficit test with a supplied exact solution both have the
+Turing degree of rational solvability.
+\end{theorem}
+
+The dimension can be very large in the input equations.
+This is an effective reduction, with no polynomial size claim.
+
+\section{A rational rounding principle}
+
+For an operator $A$ write $e_A(U)=\dim((U+AU)/U)$.
+This is the rank of its map from $U$ to the quotient.
+Then $e_{A+B},e_{AB}\le e_A+e_B$ at the same subspace,
+by splitting off an error space for $BU$. Also
+$e_A(V)\le e_A(U)+d(U,V)$, by first restricting to
+$U\cap V$ and then comparing target quotients.
+
+\begin{lemma}\label{round}
+Let a finite group $\Gamma$ act rationally. If
+$d(U,gU)\le D$ for all $g\in\Gamma$, some rational invariant
+space $I$ satisfies $d(U,I)\le2D$.
+\end{lemma}
+\begin{proof}
+Minimize $\sum_g d(X,gU)$ over rational subspaces $X$.
+Each summand is submodular in $X$, since intersection dimension
+with a fixed space is supermodular and dimension is modular.
+The sum of any two minimizers is a minimizer. The largest
+minimizer is therefore invariant. Its average distance to the
+orbit is at most $D$ by comparison with $U$, proving the bound
+by the triangle inequality. In fact invariance gives $D$ directly.
+\end{proof}
+
+Let $r=2^a$, $a\ge1$, and index the standard basis of $H=\Q^r$
+by binary words of length $a$. Take three generators, cyclic
+rotation of the positions, flip of the first bit, and sign
+$(-1)^{\text{first bit}}$. For every two binary masks the
+operator applying their specified flips and signs in a fixed
+order can be made in at most $3a$ letters by touring the positions
+once. Products of these operators differ from others in the
+list by at most a global sign. Thus their signed set is a finite
+group, whose linear span is all matrices by diagonal character
+orthogonality and translations. On $D\otimes H$, acting on the
+second factor, its invariant rational subspaces are exactly
+$S\otimes H$ by the matrix units. The rotation itself need not
+belong to this group. It is used to bound the lengths of words.
+
+\section{Transporting the errors}
+
+Take the padded space $D$ of dimension $d_0=2s_0$, the two
+extended operators $R,T$ and half-dimension $s_0$ constructed in \cite[Section 2]{req}. Their
+common invariant $s_0$-planes are exactly $S_x$ for $x\in Z(\Q)$.
+For each form $f$ a rational row $p_f$ vanishes on $S_x$
+precisely when $f(x)=0$. We can increase the Veronese degree
+before constructing these data.
+
+On $B=(D\otimes H)^5$ let $J$ act by the five distinct scalars
+$1,2,3,4,5$ on the blocks. Let $C$ be the sum of the forward
+cyclic block shift and the block diagonal with entries
+$A_1,\ldots,A_5$, respectively $R,T$ on the first tensor factor
+and the three preceding generators on the second.
+Write $m=5d_0r$, $s=5s_0r$, $N=2m$, $b=m-s$. Use as requests
+in $(B\oplus B)^*$ the annihilators of the two axes and the
+graphs of $1,J,C$. At exact budgets the two axes force a split
+and the identity graph identifies the parts, as in \cite{req}.
+Invariance under $J$ splits the five blocks, and invariance
+under $C$ makes them equal and invariant under all five entries.
+Thus exactly
+\[
+        W_x^\perp= (S_x\otimes H)^5\oplus(S_x\otimes H)^5
+\]
+occur. Their distances have the stated separation.
+
+Choose $a$ large enough that
+\[
+                         10^7 a h<r .
+ \tag{1}
+\]
+This is effective since $N=10d_0 2^a$ and $d_0$ is fixed
+before choosing $a$. Write $F=W^\perp$, $q=\dim F$ for any
+relaxed solution. For each request,
+$\dim(W\cap U)=m-q+\dim(F\cap U^\perp)$ and $m=2s$, $b=s$.
+Thus dualizing the five intersection inequalities gives
+\[
+ q\ge2s-h,\qquad \dim(F\cap U^\perp)\ge q-s-h
+\]
+for each request $U$. Write $X,Y\subseteq B$ for the two axis
+intersections. Hence $q\le2s+2h$, $s-2h\le\dim X,\dim Y\le s+h$,
+and $X\oplus Y$ has codimension at most $3h$ in $F$.
+For each graph operator $A$ there is a subspace of $X$ of
+dimension at least $s-5h$ mapped into $Y$, by intersecting with
+$X\oplus Y$. Thus $d(X,Y)\le12h$ by the identity graph and
+$e_J(X),e_C(X)\le12h$ by comparing the image in $Y$ with $X$.
+
+Each block projector is a polynomial of degree at most four
+in $J$, hence has error at most $120h$ at $X$ by summing the
+bounds for its powers. Let $Z_i$ be the projections of $X$.
+Then $Z'=\bigoplus Z_i$ contains $X$ with excess at most
+$600h$, so $e_C(Z')\le612h$. Restricting to each block and
+projecting to the same or next block gives
+\[
+        e_{A_i}(Z_i)\le612h,\qquad
+                   \delta(Z_i,Z_{i+1})\le612h
+\]
+with cyclic indices. Following the cycle in both directions
+of comparison gives $d(Z_i,Z_1)\le6120h$ and hence
+$e_{A_i}(Z_1)\le7000h$ for every $i$.
+
+By the word bound, $d(Z_1,gZ_1)\le42000ah$ for all signed
+mask operators, since for invertible $g$ this distance is
+$2e_g(Z_1)$. Lemma~\ref{round} gives $I=S\otimes H$ within
+$84000ah$ of $Z_1$. The errors at $I$ of $R,T$ acting on the
+first factor are at most $91000ah<r$. They are multiples of
+$r$, so vanish. Finally
+\[
+ d(X,I^5)\le600h+5(6120h+84000ah)< 500000ah
+\]
+when $h>0$, with equality to zero if $h=0$.
+Thus $d(F,I^5\oplus I^5)\le 3h+12h+10^6ah<r/4$.
+Since $|q-2s|\le2h$ and the model dimension is a multiple of
+$10r$, this forces $\dim S=s_0$. We have recovered a unique
+$x$. Rational enumeration of points and the distance test halt
+on every promised input.
+
+Use as $P_f$ the row space $p_f\otimes H^*$ on the first block
+of the first copy. Its deficit at $W_x$ is zero or $r$
+by restriction to $S_x\otimes H$. Passing to $W$ changes that
+deficit by at most $d(W,W_x)$. This proves the gap. The known
+point construction and rational rank tests of \cite[Section 2]{req}
+now prove both Turing statements, since every rational alternative
+is still attained and every relaxed preparation decodes to one.
+This proves Theorem~\ref{main}.
+
+\section{A remaining quantitative question}
+
+Can one force a choice with a fixed positive fraction of excess
+work independent of the input locus? The masks above cost a
+logarithmic factor. Also two distinct subspaces in the initial
+encoding can be very close relative to the ambient dimension.
+An improvement has to deal with the geometry of that encoding
+as well as the cost of enforcing its repetitions.
+
+\begin{thebibliography}{9}
+\bibitem{req} Jason Gray mathematics programme,
+\href{requests.pdf}{Four possible requests and a fifth}.
+\end{thebibliography}
+\end{document}

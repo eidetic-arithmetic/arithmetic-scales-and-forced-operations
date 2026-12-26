@@ -1,0 +1,28 @@
+# Five requests, recoverable choices and incidence measurements (research drafts)
+ 
+**26 December 2026 · Jason Gray mathematics programme.** This dated collection continues the field-intersection and forced-operations work in the same repository. It is a research draft release, separate from the repository's previously published Lean and monograph artifacts.
+
+## Read the proofs in order
+
+1. [Four possible requests and a fifth](requests.pdf) ([TeX](requests.tex)), 15 December: the model is shared preparation followed by one alternative request, with stages priced by transcendence degree. At most four requests reduce to the rational four-subspace problem; five can realize projective rational-point choices, using the projection lemma for nonlinear differential-field competitors without new constants. The antecedents are [When a solution must recover a flag](methods.pdf) ([TeX](methods.tex)), [A variety of necessary methods for one function](variety.pdf) ([TeX](variety.tex)), and the [non-affine companion](abelian.pdf) ([TeX](abelian.tex)).
+2. [Recovering a compulsory choice from an inefficient method](slack.pdf) ([TeX](slack.tex)), 15 December: although one additional budget unit removes individual compulsory characters, geometric choices remain detectable under additive slack of order N/(log N)^2.
+3. [Five requests with a fixed fraction of excess work](uniform-slack.pdf) ([TeX](uniform-slack.tex)), 26 December: for rational projective loci, five rank-N/2 requests and budgets N/2, N/4 realize rational points as exact projected preparations. Adding max(h_0, floor(10^-20 N)) to both budgets still identifies a unique effectively recoverable point and reads later bounded-degree polynomial tests with strict fractional rank thresholds. The undecidability corollary relies on the cited OpenAI rational Hilbert-tenth result and Poonen's reduction, not checked here. [Paired powers](paired-powers.md) retains the 10^-20 fraction with singly exponential rank for linear tests (fixed defining degrees and fixed h_0), and proves a matching limitation within the single symmetric-degree model.
+4. [Reading a point by rank](crossing-probes.pdf) ([TeX](crossing-probes.tex)), 26 December: an all-field construction of quasipolynomial-sized homogeneous linear frames encodes hyperplane incidence with a fixed fractional rank gap; the two-matrix-cut identity replaces a larger symmetric power. A [sequel lower bound](two-cut-price.md) uses unequal weighted identity wires and the cited Euclidean tensor spectrum theorem. At fixed width ratio R/r, log_2 r ≥ (1/sqrt(8)-o(1))(log_2 m)^(3/2), even for border decompositions. The construction has log r = O((log m)^2), leaving an exponent gap. The lower bound rules out polynomial dimension for the three equivalent assertions under the stated degree/fractional-drop hypotheses, not for completely unrestricted nonlinear or high-degree dispersed-order measurements. For the local determinant lemma cited in the manuscript, see [the exact public proof dependency](https://github.com/eidetic-arithmetic/briancon-iarrobino-and-hilbert-schemes-of-points/blob/a65f5ee3e04f745565b11efb6fe36c224852aa29/research-drafts/fixed-field-quarter-2026-12-26/contact.tex#L400-L408).
+5. [Forcing a matrix chosen by a rational point](forced-frames.pdf) ([TeX](forced-frames.tex)), 26 December: a division algebra ensures that nonzero errors carry full rank, and guarded compression simulates a prescribed bounded-aspect-ratio rectangular matrix of homogeneous forms on common inputs. In the shared preparation model the ambient dimension is polynomial in the specified matrix and monomial-frame sizes. Combined with crossing frames, the dimension for all later linear tests is exp(O((log v)^2)) at fixed h_0, unrestricted projective locus, with allowance 10^-42 N. One later probe can test an entire finite list of equations. These bounds concern ambient dimensions, not coefficient heights or running time. The conditional suggestion in the source's last section about polynomial crossing dimension is now constrained by the additional lower-bound note above.
+
+## Verification and limitations
+
+[Finite replay](CHECKS.txt) records six fresh runs of the exact accompanying scripts. The rank, trace, guarded matrix, exterior-algebra and numerical-budget tests are finite; they do not construct or check all number fields, prove the uniform rounding theorems, verify the general tensor-spectrum lower bound, or independently audit every analytic or algebraic argument. No new Lean formalization or LaTeX rebuild is claimed. All conclusions are restricted to the model and hypotheses in the source; source claims about rational Hilbert-tenth undecidability inherit the cited dependency.
+
+Reproduce:
+```sh
+python3 -B uniform_slack_check.py
+python3 -B paired_powers_check.py
+python3 -B forced_frames_check.py
+python3 -B guard_check.py
+python3 -B slice_check.py
+python3 -B crossing_check.py
+sha256sum -c SHA256SUMS
+```
+
+[Source blob identities](SOURCE-BLOBS.tsv) pin all 24 exact original manuscripts and check scripts to the research main checkpoint `ffbc160bc53d68695f3ea7b5295495e079227cd4`, folder `research/necessary-methods/`. The original PDF/TeX and checkers are byte-identical to those objects. A few original citations refer to the private research source; the corresponding proof documents above are supplied locally. Earlier comparison to the bare-values research in the closing paragraph of methods.tex is contextual, not an input to its classical Picard–Vessiot theorem. See [the field-intersection companion](../../field-intersection-alternation/README.md) for the parallel projection/retention program.

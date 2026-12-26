@@ -1,0 +1,552 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\lie}{\operatorname{Lie}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\setlength{\emergencystretch}{1.5em}
+\title{When a solution must recover a flag\\
+\large Necessary intermediate fields and the exact cost of nonlinear differential calculations}
+\author{Jason Gray mathematics programme}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many unknown functions must one solve for at once to obtain a
+single function? We allow arbitrary nonlinear first-order algebraic
+differential systems, auxiliary functions and algebraic operations.
+For observations of a Picard--Vessiot field we reduce all possible
+sequential budgets to finite Lie algebra tests. Minimum width
+depends only on the active simple factors. At fixed feasible width
+every minimum-work calculation recovers a flag of the stabilizer of
+the answer. For a middle plane in dimension $2m$, the answer has
+differential field of transcendence degree $m^2$. At minimum width
+every optimum spends $(3m^2-m)/2$ and recovers a complete flag
+on one side of the plane. No particular extra subspace need be
+common to all solutions. We distinguish necessity of a type of
+geometry from necessity of an individual intermediate object.
+\end{abstract}
+
+\section{Eliminating foreign methods}
+
+Let $\Omega$ be an algebraically closed differential field of
+characteristic zero with algebraically closed field of constants $C$.
+Use one derivation. Let $K$ be a differential subfield algebraically
+closed as a field and containing $C$. For instance take
+$\C(t)^{\rm alg}$ in the algebraic closure of a field of
+meromorphic germs. A calculation is a tower
+\[
+ K=K_0\subseteq K_1\subseteq\cdots\subseteq K_s\subseteq\Omega
+\]
+of algebraically closed differential fields. Step $i$ costs
+$r_i=\td(K_i/K_{i-1})<\infty$. Work is $\sum r_i$ and width is
+$\max r_i$, both zero for the empty tower. A tuple is obtained
+if it lies in $K_s$.
+
+This is a first-order system model. In one step a transcendence
+basis $z$ suffices, and each $z'_j$ is algebraic over $K_{i-1}(z)$.
+Conversely adjoining a chosen solution of such a system and taking
+field-theoretic algebraic closure gives a differential field by
+implicit differentiation. Thus charging the number of coupled
+scalar first-order unknowns gives the same optimal budgets.
+Algebraic covers for the right hand sides, branches, initial
+conditions in $C$, degrees and arithmetic on known functions
+are free. This is an exact existence model. It does not count a
+high-order scalar equation as one first-order unknown or estimate
+numerical effort.
+
+Fix a Picard--Vessiot extension $E/K$ in $\Omega$ with group $G$
+and output $x\in E$ (a tuple is allowed). Then $G$ is connected.
+Write $H=\operatorname{Stab}_G(x)^\circ$ and $d=\dim G-\dim H$.
+The algebraic closure in $\Omega$ of the differential field
+$K\langle x\rangle$ equals $\acl E^H$. Our task depends only on
+that closed field.
+
+\begin{theorem}[Projection and realization]\label{projection}
+An ordered list of nonnegative integer budgets $b_1,\ldots,b_s$
+suffices for $x$ exactly when there is a chain of connected
+closed algebraic subgroups
+\[
+ G=G_0\supseteq G_1\supseteq\cdots\supseteq G_s,\qquad
+ G_s\subseteq H,\qquad
+ c_i:=\dim G_{i-1}-\dim G_i\le b_i .
+\]
+Every competing calculation has a canonical such chain with
+$E^{G_i}=E\cap K_i$. In fact
+\[
+ r_i=c_i+e_i-e_{i-1},\qquad
+ e_i=\td(EK_i/E),\qquad e_i\ge e_{i-1}.
+\]
+Every calculation attaining an undominated cost vector
+satisfies $K_i=\acl E^{G_i}$ at every prefix.
+\end{theorem}
+\begin{proof}
+Use the fundamental theorem of Picard--Vessiot theory
+\cite[Chapter 1]{ps}. Over $K_i$ the original fundamental
+matrix still generates a Picard--Vessiot field $EK_i$ because
+there are no new constants. Restriction embeds its group as a
+closed subgroup $G_i$ of $G$ in the same matrix representation.
+It is connected since $K_i$ is algebraically closed.
+Restriction down the tower gives inclusions and the fixed field
+theorem gives $E^{G_i}=E\cap K_i$. Additivity gives
+\[
+ \td(E/K)+e_i=\td(K_i/K)+\dim G_i .
+\]
+Subtract consecutive equalities. Conversely use $K_i=\acl E^{G_i}$.
+The fixed-field dimension formula gives precisely $c_i$, and
+$G_s\subseteq H$ ensures success. For a componentwise undominated
+vector all $e_i$ vanish. The inclusions $E^{G_i}\subseteq K_i$
+then have transcendence degree zero.
+\end{proof}
+
+Thus the accounting identity is
+\begin{equation}\label{excess}
+ \sum r_i=d+\dim(H/G_s)+e_s .
+\end{equation}
+The middle term measures extra information \emph{inside} the
+target's Galois extension. Foreign information, measured by the
+last term, can never save even one coordinate in a later call.
+For arbitrary supplied closed differential data $L\supset K$
+replace $E/K$ by $EL/L$. One need not supply their history.
+
+\section{An exact finite test, including irrational Lie directions}
+
+Write $\g=\lie G$ and $\h=\lie H$. An irrational line in the
+Lie algebra of a two-torus need not be algebraic. We avoid
+testing the algebraicity of any candidate subspace.
+
+\begin{lemma}[Simultaneous algebraization]\label{alg}
+Let $\g=\mathfrak l_0\supseteq\cdots\supseteq\mathfrak l_s$
+be Lie subalgebras of the Lie algebra of a connected affine
+algebraic group over $C$. There exist nested connected algebraic
+subgroups $B_i$ of dimensions $\dim\mathfrak l_i$, each contained
+in every algebraic subgroup whose Lie algebra contains
+$\mathfrak l_i$. We can also require $B_i$ to contain a specified
+nested sequence of connected algebraic groups $L_i$ with
+$\lie L_i\subseteq\mathfrak l_i$.
+\end{lemma}
+\begin{proof}
+Let $A_i$ be the smallest connected algebraic group with Lie
+algebra $\mathfrak a_i$ containing $\mathfrak l_i$.
+Intersections and identity components give existence and nesting.
+For $D_i=[A_i,A_i]$ one has $\lie D_i\subseteq\mathfrak l_i$.
+Indeed the normalizer of $\mathfrak l_i$ contains $A_i$ by
+minimality. Hence $\mathfrak l_i$ is an ideal in $\mathfrak a_i$.
+The kernel of the action on $\mathfrak a_i/\mathfrak l_i$
+has Lie algebra containing $\mathfrak l_i$, so is all of $A_i$.
+Differentiate and use the characteristic-zero derived group
+formula \cite{borel}. Put $Q_i=D_i L_i$,
+$\mathfrak q_i=\lie Q_i\subseteq\mathfrak l_i$. These groups are
+nested, connected and closed, with $A_i/Q_i$ commutative.
+
+Work backwards, initializing $B_{s+1}=1$ and
+$\mathfrak l_{s+1}=0$. In addition to the dimensions require
+$Q_i\subseteq B_i\subseteq A_i$ and
+\[
+ \dim(\lie B_i\cap\mathfrak q_j)
+       \ge\dim(\mathfrak l_i\cap\mathfrak q_j)\quad(0\le j\le i).
+\]
+In $A_i/Q_i$ let $W$ be the image of $B_{i+1}$ and $F_j$
+the image of $(A_i\cap Q_j)^\circ$ for $j\le i$. Induction gives
+\[
+ \dim W-\dim(W\cap F_j)
+ \le\dim\mathfrak l_{i+1}-\dim(\mathfrak l_{i+1}\cap\mathfrak q_j)
+ \le\dim\mathfrak l_i-\dim(\mathfrak l_i\cap\mathfrak q_j).
+\]
+At $j=i$ this says $W$ fits in dimension
+$r=\dim\mathfrak l_i-\dim Q_i$. In the quotient by $W$ refine
+the nested images of the $F_j$ to a complete flag of connected
+algebraic subgroups. This is possible since connected commutative
+affine groups in characteristic zero are products of tori and
+vector groups, as are the successive quotients. Take the member
+of dimension $r-\dim W$ and pull back to $A_i$. This gives $B_i$.
+In $A_i/Q_i$ the chosen subgroup intersects each $F_j$ in
+dimension
+\[
+ \min\{\dim F_j,\ \dim(W\cap F_j)+r-\dim W\}.
+\]
+Both arguments are at least
+$\dim(\mathfrak l_i\cap\mathfrak q_j)-\dim Q_i$ by the
+inequalities above. This is the induction.
+\end{proof}
+
+\begin{theorem}[Decision of all sequential budgets]\label{decision}
+In Theorem~\ref{projection} it suffices to test nested Lie
+subalgebras of $\g$ ending inside $\h$. From algebraic
+structure constants and a basis of $\h$ in these coordinates
+one can compute all positive drop sequences for internal chains,
+hence the work, width and depth tradeoff against arbitrary
+competitors.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{alg} to a candidate chain. The last group is
+inside $H$ by the containment clause. The converse is differentiation.
+Strict drops sum to at most $\dim G$. For each composition of
+each integer up to this bound, use matrices of bases, nonzero
+rank minors, inclusions and bracket closure. These are a finite
+existential test over an algebraically closed field, decidable by
+elimination. Insert zero steps and allow slack for arbitrary
+budgets. The empty sequence is included when $H=G$.
+\end{proof}
+
+The input here is symmetry data. Recovering those data from an
+arbitrary black box for a function is a separate question.
+The affine hypothesis in the lemma matters. A simple abelian
+variety of dimension greater than one has Lie lines but no
+algebraic subgroup of dimension one.
+
+\section{The geometry every optimum must recover}
+
+Fix a Borel subgroup $B$ of $H$ and write $\mathfrak b=\lie B$.
+A parabolic in $H$ is a closed subgroup containing some Borel
+of $H$, equivalently the inverse image of a parabolic in the
+reductive quotient. This includes $H$ itself.
+
+\begin{theorem}[Forced extra geometry]\label{flag}
+For every ordered feasible budget one can choose a witnessing
+chain all of whose members contain $B$. For any undominated
+cost vector, the \emph{actual} terminal group of every realizing
+calculation is parabolic in $H$. At a prescribed width $w$
+the least work is
+\[
+ d+\min_Q\dim H/Q ,
+\]
+where $Q$ runs over parabolics of $H$ reachable from $G$ by
+connected subgroup drops of at most $w$. An empty minimum means
+infeasibility. Every minimum-work solution has this form, with
+no foreign transcendence even at intermediate steps.
+\end{theorem}
+\begin{proof}
+Fix the dimensions of a projected chain. Chains of Lie
+subalgebras with these dimensions and last term inside $\h$
+form a closed subvariety of a product of Grassmannians. The
+connected solvable group $B$ acts by conjugation. By the Borel
+fixed point theorem \cite{borel} the closure of the orbit of
+our chain contains a fixed chain $\mathfrak l_i$. Hence
+$[\mathfrak b,\mathfrak l_i]\subseteq\mathfrak l_i$ and
+$\mathfrak m_i=\mathfrak l_i+\mathfrak b$ are Lie subalgebras
+still nested, with last term in $\h$. Each drop weakly decreases
+by surjectivity on successive quotients. Algebraize with
+$L_i=B$ in Lemma~\ref{alg}.
+
+For rigidity suppose the original costs were undominated.
+Theorem~\ref{projection} leaves no foreign transcendence.
+No drop can decrease, so $\mathfrak l_s=\mathfrak m_s$ is
+parabolic in $\h$ by the root description modulo the unipotent
+radical. Write $a=\dim G_s$. The $H$-orbit of the original
+terminal algebra has dimension at most $\dim H-a$ since its
+normalizer contains $G_s$. The limiting parabolic has orbit
+of dimension exactly $\dim H-a$ since parabolics are
+self-normalizing. It lies in the closure of the original
+$H$-orbit. Each orbit in the boundary has strictly smaller
+dimension, so the two orbits coincide. Connected algebraic
+subgroups are determined by their Lie algebras in characteristic
+zero. The original terminal group is therefore parabolic too.
+The work assertion follows from \eqref{excess}.
+\end{proof}
+
+For an optimal calculation, $E^{G_s}$ over $E^H$ is the function
+field of a possibly twisted flag variety. Indeed the Picard--Vessiot torsor over
+the algebraically closed field $K$ has a point. Its rational
+quotients give the map $G/G_s\to G/H$ with geometric fiber
+$H/G_s$ (the generic fiber may be twisted). If $H$ is solvable,
+every feasible width suffices with work exactly $d$.
+Otherwise the possible extra geometries form a finite list
+up to $H$-conjugation.
+
+\begin{corollary}[The common field can be too small]\label{common}
+At every feasible width the intersection of the terminal fields
+of all minimum-work solutions is exactly $\acl E^H$, even if
+that field itself cannot be a terminal field at that width.
+\end{corollary}
+\begin{proof}
+Take one optimal chain ending at $Q$ and conjugate it by
+every element of $H$. These chains are all optimal and their
+terminal groups generate $H$, since conjugates of a Borel
+generate $H$. For $z$ in the common field take its monic
+minimal polynomial over $E$. For each conjugate $Q'$,
+$z$ is algebraic over $E^{Q'}$, hence the coefficients of
+its minimal polynomial over $E$ are algebraic over $E^{Q'}$
+by factoring a polynomial over that field. They belong to
+$E^{Q'}$ since $Q'$ is connected. Thus they lie in $E^H$,
+which gives one inclusion. The other holds by the task itself.
+\end{proof}
+
+\section{The exact width of any observation}
+
+For a connected simple linear group $S$ up to finite center put
+\[
+ a(S)=\min\{\dim S/P:P\text{ a proper parabolic of }S\}.
+\]
+This is also the smallest codimension of any proper Lie subalgebra.
+Indeed degenerate such a subalgebra under a Borel as in
+Theorem~\ref{flag}, then add the Borel algebra. If this gave
+the entire algebra, the limiting subalgebra, normalized by
+the Borel and by itself, would be an ideal. Simplicity and
+properness exclude this (the zero algebra cannot sum with the
+Borel to the whole). Thus the sum is a proper parabolic.
+At equality the original algebra is parabolic by the same
+orbit-dimension argument. In particular
+$a(\SL_n)=n-1$, by counting dimensions of Grassmannians.
+
+Choose the simple factors of the derived group of a Levi
+subgroup of $G$. Call such a factor $S$ active if some
+$G$-conjugate of $S$ is not contained in $H$. Equivalently
+its image in $G/\bigcap_{g\in G}gHg^{-1}$ is positive dimensional.
+The conjugates matter when $G$ has a unipotent radical.
+
+\begin{theorem}[Width]\label{width}
+For $d>0$ the minimum width is
+\[
+ \max\bigl(\{1\}\cup\{a(S):S\text{ active}\}\bigr).
+\]
+For $w\ge1$ the entire field inside $E$ attainable at width
+$w$ is $E^{N_w}$, where $N_w$ is the closed normal subgroup
+generated by the factors with $a(S)>w$. This field is jointly
+attainable. The answer and all its $G$-translates need the
+same width.
+\end{theorem}
+\begin{proof}
+For each active factor follow a conjugate not contained in
+$H$ until the first step that fails to contain it.
+Intersecting with its Lie algebra shows the drop is at least
+$a(S)$. Conversely quotient by $N_w$ when $N_w\subseteq H$.
+The remaining simple Levi factors have $a(S)\le w$, by Levi
+decomposition and the isogeny invariance of $a$. We show that
+the quotient group can be reduced to the identity within budget.
+
+Pass first to the reductive quotient and then its adjoint
+semisimple quotient, lifting subgroup chains by taking identity
+components of inverse images. It suffices to reduce each simple
+factor to a connected solvable subgroup. Choose a proper
+parabolic $P$ of minimum codimension in $S$. Each simple
+factor $D$ of its Levi acts nontrivially on the tangent
+representation $\lie S/\lie P$. Indeed the deleted simple
+root is adjacent to each remaining Dynkin component at some
+vertex. The negative deleted root space has nonzero weight
+on the adjacent coroot. A highest weight line in a nontrivial
+irreducible $D$-constituent therefore has a proper parabolic
+stabilizer and orbit dimension at most $a(S)-1$.
+Thus $a(D)<a(S)$. Induct on this integer inside $P$, lifting
+through its radical as above. A connected solvable affine
+group admits a chain to the identity in drops of one by
+passing through its torus quotient and then a flag for the
+unipotent radical. This proves the upper bound. The first-drop
+test excludes all functions outside $E^{N_w}$ and the construction
+reaches that field at once. Translating the target leaves its
+normal kernel unchanged.
+\end{proof}
+
+For example a single nonconstant coordinate in an irreducible
+$\SL_n$ Picard--Vessiot system with full group already needs
+width $n-1$, even if one permits an arbitrarily long nonlinear
+preparation. Here nonconstant means outside $K$.
+
+\begin{prop}[Independent tasks cannot share a first drop]
+Let $S_j$ be commuting almost simple factors of a fixed Levi.
+If a step stops containing each of them for the first time,
+it costs at least $\sum_j a(S_j)$. At equality its intersection
+with their product has Lie algebra a product of minimum-codimension
+parabolics.
+\end{prop}
+\begin{proof}
+In $\bigoplus\mathfrak s_j$ intersect the new Lie algebra to
+obtain $\mathfrak u$ containing no summand. For each proper
+projection we lose at least $a(S_j)$. On the remaining indices
+$J$ the projection is a subdirect sum of simple Lie algebras,
+hence a product of diagonal blocks. Indeed the solvable radical
+projects trivially everywhere and each simple target sees
+exactly one simple summand isomorphically. The kernel of projection
+to the proper coordinates maps to an ideal of this subdirect
+sum and cannot contain a singleton block. It thus has dimension
+at most $\frac12\sum_{j\in J}\dim S_j$. This loss is strictly
+larger than $\sum_{j\in J}a(S_j)$ for $J$ nonempty, by comparison
+with a Borel. In the remaining equality case all projections
+are minimum parabolics and independent by dimension.
+\end{proof}
+
+\section{An exact price for every flag problem}
+
+Take $G=\SL_n$ and $H$ the stabilizer of a prescribed flag
+of subspaces of the solution space, with dimensions
+$D\subseteq\{1,\ldots,n-1\}$. This means the output generates
+$E^H$ up to differential operations and algebraic closure.
+A flag with successive block sizes $u_1,\ldots,u_l$ costs
+$\sum_{i<j}u_i u_j$ dimensions. Refinement of a block of
+size $r$ into $a,r-a$ adds $a(r-a)$.
+
+\begin{theorem}[Exact refinement rule]\label{refine}
+For minimum work at width $w$ one can use only binary splits
+with $a(r-a)\le w$, stopping when all boundaries in $D$ have
+appeared. For ordered budgets one can instead group successive
+splits in each step, charging their sum. Every minimum-work
+calculation at feasible width actually recovers fields of
+nested flags, after a single change of frame preserving the
+target. Its last flag refines the prescribed one.
+\end{theorem}
+\begin{proof}
+Fix the target in standard coordinates. A Borel of its
+stabilizer is a Borel of $\SL_n$. By Theorem~\ref{flag},
+after conjugation by $H$ every optimal projected chain contains
+this Borel throughout. The subgroups are standard parabolics.
+Inclusions correspond to adding boundaries, and the dimensions
+follow by counting lower off-diagonal entries. The same theorem
+supplies a parabolic witness for any feasible budget.
+Splitting a refinement into binary steps preserves its price
+and weakly lowers its width. Conversely every such sequence
+gives a calculation by Theorem~\ref{projection}.
+\end{proof}
+
+For an interval of positions $(i,j]$ let $F(i,j)$ be zero if
+no required boundary is strictly inside. Otherwise set
+\[
+ F(i,j)=\min_{\substack{i<a<j\\(a-i)(j-a)\le w}}
+ \left((a-i)(j-a)+F(i,a)+F(a,j)\right).
+\]
+The value is infinite if no finite candidate exists. Independent
+refinement on the children proves that $F(0,n)$ is the optimum.
+This takes $O(n^3)$ arithmetic operations, and retaining all
+minimizers gives every optimal refinement tree (with arbitrary
+interleavings and allowed groupings). The same program replacing
+the outer sum of the split price and the two child prices by
+their maximum minimizes width subject to prescribed final
+boundaries when no additional boundaries are allowed, by
+restricting $a$ to those boundaries.
+
+\begin{theorem}[Mandatory flags from a single plane]\label{plane}
+For a $k$-plane put $p=\min(k,n-k)$, $1\le k<n$. At minimum
+width $n-1$ the minimum work is
+\[
+ \sum_{j=1}^{p}(n-j)=k(n-k)+\binom p2 .
+\]
+Every optimal calculation recovers a complete flag inside
+the plane if $k<n/2$, or in the quotient if $k>n/2$.
+At equality $2k=n$ it recovers one of these two types.
+All such flags occur and there are no extra intermediate
+degrees of freedom. For $p>1$ the intersection of all optimal
+terminal fields cannot itself be an optimal terminal field.
+\end{theorem}
+\begin{proof}
+Splitting off singletons on the shorter side attains the
+bound. In an optimal binary tree every split is on the block
+still straddling $k$, since anything else can be deleted.
+Before the $p$th split, the first $p-1$ splits must each
+remove a singleton. Indeed, inductively the current size at
+step $j\le p-1$ is $r=n-j+1$ and a nonsingleton split would
+cost at least $2(r-2)\ge 2(n-p)>n-1$. The boundary cannot
+appear in these steps, since each side initially has at
+least $p$ positions. Step $p$ therefore costs at least $n-p$.
+Equality requires it to be the last split and to split off a
+singleton. One entire side of length $p$ must then have been
+removed, including that last singleton. This gives exactly
+the stated flags. The width lower bound follows from the
+first split or Theorem~\ref{width}. Apply Corollary~\ref{common}
+and the positive excess for $p>1$.
+\end{proof}
+
+For example in dimension eight, a middle plane has dimension
+sixteen as a point of the Grassmannian. The successive pairs of width threshold and minimum work are
+\[
+ (7,22),\quad(8,21),\quad(12,19),\quad(16,16).
+\]
+At width twelve, cutting off a two-plane and then a two-plane
+in the remaining quotient costs $12+8=20$. Cutting off a
+line and then a three-plane instead costs only $7+12=19$.
+The companion \href{check_flags.py}{enumeration script}
+compares the recurrence with direct forward search in 8,872
+instances through dimension nine.
+The key phenomenon is already exact for all $n$ in
+Theorem~\ref{plane}. The output, the forced extra flag type
+and the identity of a particular flag are three different
+kinds of information.
+
+\section{One scalar with arbitrarily large forced overhead}
+
+Here are rational differential equations realizing the preceding
+theorems. Work over $K=\C(t)^{\rm alg}$. List the $2(n-1)$
+elementary matrices $E_{i,i+1}$ and $E_{i+1,i}$ as $N_j$.
+Use distinct integer poles $a_j=j$ and the equation
+\[
+ Y'=\epsilon\sum_j\frac{N_j}{t-a_j}Y,\qquad Y(0)=I .
+\]
+For every sufficiently small positive rational $\epsilon$ its
+group is $\SL_n$. Indeed trace zero implies determinant one.
+The based local monodromies $M_j$ are unipotent by the regular
+singular nonresonant local form (the residue is nilpotent, so
+no two eigenvalues differ by a positive integer). Alternatively
+solve the local holomorphic gauge recurrence at degree $r>0$
+using $(rI-\epsilon\,\mathrm{ad}\,N_j)^{-1}$, which has norm
+$O(1/r)$ and thus gives convergence by a power series majorant.
+Continuation on fixed loops gives
+\[
+ \log M_j=2\pi i\epsilon N_j+O(\epsilon^2)
+\]
+by the first iterated integral. Each logarithm belongs to
+the Lie algebra of the Zariski closure of monodromy since
+integer powers are dense on the polynomial one-parameter
+unipotent subgroup. The normalized logarithms generate
+$\mathfrak{sl}_n$ for all sufficiently small nonzero
+$\epsilon$, by a nonzero determinant of finitely many Lie
+words at zero. Monodromy acts by differential automorphisms
+over $\C(t)$, so the group there is full. Passing to its
+algebraic base closure preserves the connected group.
+
+For a fixed coordinate $k$-plane $U$ take as a single function
+$x$ the ratio of two distinct Pl\"ucker coordinates of $YU$.
+The denominator is nonzero as a germ in the function field.
+Indeed $Y$ is a generic matrix of determinant one over $K$ by
+the dimension formula. Thus the ratio is not in $K$, and its
+stabilizer contains the maximal parabolic fixing $U$. Maximality
+gives equality. This is a scalar input to Theorem~\ref{plane}.
+In particular the necessary additional work
+$\binom{\lfloor n/2\rfloor}{2}$ can grow quadratically for
+one answer. Any change of observation generating the same
+closed differential field has the same lower bound.
+
+\section{Scope and comparison}
+
+Smallest order of an equation, total state dimension and largest
+coupled block are different invariants. The last two are the
+ones computed here. Our projection uses the no-new-constants
+setting, and the geometric rigidity uses optimization. An
+arbitrary wasteful method can retain unrelated transcendence.
+Even for an optimum, asking for a particular hidden line
+independent of the method can give a false necessity claim.
+
+The approach is motivated by the projection from arbitrary implicit
+exponential calculations in \cite{bare}, where rational argument
+spaces take the place of symmetry groups. It uses classical
+Picard--Vessiot theory and linear algebraic groups, with no
+arithmetic comparison theorem required. The companion
+\href{abelian.pdf}{on non-affine symmetry groups} studies
+strongly normal extensions. Parallel calls chosen independently
+over an old field require a different analysis if their joint
+information can exceed the information seen in each call.
+
+\begin{thebibliography}{9}
+\bibitem{ps} M. van der Put and M. Singer,
+\emph{Galois Theory of Linear Differential Equations},
+Grundlehren 328, Springer, 2003.
+\bibitem{borel} A. Borel, \emph{Linear Algebraic Groups},
+second edition, GTM 126, Springer, 1991. We use the derived
+group, Borel fixed point, Levi and parabolic structure theorems.
+\bibitem{bare} J. Gray,
+\href{../period-recovery/relative-schanuel-audit/Recovery-from-Bare-Values.tex}
+{Recovery from bare values}, Sections 2--3, December 2026.
+\end{thebibliography}
+\end{document}
