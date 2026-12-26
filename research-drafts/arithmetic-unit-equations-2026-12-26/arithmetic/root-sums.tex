@@ -1,0 +1,686 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.6em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ph}{\operatorname{ph}}
+\title{Independent sums of roots of unity\\
+\large Sharp density, rational angles and two height covers}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among any finite set of roots of unity we select a fixed
+positive fraction admitting no nonzero integral relation
+with coefficients of magnitude at most $L$, for fixed $L$.
+The largest guaranteed fraction is asymptotic to
+$e^{-\gamma}/(2\log L)$ as $L\to\infty$, where $\gamma$
+is Euler's constant. The proof estimates how much entropy
+is lost on adjoining a prime to the order. A triangular
+prediction along the old cyclotomic coordinates makes that
+loss summable after removing small primes.
+We obtain the sharp order $n\log n$ for the number of unit
+distances with rational angle among $n$ planar points. We
+also obtain the sharp order $V\log V$ for the number of
+binary unit equations covered by $V$ small height balls
+across the two columns, including arbitrary torsion.
+\end{abstract}
+
+\section{A uniform fraction and its sharp constant}
+
+Write $\mu_m$ for the $m$th roots of unity and
+$\mu_\infty$ for their union. Use natural logarithms.
+For $L\ge1$ an integer and $A\subset\mu_\infty$ finite,
+say that $D\subset A$ is $L$-dissociated if
+\[
+           \sum_{z\in D}a_z z=0,\qquad
+           a_z\in\Z,\quad |a_z|\le L
+            \quad\Longrightarrow\quad a_z=0\quad(z\in D).
+\]
+Let $d_L(A)$ be the largest size of such a $D$ and put
+\[
+ S_L(A)=\left\{\sum_{z\in A}a_z z: a_z\in\{0,\ldots,L\}\right\},
+ \qquad
+ \delta_L=\inf_{A\ne\varnothing}\frac{d_L(A)}{|A|},\qquad
+ \sigma_L=\inf_{A\ne\varnothing}\frac{\log |S_L(A)|}{|A|}.
+\]
+
+\begin{theorem}\label{t:main}
+For every $L$, $\delta_L>0$. Moreover
+\[
+        \lim_{L\to\infty}\delta_L\log L
+           =\lim_{L\to\infty}\sigma_L
+           =\frac{e^{-\gamma}}2 .
+\]
+The upper bounds are witnessed by the groups of primorial order.
+\end{theorem}
+
+Linear independence over $\Q$ would give no uniform
+fraction, since $\varphi(m)/m$ can be arbitrarily small.
+The distinction already affects planar geometry. Call the angle
+of a segment rational if it is a rational multiple of $\pi$
+from the horizontal. Thus a unit segment has rational angle
+exactly when its oriented difference belongs to $\mu_\infty$.
+
+\begin{theorem}\label{t:geo}
+The maximum $U(n)$ of the number of unordered pairs at
+unit distance with rational angle among $n$ distinct planar
+points satisfies
+\[
+                   U(n)\asymp n\log n\qquad(n\ge2).
+\]
+In fact $\limsup U(n)/(n\log n)\ge e^\gamma$.
+\end{theorem}
+
+Schwartz, Solymosi and de Zeeuw \cite[Theorem~2.1]{SSZ}
+gave a bound $n^{1+O(1/\sqrt{\log n})}$ and recorded the
+Erd\H os--Purdy lower construction. We retain the use of
+paths and first select directions on which two suitably
+chosen paths with common endpoints must agree up to reordering.
+Section~\ref{s:small} treats small-height algebraic increments.
+Section~\ref{s:balls} uses this to count $x+y=1$ when the
+two coordinate sets admit separate covers by translates of
+small-height sets. It removes a $\log\log$ loss in the
+two-cover bound of \cite[Theorem~179]{Population}.
+No conclusion on the unrestricted exponential rate in
+multiplicative rank is assumed or obtained.
+
+\section{Cyclotomic coordinates and prediction}
+
+For a prime $p$ choose a primitive $p$th root $\zeta_p$
+and index its powers by $1,\ldots,p$.
+A rational basis for their span is given by the first $p-1$.
+Their matrix of coordinates is
+\[
+          B_p=[I_{p-1}\mid-\mathbf 1],\qquad
+          G_p=B_p B_p^{\mathsf T}=I_{p-1}+\mathbf1\mathbf1^{\mathsf T}.
+\]
+For squarefree $m$ take $B_m=\bigotimes_{p\mid m}B_p$.
+This indexes all the roots by products, in the corresponding
+product basis, by the cyclotomic degree $\varphi(m)$.
+Use $B_1=[1]$. Put $n=\varphi(m)$, $G_m=B_mB_m^{\mathsf T}$.
+Write $G_m=T_m T_m^{\mathsf T}$ with $T_m$ lower triangular
+with positive diagonal, and let $d_1,\ldots,d_n$ be its
+squared diagonal entries. For one prime the successive
+leading principal determinants are $1+j$ in size $j$.
+The tensor product of the triangular factors is triangular
+in lexicographic order. Thus the uniform distribution on this
+list of $d_j$ is the distribution of
+\begin{equation}\label{e:d}
+          d=\prod_{p\mid m}(1+1/J_p),\qquad
+          J_p\ \text{independent uniform on }\{1,\ldots,p-1\}.
+\end{equation}
+In particular $d_j\ge1$ and
+\begin{equation}\label{e:var}
+  \E\log d=\sum_{p\mid m}\frac{\log p}{p-1},
+  \qquad
+  \operatorname{Var}(\log d)\ll \sum_{p\mid m}\frac1p .
+\end{equation}
+The second estimate follows by summing the second moments
+using $\sum_{j\ge1} j^{-2}<\infty$.
+
+
+Write $H$ for Shannon entropy in nats. For an integer-valued
+random variable $U$ and a real predictor $g(V)$ we use
+\begin{equation}\label{e:pred}
+  H(U\mid V)
+   \le \tfrac12\log\big(2\pi e\,(\E|U-g(V)|^2+1/12)\big).
+\end{equation}
+Indeed adding an independent uniform variable on
+$[-1/2,1/2]$ turns each conditional entropy into differential
+entropy without changing its value. Bound this by the
+Gaussian entropy at the conditional variance, then average
+using concavity of the logarithm and the squared error bound.
+All discrete variables in the proof have finite support.
+
+\begin{lemma}[Entropy lost at one prime]\label{l:drop}
+Let $B\ge2$ be an integer. Give the $m$ coordinates of
+$Z$ independent uniform values in $\{0,\ldots,B-1\}$,
+and put $H_m=H(B_m Z)$. For $p\nmid m$ prime and
+$v=(B^2-1)/12$ one has
+\[
+  0\le pH_m-H_{mp}\le \frac12\sum_{j=1}^n
+                     \log\big(2\pi e\,(v d_j/p+1/12)\big).
+\]
+\end{lemma}
+\begin{proof}
+Take $p$ independent copies $X_1,\ldots,X_p$ of $B_mZ$.
+The new output, with the new prime first, is
+$D=(X_i-X_p)_{i<p}$. The loss is $H(X_p\mid D)$ since
+$D,X_p$ determine all inputs $X_i$.
+Let $\bar X$ be their average and $\xi=\E\bar X$.
+Given $D$, the difference $X_p-\bar X$ is known.
+Thus in predicting the $j$th coordinate of $X_p$ from $D$
+and its own preceding coordinates, all earlier coordinates
+of $\bar X$ are available.
+
+Write $\bar X=\xi+T_m W$.
+Then $W$ has mean zero and covariance $(v/p)I$, since
+$\bar X$ has covariance $(v/p)G_m$. The earlier
+coordinates of $W$ are known by triangularity.
+Use the known terms of $\xi+T_m W$ together with
+$X_p-\bar X$ for the prediction. The error is
+$(T_m)_{jj}W_j$, of unconditional mean square $v d_j/p$.
+Now sum \eqref{e:pred} by the entropy chain rule.
+\end{proof}
+
+\begin{lemma}[Large primes]\label{l:entropy}
+There is an absolute $C$ such that if $m$ is squarefree
+with every prime divisor greater than $B^2$, then
+\begin{equation}\label{e:ent}
+                    H_m\ge m(\log B-C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with $H_1=\log B$, and include the prime divisors
+in increasing order. Just before adjoining $p$ write
+$u$ for the current product,
+$s=\sum_{q\mid u}1/q$ and $\theta=\varphi(u)/u$.
+By Mertens' estimate
+$\sum_{q\le x}(\log q)/(q-1)=\log x+O(1)$ over primes,
+the mean of $\log(B^2 d/p)$ in \eqref{e:d} for $u$ is
+at most an absolute constant. By \eqref{e:var} its expected
+positive part is $O(1+\sqrt{s})$. Hence Lemma~\ref{l:drop}
+gives
+\[
+         0\le H_u/u-H_{up}/(up)
+                     \ll \frac{\theta}p(1+\sqrt s).
+\]
+Here $\theta\le e^{-s}$. As $s$ increases by $1/p$,
+the right side is bounded by an absolute constant times
+$\int_s^{s+1/p} e^{-t}(1+\sqrt t)\,dt$.
+Summation proves the lemma.
+\end{proof}
+
+The diagonal factors in \eqref{e:d} are important here.
+Predicting each coordinate by its first estimate from the
+differences alone would replace $d_j$ by $2^{\omega(u)}$,
+where $\omega(u)$ is the number of distinct prime factors.
+The resulting log loss does not give \eqref{e:ent}.
+
+
+\section{Proof of the sharp density}
+
+For $B>2L$ and $m$ as in Lemma~\ref{l:entropy}, take
+one lexicographically first representative $z$ of each
+output in the box $\{0,\ldots,B-1\}^m$. The coordinates
+where $L\le z_i<B-L$ give an $L$-dissociated set of roots.
+Indeed a nonzero relation there could be added or subtracted
+within the box, one sign giving an earlier representative.
+If $d_*=d_L(\mu_m)$, the number of representatives is at most
+\[
+              2^m B^{d_*}(2L)^{m-d_*}
+\]
+by recording their interior positions. It is at least
+$\exp(H_m)$. Consequently
+\begin{equation}\label{e:diss}
+              \frac{d_*}{m}\ge
+                     1-\frac{C+\log 2}{\log(B/(2L))}.
+\end{equation}
+
+Now take arbitrary $M\ge1$, $s=\prod_{p\mid M}p$ and
+$m=\prod_{p\mid M,\ p>B^2}p$. The powers of a primitive
+$M$th root through exponent $M/s-1$, starting at zero,
+form a basis over $\Q(\mu_s)$ by the degree ratio.
+Within $\Q(\mu_s)$ use the product basis on the primes
+of $s/m$ over $\Q(\mu_m)$. These two steps give
+$(M/s)\varphi(s/m)$ roots of unity independent over
+$\Q(\mu_m)$. On multiplying each by a copy of the
+selected subset of $\mu_m$, their union in $\mu_M$ is
+still $L$-dissociated. Thus
+\begin{equation}\label{e:all}
+   \frac{d_L(\mu_M)}{M}\ge
+     \left(1-\frac{C+\log 2}{\log(B/(2L))}\right)
+                             \prod_{p\le B^2}(1-1/p)
+\end{equation}
+when the first factor is positive.
+Every finite $A\subset\mu_\infty$ lies in some $\mu_M$.
+Intersect $A$ with a uniform multiplicative translate of
+the selected set. The expected fraction is unchanged, and
+the intersection remains $L$-dissociated. This proves
+$\delta_L>0$ by taking $B$ sufficiently large for each $L$.
+For growing $L$, take
+$B=\lceil 2L\exp(\sqrt{\log L})\rceil$.
+Mertens' product theorem gives
+\[
+                \liminf_{L\to\infty}\delta_L\log L
+                                     \ge e^{-\gamma}/2.
+\]
+
+For the matching upper bound take $M=\prod_{p\le x}p$
+and $n=\varphi(M)$. Choose $Y$ uniformly from $S_L(\mu_M)$
+in the integer coordinates of $B_M$, and write
+$Y=T_M W$. For any realization $Y=B_M z$ in the box,
+$T_M^{-1}B_M$ has orthonormal rows, so
+$\sum_j W_j^2\le M L^2$. Predict each coordinate of
+$Y$ from the earlier ones by omitting the diagonal term
+$(T_M)_{jj}W_j$. By \eqref{e:pred}, $d_j\ge1$ and
+concavity,
+\begin{align}
+ \log|S_L(\mu_M)|=H(Y)
+ &\le \tfrac12\sum_{j=1}^n
+           \log\big(2\pi e\,(d_j \E W_j^2+1/12)\big)\notag\\
+ &\le \frac n2\left(
+   \sum_{p\le x}\frac{\log p}{p-1}+
+                 \log\big(2\pi e\,(1+ML^2/n)\big)\right).
+                                      \label{e:upper}
+\end{align}
+For each fixed $L$, division by $M$ gives a limsup at
+most $e^{-\gamma}/2$ as $x\to\infty$.
+Finally, $\log |S_L(A)|\ge d_L(A)\log(L+1)$ since
+all the indicated sums on a dissociated set are distinct.
+This completes the proof of Theorem~\ref{t:main}.\qed
+
+
+\section{Distances in rational directions}
+
+\begin{lemma}\label{l:path}
+Let $k\ge1$ and consider a simple undirected graph on $n$
+distinct complex numbers. Each edge difference has the form
+$\pm a z$ for $z\in D$, $1\le a\le L$ integral, and at a
+vertex at most $b$ incident edges use any one $z$.
+Suppose every integral relation on $D$ using at most $2k$
+distinct terms and coefficients of magnitude at most $2L$
+is trivial. Then the number of edges is
+$O(n(bk+k n^{1/k}))$.
+\end{lemma}
+\begin{proof}
+If there are $E>0$ edges, trim vertices of degree less
+than $d=E/n$ repeatedly. A nonempty graph remains, since
+otherwise fewer than $E$ edges would have been removed.
+If $d\ge 2bk$, grow walks from one vertex, using each
+$z$ at most once. There are at least $(d/2)^k$ such walks
+of length $k$. At any one endpoint two walks give a relation
+of the indicated kind on subtraction. Thus the signed steps
+are identical up to permutation, giving at most $k!$ walks.
+Now $(d/2)^k\le n k!$, which proves the estimate in this
+case. The other case is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:geo}]
+Use a group $\mu_M$ containing all oriented unit steps
+of rational angle in the given set of points. Choose a
+$2$-dissociated subset of density at least $\delta_2$
+and rotate it by a uniform member of $\mu_M$.
+Retaining edges with one of their two orientations in this
+set preserves at least a $\delta_2$ fraction in expectation.
+Use such a choice and apply Lemma~\ref{l:path} with $L=1$,
+$b=2$ and $k=\lceil\log(2n)\rceil$.
+For a lower bound for every $n$ use the subset sums of
+$\lfloor\log_2 n\rfloor$ independent roots of unity in a
+cyclotomic field of sufficiently large prime order and
+add any missing points. Each coordinate of the cube gives
+a matching.
+
+For the stated limsup take $M$ primorial and fix $L$.
+Let $\rho$ be the probability mass function of the random
+sum of all $M$ roots with independent uniform coefficients
+in $\{0,\ldots,L\}$. For each $z\in\mu_M$,
+\[
+                  \sum_a \min(\rho(a),\rho(a+z))
+                            \ge L/(L+1).
+\]
+This follows by fixing all coefficients other than the
+one at $z$ and averaging the overlap of two translated
+discrete intervals. Set $A_t=\{a:\rho(a)>t\}$ for $t>0$.
+Then $\int |A_t|\,dt=1$, and the overlap above is
+$\int |A_t\cap(A_t-z)|\,dt$. Some nonempty $A_t$
+therefore has at least $M L |A_t|/(L+1)$ ordered
+unit edges. Its size $n$ tends to infinity since this
+count is at most $n(n-1)$, and $\log n\le\log |S_L(\mu_M)|$.
+By \eqref{e:upper} this proves a limsup of at least
+$e^\gamma L/(L+1)$. Let $L\to\infty$.
+\end{proof}
+
+The same argument gives $O(b n\log(2n)\log(2L))$
+pairs of rational angle and lengths in a common dilation
+of $\{1,\ldots,L\}$, when at most $b$ incident steps
+are allowed on any line through each point. Scale the
+plane and use $\delta_{2L}\gg1/\log(2L)$.
+
+
+\section{Algebraic increments of small height}\label{s:small}
+
+Let $h$ be the absolute logarithmic Weil height and
+let $\Q^{\rm ab}$ be the maximal abelian extension of $\Q$.
+We first record a quantitative independence property.
+The coefficients in it may have arbitrarily large heights.
+
+\begin{theorem}\label{t:abelian}
+There is an absolute $c>0$ with the following property.
+If $z_1,\ldots,z_m\in\A^*$ are pairwise distinct modulo
+$\mu_\infty$ and satisfy
+\[
+                 h(z_i)\le c\,m^{-2}\log^{-14}(2m),
+\]
+they are linearly independent over $\Q^{\rm ab}$.
+\end{theorem}
+\begin{proof}
+Use a finite abelian extension $F/\Q$ containing any
+proposed coefficients of a relation. Take uniform complex
+embeddings $\sigma$ of a common field of definition and
+write $\tau=\sigma|_F$, $\ph(z)=z/|z|$.
+For nontorsion $z$ of height at most $u$ with
+$0<u<1/4$, put $d=[F(z):F]$. We claim
+\begin{equation}\label{e:corr}
+   \E_\tau \big|\E_{\sigma\mid\tau}\ph(\sigma z)\big|^2
+                  \ll u\log^{14}(2/u).
+\end{equation}
+By Amoroso and Zannier \cite[Theorem~1.1]{AZ} over $\Q$,
+$h(z)\gg 1/(d\log^{13}(2d))$.
+This gives $1/d\ll u\log^{13}(2/u)$, treating $d>1/u$
+directly.
+
+For clarity we give the discriminant calculation for the
+mean square, as in \cite[Section~2]{Moving}.
+At $\tau$ let $a_i$ be the $d$ images of $z$ over $\tau$
+and $w_i=\ph(a_i)\min(|a_i|,|a_i|^{-1})$. Then
+\[
+ \frac{|a_i-a_j|}{\max(1,|a_i|)\max(1,|a_j|)}
+                          \le |1-w_i\overline w_j|.
+\]
+There is equality on opposite sides of the circle.
+On the same side use $|1-s\bar t|^2-|s-t|^2
+=(1-|s|^2)(1-|t|^2)$ on the disk, after inversion
+if needed. The mean over $\tau$ of the sum over $i\ne j$
+of the logarithms on the left is at least
+$-2d(d-1)h(z)$. Indeed the product of the ordered
+differences lies in $F^*$. At a finite place its log
+absolute value is at most $2(d-1)\sum_i\log^+|a_i|_v$,
+using the images over that place. Apply the product
+formula and subtract the archimedean denominators.
+With local degree weights normalized by $[F:\Q]$,
+the total sum over places and images of $\log^+$ is
+$d h(z)$.
+
+Set $r=1-u$. Use $|1-rv|\ge\sqrt r\,|1-v|$ for
+$|v|\le1$ and add the $d$ diagonal terms, each bounded
+below in the logarithm by $\log(1-r)$. Since
+\[
+     \sum_{i,j}\log|1-rw_i\overline w_j|
+         =-\sum_{\ell\ge1}\frac{r^\ell}{\ell}
+                                    \left|\sum_i w_i^\ell\right|^2 ,
+\]
+retaining the first term after averaging gives
+$\E_\tau |d^{-1}\sum_i w_i|^2\ll u+d^{-1}\log(1/u)$.
+Replacing $w_i$ by the phase costs $O(u)$ in this mean
+square by $|w_i-\ph(a_i)|\le|\log|a_i||$ and the
+height formula. This proves \eqref{e:corr}.
+
+
+Write $u=2c m^{-2}\log^{-14}(2m)$ and take $c$ small.
+At fixed $\tau$ form the conditional Gram matrix of the
+phases of the $z_i$ over $\sigma\mid\tau$. Its diagonal
+is one, and the expected squared Frobenius norm of its
+off-diagonal part is $O(m^2 u\log^{14}(2/u))$ by
+\eqref{e:corr} on the quotients. This can be made less
+than $1/8$ uniformly in $m$. Thus on at least half of
+the $\tau$ the least eigenvalue is at least $1/2$.
+
+At each $\tau$ normalize the images $b_i$ of the
+coefficients of any nontrivial relation to
+$\sum_i|b_i|=1$. The Gram estimate gives
+\[
+      \E_\sigma\left|\sum_i b_i\ph(\sigma z_i)\right|^2
+                        \ge 1/(4m).
+\]
+Yet $\sum_i b_i\sigma z_i=0$, so the absolute value
+inside is at most one and at most
+$2\sum_i|\log|\sigma z_i||$, by
+$\min(1,|t-1|)\le2|\log t|$ for $t>0$.
+The left side is at most $2mu$, a contradiction
+for sufficiently small $c$.
+\end{proof}
+
+In a minimal vanishing sum of at most $m$ signed terms
+under this height bound, all terms therefore lie in one
+torsion class. Indeed, group the summands by class and
+apply the theorem to one representative per class, whose
+multiplier is a sum of roots of unity. Minimality means
+no proper nonempty subsum vanishes.
+
+\begin{corollary}\label{c:tiny}
+The proportion $\delta_L$ in Theorem~\ref{t:main}
+still works for any set of at most $m$ distinct nonzero
+algebraic numbers of heights at most
+$c m^{-2}\log^{-14}(2m)$. More generally one can permit
+sets of arbitrary finite size under this height bound if
+one only forbids relations using at most $m$ distinct terms.
+\end{corollary}
+\begin{proof}
+Choose independently in each torsion class using
+Theorem~\ref{t:main} on the quotients by a representative.
+Every relation of the indicated kind splits by class by
+Theorem~\ref{t:abelian}.
+\end{proof}
+
+Thus Theorem~\ref{t:geo}'s $O(n\log n)$ upper bound holds
+even for all edges whose nonzero algebraic differences
+have height at most
+$c'(\log(2n))^{-2}(\log\log(4n))^{-14}$, with a sufficiently
+small absolute $c'$. In Corollary~\ref{c:tiny} take
+$m=2\lceil\log(2n)\rceil$, $L=2$, and use a random
+multiplicative translate of the root selection in each
+class, so every step is selected with probability at least
+$\delta_2$. Then apply Lemma~\ref{l:path} as before.
+
+
+\section{Two small height covers}\label{s:balls}
+
+A height ball of centre $A\in\A^*$ and radius $\rho$ is
+$\{a\in\A^*:h(a/A)\le\rho\}$. At radius zero this is
+an entire translate of $\mu_\infty$.
+
+\begin{theorem}\label{t:balls}
+Consider $N$ distinct algebraic pairs of nonzero entries
+with $x+y=1$. Suppose the first and second columns are
+covered by $V_x,V_y$ height balls respectively of radius
+at most $c_0 k^{-3}\log^{-14}(2k)$ for an integer
+$k\ge2$ and a sufficiently small absolute $c_0>0$.
+Then with $V=V_x+V_y$,
+\[
+                    N\ll k V^{1+1/k}.
+\]
+In particular $N\ll V\log(2V)$ at radius
+$c_1(\log(2V))^{-3}(\log\log(4V))^{-14}$
+for sufficiently small $c_1$. This order of growth is
+sharp at radius zero.
+\end{theorem}
+
+We give the argument using the lifted walks of
+\cite[Theorems~178--179]{Population}, including their
+endpoint count. We replace the rational basis selection
+there by a set from Theorem~\ref{t:main}. For the radius
+we use Theorem~\ref{t:abelian}.
+
+Write $\rho=c_0 k^{-3}\log^{-14}(2k)$.
+A minimal zero sum of at most $6k$ signed terms of height
+at most $4k\rho$ has every quotient of its signed terms in
+\[
+                 \mu_P,\qquad P=\prod_{p\le 6k}p .
+\]
+Indeed the observation after Theorem~\ref{t:abelian}
+applies. After division by one term, Mann's theorem on
+minimal root sums gives this assertion.
+To recall the proof, let $d$ be the least common order
+after division. For $p^a\Vert d$ group the terms by the
+exponent modulo $p$ of a primitive $p^a$th root.
+Over $\Q(\mu_{d/p})$ its first $p$ powers starting at one
+are independent if $a>1$, by the degree formula. This
+contradicts minimality since at least two groups occur.
+For $a=1$ the unique dependence up to scaling is the
+all-ones relation, so all $p$ groups occur. This proves
+the assertion, and $\log P=O(k)$ by Chebyshev's estimate.
+
+\begin{lemma}[Terminal multiplier]\label{l:q}
+For fixed $A,B\in\A^*$ the minimal relations
+\begin{equation}\label{e:end}
+                A=t_1+\cdots+t_k+qB,\qquad
+              h(t_i),h(q)\le2k\rho
+\end{equation}
+with nonzero terms have at most $\exp(O(k))$
+different $q$.
+\end{lemma}
+\begin{proof}
+If there are two references with $q_1\ne q_2$, write
+$S_1,S_2$ for their sums of the $k$ terms and $D=q_2-q_1$.
+Then $DB=S_1-S_2$, $DA=q_2S_1-q_1S_2$.
+Expand the identity
+\[
+           \sum_{i=1}^k D t_i+q(S_1-S_2)
+                                      -(q_2S_1-q_1S_2)=0 .
+\]
+There are $6k$ signed terms, of heights at most $4k\rho$.
+Group them into $k+2$ blocks by multipliers $t_i,q,1$
+respectively, using a separate block per position.
+Partition the sum into minimal zero subsums and join blocks
+meeting the same subsum. This graph is connected, since
+a proper component would yield a forbidden subsum in
+\eqref{e:end} after division by $D$.
+
+Follow a simple path from the fixed block to the $q$ block.
+At each edge the ratio of multipliers is a ratio of known
+factors times a member of $\mu_P$. Each end has at most
+$2k$ choices of factor. Every internal block has only
+$q_1,q_2$ as factors up to sign. Its contribution to the
+product is a power of $q_1/q_2$ with exponent $0,1$ or
+$-1$, up to sign. All signs and roots together cost a
+single member of $\mu_P$. Thus at most
+$(2k)^2(2k+1)P$ values occur. If two references do
+not exist the assertion is immediate.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{t:balls}]
+Assign each row to centres $A,B$ so it gives a bipartite
+edge
+\[
+                     uA+vB=1,\qquad h(u),h(v)\le\rho .
+\]
+At each vertex the incident labels on its side are distinct
+since either entry determines the other. In the group $G$
+generated by all labels and $-1$ choose a finite nonempty
+set $W$ with $|W\cap wW|\ge |W|/2$ for every edge
+multiplier $w=-v/u$. Use a sufficiently large box in a
+free basis times the full finite torsion group.
+
+In each coset of $G\cap\mu_\infty$ among the elements to
+be used, choose a representative and multiply it by a uniform
+translate in $G\cap\mu_\infty$ of a $2$-dissociated set of
+density at least $\delta_2$ in this finite cyclic group.
+Keep these elements and their negatives, giving a set $F$.
+For every $g\in G$, signed sums of at most $2k$ members
+of $F/g$ of heights at most $2k\rho$, with each value
+up to sign used at most twice, can vanish only by opposite
+pairs. Indeed they split by torsion class by
+Theorem~\ref{t:abelian}. Multiplying back by $g$ and
+dividing out the class representative gives the required
+conclusion by $2$-dissociation.
+
+Replace each centre by the states $(A,g)$ for $g\in W$.
+Over an edge as above join $(A,g)$ to $(B,-gv/u)$ when
+both states occur and $g/u\in F$. The reverse increment
+is $-g/u$, so this test is symmetric. By expectation
+some choice keeps at least $\delta_2 N|W|/2$ edges.
+Trim to a nonempty graph of minimum degree at least
+$d=\delta_2 N/(2V)$, assuming $N>0$.
+
+Start at a fixed state $(A,g_0)$. Reading each edge in its
+direction of traversal, write
+$u_i A_{i-1}+v_i A_i=1$ with $A_0=A$. Set
+\[
+        q_0=1,\quad
+        t_i=q_{i-1}/u_i,\qquad q_i=-q_{i-1}v_i/u_i .
+\]
+After $i\le k$ steps the state is $(A_i,g_0q_i)$,
+$t_i\in F/g_0$, all these $q_i,t_i$ have heights at
+most $2k\rho$, and
+\[
+                         A=\sum_{j\le i}t_j+q_i A_i.
+\]
+Require the increments $t_i$ to be distinct up to sign,
+and $-A,t_1,\ldots,t_i$ to have no nonempty zero subsum.
+The first rule excludes at most $2(i-1)$ choices at step
+$i$. By the cancellation property no sum of increments
+alone can vanish. If two different new choices each
+completed a subset sum to $A$, subtracting the two sums
+would force pairwise cancellation. The new terms could
+match only one another, hence would coincide, which
+excludes at most one further edge by distinctness of
+incident labels.
+
+
+If $d\ge4k$, this gives at least $(d/2)^k$ walks.
+The final relation is minimal by the second rule, taking
+the complement of any proper zero subsum involving the
+last term. For each original terminal centre $A_k$
+there are at most $\exp(O(k))$ terminal multipliers by
+Lemma~\ref{l:q}. For a fixed terminal multiplier, subtract
+the two sums of increments of any two walks to that
+endpoint. Cancellation forces the same multiset of
+increments. Their order determines the walk by recovering
+$u_i$ at each step. Hence
+$(d/2)^k\le V\exp(O(k)) k!$, giving the asserted bound.
+For $d<4k$ it already holds. Take
+$k=\max(2,\lceil\log(2V)\rceil)$ for the second assertion.
+
+For sharpness, take all subset sums of $m$ independent
+roots, giving a set $A$ of size $2^m$. Translate by a
+nonzero algebraic number $c$ avoiding the finite exceptions
+below. Use centres $a+c$ and $-(b+c)$ on the two sides
+for $a,b\in A$. Each oriented cube edge of difference
+$z=a-b$ gives a row
+\[
+                         ((a+c)/z,-(b+c)/z).
+\]
+Exclude zeros and coincidences. For different $z$ equality
+of first entries excludes just one $c$, and when $z$ is
+the same equality forces the same edge. The $m2^m$ rows
+therefore fit at radius zero in $V=2^{m+1}$ balls.
+\end{proof}
+
+\paragraph{Finite checks.}
+The companion \path{check_root_sums.py} verifies $5{,}662$
+entries of the triangular covariance identities and checks
+the successive prediction errors on $37{,}888$ inputs.
+It finds $7{,}221$ different box outputs across three
+experiments, and checks $14{,}013$ coefficient vectors
+on the interior supports of the first representatives.
+Two tests of the level sets of the sum distribution give
+$3{,}612$ directed steps on $631$ points at order six
+and $127{,}290$ on $14{,}221$ points at order fifteen.
+Finally all $2{,}048$ oriented edges of a translated
+eight-dimensional cube give distinct two-cover rows
+in $\Q(\mu_{11})$. All computations use integers
+and rational numbers.
+
+\begin{thebibliography}{9}
+\bibitem{AZ} F. Amoroso and U. Zannier,
+\emph{A relative Dobrowolski lower bound over abelian
+extensions}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4)
+\textbf{29} (2000), 711--727.
+\href{https://www.numdam.org/item/ASNSP_2000_4_29_3_711_0/}{Numdam}.
+\bibitem{SSZ} R. Schwartz, J. Solymosi and F. de Zeeuw,
+\emph{Rational distances with rational angles}.
+\href{https://arxiv.org/abs/1008.3671}{arXiv:1008.3671}.
+\bibitem{Moving} Jason Gray mathematics programme,
+\emph{Unit equations with moving coefficients},
+companion manuscript \path{../incidence/moving-units.tex}.
+\bibitem{Population} Jason Gray mathematics programme,
+\emph{Proofs and extremal families}, additive relations
+companions, Theorems 178 and 179,
+\path{Proofs-and-Extremal-Families.md}.
+\end{thebibliography}
+\end{document}

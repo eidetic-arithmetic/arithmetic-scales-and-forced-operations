@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.2em}
+\title{When a complement costs exponentially many characters\\
+\large Conjugate ratios in multiquadratic fields}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $x$ generate a multiquadratic field of degree $2^m$.
+Write $s,t$ for the multiplicative ranks of the conjugate
+ratios of $x$ and $1-x$, respectively. If $s\le(2-\epsilon)m$
+then $t$ is exponential in $m$. In particular $s=m$
+forces $t\gg 2^{m/4}$. We obtain a structural version for
+partitions of the characters of $x$ into two sets, with
+a sign condition that is automatic in real fields.
+The proof extracts a product table of conjugates, including
+control of all root-of-unity factors. On a large subtable
+the logarithms of the complementary absolute values have
+large real rank by a zero count for rational derivatives.
+\end{abstract}
+
+\section{A one-sided rank obstruction}
+
+Let $K\subset\C$ be a multiquadratic extension of $\Q$
+with Galois group $G\simeq\F_2^m$ written additively.
+For $z\ne0$ put
+\[
+                   r(z)=\rk\langle g(z)/z:g\in G\rangle .
+\]
+Here rank is dimension after tensoring with $\Q$.
+For $x\ne0,1$ generating $K$, set
+\[
+                          s=r(x),\qquad t=r(1-x).
+\]
+The two ranks may of course be interchanged.
+
+\begin{theorem}\label{t:main}
+There is an absolute effective constant $c>0$ such that
+\begin{equation}\label{e:main}
+                     1+t\ \ge\ c\,2^{(2m-s)/4}.
+\end{equation}
+In particular, if $s=m$ then $t\ge c\,2^{m/4}-1$.
+\end{theorem}
+
+The question whether linear rank in one column of a
+complete multiquadratic orbit can force an exponential
+number of characters in the other appears in
+\cite[Open question 2]{Add}. Theorem~\ref{t:main} answers
+the case $s=m$ and permits any fixed positive proportional
+shortfall from $2m$. Theorem~44 of \cite{Proofs} proves
+an unconditional $\gg m\log\log m$ lower bound on the
+rank of the tuples of ratios for the two columns together.
+The minimum possible tuple rank without the one-sided
+hypothesis remains open.
+
+The case $s=m$ occurs in every such field with $m\ge1$.
+Choose independent quadratic characters giving a basis
+of the dual group. In their quadratic subfields take
+elements of norm one and infinite order and multiply them.
+For example in $\Q(\sqrt d)$ take
+$(n+\sqrt d)/(n-\sqrt d)$ with $n$ a sufficiently large
+positive integer, avoiding the finite set of roots of unity.
+Each element is inverted by the automorphisms on which
+its character is negative, so the nonzero multiplicative
+classes lie in distinct character spaces and are independent.
+Every nonidentity automorphism moves the product and the
+ratios have rank exactly $m$.
+
+\section{A real rank test}
+
+\begin{lemma}\label{l:log}
+Let $a_1,\ldots,a_M$ be distinct nonzero complex numbers on
+a line through zero or a circle centered at zero. Let
+$b_1,\ldots,b_N$ be arbitrary distinct nonzero complex
+numbers with $a_i b_j\ne1$ for all $i,j$. Then
+\begin{equation}\label{e:log}
+               1+\rk_{\R}\big(\log|1-a_i b_j|\big)_{i,j}
+                         \ \ge\ \tfrac14\min(M,N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $z_j=1/b_j$. Parametrize the line by $a=c u$,
+$u\in\R$, or the circle by
+$a=c(u-\mathrm i)/(u+\mathrm i)$ with $|c|$ its radius,
+taking $c$ off both finite lists $a_i,z_j$ in the second
+case. Write $u_i$ for the real parameters of $a_i$.
+In either case the column functions have the form
+\[
+         f_j(u)=\log|u-w_j|+c_j
+                         -\delta\log|u+\mathrm i|,
+\]
+where $\delta=0$ on the line and $\delta=1$ on the circle,
+$c_j$ are real constants and $w_j$ the inverse images of $z_j$.
+These are finite and distinct. In the circle case none
+equals $\pm\mathrm i$, since $z_j$ is finite and nonzero.
+Retain at least $N/2$ columns with pairwise disjoint
+$\{w_j,\overline w_j\}$.
+
+A nontrivial real linear combination of $q$ retained
+columns has nonzero derivative as a rational function.
+Indeed
+\[
+             f_j'(u)=\tfrac12
+                \left(\frac1{u-w_j}+\frac1{u-\overline w_j}\right)
+                         -\frac{\delta u}{u^2+1},
+\]
+and a contributing pole at $w_j$ cannot cancel.
+The numerator over a common denominator has degree at
+most $2q+1$. At most $q$ real poles split the real axis
+into at most $q+1$ intervals. Rolle's theorem on these
+intervals gives at most $3q+2$ distinct real zeros of
+the combination. The $u_i$ avoid all singularities.
+If the rank is $r$ and fewer than $r+1$ columns were
+retained we have $r\ge N/2$. Otherwise $r+1$ retained
+columns are dependent on the sample and
+$M\le3(r+1)+2$. In the latter case, if $r=0$ then a
+single column vanishes on the sample, hence $M\le2$
+by intersecting the line or circle with the circle
+$|1-ab_j|=1$, whose center is nonzero. For $r\ge1$,
+$3(r+1)+2\le4(r+1)$. This gives \eqref{e:log}.
+\end{proof}
+
+\section{A product table of conjugates}
+
+Use $[z]$ for the class in $K^*\otimes_{\mathbb Z}\Q$, written
+additively. For each character $\chi:G\to\{\pm1\}$ let
+$[z]_\chi=2^{-m}\sum_g\chi(g)[g(z)]$.
+Write $S(z)$ for the nontrivial characters with
+$[z]_\chi\ne0$, viewed also as elements of the $\F_2$-dual.
+Then
+\[
+                             |S(z)|=r(z).
+\]
+Indeed all differences $[g(z)]-[z]$ are in the span of
+these components and each component is a linear combination
+of differences. Distinct character spaces are independent.
+In particular the real function
+$g\mapsto\log|g(z)|$ is a linear combination of these
+characters and a constant by applying the additive logarithm
+of absolute value to the multiplicative classes. See also
+\cite[Theorem~44]{Proofs}.
+
+Let $\tau\in G$ denote complex conjugation, including
+$\tau=0$ if $K$ is real. We use the following form of the
+obstruction. The sign condition is automatic for real fields.
+
+\begin{theorem}\label{t:split}
+Partition $S(x)=S_1\sqcup S_2$ so that the characters
+of $S_2$ all take the same value on $\tau$. Put
+\[
+    b=\min\big(m-\dim_{\F_2}\langle S_1\rangle,\,
+               m-\dim_{\F_2}\langle S_2\rangle\big).
+\]
+Then $1+t\gg 2^{b/2}$, with an absolute effective constant.
+\end{theorem}
+
+\begin{proof}
+Let $U,V$ be the annihilators of $S_1,S_2$, respectively.
+For $u\in U,v\in V$ the product of operators
+$(u-1)(v-1)$ kills every component of $[x]$, including
+the trivial one. Thus
+\[
+        e(u,v)=\frac{(u+v)(x)\, x}{u(x)\,v(x)}
+                            \in\mu(K),
+\]
+where $\mu(K)$ denotes the roots of unity in $K$.
+
+All these roots have order dividing $24$. Indeed the
+cyclotomic Galois group of any such order has exponent
+dividing two. An odd prime power dividing the order must
+therefore divide three, by cyclicity of its group of units,
+and sixteen cannot divide the order. Thus the subgroup
+fixing all these roots has codimension at most three,
+since $\varphi(24)=8$. Intersect both $U,V$ with this
+subgroup to get $U_0,V_0$. On their product, $e$ is a
+homomorphism in each variable. For example
+\[
+               e(u+u',v)=u(e(u',v))\, e(u,v),
+\]
+and now the action on the first factor is trivial.
+Its values are therefore signs.
+
+We can assume $b\ge3$. Put $d=\lfloor(b-3)/2\rfloor$.
+Choose any $d$-dimensional $U'\subseteq U_0$. The common
+kernel in $V_0$ of the signs for $u\in U'$ has codimension
+at most $d$, by testing a basis of $U'$. Choose
+a $d$-dimensional $V'$ in that kernel. We obtain the
+exact product table
+\begin{equation}\label{e:table}
+           (u+v)(x)=a_u b_v,\qquad
+           a_u=u(x),\quad b_v=v(x)/x
+                    \qquad(u\in U',\ v\in V').
+\end{equation}
+Both lists have $2^d$ distinct entries because $x$ is
+primitive. No product is one.
+
+Every class $[a_u/x]$ lies in the sum of the character
+spaces for $S_2$, so is an eigenvector for conjugation
+with a common sign, allowing the zero class. If the sign
+is negative, $|a_u/x|^2$ is a positive real root of unity,
+hence one. If the sign is positive, the quotient of
+$a_u/x$ by its complex conjugate lies in $\mu(K)$. Fix
+one such quotient occurring at least $2^d/24$ times.
+The corresponding $a_u$ lie on one line through zero,
+since the ratio of any two is real.
+
+Consequently Lemma~\ref{l:log} gives
+\[
+  1+\rk_{\R}\big(\log|1-a_u b_v|\big)_{u\in U',\,v\in V'}
+                                         \ge 2^d/96.
+\]
+By \eqref{e:table} the entries are
+$\log|(u+v)(1-x)|$. Each character at $u+v$ contributes
+a matrix of rank at most one, since
+$\chi(u+v)=\chi(u)\chi(v)$. The rank is at most $t+1$.
+This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+At least $\lceil s/2\rceil$ characters in $S(x)$ have
+the same sign at $\tau$. Take this many as $S_2$ and
+put all others in $S_1$. Then $b\ge m-\lceil s/2\rceil$,
+which gives \eqref{e:main} by Theorem~\ref{t:split}.
+\end{proof}
+
+\section{Positive tables without a field action}
+
+There is no torsion correction for positive real tables.
+For a real function $F$ on $\F_2^m$ call its support here
+the set of nonconstant Walsh characters with nonzero
+coefficient. We make no algebraicity assumption.
+
+\begin{corollary}\label{c:positive}
+Let $f:\F_2^m\to\R_{>0}\setminus\{1\}$ be injective.
+Write $S,T$ for the supports of $\log f$ and $\log|1-f|$.
+For every partition of $S$ into two sets, with $b$ defined
+as in Theorem~\ref{t:split},
+\[
+            1+|T|\gg 2^b,\qquad
+            1+|T|\gg 2^{m-|S|/2}.
+\]
+In particular if $x$ is totally positive in
+Theorem~\ref{t:main}, then $1+t\gg 2^{m-s/2}$.
+\end{corollary}
+\begin{proof}
+Use the full two annihilators. Every character in the
+expansion of $\log f$ is constant on one of them, so
+$f(u+v)=f(u)f(v)/f(0)$. Apply Lemma~\ref{l:log} on the
+real line and the rank upper bound $1+|T|$ as before.
+Splitting as evenly as possible gives the second bound.
+For $f(g)=g(x)$ one has $|S|\le s$ and $|T|\le t$.
+\end{proof}
+
+Thus in every positive table with polynomially many
+characters on the second side, every partition of the
+first support has a part spanning codimension $O(\log m)$.
+This conclusion concerns the characters themselves, even
+if their coefficients have many rational dependencies.
+An unconditional superlinear bound on the joint number
+of multiplicative characters of algebraic Boolean tables
+appears in \cite[Theorem~114]{Proofs}.
+
+\begin{corollary}\label{c:full}
+Suppose $x$ is totally positive, $s=m$, and its conjugates
+are either all below one or all above one. Then
+$t=2^m-1$.
+\end{corollary}
+\begin{proof}
+For $f(g)=g(x)$ the support of $\log f$ spans the dual,
+since otherwise translation by some nonzero element would
+fix all the values. Thus it is a basis $\chi_1,\ldots,\chi_m$.
+Write $f=c\exp(\sum_i a_i\chi_i)$ with $c>0$ and
+each $a_i$ real and nonzero. For every positive integer $n$
+the coefficient of $f^n$ at $\prod_{i\in J}\chi_i$ is
+\[
+         c^n\prod_{i\notin J}\cosh(n a_i)
+                    \prod_{i\in J}\sinh(n a_i).
+\]
+For each $J$ this is nonzero of fixed sign. When $f<1$
+the series $\log(1-f)=-\sum_{n\ge1} f^n/n$ therefore has
+full support. When $f>1$ use
+$\log(f-1)=\log f+\log(1-f^{-1})$. The second term has
+full support by the same argument, and at the singleton
+characters its coefficients have the signs of the $a_i$.
+Thus all nonconstant characters occur in either case.
+\end{proof}
+
+\paragraph{Finite checks.}
+The companion \path{conjugate_grid_check.py} tests $7{,}168$
+restrictions of quadratic sign tables on five bits.
+It computes the two character supports exactly for
+$\prod_i(5+\sqrt{d_i})$ using the first $m$ primes with
+three sign patterns for $1\le m\le5$. It compares the
+$24$th powers of the two signed products in the squarefree
+monomial basis. In every test $s=m$ and $t=2^m-1$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Add} Jason Gray mathematics programme,
+\emph{Additive relations and multiplicative rank},
+\path{Additive-Relations-and-Multiplicative-Rank.md},
+Open question 2.
+\bibitem{Proofs} Jason Gray mathematics programme,
+\emph{Proofs and extremal families},
+\path{Proofs-and-Extremal-Families.md}, Theorems 44 and 114.
+\end{thebibliography}
+\end{document}

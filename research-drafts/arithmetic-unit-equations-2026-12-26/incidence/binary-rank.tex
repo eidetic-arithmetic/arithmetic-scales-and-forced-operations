@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\orb}{\mathcal O}
+\setlength{\emergencystretch}{1.2em}
+\title{Independent parameters in the binary unit equation\\
+\large A sharp exceptional list and a rank bound for everything else}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the coordinates of solutions of $x+y=1$ generate a
+multiplicative group of rank $r$ and a field of transcendence
+degree $k$. Write $h=r-2k\ge0$. Choose any transcendence basis
+of $k$ observed first coordinates. Remove their six transforms
+under permutations of $0,1,\infty$. All remaining coordinates
+together generate a group of rank at most $9h$ and a field
+of transcendence degree at most $4h$. The exceptional list
+has sharp size $6k$. The resulting count is linear in $k$
+plus an exponential in $h$. Repeated removal gives a stronger
+condition for exponential growth on a sublist. The proof uses
+two valuations at opposite corners. A row outside their few
+exceptional values imposes an affine identification between
+two basis coordinates over a small common field.
+\end{abstract}
+
+\section{Removing the independent rows}
+
+Work in a field $K$ containing an algebraically closed field
+$C$ of characteristic zero. Let $A$ be any subgroup of $C^*$.
+The principal case takes $C=\overline{\Q}$, extending $K$
+if needed, and $A$ the roots of unity. Taking $A=C^*$ instead
+measures only the variation of the functions.
+For $X\subset K\setminus\{0,1\}$ regard each $x\in X$ as
+the ordered row $(x,1-x)$. Write
+\[
+ G_X=\langle -1,x,1-x:x\in X\rangle,\quad
+ r(X)=\rk(G_X/(G_X\cap A)),\qquad
+ k(X)=\trd_C C(X).
+\]
+Here rank means dimension after tensoring with $\Q$.
+For $t\ne0,1$, let
+\[
+ \orb(t)=\left\{t,\ 1-t,\ \frac1t,\ \frac1{1-t},\
+                   \frac t{t-1},\ \frac{t-1}t\right\}.
+\]
+These are the permutations of the three marks acting by
+fractional linear transformations, and both columns of every
+transform are signed monomials in $t,1-t$.
+
+\begin{theorem}\label{t:main}
+Suppose $r=r(X)$ is finite. Then $2k\le r$ for $k=k(X)$.
+Put $h=r-2k$. For any transcendence basis
+$t_1,\ldots,t_k$ from $X$, let
+\[
+                   Y=X\setminus\bigcup_{i=1}^k\orb(t_i).
+\]
+Then
+\begin{equation}\label{e:main}
+                 k(Y)\le4h,\qquad r(Y)\le9h.
+\end{equation}
+\end{theorem}
+
+The choice of basis is free. No assumption on degrees,
+heights, genus or the size of a generating set occurs.
+The result also holds for infinite $X$.
+
+\begin{corollary}\label{c:count}
+For the ordinary multiplicative rank, with $C=\overline\Q$
+and $A$ the roots of unity, there is an effective absolute
+constant $c$ such that
+\[
+                |X|\le 6k+\exp(c(1+r-2k)).
+\]
+At $r=2k$ the exact maximum is $6k+2$.
+\end{corollary}
+\begin{proof}
+Apply the finite-rank unit equation theorem
+\cite[Theorem~1.1]{ESS} to the remaining rows, using
+$G_Y\times G_Y$ of rank at most $18h$. Each two-term sum
+with nonzero terms and right side one is nondegenerate.
+If $h=0$, the two remaining coordinates of any row are
+roots of unity. In the complex plane their absolute values
+force $x$ to be one of the two roots of $x^2-x+1$.
+Conversely take all six transforms of each of $k$ independent
+indeterminates and these two constant rows. The rank is
+exactly $2k$ by independence of the functions $t_i,1-t_i$.
+\end{proof}
+
+The sharpness of the exceptional list already follows from
+the independent transforms alone. Both bounds in
+\eqref{e:main} also need at least linear dependence on $h$.
+For example use independent pairs $u_j,v_j$ of indeterminates,
+one pair per block, as the chosen basis. In each block add
+the two first coordinates
+\[
+                       \frac{u_j}{v_j},\qquad
+                       \frac{1-u_j}{1-v_j}.
+\]
+The five irreducible factors in the block are $u_j,v_j$,
+$1-u_j,1-v_j,u_j-v_j$. They give rank five and
+transcendence degree two before deletion. The remaining two
+rows have rank four, since their four columns are ratios
+along a tree on the five factors. The displayed ratios
+recover the two indeterminates by solving two linear equations.
+Thus $h$ blocks have residual rank $4h$ and residual
+transcendence degree $2h$.
+
+\paragraph{Relation to valuation counting.}
+Theorem B of \cite{Marked} uses successive valuation kernels
+to confine almost all rows to small transcendence degree
+at the cost of many possible exceptional records. We use
+its one-valuation estimate below. The two chosen valuations
+here already spend $k$ distinct records each on the
+independent rows. We classify the rows with two such records
+using the field of the joint kernel, retaining a rank bound
+as well as a field bound. The result does not give
+subexponential growth in unrestricted rank when all entries
+are algebraic.
+
+\section{Two valuation records}
+
+We use additive valuations trivial on $C$, with values in a
+totally ordered abelian group, and rationalize the value
+groups for dimension counts. For every row $x$, the pair
+$(v(x),v(1-x))$ is zero or has exactly one of the three
+forms
+\begin{equation}\label{e:types}
+                    (a,0),\quad(0,a),\quad(-a,-a),
+                              \qquad a>0.
+\end{equation}
+This follows by comparing $x$ to one. Call the types
+$0,1,\infty$, respectively, and $a$ the magnitude.
+The transformations $1-x$ and $1/x$ permute the types
+as they permute the marks, preserving the magnitude, and
+preserve the zero record. Hence the same holds for all
+six transformations.
+
+\begin{lemma}[One valuation, {\cite[Theorem B]{Marked}}]\label{l:one}
+For a valuation $v$ of $C(X)$ trivial on $C$, the number
+of distinct magnitudes is at most
+\[
+             r(X)-\dim_\Q\langle v(G_X)\rangle_\Q .
+\]
+\end{lemma}
+\begin{proof}
+For each magnitude $a$ choose one row and a transform
+$u_a$ of it with $v(u_a)=a$. Then $1-u_a\in G_X$
+has value zero. These complements are multiplicatively
+independent modulo $C^*$. Indeed a product
+$\prod_a(1-u_a)^{n_a}$ equal to a constant must equal
+one by reduction. If some integer exponent is nonzero,
+take the smallest such $a$. Modulo terms of value strictly
+greater than $a$, the product equals $1-n_a u_a$. This
+follows by the binomial expansion, also for negative powers
+by inverting units. Since $v(n_a)=0$, equality to one is
+impossible. This proves independence even modulo $C^*$,
+and therefore modulo $A$. Count in the kernel of $v$.
+\end{proof}
+
+We recall one other elementary valuation fact. The rational
+rank of values on a subfield $F$ containing $C$ is at most
+$\trd_C F$. Indeed elements of rationally independent
+values have distinct values on distinct monomials, excluding
+any polynomial relation over $C$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Any algebraically independent $t_1,\ldots,t_k$ in $X$
+supply $2k$ multiplicatively independent elements modulo
+$C^*$, namely $t_i,1-t_i$, by unique factorization in the
+polynomial ring. Thus $k(X)$ is finite and we may fix the
+specified basis. Abbreviate $G=G_X$.
+
+On $C(t_1,\ldots,t_k)$ use the monomial valuation $p$
+with $p(t_i)=e_i$ and the monomial valuation $q$ with
+$q(1-t_i)=e_i$, using lexicographic order on the standard
+basis of $\Z^k$. Thus $p(1-t_i)=q(t_i)=0$. Extend both
+valuations to the algebraic extension $C(X)$ by the
+valuation extension theorem. Their value groups still have
+rational rank $k$, by the preceding fact. For $k=0$ use
+the trivial valuations. The combined map $(p,q)$ on
+$G$ has rank $2k$ because of its values on the chosen
+basis pairs. Set
+\[
+              H=G\cap\ker p\cap\ker q,\qquad
+              F=C(H),\qquad f=\trd_C F .
+\]
+We have $\rk(H/(H\cap A))=h$ and $f\le h$, the latter
+because elements of $H$ algebraically independent over
+$C$ are multiplicatively independent modulo $A$.
+
+Call a magnitude extra if it is not one of the $e_i$.
+At each valuation all $e_i$ occur. Hence Lemma~\ref{l:one}
+leaves at most $r-k-k=h$ extra magnitudes at each valuation.
+
+\paragraph{Rows accounted for by the kernel or an extra magnitude.}
+Consider a row remaining in $Y$. If one record vanishes
+or the two nonzero types agree, permute the marks so that
+one coordinate has both values zero. The row then lies
+in $F$, since its other coordinate is its complement and
+the permutation is invertible over $C$.
+
+Otherwise transform the row to $(x',y')$ with types
+$0$ at $p$ and $1$ at $q$. Thus for some $a,b>0$
+\[
+            (p(x'),q(x'))=(a,0),\qquad
+            (p(y'),q(y'))=(0,b).
+\]
+For each extra $a$ used, retain one such $x'$.
+Every other $x'$ using that same $a$ differs from the
+retained representative by a factor in $H$. Similarly
+retain one $y'$ for each extra $b$. All rows using
+at least one extra magnitude now lie in a field generated
+over $F$ by at most $2h$ elements, since just one
+coordinate determines the row.
+
+\paragraph{Two basis magnitudes.}
+If $a=e_i$ and $b=e_j$, the row yields
+\begin{equation}\label{e:pair}
+                  U t_i+V(1-t_j)=1,\qquad U,V\in H ,
+\end{equation}
+by comparing the two valuation records to those of the
+basis elements. If $i=j$, either $t_i\in F$ or $U=V=1$.
+The latter case would put the original row in $\orb(t_i)$,
+contrary to retention.
+
+Join $i$ to $j$ for each remaining equation with $i\ne j$.
+Each such edge expresses either indeterminate as an
+invertible affine function of the other over $F$. Let $s$
+be the number of incident vertices and $c$ the number
+of connected components among them. All $s$ entries
+therefore belong to a field generated over $F$ by $c$
+of them. By their independence over $C$ we obtain
+\[
+                          2c\le s\le f+c ,
+\]
+so $c\le f$. All these rows lie in the same field.
+
+\paragraph{Returning to rank.}
+Taking the compositum of the fields just constructed shows
+$k(Y)\le f+2h+c\le 4h$. Each of $p,q$ on $G_Y$ has
+rational rank at most $k(Y)$. The joint kernel modulo
+$A$ has rank at most $h$, being inherited from $H$.
+Thus $r(Y)\le h+2k(Y)\le9h$.
+\end{proof}
+
+\section{A necessary condition on a sublist}
+
+The previous estimate may be iterated even when the initial
+ratio of rank to transcendence degree is bounded away from two.
+For $0\le\lambda<1/4$ define
+\[
+       D_\lambda(X)=\max_{Z\subseteq X}
+                 \big(r(Z)-(2+\lambda)k(Z)\big).
+\]
+The empty list gives zero.
+
+\begin{theorem}\label{t:rec}
+Put $D=D_\lambda(X)$. Removing at most
+\[
+                  \frac{6(2+\lambda)}{2-8\lambda}\,r(X)
+\]
+rows leaves a list of rank at most $36D/(2-8\lambda)$.
+For ordinary multiplicative rank this gives an effective bound
+\begin{equation}\label{e:hered}
+                     |X|\ll_\lambda
+                         r(X)+\exp(C_\lambda(1+D)).
+\end{equation}
+In particular, for fixed $\eta>0$ and large $r(X)$, any list
+of size at least $\exp(\eta r(X))$ contains a sublist $Z$
+of size $|X|-O_\lambda(r(X))$ with
+\[
+                  r(Z)-(2+\lambda)k(Z)\gg_{\lambda,\eta}r(X).
+\]
+\end{theorem}
+
+\begin{proof}
+For a current list of rank $r'$ and transcendence degree
+$k'$, we have $r'-2k'\le(\lambda r'+2D)/(2+\lambda)$.
+Theorem~\ref{t:main} removes at most $6k'\le3r'$ rows
+and leaves rank at most
+\[
+          \theta r'+18D/(2+\lambda),\qquad
+                \theta=9\lambda/(2+\lambda)<1.
+\]
+While $r'>36D/(2-8\lambda)$ this is below
+$(1+\theta)r'/2$. The ranks are integers, so we reach
+the stated threshold after finitely many steps. A geometric
+sum bounds the number of removed rows. Applying
+\cite[Theorem~1.1]{ESS} to the final group proves
+\eqref{e:hered}.
+
+For the last assertion continue the same procedure using
+the threshold $D_*=\gamma r(X)$ in place of $D$, with
+$\gamma>0$ sufficiently small depending on $\lambda,\eta$.
+Stop immediately if the current list violates
+$r'-(2+\lambda)k'\le D_*$. Until then the preceding
+geometric bound applies with $D_*$. Reaching the small
+rank threshold without a violation would leave at most
+$\exp(\eta r(X)/2)$ rows by the unit equation theorem,
+by choice of $\gamma$ and for large enough initial rank.
+This is impossible after deleting only $O_\lambda(r(X))$
+rows.
+\end{proof}
+
+For example, the same conclusion extends to
+$\log |X|\gg\log(2+r(X))$ with a sufficiently large implied
+constant, replacing $\eta r(X)$ in the stopping argument
+by $\log|X|$. It forces excess at least a constant times
+$\log|X|$ after the same linear deletion.
+
+\paragraph{Finite checks.}
+The companion \path{binary_rank_check.py} uses the two columns
+of the Pl\"ucker identity on each four-element subset of
+$0,1,\infty,t_1,\ldots,t_k$ for $1\le k\le6$. It works
+exactly with the exponents of the irreducible linear factors
+modulo constants. It generates $1{,}512$ transformed rows
+and checks $4{,}495$ sublists containing the chosen basis,
+including all selections of additional orbits through
+$k=3$. The checks cover the number of extra magnitudes,
+the graph component count and the residual rank. The union
+of the variables used bounds the residual transcendence
+degree in these examples.
+
+\begin{thebibliography}{9}
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative group},
+Ann. of Math. (2) \textbf{155} (2002), 807--836.
+\href{https://arxiv.org/abs/math/0409604}{arXiv:math/0409604}.
+\bibitem{Marked} Jason Gray mathematics programme,
+\emph{What a marked binary population forces in every model},
+\path{Marked-Binary-Models.md}, Theorem B, \emph{One valuation has a
+small image}, in the additive relations and multiplicative rank
+companions. See also the local proof finder entry
+\path{proof-discovery/cases/valuation-fibres.md}.
+\end{thebibliography}
+\end{document}

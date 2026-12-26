@@ -105,3 +105,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Five requests, recoverable choices and incidence measurements](research-drafts/necessary-methods/five-requests-2026-12-26/README.md): dated coherent draft bundle, with fixed fractional slack, quasipolynomial measurement dimension via division-algebra compression, and a separate superpolynomial two-cut lower bound. Exact original proof dependencies and six fresh finite replays included.
 
 - [Incidence, simultaneous contact and exterior rigidity (26 December 2026)](research-drafts/necessary-methods/incidence-rigidity-2026-12-26/README.md): dated research drafts, exact sources and finite-check material, with verification boundaries preserved.
+
+- [Unit equations, cyclotomic dissociation and conjugate ranks — 26 December 2026](research-drafts/arithmetic-unit-equations-2026-12-26/README.md): exact original sources, checker materials and scope notes.
