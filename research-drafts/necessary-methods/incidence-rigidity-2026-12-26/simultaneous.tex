@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\Oq}{\mathcal O}
+\newcommand{\mix}{\mathcal D}
+\newcommand{\cw}{\mathsf c}
+\newcommand{\bcw}{\underline{\mathsf c}}
+\newcommand{\bw}{\underline{\mathsf w}}
+\setlength{\emergencystretch}{1.5em}
+\title{Reading many orders of contact with one linear system}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Allow two parties arbitrary local rational calculations. They contribute
+additively to one linear system and its output map. How many internal
+unknowns suffice for the output rows to vanish on incidence, with
+independent leading values and a separate order allowed for every row?
+In the border model the minimum is exactly the least larger cut rank in
+a decomposition of two identity wires. This holds even if the inverse
+has poles and the orders become arbitrarily far apart. We deduce a
+constraint on every separated rank test. On each side, every choice of
+independent contact directions, lifted through their individual orders,
+must itself have large mixed derivatives if the test is small. The
+bound prices all the directions in a single calculation.
+\end{abstract}
+
+\section{Independent leading rows}
+
+Work over an algebraically closed field $k$ of characteristic zero.
+Rational constructions over $\mathbb Q$ can be tested after extension
+of scalars. Use two sets of variables $(u,z)$ and $(v,w)$, with
+$u,v$ of length $n\ge1$, and put
+\[
+ q=z+w+u^{\mathsf T}v,\qquad K=k(u,z,v,w),\qquad
+ \Oq=k[u,z,v,w]_{(q)} .
+\]
+This is the affine incidence chart with $n+2$ homogeneous coordinates.
+A bar means reduction in the discrete valuation ring $\Oq$. All ranks
+on the divisor are taken over its residue field. Unless specified
+otherwise, ranks away from the divisor are over $K$.
+
+A matrix is \emph{additive} here if it is the sum of a matrix over
+$k(u,z)$ and a matrix over $k(v,w)$. A linear system of width $d$ has
+output
+\begin{equation}\label{eq:sys}
+      F=A+B D^{-1}C,
+\end{equation}
+where the four blocks are additive and $D$ is $d\times d$ and
+invertible over $K$. This is the input-output map obtained by
+solving $D y=C x$ and returning $Ax+By$. Width zero allows $A$ alone.
+The dimensions, degrees and operations of the two local calculations
+are unrestricted. The one system may be used on all columns at once.
+
+In fixed output dimensions, a matrix has \emph{border width} at
+most $d$ if for some finite degree cap it admits a presentation
+$F=G/f$, with polynomial numerator matrix and common polynomial
+denominator $f\ne0$, in the Zariski closure of presentations of
+outputs of width at most $d$ within that cap. Closure is in the
+coefficient space of $(G,f)$. There is no prescribed cap. For example,
+a rational family of such outputs with a rational limit belongs to
+this model. Clear denominators and divide out the common power of
+the family parameter so the denominator has nonzero special value
+as a polynomial. Regularity over the field of rational functions
+ensures the numerators also specialize.
+
+An $h$-row output, of any column dimension, succeeds if
+\begin{equation}\label{eq:success}
+   F=Q H,\qquad Q=\diag(q^{e_1},\ldots,q^{e_h}),\qquad
+   e_p\ge1,\quad H\text{ over }\Oq,\quad \rk\bar H=h .
+\end{equation}
+Only the limiting output must succeed in the border problem.
+Write $\bw(n,h)$ for the least border width of a successful output.
+
+For an array of blocks $T_{ij}$, $1\le i,j\le n$, say it has cuts
+$(a,b)$ if
+\begin{equation}\label{eq:pt}
+             T_{ij}=X_i Y_j+Z_j W_i
+\end{equation}
+with internal dimensions $a,b$, respectively. Border cuts mean
+membership in the Zariski closure of these arrays. Write $\cw(n,h)$
+and $\bcw(n,h)$ for the minimum of $\max(a,b)$ for
+$T_{ij}=\delta_{ij} I_h$, in the exact and border problems respectively.
+The sum convention for partial transpose rank in
+\cite[Section 1]{cross} lies between this maximum and twice it.
+
+\begin{theorem}\label{thm:width}
+For every $n,h\ge1$,
+\[
+                    \boxed{\ \bw(n,h)=\bcw(n,h).\ }
+\]
+The same minimum holds if every order is required to be one and
+the entire output is prescribed to be $qI_h$. Without closure the
+minimum for arbitrary independent leading rows is between
+$\bcw(n,h)$ and $\cw(n,h)$.
+\end{theorem}
+
+Thus dispersion of orders can only help a small rank test if the
+procedure that separates the contact directions is itself costly.
+Section~\ref{sec:directions} gives the precise statement for arbitrary
+rank tests. First we prove the identity, including both directions
+of the border comparison.
+
+\section{A mixed derivative with two internal channels}
+
+Use the tangent derivatives $U_i=\partial_{u_i}-v_i\partial_z$ and
+$V_j=\partial_{v_j}-u_j\partial_w$. For the mixed derivative freeze
+the coefficients of both vector fields at the point of evaluation,
+so that
+\begin{equation}\label{eq:frozen}
+ \mix_{ij}=\partial_{u_i}\partial_{v_j}
+ -v_i\partial_z\partial_{v_j}-u_j\partial_{u_i}\partial_w
+ +v_i u_j\partial_z\partial_w .
+\end{equation}
+In particular $U_iq=V_jq=0$ while $\mix_{ij}q=\delta_{ij}$.
+The operator $\mix_{ij}$ kills additive matrices. It satisfies
+\[
+ \mix_{ij}(ST)=(\mix_{ij}S)T+(U_i S)(V_j T)
+                   +(V_j S)(U_i T)+S(\mix_{ij} T).
+\]
+All these operators preserve regularity in $\Oq$.
+
+\begin{lemma}\label{lem:two}
+For an output of width $d$, $(\mix_{ij} F)$ has cuts $(d,d)$
+over $K$. For an output of border width $d$ it has border cuts
+$(d,d)$ over an algebraic closure of $K$.
+\end{lemma}
+\begin{proof}
+Set $T=D^{-1}C$ and $S=B D^{-1}$. Differentiate $DT=C$ twice.
+Additivity gives
+\[
+       D\mix_{ij}T=-(U_iD)(V_j T)-(V_jD)(U_i T).
+\]
+Substituting into the product rule for $F=A+BT$ gives
+\begin{equation}\label{eq:deriv}
+ \mix_{ij}F=(U_i B-S U_iD)(V_j T)
+                   +(V_j B-S V_jD)(U_i T).
+\end{equation}
+The same unknowns can be used in the two opposite orders of
+differentiation. To pass to the closure, clear denominators in
+each polynomial equation for the closed cut condition after
+substitution of $\mix_{ij}(G/f)$. Taking coefficients in the input
+variables gives polynomial equations in the presentation. They
+persist in its closure, and the limiting denominator is nonzero
+in $K$. Equations over $k$ suffice after scalar extension. Indeed the
+cut variety is the closure of a polynomial parametrization over
+$k$, and the kernel defining its equations commutes with field
+extension by exactness of tensoring vector spaces.
+\end{proof}
+
+\begin{lemma}\label{lem:all}
+Suppose $F$ satisfies \eqref{eq:success} and $(\mix_{ij}F)$ has
+border cuts $(a,b)$ over an algebraic closure of $K$. Then
+$(\delta_{ij}I_h)$ has border cuts $(a,b)$ over $k$.
+\end{lemma}
+\begin{proof}
+Choose a right inverse $J$ of $H$ over $\Oq$ by a unit minor, and
+put $E=\diag(e_p)$. All entries of $E$ are invertible in $k$.
+By the product rule,
+\begin{equation}\label{eq:residue}
+   E^{-1}q Q^{-1}(\mix_{ij} F)J
+    =\delta_{ij} I_h+q E^{-1}(\mix_{ij}H)J .
+\end{equation}
+Left and right multiplication preserve the two border cuts. The
+whole left hand side is regular by the right hand side. Reduce the
+polynomial equations for the border cuts modulo $q$ to get the
+assertion. Neither the individual cut factors nor the multiplier
+$Q^{-1}$ needs to be regular.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:width}]
+The lemmas give the lower bound. Conversely, take any array
+\eqref{eq:pt} of square blocks of size $h$, padding both internal
+spaces to $d=\max(a,b)$. Use $X(u)=\sum_i u_i X_i$, and similarly
+for the other families. Choose
+\[
+ D=I_d,\quad B=X(u)+Z(v),\quad C=Y(v)+W(u),\qquad
+ A=(z+w)I_h-X(u)W(u)-Z(v)Y(v).
+\]
+These blocks are additive. The output is
+$(z+w)I_h+\sum_{ij}u_i v_j T_{ij}$. The extra two products are
+canceled by the separate parties. This proves the exact upper bound.
+The displayed output depends affinely on the array and has denominator
+one and degree at most two, so taking closures gives the border
+upper bound with the prescribed output.
+\end{proof}
+
+The derivative argument works in positive characteristic whenever
+all the $e_p$ used are nonzero in the field. Without this hypothesis
+even the scalar $q^p$ in characteristic $p$ has zero frozen mixed
+derivative. The prescribed-output equality for $qI_h$ holds in every
+characteristic.
+
+\section{What each side of a rank test must carry}\label{sec:directions}
+
+Let $M=P(u,z)B(v,w)$ be any rational product of inner dimension $N$,
+of generic rank $H_0$, with rank $H_0-g$ at the divisor. Both factors
+are regular there because the divisor projects dominantly to each
+party. Define the row module $\mathcal R=\row_{\Oq} P$ in
+$\Oq^{1\times N}$ and the descending filtration
+\[
+        \mathcal R_e=\{x\in\mathcal R:x B\in q^e\Oq^{1\times s}\},
+         \qquad e\ge1 ,
+\]
+where $B$ has $s$ columns. An element $x\in\mathcal R_e$ has a
+well-defined value
+\begin{equation}\label{eq:contact}
+ \rho_e(x)=\overline{q^{-e}x B}\pmod{\row\bar M}.
+\end{equation}
+The target is the quotient of row vectors of length $s$ over the
+residue field. The value depends only on $x$ modulo $q^e\mathcal R$,
+because $\mathcal R B=\row_{\Oq}M$. Thus the data needed here are
+jets of rows, with different truncation orders allowed.
+
+\begin{proposition}\label{prop:exist}
+There are $g$ rows $x_p\in\mathcal R_{e_p}$ with $e_p>0$ and
+linearly independent values \eqref{eq:contact}. One can take as
+orders exactly the positive finite Smith orders of $M$. No such
+independent family has more than $g$ members.
+\end{proposition}
+\begin{proof}
+Write $L M R$ in rectangular Smith form over $\Oq$, with $L,R$
+invertible. Use the rows of $LP$ corresponding to the positive
+finite orders. Their normalized values before quotient are the
+corresponding rows of $\overline{R^{-1}}$. The zero orders give the
+rows spanning $\row\bar M$, so independence follows. Conversely,
+each normalized row lies in the saturation of $\row_{\Oq} M$,
+namely its $K$-span intersected with the integral rows. In Smith
+coordinates its reduction lies in the span of the $H_0$ finite
+positions. Quotienting removes $H_0-g$ of these.
+\end{proof}
+
+\begin{theorem}\label{thm:forced}
+Take any $h$ rows as in Proposition~\ref{prop:exist}, with independent
+values \eqref{eq:contact}, and choose \emph{any} representatives in
+$\mathcal R$ of their classes modulo $q^{e_p}\mathcal R$. Stack the
+representatives to form an $h\times N$ matrix $W$. If
+$(\mix_{ij}W)$ has border cuts $(a,b)$ over an algebraic closure
+of $K$, then $(\delta_{ij}I_h)$ has border cuts
+\[
+                            (a+N,b).
+\]
+In particular every system of border width $d$ producing $W$ satisfies
+$\bcw(n,h)\le N+d$. The corresponding assertion on the column
+side holds independently, with the two input parties interchanged.
+\end{theorem}
+\begin{proof}
+$F=WB$ satisfies \eqref{eq:success} since the values stay independent
+even in the quotient. As $U_i B=0$,
+\[
+      \mix_{ij}(WB)=(\mix_{ij}W)B+(U_i W)(V_j B).
+\]
+The second summand uses only the first cut, of width $N$. Apply
+Lemma~\ref{lem:all} and then Lemma~\ref{lem:two}. Use the transpose
+product with the roles exchanged for the column assertion.
+\end{proof}
+
+The quantifier on the representatives allows every correction by
+higher terms in the row module. It does matter which module is used.
+For the scalar example $P=(z,1,u^{\mathsf T})$ and
+$B=(1,w,v^{\mathsf T})^{\mathsf T}$ one has $PB=q$. Subtracting
+$q(1,0,\ldots,0)$ from $P$ preserves its ambient residue but kills
+the normalized value. The correction divided by $q$ lies outside
+$\mathcal R$.
+
+\subsection*{A consequence stated in terms of size}
+All logarithms are to base two. The unequal-wire bound
+\cite[Theorem 1]{price} says that for border cuts of total width
+at most $R$ on the identity at $(n,h)$, with $a_0=\log n$ and
+$L=\log(R/h)=o(a_0)$, one has
+\begin{equation}\label{eq:size}
+       \log h\ \ge\ (1-o(1))\,
+       \frac{a_0^2}{2(\sqrt{2a_0}+L)} .
+\end{equation}
+This input uses the Euclidean price theorem of OpenAI \cite{ep}
+and the network comparison of Sra \cite{sr}. It applies directly
+to Theorem~\ref{thm:forced} with $R=N+a+b$, or $R=N+2d$ for
+linear systems. For Theorem~\ref{thm:width} alone one may use
+$R=2d$. No bound on degrees or the sum of the orders enters these
+substitutions.
+
+\begin{corollary}\label{cor:polynomial}
+If $N=n^{O(1)}$ and $g\ge\gamma N$ for a fixed $\gamma>0$, then
+for every family in Theorem~\ref{thm:forced} with $N/h=n^{o(1)}$,
+on either side, one necessarily has
+\[
+                 a+b\ge N n^{\Omega(1)},\qquad
+                 d\ge N n^{\Omega(1)}.
+\]
+In particular this applies to every full choice of $g$ rows.
+If $g\ge\gamma N$ and all $g$ rows on even one side admit a joint
+system of width $O(N)$, then
+$\log N\ge(1/\sqrt8-o(1))(\log n)^{3/2}$.
+\end{corollary}
+\begin{proof}
+For polynomial $N$, any subsequence on which $\log(R/h)/\log n$
+tends to zero contradicts \eqref{eq:size}. Thus $R/h$ is bounded
+below by a fixed positive power of $n$. Use $N/h=n^{o(1)}$.
+For the last claim $L=O(1)$, and $h=g\le N$.
+\end{proof}
+
+\subsection*{Scattered pivots and a finite upper bound}
+There is always a system of width at most $2s_0 N$ producing a
+full choice on each side, where $s_0$ is the number of distinct
+positive finite orders. Here is the construction on the row side.
+For each such order $e$, put $\ell=\#\{i:e_i<e\}$ over the finite
+Smith orders. Permute rows and columns to place a minimum-valuation
+$\ell$-minor in the leading position and partition accordingly,
+writing $P$ in row blocks $P_1,P_2$ and $B$ in column blocks
+$B_1,B_2$. Use the rows of
+\[
+      W_e=P_2-P_2 B_1(P_1B_1)^{-1}P_1
+\]
+with the empty-pivot convention. The coefficients of $P_1$ in this
+expression are integral by the minimum valuation and Cramer's rule.
+To see the width, solve for $(y,c)$ in
+\[
+        y+B_1 c=x,\qquad P_1 y=0
+\]
+and output $P_2 y$. This additive system has width $N+\ell\le2N$
+and an invertible coefficient matrix over $K$.
+
+For completeness, the image of $\rho_e$ is spanned in Smith
+coordinates by the finite positions of orders $1$ through $e$.
+Indeed $xB$ can be any integral row combination of $M$ divisible by
+$q^e$. The rows of $W_e B$ vanish on the pivot columns, and their
+remaining entries are bordered minors divided by the pivot minor,
+of order at least $e$. They span the rows of $\row_{\Oq} M$ that
+vanish on the pivot columns, by elimination. Every row divisible
+by $q^e$ in $\row_{\Oq}M$ can be made zero on the pivot columns
+by subtraction of pivot rows with coefficients in $q\Oq$.
+Indeed each entry of the inverse pivot has order at least
+$-e_\ell$ by the cofactor bound, and $e_\ell<e$ in increasing order.
+The subtracted combination is itself divisible by $q^e$ since the
+pivot-to-remaining-column multipliers are integral. Its normalized
+residue comes from orders $<e$ because all its coefficients are
+divisible by $q$. Thus the rows of $W_e$ span the increment in the
+image of $\rho_e$ modulo the preceding image, using the zero
+subspace below the first positive order. Select a basis of each
+increment and stack. This also explains why separate elimination at
+each order can be cheap while a common system is expensive.
+
+\section{Scope}
+
+A threshold on the rank of $M$ alone does not supply a small linear
+system for the necessary representatives. Theorem~\ref{thm:forced}
+prices the mixed derivatives of the representatives themselves, even
+when nobody is asked to output them. A small rank test with many
+orders would have to generate, in its row and column modules, jets
+whose joint computation is much more expensive than the test.
+Showing that every such test has a cheap choice, or constructing one
+with genuinely costly choices, remains open. The gap between the
+powers $3/2$ and $2$ in the logarithmic size for bounded crossing
+width ratio also remains open.
+
+\begin{thebibliography}{9}
+\bibitem{cross} Jason Gray mathematics programme,
+\emph{Reading a point by rank}, 26 December 2026,
+\texttt{research/necessary-methods/crossing-probes.tex}, Sections 1, 5 and 6.
+\bibitem{price} Jason Gray mathematics programme,
+\emph{A superpolynomial lower bound for reading incidence},
+\texttt{research/necessary-methods/two-cut-price.md}, Theorem 1.
+\bibitem{ep} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+24 November 2026, Theorem 1.1.
+\bibitem{sr} Suvrit Sra,
+\href{https://hexagonmath.org/pdf/2611.01066v1}{\emph{Euclidean tensor prices and sharp multiquadratic composition bounds}},
+Lemma 2.1.
+\end{thebibliography}
+\end{document}

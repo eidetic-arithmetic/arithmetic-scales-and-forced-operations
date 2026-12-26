@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\I}{\mathfrak a}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\emergencystretch}{1.5em}
+\title{How many derivatives of a rank test can give the wrong answer?}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A separated polynomial matrix can be generically invertible on
+incidence and agree through order $2d+1$ along prescribed lines with
+a matrix having $h$ distinct positive Smith orders there. The lines
+cross the divisor transversely. Agreement includes the entire
+polynomial on each line and all derivatives of the stated orders.
+The matrix has $h+O(d)$ rows and the two factors have common inner
+dimension $h+O(dn)$ in a chart with $n$ paired variables. One pair
+of polynomial changes of basis works over an entire family of
+codimension two with agreement through order $d$. This family can
+contain an arbitrary finite list of prescribed lines with distinct
+projections, with the higher agreement on all of them.
+For each $\epsilon>0$ one can have polynomial $h$, width $h+o(h)$
+and agreement through order at least $h/n^\epsilon$.
+The construction programs every leading minor by a
+single small companion matrix whose last column changes by rank one.
+It rules out a local way of combining the costs of different orders
+of contact.
+\end{abstract}
+
+\section{The experiment}
+
+Let $u,v$ be $n$-tuples, $z,w$ scalars and
+\[
+        q=z+w+u^{\mathsf T}v,\qquad
+        R=\Q[u,z,v,w].
+\]
+Use the word \emph{width} for the inner dimension of a product
+$M=P(u,z)B(v,w)$ with polynomial entries. The rank on incidence
+means rank over the fraction field of $R/(q)$. The Smith orders
+are taken in $R_{(q)}$.
+
+At a rational point $a=(u_0,z_0,v_0,w_0)$ of $q=0$ take the line
+\[
+       \ell_a(t)=(u_0,z_0+t/2,v_0,w_0+t/2)
+\]
+and denote its ideal by $\I_a$. Thus $q=t$ on the line. Agreement
+modulo $\I_a^{K+1}$ is equality of all transverse coefficients
+through degree $K$ as polynomials in $t$. In particular it implies
+equality of all ordinary partial derivatives of order at most $K$
+at every point of the line.
+
+\begin{theorem}\label{thm:jets}
+Let $d,h,n\ge1$, $K=2d+1$, $l=4d+2$, $r=d+h$, and
+$p_i=2d+2+(2d+3)i$ for $1\le i\le h$. Prescribe any finite
+nonempty list of the above lines such that the $u_0$ are pairwise
+distinct and the $v_0$ are pairwise distinct. There is a square
+polynomial matrix $M=P(u,z)B(v,w)$ of size $r+l$ and width at most
+\[
+                         r+(2n+6)l
+\]
+with the following two properties.
+\begin{enumerate}
+\item $M$ has full rank on incidence.
+\item There is a single pair of polynomial matrices $L_0,R_0$
+of determinant one such that for every prescribed line
+\begin{equation}\label{eq:fake}
+ M\equiv L_0\diag(I_{l+d},q^{2p_1},\ldots,q^{2p_h})R_0
+                   \pmod{\I_a^{K+1}}.
+\end{equation}
+\end{enumerate}
+Moreover, the same comparison holds through ordinary order $d$
+along a codimension-two variety containing all the lines and
+projecting dominantly to each party. On its intersection with $q=0$
+the predicted rank is attained.
+\end{theorem}
+
+The matrix on the right has rank drop $h$ on incidence. It too is
+a separated polynomial product of some finite width, by expanding
+monomials. We make no small width assertion for that product.
+Choosing $h\ge dn$ keeps the stated width $O(h)$, including when
+$d$ grows. In particular the relative error in the predicted rank
+can approach one. The degree of the two local calculations is
+unrestricted.
+
+The codimension-two family can be as simple as $z=w$,
+$u^{\mathsf T}v=0$ when only the line through the origin is
+prescribed. Both $u$ and $v$ can vary while maintaining the
+agreement. The lines are specified \emph{before} the matrix. They need not
+be generic lines for the resulting matrix. This distinction is
+essential. A rank condition at the generic point of the divisor
+cannot be replaced by the experiment in the theorem, even if
+one retains all contact orders on the tested lines.
+
+\section{Programming all the pivot ratios}
+
+Here is the algebraic operation behind the construction. Let
+$S$ be the $d\times d$ matrix with ones immediately below the
+diagonal and zeros elsewhere, and let $e$ be the last standard
+column of length $d$.
+
+\begin{lemma}\label{lem:program}
+Given arbitrary polynomials $f_0=1,f_1,\ldots,f_h$ of degree
+at most $d$ and constant term one, there is a matrix $C$ of size
+$r=d+h$ and rank at most $d$ such that in $I_r+X C$ the first
+$d$ leading principal minors are one and the leading principal
+minor of size $d+b$ is $f_b(X)$ for every $1\le b\le h$.
+\end{lemma}
+\begin{proof}
+Take columns $c_b$ of length $d$ so that
+\[
+      (c_b)_{d-j+1}=(-1)^{j-1}[X^j]f_b,\qquad 1\le j\le d.
+\]
+In particular $c_0=0$. Define
+\[
+ U=\begin{pmatrix}S\\ \mathbf 1_h e^{\mathsf T}\end{pmatrix},
+ \qquad V=(I_d\mid c_1-c_0\mid\cdots\mid c_h-c_{h-1}),
+ \qquad C=UV ,
+\]
+where $\mathbf 1_h$ is the column of $h$ ones. The first block
+is strictly lower triangular in $C$. On retaining the first $d+b$
+rows of $U$ and columns of $V$, their product in reverse order
+is $S+c_b e^{\mathsf T}$. The determinant identity
+$\det(I+AB)=\det(I+BA)$ and the rank-one determinant formula
+give the required minor as
+\[
+ \det(I_d+XS)\big(1+X e^{\mathsf T}(I_d+XS)^{-1}c_b\big)
+ =1+\sum_{j=1}^d(-1)^{j-1}X^j(c_b)_{d-j+1}=f_b(X).
+\]
+\end{proof}
+
+Use this lemma with $P_b=\sum_{i=1}^b p_i$ and
+\[
+                    f_b(X)=\sum_{j=0}^d\binom{P_b}j X^j .
+\]
+The no-pivoting factorization of $I_r+XC$ into unit lower,
+diagonal and unit upper factors exists over $\Q[X]_{(X)}$.
+Its first $d$ pivots are one. The remaining pivots satisfy
+\begin{equation}\label{eq:ratios}
+         f_b(X)/f_{b-1}(X)\equiv(1+X)^{p_b}\pmod{X^{d+1}} .
+\end{equation}
+All $h$ ratios are controlled by the same $d$ internal coordinates.
+
+\section{Turning the program into incidence jets}
+
+Take any two polynomials $f(u)$ and $g(v)$ and set
+\[
+   \tau=2(z+f(u)),\qquad \sigma=2(w+g(v)),\qquad
+   y=u^{\mathsf T}v-f(u)-g(v).
+\]
+Thus $q=(\tau+\sigma)/2+y$. For the calculation work first in
+$\Q[\tau,\sigma,y]$ with these three letters independent.
+Use the ideal
+\[
+ \mathfrak b=\big((\sigma-\tau)^i y^j:i,j\ge0,\ i+2j\ge K+1\big)
+      \ \subseteq\ (\sigma-\tau,y)^{d+1}.
+\]
+The weight two for $y$ will allow twice as many derivatives at
+points where its first derivatives vanish. Put
+\[
+ G=q^2-\tau\sigma
+ =\tfrac14(\tau-\sigma)^2+(\tau+\sigma)y+y^2 .
+\]
+Thus $G$ has weight at least two. Temporarily invert $\tau\sigma$
+and use $X=G/(\tau\sigma)$. Then $X^{d+1}=0$ modulo $\mathfrak b$,
+and $(\tau\sigma)^{p_i}(1+X)^{p_i}=q^{2p_i}$ exactly.
+
+Assign left and right weights
+\[
+ \begin{array}{c|cc}
+ j&\alpha_j&\beta_j\\ \hline
+ 1\le j\le d &(\tau\sigma)^j &(\tau\sigma)^{-j}\\
+ j=d+i &\tau^{p_i}&\sigma^{p_i}
+ \end{array}
+\]
+and put $A=\diag(\alpha_j)$, $B_0=\diag(\beta_j)$. Consider
+\begin{equation}\label{eq:rational}
+                 T=A(I_r+XC)B_0 .
+\end{equation}
+We first recover polynomial changes of basis on the whole thickened
+line, including its point on incidence.
+
+\begin{lemma}\label{lem:regular}
+Modulo $\mathfrak b$, in the localization inverting $\tau\sigma$, the
+matrix $T$ is equal to
+\[
+                 L\diag(I_d,q^{2p_1},\ldots,q^{2p_h})R_1
+\]
+for polynomial unit lower and unit upper triangular matrices
+$L,R_1$ over the original ring.
+\end{lemma}
+\begin{proof}
+The diagonal factor follows from \eqref{eq:ratios}. For an entry
+below the diagonal of the unit lower factor, at row $i$ and column
+$j$, conjugation by $A$ multiplies by $\alpha_i/\alpha_j$.
+Above the diagonal the multiplier is $\beta_j/\beta_i$ from
+conjugation by $B_0^{-1}$. The leading $d$ by $d$ block
+has unit lower factor $I_d+XS$ and unit upper factor $I_d$.
+Its weighted subdiagonal is just $G$.
+
+For all other off-diagonal positions in the respective triangles,
+the multiplier is $\tau^a\sigma^b$ with integer exponents satisfying
+$a+b\ge K$. Indeed the gap between successive $p_i$ is $2d+3$,
+the lower left multipliers have total degree $p_i-2j$ for
+$j\le d$, and the upper right ones have total degree $p_i+2j$.
+Truncate each factor entry at degree $d$ in $X$. For a term
+$\tau^a\sigma^b X^j$, expand
+\[
+  \tau^a\sigma^b X^j
+   =G^j\tau^{a+b-2j}
+              \left(1+\frac{\sigma-\tau}{\tau}\right)^{b-j}.
+\]
+Only degrees through $K-2j$ in the last binomial are needed, even
+for a negative exponent, because $G^j$ has weight at least $2j$. Every retained
+power of $\tau$ is nonnegative. This supplies polynomial triangular
+representatives with diagonal entries one.
+\end{proof}
+
+\section{A small separated matrix}
+
+The polynomial representatives in Lemma~\ref{lem:regular} have no
+prescribed width. We now realize the same jets economically. Let
+\[
+            D_0=\diag(I_d,(\tau\sigma)^{p_1},\ldots,
+                                     (\tau\sigma)^{p_h}) .
+\]
+In \eqref{eq:rational}, the difference $T-D_0$ equals $G$ times a
+matrix whose four blocks are as follows. Write
+$h_j=c_j-c_{j-1}$ for the column differences in the lemma.
+Block indices $i,j$ are local to their respective blocks.
+\[
+\begin{array}{c|c}
+ S_{ij} &
+ \tau^{i-1}\sigma^{i-1+p_j}(S h_j)_i \\[2pt] \hline
+ \mathbf 1_{j=d}\,\tau^{p_i-d-1}\sigma^{-d-1}
+ &
+ \tau^{p_i-1}\sigma^{p_j-1}p_j
+\end{array}
+\]
+For instance the bottom left block uses the common row
+$e^{\mathsf T}$ in $U$ and the bottom right uses
+$e^{\mathsf T}h_j=P_j-P_{j-1}=p_j$.
+
+In the bottom left block replace $\sigma^{-d-1}$ by
+\begin{equation}\label{eq:truncate}
+       \sum_{a=0}^{K}\binom{d+a}a
+                     (\tau-\sigma)^a\tau^{-d-1-a}.
+\end{equation}
+The resulting entries are polynomial since
+$p_i\ge 2d+2+K$. The replacement is congruent modulo
+$\mathfrak b$ after inverting $\tau\sigma$.
+The four blocks now give a product $F(\tau)H(\sigma)$ of
+inner dimension at most
+\[
+              (d-1)+d+(K+1)+1=l .
+\]
+Use one term for each nonzero entry of $S$, one per row of the
+upper right block, group the lower left block by the powers
+$\sigma^0,\ldots,\sigma^K$, and use one term for the lower right.
+Pad to width $l$. Put $T_0=D_0+GFH$.
+The congruence of $T_0$ with the polynomial expression in
+Lemma~\ref{lem:regular} holds before localization as well.
+Indeed, modulo $\mathfrak b$ the ring is free over $\Q[\tau]$ with
+basis $(\sigma-\tau)^i y^j$ for $i+2j\le K$. Thus $\tau$
+is a nonzerodivisor and $\sigma$ becomes a unit after inverting
+$\tau$ since $\sigma-\tau$ is nilpotent there.
+
+To keep the dependence on $n$ linear use the block matrix
+\begin{equation}\label{eq:actual}
+       M=\begin{pmatrix}
+                   I_l & qH\\
+                  -qF & D_0-\tau\sigma FH
+          \end{pmatrix}.
+\end{equation}
+Elimination of the first block gives $T_0$ by polynomial unit
+triangular operations. This proves the congruence in
+\eqref{eq:fake} modulo $\mathfrak b$, with the indicated
+determinant-one changes of basis. Now substitute the actual
+$\tau,\sigma,y$ into the polynomial identities. The separated
+width bound follows by adding the contributions of
+the blocks. The identity costs $l$, the two off-diagonal blocks
+cost $(n+2)l$ each by the expansion of $q$, and the last block
+costs $r+l$ by separating its diagonal and its product.
+
+For the rank calculation choose $u,v$ giving $y\ne0$, possible
+because the mixed derivatives of $y$ form the identity. Set
+$\tau=\sigma=-y$. Then $q=0$, $X=-1$, and the replacement
+\eqref{eq:truncate} is exact. At this point
+\[
+    \det M=\det T_0=(\tau\sigma)^{P_h}
+    f_h(-1)=(\tau\sigma)^{P_h}(-1)^d\binom{P_h-1}{d}\ne0
+\]
+by Pascal's identity. This is where a calculation on the tested
+lines would miss the actual rank.
+
+\section{One comparison over a family of lines}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:jets}]
+For each prescribed point impose
+\[
+ f(u_0)=-z_0,\quad \nabla f(u_0)=v_0,\qquad
+ g(v_0)=-w_0,\quad \nabla g(v_0)=u_0.
+\]
+These are separate Hermite interpolation problems. The squares
+of the point ideals on either side are pairwise comaximal, so
+the Chinese remainder theorem provides both polynomials. On the
+corresponding line $\tau=\sigma=t$. At its base point $y=0$
+by incidence and all first derivatives of $y$ vanish. As $y$
+depends only on $u,v$, this gives $y\in\I_a^2$. Therefore
+$\mathfrak b$ maps into $\I_a^{K+1}$ at every chosen line.
+
+Use as the larger family $\tau=\sigma$, $y=0$. Its codimension
+is two, since the equation in $u,v$ is nonconstant and the
+remaining one solves for $w$. For generic $u$, the polynomial in
+$v$ is nonconstant, since its gradient is $u-\nabla g(v)$.
+It has a zero over the algebraic closure. Thus the projection
+to $(u,z)$ is dominant, and the same argument applies on the
+other side. The containment
+$\mathfrak b\subseteq(\sigma-\tau,y)^{d+1}$ proves the ordinary
+derivative assertion on this entire family. Restricting further to
+$q=0$ sets the $h$ positive diagonal entries to zero, proving the
+rank assertion. For the line at the origin alone one can take $f=g=0$.
+\end{proof}
+
+\subsection*{Agreement on a graph}
+With $f(u)=u^{\mathsf T}u/2$ and $g(v)=v^{\mathsf T}v/2$ one has
+$y=-(u-v)^{\mathsf T}(u-v)/2$. On the entire graph $u=v$, $z=w$
+the comparison holds through ordinary order $2d+1$. Indeed $y$
+belongs to the square of the graph ideal. Each party separately
+sees its entire affine space on this graph.
+
+\subsection*{The first derivative that distinguishes the determinants}
+Hold $\tau=\sigma=1$. The determinant calculation now gives
+$\det M=f_h(2y+y^2)$, whereas the comparison matrix has determinant
+$(1+y)^{2P_h}$. Their difference starts at
+\[
+             -2^{d+1}\binom{P_h}{d+1}y^{d+1}.
+\]
+Thus at a smooth point with $y=0$ and $dy\ne0$ in this slice,
+order $d+1$ distinguishes the determinants. At the prescribed
+points in the $u,v$ variables, $y$ has order exactly two because
+its mixed second derivative is the identity. The first difference
+there has order $2d+2$ on this slice, exactly one beyond the
+advertised agreement.
+
+\section{Precision nearly proportional to the number of rows}
+
+A crossing identity can be used in the opposite direction here.
+It lowers the cost of manufacturing the misleading data. For a pair
+$(n,l)$ let $b$ be such that over $\Q$ there is an identity
+\[
+     X_iY_j+Z_jW_i=\delta_{ij}I_l,\qquad i,j\in\{1,\ldots,n\},
+\]
+where the two inner dimensions are at most $b$.
+
+\begin{proposition}\label{prop:short}
+Under this hypothesis all the agreements and rank assertions above
+can be realized in size $r+s$ and separated width at most
+$r+l+4s$, with $s=3l+2b$. Replace $l+d$ by $s+d$ in the identity
+block of the comparison.
+\end{proposition}
+\begin{proof}
+As in \cite[Theorem 1.1]{orders}, pad both products to width $b$
+and write $qI_l=A_0+B_1 C_1$ with
+\[
+ \begin{aligned}
+ B_1&=X(u)+Z(v),& C_1&=Y(v)+W(u),\\
+ A_0&=(z+w)I_l-X(u)W(u)-Z(v)Y(v).
+ \end{aligned}
+\]
+Here $X(u)=\sum_i u_i X_i$ and similarly for the other families.
+Each entry of these three matrices is a sum of two polynomials, one
+in each party's variables. Introduce the following $s$ scalar
+unknowns in five groups for an input vector $\xi$ of length $r$,
+in the order displayed.
+\[
+ y_0=H\xi,\quad c_1=C_1 y_0,\quad y_1=A_0y_0+B_1c_1,\quad
+ c_2=C_1 y_1,\quad y_2=A_0y_1+B_1c_2 .
+\]
+Take as the first $s$ rows the left sides minus the right sides,
+with the unknowns before $\xi$ in the column order. The last $r$
+rows are
+\[
+                       Fy_2+(D_0-\tau\sigma FH)\xi .
+\]
+The leading block is unit lower triangular, hence eliminating it
+is possible by polynomial operations of determinant one. The
+Schur complement is exactly $T_0$, since $y_2=q^2H\xi$. Thus the
+same comparison and the same generic rank calculation apply.
+
+Each of the first $s$ rows is a sum of two rows from the two
+parties, so the upper strip has separated width at most $2s$.
+Likewise the lower left block has width at most $2s$ by columns.
+The lower right block costs $r+l$ as before.
+\end{proof}
+
+\begin{corollary}\label{cor:near}
+For every fixed $\epsilon>0$ there are $h=n^{O_\epsilon(1)}$
+and examples of size and width $h+o(h)$ with the agreements of
+Theorem~\ref{thm:jets} through at least $h/n^\epsilon$ derivatives
+even on the codimension-two family.
+\end{corollary}
+\begin{proof}
+Here is the short estimate needed from the integral construction
+of \cite[Theorem 1.2 and its proof]{read}. Take
+$0<\eta<\min(1,\epsilon/3)$. For all sufficiently large $n$ there
+is a positive weight $a\le C(\log n)^2$ with at least $n$ labels
+for an absolute $C$. At every nonnegative integer $E$ it gives
+a crossing on $n$ and $Q(E)$ indices of widths at most $Q(E+a)$,
+where $Q(0)=1$ and $Q(T)\le\exp(2\sqrt T)$. Here $\log$ is natural.
+Take a fixed integer $J$ with $J\eta>2\sqrt{CJ}$. Among the first
+$J$ steps of length $a$ some ratio $Q(E+a)/Q(E)$ is at most
+$n^\eta$, since otherwise $Q(Ja)>n^{J\eta}$. The corresponding
+$Q(E)$ is at most $n^{2\sqrt{CJ}}$.
+
+Set $d=\lceil n^{2\sqrt{CJ}+1}\rceil$ and
+$h=\lceil d n^{2\eta}\rceil$. To realize $l=4d+2$ indices, take
+$\lceil l/Q(E)\rceil$ block copies and restrict the last copy to
+the remaining indices. This gives $b\le2ln^\eta$ in
+Proposition~\ref{prop:short}. Thus $s=O(d n^\eta)=o(h)$ and
+$d\ge h/n^\epsilon$ for large $n$.
+\end{proof}
+
+\section{The obstruction for two matrix cuts}
+
+We explain the implication for combining orders of vanishing in
+\cite[Sections 5--6]{read} and \cite[Section 3]{orders}.
+For the line at the origin take the factorization of the comparison
+matrix $L_0\Delta R_0$ from \eqref{eq:fake}, with all the zero
+orders included in $\Delta$. Evaluate at $u=v=0$,
+$z=w=t/2$. There the first derivatives of $\Delta$ in $u_i,v_j$
+vanish. In the mixed derivative of the product, the two terms
+$(L_0)_{u_i}\Delta (R_0)_{v_j}$ and
+$(L_0)_{v_j}\Delta(R_0)_{u_i}$ factor in opposite orders.
+Subtract them and strip the outer bases. Restricting to the
+positive positions of orders $e_b=2p_b$ gives
+\begin{equation}\label{eq:residual}
+ \delta_{ij}\diag(e_b t^{e_b-1})
+          +A_{ij}\diag(t^{e_b})+\diag(t^{e_b})B_{ij},
+\end{equation}
+with $A_{ij},B_{ij}$ regular at zero. Here they come from
+$L_0^{-1}(L_0)_{u_i v_j}$ and $(R_0)_{u_i v_j}R_0^{-1}$.
+
+On the other hand, the raw mixed derivative equals $P_{u_i}B_{v_j}$
+by the jet congruence. Hence \eqref{eq:residual} has a two-cut
+decomposition of total width at most the stated inner dimension
+plus twice the matrix size. The errors are genuine derivatives of
+polynomial changes of bases and satisfy all compatibility conditions
+from the jet congruence through order $2d+1$. For $h$ polynomial in
+$n$ with $h\ge dn$, uniformly eliminating these errors at cost
+$h n^{o(1)}$ even in the border model would contradict the
+unequal-wire lower bound \cite[Theorem 1]{price}.
+
+There is a short warning already at the level of valuations alone.
+Take $h=n$, set $e_b=2b+1$ for $1\le b\le h$, and use the array
+$\delta_{ij} e_s t^{b+s}$ in positions $(b,s)$. Its first cut
+has rank $n$ by separating the row factor $t^b$ and column factor
+$e_s t^s$. Its diagonal is the desired one, and each off-diagonal
+order is at least $\min(e_b,e_s)$. The corresponding error is
+absorbed by a strictly lower first multiplier and a strictly upper
+second multiplier in \eqref{eq:residual}. Theorem~\ref{thm:jets}
+supplies the additional integrability, high derivatives, and
+simultaneous separated factors.
+
+The missing information is motion over the generic divisor.
+A generic rank drop is a polynomial identity there, and can impose
+conditions involving higher derivatives than the available budget
+or arbitrarily many points of the \emph{same} matrix. The theorem
+leaves that question open.
+
+\begin{thebibliography}{9}
+\bibitem{read} Jason Gray mathematics programme,
+\emph{Reading a point by rank}, 26 December 2026,
+\texttt{research/necessary-methods/crossing-probes.tex}.
+\bibitem{orders} Jason Gray mathematics programme,
+\emph{Reading many orders of contact with one linear system},
+\texttt{simultaneous.tex}.
+\bibitem{price} Jason Gray mathematics programme,
+\emph{A superpolynomial lower bound for reading incidence},
+\texttt{research/necessary-methods/two-cut-price.md}.
+\end{thebibliography}
+\end{document}

@@ -102,4 +102,16 @@ bd875cca2afc5b9dd1f8993b647d86a5c42eb7ea80122e334593f94338aadbf2  ./research-dra
 261fbf2daf0e748767024d45f92873d36cb8702a5520bd05d0baae9179e2b005  ./research-drafts/necessary-methods/five-requests-2026-12-26/CHECKS.txt
 b51bf70df263b19bbd9d14558efec983c6de95f31b25ba34a2bdc975482f73ac  ./research-drafts/necessary-methods/five-requests-2026-12-26/SOURCE-BLOBS.tsv
 dfa47db0fe8f19e22beabed70a2fc016e15686a9b8a2283c0861fa8691c64723  ./research-drafts/necessary-methods/five-requests-2026-12-26/SHA256SUMS
-97a12fa5bc9dfe311c493bf98d8163c14620adbb2eb35d9ce0fae6d716f6f873  ./README.md
+d40f58dc6da659277d9bf45f105d8705dfef28ba433290e3b83ac36655a89017  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/exterior_rigidity_check.py
+b4366725ee710476d8637e0f047f7efc2af8214bb2fd1741f753d557efa2072b  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/exterior-rigidity.pdf
+940bf86f7f3aef63b5d7bfc20a316c5e59badb50032cb5f8dc8dc22fa5793556  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/exterior-rigidity.tex
+58375fb69a27972082e88d65829662461efc03083244ab9ca0b92ad2ef7573a0  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/finite_jets_check.py
+a814dc8926b61c1d55d4f486bcbffeebbd8c37b708ec8516336ef6a1c69711b3  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/finite-jets.pdf
+b0cb931ec188b133d041720531d748d2ce876896e0e64e4c6ff29f821352991f  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/finite-jets.tex
+1bb05621ea859d22c052cb469c47de5a90d36422269d0e174d6cca6cf91c35bc  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/README.md
+23b4530dd01afc33ff74a13828d22acff830d20d794195f10c23068bec7328d9  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/simultaneous_check.py
+e3a2a3135f4ec2f47d044f17e3f3a33a1d3b1174fb4393989eca5ce6fbfa9fd0  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/simultaneous.pdf
+196dc08aa3a6bec6dcb1760f7ed9639a974c042c168f3c792bf550ece520202a  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/simultaneous.tex
+7f86e01f10687acb2d31f90eee2a441c3ba640c03c34ad350cb4ff4500a2837d  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/SOURCE-BLOBS.tsv
+64043fc1f48e2d7bb9668b06c74b16edbaf828a20cf4de83e21eb6ebd43c1009  ./research-drafts/necessary-methods/incidence-rigidity-2026-12-26/SHA256SUMS
+de49a0cc4e788ae577cab14cf90e1a7dfc54061bed2ec7cb9d8ebb7fc7cc5260  ./README.md

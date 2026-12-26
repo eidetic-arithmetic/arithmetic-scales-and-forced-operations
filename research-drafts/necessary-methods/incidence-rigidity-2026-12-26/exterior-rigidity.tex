@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={When rank measurements force the exterior algebra},
+pdfauthor={Jason Gray mathematics programme}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\gll}{\mathfrak{gl}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\kk}{\mathbb K}
+\setlength{\emergencystretch}{1.3em}
+\title{When rank measurements force the exterior algebra}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a rational matrix product detect point--hyperplane incidence
+by a large change in rank? With $m$ homogeneous coordinates, the
+exact maximum drop divided by inner dimension is
+$\lfloor m^2/4\rfloor/(m(m-1))$. Every maximizer has inner dimension
+divisible by $\binom m{\lfloor m/2\rfloor}$. We prove the full
+piecewise linear tradeoff with generic rank. At its interior vertices for $m\ge3$ the
+entire measurement, at the level of subspaces, consists of copies
+of the exterior construction, allowing Frobenius twists in
+positive characteristic. No assumption on degrees, orders of
+contact or equivariance is needed. The finite mechanism is a
+sharp inequality for unrelated oblique projections. Its integer
+correction forces a common coordinate basis at equality. Varying
+that basis then recovers the signs and powers in the exterior
+construction.
+\end{abstract}
+
+\section{The measurement and the exact optimum}
+
+Let $V$ have dimension $m\ge2$ over a field $\kk$, and let $W$
+have dimension $N>0$. Take rational matrices $B(x)$ and $P(\alpha)$
+on open charts in the projective spaces of $V$ and $V^*$ respectively.
+Their product factors through $W$. Write
+\[
+ H=\rk P(\alpha)B(x)\ \text{ generically},\qquad
+ H-g=\rk P(\alpha)B(x)\ \text{ generically on }\alpha(x)=0 .
+\]
+Both projections from the incidence divisor are dominant, so the
+charts meet a dense open of it. Throughout, generic means over
+the relevant function field, also for finite base fields.
+We consider $0<H<N$. The motivating problem \cite{cross} asks for
+small $N$ at a fixed positive $g/N$. We determine the optimal
+fractions and the necessary size and structure at optimality.
+The question of polynomial size at smaller fractions remains open.
+
+Let $L_m:[0,m]\to\mathbb R$ be the piecewise linear interpolation
+of $j\mapsto j(m-j)$ on the integers. Set $s=mH/N$.
+
+\begin{theorem}\label{thm:main}
+Every rational measurement satisfies
+\begin{equation}\label{eq:bound}
+                 \frac gN\le\frac{L_m(s)}{m(m-1)} .
+\end{equation}
+All rational points on this upper boundary are attained.
+At equality, there are nonnegative integers $d_j$ supported on
+$j\in\{\lfloor s\rfloor,\lceil s\rceil\}$ such that
+\begin{equation}\label{eq:count}
+ (N,H,g)=\sum_j d_j
+ \left(\binom mj,\binom{m-1}{j-1},\binom{m-2}{j-1}\right),
+\end{equation}
+where out-of-range coefficients vanish. Thus the largest $g/N$
+is $\lfloor m^2/4\rfloor/(m(m-1))$, and every realization of
+this maximum costs a positive multiple of
+$\binom m{\lfloor m/2\rfloor}$ dimensions.
+\end{theorem}
+
+\begin{theorem}\label{thm:rigid}
+Suppose $m\ge3$ and $s=k$ is integral. Equality in
+\eqref{eq:bound} holds precisely when the following description
+holds over $\kk$. In a single fixed identification of $W$ with a direct sum of
+$\binom mk$-dimensional spaces $\bigwedge^k V$, the image of
+$B(x)$ and the kernel of $P(\alpha)$ on dense opens are the
+corresponding direct sums of
+\begin{equation}\label{eq:exterior}
+ x^{[q]}\wedge\bigwedge^{k-1} V,\qquad
+ \bigwedge^k(\ker\alpha^{[q]}).
+\end{equation}
+Here $[q]$ takes coordinatewise powers in a fixed basis and its
+dual. Each summand has its own $q$, necessarily $1$ in characteristic
+zero and a power of $p$, including $1$, in characteristic $p>0$.
+In particular both factors have generic rank $H$ even if
+redundant rows or columns were allowed.
+\end{theorem}
+
+Indeed for $1\le j<m$ use exterior multiplication by $x$ followed
+by contraction by $\alpha$, taking $\bigwedge^j V$ as intermediate
+space. A basis starting with $x$ and otherwise in $\ker\alpha$
+shows complementarity off incidence. On incidence extend $x$ to a
+basis of $\ker\alpha$, then to a basis of $V$. The intersection
+has dimension $\binom{m-2}{j-1}$. This realizes the $j$th triple
+in \eqref{eq:count}. The same holds with the indicated powers.
+The endpoints are scalar zero and identity measurements.
+Direct sums interpolate the adjacent vertices in any rational
+proportion. For $m=2$ the subspace rigidity can fail even in
+characteristic zero. On an affine chart use the line $(1,t^2)$
+at the point $(1,t)$ and the same line as the kernel at its
+annihilator. The measurement attains the bound and the map on
+lines has degree two.
+
+\section{A finite inequality with an integer correction}
+
+Consider $m$ unrelated decompositions $W=F_i\oplus E_i$. Write
+$P_i$ for projection onto $F_i$ along $E_i$, $h_i=\dim F_i$,
+$h=\sum_i h_i$, and
+\[
+                f(X)=\sum_i\dim(F_i\cap X).
+\]
+For any integer $0\le r<m$ put $\phi(X)=f(X)-r\dim X$.
+
+\begin{theorem}\label{thm:finite}
+For every $r$ as above,
+\begin{equation}\label{eq:finite}
+ \sum_{i,j}\rk(P_iP_j)\ \ge\ (2r+1)h-r(r+1)N,
+ \qquad\text{or equivalently}\qquad
+ \sum_i\phi(E_i)\ \le\ (m-r-1)\phi(W).
+\end{equation}
+Equality holds precisely when all $P_i$ are coordinate projections
+in one basis and every coordinate occurs in $r$ or $r+1$ of
+the $F_i$. Thus $\sum_i f(E_i)\le N L_m(h/N)$.
+\end{theorem}
+
+The real-valued quadratic lower bound $h^2/N$ for the rank sum
+would allow nonintegral average coordinate counts at no penalty.
+The next lemma supplies the integer correction. It permits
+arbitrary test spaces, as complementarity need not survive
+passage to a quotient.
+
+\begin{lemma}\label{lem:correction}
+Suppose $0\le\phi(W)$, $\phi(Y)\le\phi(W)$ and
+$f(Y)\le(r+1)\dim Y$ for every $Y\subseteq W$. For arbitrary
+$B_i\subseteq W$ one has
+\begin{equation}\label{eq:correction}
+ \sum_i\big(\phi(B_i)-\dim(F_i\cap B_i)\big)
+                      \le(m-r-1)\phi(W).
+\end{equation}
+It is strict if $\phi(W)>0$ and $f(Y)<(r+1)\dim Y$
+for all nonzero $Y$.
+\end{lemma}
+\begin{proof}
+Induct on dimension. When $\phi(W)=0$ all summands are nonpositive.
+Otherwise, among spaces $Y$ with $\phi(Y)>0$ choose one minimizing
+$\dim Y-\phi(Y)$. Write $n=\dim Y$, $d=\phi(Y)$,
+$a_i=\dim(F_i\cap Y)$. Thus $0<d\le n$ and $\sum_i a_i=rn+d$.
+
+For $T=B_i\cap Y$,
+\[
+       d-\phi(T)+\dim(F_i\cap T)\ \ge\ \min(a_i,d).
+\]
+Indeed for $\phi(T)\le0$ the left side is at least $d$.
+Otherwise the minimizing property gives
+$d-\phi(T)\ge n-\dim T$, which suffices by dimension.
+Now $\sum_i\min(a_i,d)\ge(r+1)d$. If at least $r+1$ of the
+$a_i$ are at least $d$, this is immediate. If only $b\le r$
+are, the sum is at least
+\[
+               bd+rn+d-bn=(r+1)d+(r-b)(n-d).
+\]
+This proves the required estimate on $Y$.
+
+On $W/Y$ use the images of $F_i$ and $B_i$. For $Z\supseteq Y$,
+the quotient function satisfies
+$\bar\phi(Z/Y)=\phi(Z)-d$. Its maximum is at the whole quotient,
+and $\bar\phi(Z/Y)\le \dim(Z/Y)$ by minimality when
+$\phi(Z)>0$ and trivially otherwise. Thus induction applies.
+The left side of \eqref{eq:correction} is bounded by the sum of
+the two left sides for $Y$ and $W/Y$. Indeed it counts only
+intersections of $F_j$ with $B_i$ for $j\ne i$, less a dimension
+term. Each intersection projects into the intersection of
+the images, and dimensions in the subtracted term add exactly.
+
+Finally assume the strictness hypotheses. Then $d<n$. If
+$b\le r$, numerical equality forces $b=r$ and all these $r$
+spaces contain $Y$. Any further nonzero $F_j\cap Y$ would
+violate strictness on that subspace, and one exists since $d>0$.
+If at least $r+1$ terms reach $d$, numerical equality would give
+exactly $r+1$ nonzero $a_i$. The corresponding intersections
+with $Y$ have total codimension $n-d<n$ in $Y$, so have a
+nonzero common intersection, again impossible.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{thm:finite}]
+Starting at $X_0=0$, choose $X_t$ strictly containing $X_{t-1}$
+to maximize
+\[
+ \lambda_t=\frac{f(X_t)-f(X_{t-1})}{\dim X_t-\dim X_{t-1}},
+\]
+taking a maximizer of largest dimension. Continue to $X_\ell=W$.
+These slopes are nonnegative and strictly decreasing by taking
+weighted averages. On $W_t=X_t/X_{t-1}$ of dimension $n_t$ take
+the images $A_{i,t}$ and $B_{i,t}$ of $F_i\cap X_t$ and
+$E_i\cap X_t$. Use $f_t,\phi_t$ for the functions defined by
+the $A_{i,t}$. Then
+\[
+       f_t(W_t)=\lambda_t n_t,\qquad
+       f_t(Y)\le\lambda_t\dim Y
+\]
+by maximality, since the quotient function is the difference
+relative to $X_{t-1}$. Put $b_t=\sum_i\dim B_{i,t}$.
+Complementarity gives
+\begin{equation}\label{eq:prefix}
+ \sum_{t\le u} b_t\le\sum_{t\le u}(m-\lambda_t)n_t,
+                         \qquad\text{with equality for }u=\ell.
+\end{equation}
+
+Projecting each off-diagonal intersection into the corresponding
+graded intersections, as in Lemma~\ref{lem:correction}, gives
+\[
+ \sum_i\phi(E_i)\le\sum_t C_t,\qquad
+ C_t=\sum_i\big(\phi_t(B_{i,t})-\dim(A_{i,t}\cap B_{i,t})\big).
+\]
+For $r\le\lambda_t\le r+1$ the lemma yields
+$C_t\le(m-r-1)(\lambda_t-r)n_t$, strictly for interior slopes.
+For the other layers use $C_t\le(\lambda_t-r)b_t$.
+The coefficients $\lambda_t-r$ on these other layers, extended
+by zero on the middle layers, are nonincreasing. Hence summation
+by parts using \eqref{eq:prefix} bounds the sum on the other
+layers by
+\[
+       \sum_{t:\lambda_t\notin[r,r+1]}
+               (\lambda_t-r)(m-\lambda_t)n_t .
+\]
+Each summand here is strictly below
+$(m-r-1)(\lambda_t-r)n_t$. Summing all the bounds gives
+\eqref{eq:finite} and shows that equality allows only the two
+slopes $r,r+1$. The equivalence follows from
+$\rk(P_i P_j)=h_j-\dim(E_i\cap F_j)$.
+\end{proof}
+
+\subsection*{Splitting the equality case}
+
+We first give a splitting observation. Suppose a space $X$
+is preserved by the $P_i$ and both $X$ and $W/X$ have common
+coordinate bases, with coordinates indexed by their membership
+sets. For each quotient membership $S$ and each membership $T$
+in $X$ assume $\lvert |S|-|T|\rvert\le1$. Also suppose
+\begin{equation}\label{eq:onto}
+ F_j\cap E_i\longrightarrow
+    \im\bar P_j\cap\ker\bar P_i\quad\text{is onto for }i\ne j ,
+\end{equation}
+where bars denote quotient projections. Then the whole space
+has a common coordinate basis.
+
+Indeed choose a linear section of the quotient.
+Write $c_{i,T,S}$ for the off-diagonal block of $P_i$ from
+the quotient coordinates of type $S$ to the $X$ coordinates
+of type $T$. Idempotence gives $c_{i,T,S}=0$ unless
+$i\in S\triangle T$. For $i\in T\setminus S$ and
+$j\in S\setminus T$, a quotient vector of type $S$ lifts to
+$F_j\cap E_i$ by \eqref{eq:onto}. Its $X$ coordinate of type $T$
+must equal $c_{j,T,S}$ applied to the quotient vector since
+$P_j$ fixes the lift. It must also equal $-c_{i,T,S}$ applied
+to the same vector since $P_i$ kills it.
+Thus $c_{j,T,S}=-c_{i,T,S}$. If both differences are nonempty,
+add to the section on this block the common map $c_{j,T,S}$ for
+$j\in S\setminus T$. If just one difference is nonempty it
+contains a single index, so make the same adjustment using
+$c_{j,T,S}$ or $-c_{i,T,S}$ as applicable. These independent
+adjustments give a section intertwining every projection.
+
+\begin{proof}[Completion of Theorem~\ref{thm:finite}]
+First suppose there is just one slope $k$, equal to $r$ or
+$r+1$. Then $f(Y)\le k\dim Y$ and equality in \eqref{eq:finite}
+means that every $E_i$ is tight, meaning $f(E_i)=k\dim E_i$.
+Tight spaces are closed under sums and intersections by
+supermodularity of $f$. For any two tight spaces $Y,Z$,
+\begin{equation}\label{eq:distributes}
+       F_i\cap(Y+Z)=(F_i\cap Y)+(F_i\cap Z)
+\end{equation}
+for each $i$, since the dimension inequalities from the
+inclusions of the right sides in the left must all be equalities.
+
+Choose a maximal proper tight space $X$. For each $i$ either
+$E_i\subseteq X$ or $E_i+X=W$. In the latter case
+\eqref{eq:distributes} gives $F_i\subseteq X$. In both cases
+$P_i$ preserves $X$. On $W/X$ it acts as identity in the first
+case and zero in the second. Subtracting the tight equations
+for $W$ and $X$ shows that exactly $k$ indices act as identity.
+For the restricted projections on $X$ the same tightness
+conditions hold because all $E_i\cap X$ are tight. Induct on
+dimension to get common coordinates on $X$ with membership
+size $k$, taking the zero space as the base. Finally if the
+target in \eqref{eq:onto} is nonzero, $E_i+X=W$ and
+\eqref{eq:distributes} applied to $F_j$ gives surjectivity.
+The splitting observation completes this case.
+
+If both slopes occur, write $X=X_1$ for the first layer of
+slope $r+1$. In the final layer of slope $r$, equality forces
+$A_{i,2}\cap B_{i,2}=0$ for every $i$ because
+$\phi_2(B_{i,2})\le0$ and $C_2=0$. Thus $b_2\le(m-r)n_2$.
+By \eqref{eq:prefix} this means equality at both prefixes,
+so every $P_i$ preserves $X$. Both layers attain equality and
+have common coordinates by the one-slope case. All the
+intersection projections used in bounding $\sum_i\phi(E_i)$
+by $\sum_t C_t$ must be onto, giving \eqref{eq:onto}.
+Apply the splitting observation once more. The converse follows
+by counting the contribution of each coordinate.
+\end{proof}
+
+\section{The projection attached to a point and a hyperplane}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First take $H$ rows and $H$ columns of the original product
+whose minor is generically nonzero. Use the corresponding
+restricted factors, and write $F(x)$ for the image of the
+restricted right factor and $E(\alpha)$ for the kernel of
+the restricted left factor. Their dimensions are $H,N-H$
+generically. Off incidence they are generically complementary,
+and at generic incidence their intersection has dimension at
+least $g$.
+
+Take a generic ordered basis $x_1,\ldots,x_m$ with dual
+$\alpha_1,\ldots,\alpha_m$. Each diagonal pair is generic off
+incidence, and each distinct pair $(x_i,\alpha_j)$ is generic
+on incidence in projective coordinates. These are precisely
+the two orbits under change of basis. Theorem~\ref{thm:finite}
+applied to $F(x_i),E(\alpha_i)$ gives
+\[
+             m(m-1)g\ \le\ N L_m(mH/N).
+\]
+At equality the restricted drop is exactly $g$ and the
+projections $J_i$ onto $F(x_i)$ along $E(\alpha_i)$ are
+simultaneously coordinate. Each coordinate has membership size
+$\lfloor s\rfloor$ or $\lceil s\rceil$, using the average when
+$s$ is integral. For every $S\subseteq\{1,\ldots,m\}$ the common
+coordinate space $W_S$ of type $S$ is the image of
+\[
+             \prod_{i\in S}J_i\prod_{i\notin S}(I-J_i).
+\]
+Its dimension depends only on $|S|$, since permuting a generic
+frame preserves generic ranks. Denote this dimension by $d_{|S|}$.
+Counting all coordinates, coordinates containing $1$, and those
+containing $1$ but missing $2$ proves \eqref{eq:count}.
+The constructions given earlier finish the proof.
+\end{proof}
+
+\section{The effect of changing a frame}
+
+Assume equality with $s=k$ integral and $m\ge3$. Work over the
+algebraic closure for now. Let $J(x,\alpha)$ be projection
+onto $F(x)$ along $E(\alpha)$ for generic pairs. It is rational
+and homogeneous of degree zero in each argument. In every
+generic dual frame we have $J_i=J(x_i,\alpha_i)$ and
+\begin{equation}\label{eq:sum}
+                       \sum_i J_i=kI_W .
+\end{equation}
+This is a matrix equality over the field, whereas the membership
+sizes $k$ obtained earlier are ordinary integers.
+
+\begin{lemma}\label{lem:frame}
+In one generic dual frame there are additive matrix polynomials
+$U_{ij}(t)$ for $i\ne j$ such that
+\begin{align}
+ J\left(x_j+\sum_{i\ne j}t_ix_i,\alpha_j\right)
+          &=J_j+\sum_{i\ne j}U_{ij}(t_i),\label{eq:point}\\
+ J\left(x_j,\alpha_j+\sum_{i\ne j}t_i\alpha_i\right)
+          &=J_j+\sum_{i\ne j}U_{ji}(t_i).\label{eq:dual}
+\end{align}
+On $W_S$, the operator $U_{ij}$ is zero unless $j\in S$ and
+$i\notin S$, in which case it maps to $W_{S-\{j\}+\{i\}}$.
+\end{lemma}
+\begin{proof}
+Use the first two members $x,y$ and $\alpha,\beta$ of a generic
+dual frame. Replacing $x$ by $x+y$ replaces $\beta$ by
+$\beta-\alpha$ and fixes all other entries. Subtracting
+\eqref{eq:sum} gives
+\begin{equation}\label{eq:difference}
+ J(x+y,\alpha)-J(x,\alpha)
+       =J(y,\beta)-J(y,\beta-\alpha).
+\end{equation}
+For generic $\alpha$, a generic $y\in\ker\alpha$, and two
+generic $x,x'$ with $\alpha(x)=\alpha(x')=1$, choose
+$\beta$ with $\beta(y)=1$ and $\beta(x)=\beta(x')=0$.
+This is possible by the independence of $x,x',y$.
+Equation~\eqref{eq:difference} applies with both $x$ and $x'$.
+To check genericity, the space of this data with the three
+vectors independent is irreducible, as the choices of $\beta$
+form an affine bundle. Forgetting either $x$ or $x'$ dominates
+the space of two members of a dual frame. In fact the forgotten
+vector can be obtained by adding a nonzero member of
+$\ker\alpha\cap\ker\beta$ to the other. Thus both identities
+hold on a common dense open.
+
+The difference on the left is consequently independent of $x$,
+as a rational identity on the affine hyperplane $\alpha(x)=1$.
+These differences are additive in $y$ by telescoping. Any
+additive rational function on a vector space over the algebraic
+closure is a polynomial. Indeed its maximal regular locus is
+translation invariant by a dense open of translations by
+additivity, so has empty complement. It is the sum of its
+restrictions to the coordinate lines. A univariate additive
+polynomial has only exponents $q=1$ in characteristic zero or
+$q=p^a$ in characteristic $p$. This follows by comparing
+binomial coefficients in the addition law, using
+$(1+z)^n=\prod_a(1+z^{p^a})^{n_a}$ for the base-$p$ digits $n_a$.
+
+Thus the first formula holds. Interchanging basis and dual
+basis gives an analogous second formula, and the signs and
+indices follow by replacing $x_j$ by $x_j+t x_i$, which replaces
+$\alpha_i$ by $\alpha_i-t\alpha_j$. The two moving projections
+become $J_j+U_{ij}(t)$ and $J_i-U_{ij}(t)$ by \eqref{eq:sum}.
+The first has unchanged kernel and the second unchanged image.
+Writing $U=U_{ij}(t)$ gives
+\[
+       UJ_j=U,\qquad J_jU=0,\qquad J_iU=U,\qquad UJ_i=0 .
+\]
+For example the first assertion follows by applying the new
+projection to the old kernel, and the second by composing on
+the left with the old projection. Every other $J_\ell$ commutes
+with $U$ by commutation in the moving frame. This proves the
+support assertion.
+
+All frame choices here and below impose only finitely many
+generic conditions. In particular each moving frame is generic
+over the parameter field since its change of basis is invertible.
+Thus identities on the parameter lines used below hold as
+rational identities, regardless of which individual frames lie
+outside the domain of the original factors.
+\end{proof}
+
+\section{Recovering the exterior construction}
+
+Use the graph on the $k$-subsets in which an edge changes
+one index. For an oriented edge $S\to T=S-\{j\}+\{i\}$, denote
+the restriction of $U_{ij}(t)$ by $A_{TS}(t)$. It maps
+$W_S$ to $W_T$. Two relations suffice.
+
+\begin{lemma}\label{lem:triangle}
+On each edge and triangle respectively,
+\begin{align}
+       A_{ST}(1/t)A_{TS}(t)&=I_{W_S},\label{eq:inverse}\\
+       A_{RT}(t)A_{TS}(u)&=\epsilon A_{RS}(tu).
+                                            \label{eq:triangle}
+\end{align}
+Here $\epsilon=1$ when the three vertices have $k-1$ common
+indices, and $\epsilon=-1$ when their union has size $k+1$ and
+they have $k-2$ common indices.
+\end{lemma}
+\begin{proof}
+For a point with coordinate $j$ normalized to one,
+\eqref{eq:point} expresses $F(x)$ as the graph over
+$\im J_j$ of $\sum_{i\ne j} U_{ij}(t_i)$.
+For a form with coordinate $j$ normalized to one,
+\eqref{eq:dual} expresses $E(\alpha)$ as the graph over
+$\ker J_j$ of $-\sum_{i\ne j} U_{ji}(t_i)$.
+For $v\in W_S$ and the edge above, the vector
+$v+U_{ij}(t)v$ belongs to $F(x_j+t x_i)$. In the chart with
+coordinate $i$ normalized to one its base vector is
+$U_{ij}(t)v$. Comparing the $W_S$ coordinates proves
+\eqref{eq:inverse}.
+
+For the first type of triangle, $S$ contains $\ell$ and omits
+$i,j$. First replace $\ell$ by $j$, then $j$ by $i$.
+In the chart of $\ell$ the graph for the point
+$x_\ell+u x_j+tu x_i$ contains
+\[
+              v+U_{j\ell}(u)v+U_{i\ell}(tu)v .
+\]
+In the chart of $j$ the base vector is $U_{j\ell}(u)v$.
+Comparing the component at the last vertex gives
+$U_{ij}(t)U_{j\ell}(u)v=U_{i\ell}(tu)v$.
+
+For the second type, $S$ contains $\ell,j$ and omits $i$.
+First replace $j$ by $i$, then $\ell$ by $j$.
+The kernel graph for the form
+$\alpha_i+u\alpha_j+tu\alpha_\ell$ contains
+\[
+                v-U_{ij}(u)v-U_{i\ell}(tu)v .
+\]
+In the chart of $j$ the base vector is $-U_{ij}(u)v$.
+Comparison gives $U_{j\ell}(t)U_{ij}(u)v=-U_{i\ell}(tu)v$.
+These exhaust the possibilities, since two one-index changes
+from the same vertex are adjacent exactly when they share
+the removed index or the inserted index.
+\end{proof}
+
+Write $A_{TS}(t)=\sum_q t^q A_{TS,q}$. In \eqref{eq:inverse}
+every nonzero exponent $q-q'$ occurs at most once. In positive
+characteristic its $p$-adic valuation determines the smaller
+power and the difference determines the larger one. Thus
+\[
+       A_{ST,q'} A_{TS,q}=0\ (q'\ne q),\qquad
+       \sum_q A_{ST,q} A_{TS,q}=I_{W_S}.
+\]
+Together with the reverse-edge identities, these give mutually
+orthogonal idempotents
+$D_{S,T,q}=A_{ST,q} A_{TS,q}$ summing to the identity.
+Here orthogonality just means vanishing products.
+Each $A_{TS,q}$ is an isomorphism on its corresponding summand
+onto the reverse one and zero on the other summands.
+
+These idempotents at $S$ are independent of the neighbor $T$.
+In fact on a triangle, comparison of the $t^q u^q$ coefficient
+in \eqref{eq:triangle} and its reverse gives
+\[
+       D_{S,R,q}= A_{ST,q}D_{T,R,q}A_{TS,q}.
+\]
+This is unchanged on multiplication by $D_{S,T,q}$ on either
+side. Reversing $T,R$ proves equality. The neighbors of $S$
+are indexed by the removed and inserted indices. Connecting
+pairs sharing either entry gives a connected graph.
+Consequently the spaces $W_{S,q}=\im D_{S,T,q}$ define a
+decomposition respected by every edge.
+
+Fix $q$. Use the ordered exterior monomial basis from the chosen
+frame, and let $\sigma_{TS}$ be the sign of replacing $j$ by
+$i$ and sorting in increasing order. These scalars satisfy
+\eqref{eq:inverse} and \eqref{eq:triangle} at $t=u=1$, since
+changing the same factor twice preserves its position before
+sorting, whereas the other two-step change exchanges two
+factors. Thus the isomorphisms
+$\sigma_{TS}^{-1} A_{TS,q}:W_{S,q}\to W_{T,q}$ have identity
+product around every triangle and along an edge followed by its
+reverse.
+
+They have identity product around every closed walk. Fix a
+base vertex $S_0$ and measure depth by $|S\setminus S_0|$.
+An edge with endpoints at the same positive depth has a common
+neighbor one level lower. If it exchanges two indices outside
+$S_0$, replace the exchanged index by a missing member of $S_0$.
+For an exchange inside $S_0$, remove an extra outside index
+and include both exchanged indices. Thus a triangle replaces
+each edge at maximum depth by two edges through a lower vertex.
+The lower neighbors of a maximum-depth vertex are connected
+among themselves by changing one of the removed and inserted
+indices at a time. Triangle moves and backtracking therefore
+eliminate that vertex from the walk. Induction on depth proves
+the assertion.
+
+We may now identify all $W_{S,q}$ with one space $D_q$ by
+transport from $S_0$. In these coordinates the edge operators
+are just $t^q\sigma_{TS} I_{D_q}$. The point graph in
+\eqref{eq:point} is exactly exterior multiplication by
+$x^{[q]}$ at the level of images. Indeed an exterior monomial
+containing $j$ changes by replacing the factor indexed by $j$ with the
+normalized point, with the given powers. The dual graph
+likewise replaces each remaining basis vector $x_i$ for
+$i\ne j$ by $x_i-t_i^q x_j$ in monomials missing $j$.
+This gives precisely the kernel in \eqref{eq:exterior}.
+The powers here use the chosen frame. A fixed change from
+any other reference basis acts on the powered coordinates by
+the correspondingly powered change of basis and dually on
+forms. Thus it is absorbed into the identification of $W$.
+
+\begin{proof}[Completion of Theorem~\ref{thm:rigid}]
+The identification descends even for a finite field. In the
+reference basis over $\kk$, the projection of one exterior
+summand is
+\[
+     \frac{x^{[q]}\wedge\iota_{\alpha^{[q]}}}{\alpha(x)^q},
+\]
+where $\iota$ denotes contraction. Hence if $Q$ is the largest
+power occurring, $\alpha(x)^Q J(x,\alpha)$ is polynomial over
+the algebraic closure and thus over $\kk$ by coefficient
+comparison after clearing denominators. We may evaluate the
+resulting extension of $J$ on the standard frame and its
+elementary changes over $\kk$, using indeterminates for the
+parameters. After scalar extension these projections give just
+the coordinate spaces and edge operators of the identified
+exterior copies in the reference basis. Their joint spaces,
+the coefficient idempotents and the transport maps are therefore
+defined over $\kk$. Choosing bases at the base vertex over
+$\kk$ gives the required identification over $\kk$.
+
+Finally restore the omitted rows and columns. For generic
+incident pairs the rank of the restricted product already
+equals the rank of the full product. Hence the full left
+factor must kill $F(x)\cap E(\alpha)$. For fixed generic
+$\alpha$ these intersections span $E(\alpha)$ as $x$
+varies generically in $\ker\alpha$. On each copy they are
+$x^{[q]}\wedge\bigwedge^{k-1}\ker\alpha^{[q]}$. This proves
+the kernel assertion. The full right image must likewise be
+contained in $F(x)+E(\alpha)$ for generic incident pairs.
+For fixed generic $x$, intersect these latter sums modulo
+$F(x)$. On each copy the images of the $E(\alpha)$ are the exterior powers
+of the hyperplanes of $V/\kk x^{[q]}$. Their
+intersection is zero since contraction by all forms kills
+only zero in positive exterior degree. These span and
+intersection assertions need only a dense open by polynomial
+dependence, since powering preserves density over the closure. This proves the image assertion and completes
+the proof.
+\end{proof}
+
+\paragraph{Exact checks.}
+The companion \path{exterior_rigidity_check.py} tests the finite
+inequality and both directions of its equality criterion on all
+$521{,}855$ multisets of four projections on $\mathbb F_2^3$
+and all $8{,}568$ multisets of five on $\mathbb F_3^2$.
+It computes the ranks from exterior multiplication matrices in
+dimensions three through seven, checks all $9{,}228$ directed
+triangles there, and separates the powers $1,3,9$ in a mixed
+example by polynomial coefficients in characteristic three.
+
+\begin{thebibliography}{9}
+\bibitem{cross} Jason Gray mathematics programme,
+\emph{Reading a point by rank. Hyperplane incidence, two matrix
+cuts and a finite exterior algebra}, 26 December 2026,
+\path{research/necessary-methods/crossing-probes.tex}.
+\end{thebibliography}
+\end{document}
