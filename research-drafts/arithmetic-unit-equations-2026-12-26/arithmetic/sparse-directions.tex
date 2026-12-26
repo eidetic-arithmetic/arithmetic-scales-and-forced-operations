@@ -1,0 +1,648 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PP}{\mathfrak p}
+\newcommand{\LL}{\mathcal L}
+\title{Unit distances with sparse directions\\
+\large A local prime budget for hyperbola differences}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider $n$ points in the plane with rational coordinates.
+Count unit segments for which the least common denominator
+of the two components of the displacement has at most $s$
+distinct prime divisors. Their number is
+at most $Cn(C+C(\log n)/s)^{Cs}$ for $s\ge1$. Every edge chooses its own primes
+and their exponents are unrestricted. In particular the
+count is $n^{1+o(1)}$ when $s=o(\log n)$.
+We prove a uniform version over number fields for differences
+$(u,u^{-1})$. The proof uses entropy along graph walks to
+locate each prime at an endpoint, and a decomposition of
+nested partitions to coordinate the valuation levels.
+The field may even vary from edge to edge when individual
+degrees are bounded. The product formula forces bounded degree at a vertex
+maximizing the resulting sum of local contributions.
+\end{abstract}
+
+\section{Statements}
+
+For a number field $K$ and $u\in K^*$ put
+\[
+    S(u)=\{\PP:\ \ord_{\PP}u\ne0\},
+\]
+using all nonzero prime ideals. Write $\LL=\log(2n)$.
+The degree of a number field is its absolute degree.
+
+\begin{theorem}\label{t:main}
+Let $K$ have degree $D$, and let $A\subset K^2$ have
+size $n\ge2$. Count unordered pairs whose difference
+is $(u,1/u)$ with $|S(u)|\le s$. Suppose $a$ of the
+$D$ embeddings $\sigma:K\to\C$ have
+$|\sigma u|\ne1$ on at least one of these edges.
+Then the count is at most
+\begin{equation}\label{e:main}
+            n\exp(CD)\left(C+\frac{C\LL}{s+a+1}\right)^{C(s+a)}
+\end{equation}
+for an absolute $C$. The same bound holds for any
+subgraph under these hypotheses, measuring $a$ on
+that subgraph.
+\end{theorem}
+
+In particular for $K=\Q$ either coordinate of the
+displacement can have arbitrarily large numerator and
+denominator. The support bound counts prime divisors
+of their product. Applying the theorem over $\Q(i)$
+gives the following.
+
+\begin{corollary}\label{c:plane}
+On $n$ distinct points of the complex plane there are
+at most $Cn(C+C\LL/(s+1))^{Cs}$ unit edges with rational
+displacement components and at most $s$ distinct primes
+in their least common denominator.
+\end{corollary}
+\begin{proof}
+Translate each connected component of the counted graph
+into $\Q(i)$, placing the components disjointly, and map
+$z\mapsto(z,\bar z)$. For a unit direction $u$,
+$\bar u=1/u$. Every prime ideal where either has a pole
+lies over a prime dividing the stated denominator.
+Thus $|S(u)|\le2s$, and both complex embeddings have
+absolute value one on every step.
+\end{proof}
+
+There is no common support requirement. For instance
+the bound in Corollary~\ref{c:plane} is $n^{1+o(1)}$ if
+each of the counted edges separately has denominator at
+most $n^B$ for fixed $B$. Indeed $s!\le n^B$ for an
+edge with $s$ distinct prime divisors, giving
+$s=O_B(\log n/\log\log n)$. This gives the explicit estimate
+\[
+            n\exp\left(O_B\left(
+              \frac{\log n\log\log\log n}{\log\log n}\right)\right)
+\]
+for sufficiently large $n$.
+
+For each fixed
+$\eta>0$, if the rational unit graph has at least
+$n^{1+\eta}$ edges then all but $O(n^{1+\eta/2})$
+of them require $\gg_\eta\log n$ different
+denominator primes. In Theorem~\ref{t:main} the analogous
+conclusion holds when $D=o(\log n)$ and
+$a=o(\log n)$. The unrestricted real unit
+distance problem admits examples of power growth above
+linear \cite{Remarks}. These estimates concern the
+specified arithmetic restrictions.
+
+For comparison, fix any $\alpha>0$. In the range
+$1\le s\le(\log n)^{1-\alpha}$, the logarithm of the
+largest count in Corollary~\ref{c:plane} divided by $n$
+(taking the quotient before the logarithm) has order
+$s\log((\log n)/s)$ for large $n$, with constants
+allowed to depend on $\alpha$.
+Indeed choose $s$ distinct primes $p\equiv1\bmod4$
+of size $O(s\log(2s))$ by the prime number theorem in
+progressions, and write $p=\pi_p\bar\pi_p$ in $\Z[i]$.
+Take $b=\lfloor c(\log n)/(s\log(2s))\rfloor$ with
+small absolute $c$ and $M=\prod p^b\le n^{1/4}$.
+The directions $\prod(\pi_p/\bar\pi_p)^{e_p}$ for
+$0\le e_p\le b$ are distinct by prime factorization,
+with denominators dividing $M$. Each gives $\gg n$
+steps in the square grid of side $\lfloor\sqrt n\rfloor$
+and spacing $1/M$, since it moves by at most $M$ grid
+places per coordinate. Add any missing points.
+This proves the lower estimate.
+
+Our strategy is to reduce the graph to one on which
+each signed valuation is the sum of a fixed contribution
+and a term determined at one endpoint. We will have a
+second piece of information at that endpoint. Its
+neighbours agree to extra precision in the corresponding
+coordinate. At an archimedean place we obtain the same
+property up to absolute factors. The reciprocal equation
+allows one local agreement to be used in \emph{both}
+coordinates in the product formula.
+
+
+\section{Locating primes by entropy}
+
+Write $G$ for a nonempty graph of the given type, with
+vertex coordinates $(x_i,y_i)$. We may suppose
+$s<\LL$, since otherwise \eqref{e:main} follows by
+enlarging $C$ from the trivial bound $n^2$.
+First pass to a bipartite subgraph retaining at least
+half the edges by a random cut. Orient each edge from
+left to right for the coordinate convention
+\[
+                   x_i-x_j=u_{ij},\qquad y_i-y_j=1/u_{ij}.
+\]
+The support does not change on reversal.
+
+Assign every occurring prime ideal independently and
+uniformly to one of $s$ colours, when $s\ge1$.
+Keep the edges on which the support has distinct colours.
+The survival probability is at least $s!/s^s\ge e^{-s}$.
+Fix a choice retaining this fraction and pass to the most
+frequent subset of used colours, losing a factor at most
+$2^s$. Empty support requires no assignment.
+Call the resulting graph $G$ again. For each used
+colour $b$, every edge now has exactly one prime label
+$P_b$ in that colour.
+
+We obtain joint information in all colours at once.
+In a colour assigned to one side of the bipartition,
+called its owner, we want the prime determined at the
+owner vertex $i$, with both coordinates of all its
+neighbours agreeing modulo the valuation ring
+$\{z:\ord_\PP z\ge0\}$. A second possible outcome is
+that the prime is constant on the component.
+
+\begin{lemma}\label{l:record}
+For every integer $k\ge1$ we can retain at least
+\[
+                       n^{-2/k}(C k)^{-Cs}
+\]
+of the edges of $G$ so as to have one of the above
+outcomes in each colour, with the type of outcome fixed
+throughout the retained graph.
+\end{lemma}
+\begin{proof}
+Use a stationary simple random walk $X_0,\ldots,X_k$
+on $G$, with vertex probabilities proportional to degree.
+Write $H$ for Shannon entropy. Let
+$h=H(X_1\mid X_0)$, so that
+$H(X_1,\ldots,X_k\mid X_0)=kh$. The reversed walk
+has the same law.
+
+In each colour separately, mark the occurrences of each
+prime in the word of $k$ labels. Give its last occurrence
+the forward mark. If it occurs twice or more, give the
+first occurrence the backward mark. Give any intermediate
+occurrences the shared mark.
+Denote the vector of marks at step $t$ by $M_t$.
+
+
+The forward record $D_t^+$ consists of $M_t$, the
+primes with forward or shared marks, and for each
+forward prime $\PP$ the pair of additive residue classes
+of $X_t$ modulo the valuation ring at $\PP$.
+The backward record $D_t^-$ consists of $M_t$, the
+primes with backward or shared marks and the corresponding
+classes of $X_{t-1}$ for the backward primes.
+
+Given $X_0,X_k$, the marks and the earlier steps, there
+are at most $(2k)^s$ possibilities for $D_t^+$.
+Indeed every prime in that record has either been seen
+earlier or occurs only once on the walk. In the latter
+case one of the two coordinate steps has a pole at
+$\PP$, and all other steps in that coordinate are integral
+there. Thus it occurs among the primes in that colour
+where the endpoint difference has a pole in at least one
+coordinate. There are at most $k$ of these, since all
+are poles of some step. Finally the forward residues
+are read at $X_k$ since all subsequent steps are integral
+at the prime. The backward records satisfy the same
+bound when reading in reverse, using residues at $X_0$.
+
+
+First specify the final vertex and all marks. Reading
+in order, specify each record and then the next vertex.
+By the entropy chain rule and conditioning,
+\[
+ kh\le\log n+ks\log 3+ks\log(2k)
+                   +\sum_{t=1}^k H(X_t\mid X_{t-1},D_t^+).
+\]
+Given $X_t,X_{t-1}$ and the marks at that step the
+record is known. Thus
+\[
+ H(X_t\mid X_{t-1},D_t^+)\le h+s\log3-H(D_t^+\mid X_{t-1}).
+\]
+
+
+Combine the resulting estimate and its reverse. Some
+step $t$ satisfies
+\[
+         H(D_t^+\mid X_{t-1})+H(D_t^-\mid X_t)
+                              \le 2\log n/k+2s\log(18k).
+\]
+
+
+At every nonisolated vertex sample a forward record
+from its conditional law given $X_{t-1}$ there, and a
+backward record from its law given $X_t$ there. Make
+all samples independent, also independent of the walk.
+The probability that both samples at the directed
+step match the actual records is at least
+\[
+                    n^{-2/k}(18k)^{-2s}.
+\]
+Indeed given the walk, multiply the two conditional
+probabilities. The expectation of the negative log
+of this product is the entropy sum just bounded.
+Use Jensen's inequality.
+
+Fix samples attaining this lower bound. The directed
+step is uniform among directed edges. Thus at least
+the indicated fraction of the directed edges can
+realize the match on some walk. Restrict to a most
+frequent orientation of the bipartition and vector
+of marks. On passing back to undirected edges this
+costs at most a factor $3^s$ in the fraction.
+Now a forward mark prescribes the prime at the starting
+vertex and the two residues of its neighbours there.
+A backward mark does so at the terminal vertex.
+For a shared mark the prime is prescribed at both
+ends, so is fixed throughout each connected component.
+This proves the lemma.
+\end{proof}
+
+In the case with an owner, the signed valuation of $u$
+is also fixed at the owner vertex. Indeed one of the two
+coordinate differences has a pole, and its order is
+determined by its nonzero additive class. The other order
+is its negative. In the shared case we still have to
+coordinate the exponents.
+
+
+\section{Matching depths}
+
+A tree of nested partitions of the vertices has levels
+$0,1,\ldots,T$, with each level refining the preceding
+one. Repetitions are allowed. Give each edge a level
+$e<T$ such that its ends are in the same part at $e$
+and different parts at $e+1$.
+
+\begin{lemma}\label{l:tree}
+For $0<\eps\le1$ define $R(G)=|E(G)|/|V(G)|^{1+\eps}$.
+One can find a nonempty subgraph $G'$ with
+$R(G')\ge c_0\eps R(G)$, for an absolute $c_0>0$,
+and choose one side of the bipartition as owner,
+with a common level $c$ satisfying
+\begin{enumerate}
+\item each edge has $e\le c$ and its level $e$ is
+constant at the owner vertex,
+\item at each owner vertex all its neighbours lie in a
+single part at level $c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Join the top parts under an artificial root of depth $-1$.
+At a current subset of $m$ vertices select a deepest
+part $W$ containing more than $m/2$ of them.
+Then each child and the outside of $W$ contain at most
+$m/2$ each.
+
+For edges from outside $W$ to inside, the last common
+level is determined by the outside vertex. All inside
+vertices agree through $c=\operatorname{depth}(W)$.
+Keep these edges as two candidate subgraphs according to
+the side of the outside endpoint, which becomes owner.
+For edges between different children of $W$ we have
+$e=c$ and can designate either side as owner.
+There are no such crossing edges when $W$ is the artificial
+root, since the given edges agree at level zero. When
+$W$ is a leaf, no internal edges occur.
+
+Recurse on the outside and separately on each child.
+The candidates partition all edges. At recursion depth
+$j$ the current subsets are disjoint and have at most
+$n2^{-j}$ vertices. Thus the sum of the costs
+$|V|^{1+\eps}$ over all candidates is at most
+$3n^{1+\eps}\sum_{j\ge0}2^{-\eps j}\ll n^{1+\eps}/\eps$.
+The best candidate proves the assertion.
+\end{proof}
+
+Fix $0<\eps\le1$. Apply this lemma once per shared
+colour on the current graph, first taking a component
+maximizing $R$, which cannot decrease $R$ since
+$\sum n_i^{1+\eps}\le(\sum n_i)^{1+\eps}$ for the
+component sizes. Within that component keep at least
+half the edges so that a single coordinate, $x$ or $y$,
+has positive order $e$ on the edge differences at this
+prime. Use the nested partitions by that coordinate
+modulo $\{z:\ord_\PP z\ge t\}$ at integer levels $t$
+through one above the maximum. Then the edge level is
+exactly $e$. This operation retains at least a
+$c_2\eps$ fraction of $R$ for some absolute $c_2>0$.
+All conclusions survive passing to subgraphs.
+
+Use a similar selection at each of the $a$ indicated
+embeddings $\sigma$. Keep at least half of the current
+edges so that one fixed coordinate, denoted by $z$, has
+\[
+                   0<|\sigma(z_i-z_j)|\le1
+\]
+on them. If $t=\lfloor-\log_2|\sigma(z_i-z_j)|\rfloor$,
+use nested translated dyadic squares in the complex plane
+of side $4\cdot 2^{-l}$ at level $l\ge0$. Translate the
+entire family by a uniform vector in $[0,4)^2$, using
+half-open squares. At level $t$ each edge has endpoints
+in a common square with probability at least $(3/4)^2$.
+At $t+4$ they must be separated by the diameter bound.
+Choose a translation keeping at least half the edges
+with the first property, and use levels through four
+above the largest $t$. The last common level $e$ then
+satisfies
+\begin{equation}\label{e:scale}
+          t\le e\le t+3,\qquad
+          2^{-e-1}<|\sigma(z_i-z_j)|\le 8\cdot 2^{-e}.
+\end{equation}
+Apply Lemma~\ref{l:tree}. As at finite places, each
+embedding now has a component level $c$, with $e$
+determined at the owner and $c\ge e$. At embeddings
+of constant unit modulus we use no tree.
+
+\section{The product formula and the degree bound}
+
+Fix a remaining connected component. Define a nonnegative
+weight $h_i$ at each vertex by summing the following
+terms over the colours and the $a$ embeddings. Each
+term is assigned only to the owner side of that
+colour or embedding. The other side receives zero.
+\begin{enumerate}
+\item In a colour with a prime determined on one side
+only, assign $|\ord_{\PP} u|\log N\PP$ at the owner,
+where $N\PP$ is the absolute norm.
+\item In a colour using a finite tree, assign
+$(c-e)\log N\PP$.
+\item At an embedding using a tree, assign
+$(c-e)\log 2$.
+\end{enumerate}
+All terms are well defined at nonisolated vertices.
+
+Take two distinct neighbours $j,j'$ of a fixed vertex
+$i$, and let $w$ be the ratio of the two $x$-steps from
+$i$ to $j,j'$, in that order. The ratio of the two
+$y$-steps is $1/w$, and $w\ne1$ since either step
+determines both coordinates of the neighbour.
+At a place $v$ put
+\[
+        F_v(w)=\log|1-w|_v+\log|1-1/w|_v ,
+\]
+using $|w|_{\PP}=(N\PP)^{-\ord_\PP w}$ at finite
+places and ordinary modulus at embeddings, counting
+each complex embedding once. Thus $\sum_v F_v(w)=0$.
+
+
+\paragraph{Finite places.}
+In any colour owned at $i$, the contribution of its
+primes to $\sum F_v$ is at most minus twice its term
+of $h_i$. For a prime determined at $i$ only, take
+the step coordinate with a pole of order $b$.
+The difference of these steps is integral at $\PP$
+by the residue agreement of the two neighbours. The
+ratio and its reciprocal therefore differ from one
+by elements of order at least $b$.
+For a finite tree take the selected coordinate of
+positive order $e$. The difference of the steps has
+order at least $c$ by agreement of the neighbours,
+giving order at least $c-e$ in both ratios.
+Every other prime in that colour has both steps of
+order zero and contributes at most zero.
+
+For a colour owned on the other side, the sum of
+contributions is at most the sum of its terms of
+$h_j$ and $h_{j'}$. Indeed
+$F_{\PP}(w)\le|\ord_\PP w|\log N\PP$.
+For a prime determined just on the other side use
+the triangle inequality on the two orders, allowing
+the two steps to use different primes. In a finite
+tree the prime and coordinate are common and
+$|\ord_\PP w|=|e_j-e_{j'}|
+\le(c-e_j)+(c-e_{j'})$.
+All uncoloured primes contribute at most zero.
+
+\paragraph{Embeddings.}
+Write $h_{i,\sigma}$ for the corresponding term of
+$h_i$, using zero in its absence. At every embedding
+we have, with an absolute constant $C_0$,
+\begin{equation}\label{e:arch}
+  F_\sigma(w)\le B_\sigma:=
+       C_0-2h_{i,\sigma}+h_{j,\sigma}+h_{j',\sigma}.
+\end{equation}
+At an embedding owned by $i$, the chosen steps
+have magnitudes between $2^{-e-1}$ and $8\cdot 2^{-e}$
+by \eqref{e:scale}, and their difference has magnitude at most
+$4\sqrt2\,2^{-c}$. Divide by each step to get
+\eqref{e:arch}. At an embedding owned on the other
+side, write $q_j,q_{j'}$ for the corresponding
+step magnitudes. We have
+\begin{align*}
+ F_\sigma(w)
+   &\le 2\log 2+|\log q_j-\log q_{j'}|\\
+   &\le C_0+|e_j-e_{j'}|\log 2\\
+   &=C_0+h_{j,\sigma}+h_{j',\sigma}
+                           -2\min(h_{j,\sigma},h_{j',\sigma}).
+\end{align*}
+The remaining embeddings give at most $2\log2$.
+For example $C_0=10$ suffices throughout.
+
+
+\paragraph{Packing at a maximal vertex.}
+Choose $i$ maximizing $h_i$. The product formula
+and the preceding bounds give for every such pair
+\begin{equation}\label{e:slack}
+        0\le\sum_\sigma (B_\sigma-F_\sigma(w))
+         \le C_0D-2h_i+h_j+h_{j'}\le C_0D .
+\end{equation}
+In particular each individual loss is at most $C_0D$.
+
+Fix one embedding. If it is owned at $i$, write
+$z_j,z_{j'}$ now for the complex values of the chosen
+steps. They all lie in a single square of side
+$4\cdot 2^{-c}$ up to translation and reflection, by
+the common part property. By \eqref{e:slack},
+\[
+       \frac{|z_j-z_{j'}|^2}{|z_j||z_{j'}|}
+           =\exp F_\sigma(w)
+           \ge \exp(-C_0 D)\,2^{-2(c-e)}.
+\]
+Thus the separation is at least
+$\tfrac12\exp(-C_0D/2)2^{-c}$ by \eqref{e:scale}.
+If the embedding is owned on the other side,
+the stronger bound before \eqref{e:slack} gives
+$\min(h_{j,\sigma},h_{j',\sigma})\le C_0D/2$.
+Delete at most one neighbour so all these individual
+weights are at most $C_0D/2$. The remaining step
+magnitudes lie between $\tfrac12 2^{-c}$ and
+$8\exp(C_0 D/2)2^{-c}$. The same displayed ratio
+is at least $\exp(-C_0D)$, so we again have
+separation $\tfrac12\exp(-C_0D/2)2^{-c}$.
+At an unused embedding the steps have unit modulus
+and separation at least $\exp(-C_0D/2)$ directly.
+In all cases disjoint disks of half the separation
+give at most $\exp(O(D))$ neighbours.
+
+All local agreements remain true in every subgraph
+and the same weights can be used. Hence every nonempty
+remaining subgraph has a vertex of degree $\exp(O(D))$
+or less. Deleting such vertices in turn gives at most
+$n\exp(O(D))$ remaining edges. Thus the final graph has $R\le\exp(O(D))$.
+Starting from the original graph, the cut and colouring
+cost at most $\exp(O(s+1))$ in $R$.
+Lemma~\ref{l:record} costs at most $n^{2/k}(Ck)^{Cs}$.
+The remaining operations cost at most
+$(C/\eps)^{C(s+a)}$, by Lemma~\ref{l:tree} and the
+constant factors in the sign and square selections.
+Consequently the original number of edges is at most
+\[
+         n^{1+\eps+2/k}\exp(CD)(C k/\eps)^{C(s+a)}.
+\]
+Take $\eps=\min(1,(s+a+1)/\LL)$ and
+$k=\lceil 1/\eps\rceil$. Absorbing $\exp(O(s+a+1))$
+into the displayed factors proves Theorem~\ref{t:main}.\qed
+
+\section{The field may vary from edge to edge}
+
+The next reduction does not require any prime budget.
+The vertices may have arbitrary complex coordinates.
+Write $\Q(u)$ for the actual field of a direction.
+
+\begin{theorem}\label{t:fields}
+Let $G$ have $n\ge2$ vertices in $\C^2$ with distinct
+positions and edges of difference $(u,1/u)$, each $u$
+algebraic of degree at most $d$. There is a subgraph
+$G'$ on the same vertices in which $\Q(u)$ is constant
+on each connected component, with
+\[
+   |E(G)|\le (C\LL)^{Cd}
+       \exp\big(C d^2\log^2(2d)\big)\big(n+|E(G')|\big).
+\]
+In particular the conclusion of Theorem~\ref{t:main}
+with $s=o(\log n)$ gives $n^{1+o(1)}$ edges for fixed
+$d$ even if the support of each step is counted in its
+own field.
+\end{theorem}
+
+
+\begin{proof}
+Take a finite Galois extension $L/\Q$ containing all
+directions. Translate each original component so that
+its vertices belong to $L^2$, and let
+$\mathcal G=\operatorname{Gal}(L/\Q)$. Decompose the
+rational representation $L^2$ into its isotypic parts,
+grouping all irreducibles of the same type. This uses
+complete reducibility for finite groups in characteristic
+zero. The projections commute with $\mathcal G$.
+
+Label an edge by the types on which its step has
+nonzero projection. There are at most $d$ of them,
+since the span of the orbit has dimension at most the
+orbit size, and any invariant subspace is the sum of its
+isotypic parts. A step and its negative have the same
+labels. The kernel of the action on the normal closure
+of $\Q(u)$ acts trivially on every occurring type.
+Indeed it fixes the span of the orbit pointwise, and
+hence acts trivially on each isomorphic copy.
+In particular the image on any collection of types
+jointly seen on one edge has order at most $d!$.
+
+
+Apply the bipartite cut, colouring and
+Lemma~\ref{l:record} with types as labels,
+$s=d$ and $k=\lceil\LL\rceil$. Use the projection of a
+vertex itself in place of the two residue classes.
+The proof is unchanged. In each colour, the types
+with nonzero projection on the endpoint difference
+occur among the $k$ labels, and include any label
+occurring only once, by telescoping. All later steps
+after a forward mark have zero projection there,
+and similarly for the backward marks in reverse.
+The cost in edges is at most $(C\LL)^{Cd}$.
+
+
+Work in one retained component. The step on an edge
+from $i$ in the left part to $j$ in the right part has
+the form
+\[
+                    P_i-P_j=A_i+B_j+C_{ij}.
+\]
+Here $P_i,P_j$ are the positions. Sum the projections
+in colours owned on the left, on the right, and shared,
+respectively. At an owner the type is fixed and all
+neighbours agree under that projection, making the
+corresponding sum a function of the owner alone.
+Each of the three vectors has coordinates in
+$\Q(u)$ since all projections commute with its stabilizer.
+
+
+All shared types together occur on any one edge.
+Thus the $C_{ij}$ have entries in one normal field
+of degree at most $d!$, the fixed field of the kernel
+on these types. Keep a most frequent field
+$K=\Q(C_{ij})$, losing at most
+$\exp(O(d^2\log^2(2d)))$ in the edge count.
+Indeed subgroups of a group of order $m$ can be
+generated by at most $\log_2 m$ elements since the
+order at least doubles on adding a necessary generator.
+
+
+Fix $i$. If $A_i$ does not have both entries in $K(B_j)$,
+an automorphism of $L$ fixing $K(B_j)$ moves $A_i$ to
+some $A'_i\ne A_i$. It moves the step by the translation
+$A'_i-A_i$. A nonzero translate of the hyperbola
+$xy=1$ meets it in at most two points. Indeed requiring
+$(x+a)(1/x+b)=1$ gives $b x^2+abx+a=0$.
+There are at most $d$ images of $A_i$ and distinct
+neighbours give distinct steps. Hence at most $2d$
+edges at $i$ fail this inclusion.
+The symmetric argument at $j$ gives at most $2d$
+failures there of the reverse inclusion.
+
+Remove these exceptional edges, at most $2dn$ in total.
+On every remaining edge
+\[
+                 \Q(u)=K(A_i)=K(B_j)
+\]
+because the three vectors are defined over $\Q(u)$,
+their sum recovers $u$, and $\Q(C_{ij})=K$.
+This proves constancy along components and the claimed
+bound after absorbing the losses.
+
+For the last assertion apply Theorem~\ref{t:main} in
+each component after translating one vertex to zero.
+The actual field of the step is the same, so no new
+primes have to be counted. Use $n$ as the upper bound
+inside the logarithm, and sum the linear factors.
+\end{proof}
+
+For planar unit distances put $P=(z,\bar z)$ as before.
+Here $u$ is the complex step, and bounding separately
+the degrees of its real and imaginary parts by $b$ gives
+$d\le 2b^2$. The reduction concerns individual edge
+degrees and places no requirement on the degree of the
+field generated by the whole graph.
+
+
+\paragraph{Exact checks.}
+The script \path{check_sparse_directions.py} enumerates
+$26{,}864$ walks in a rational grid example. It checks
+the two readings of prime labels and the required residue
+agreements, with $42{,}624$ forward, $32{,}576$ backward
+and $32{,}256$ shared marks. Three tests of nested
+partitions cover $46{,}320$ pairs, including a tree of
+depth eighty. In $3{,}000$ tests of the reciprocal
+product inequalities the gain at a selected prime is
+exact in $1{,}560$.
+
+\begin{thebibliography}{9}
+\bibitem{Remarks} N. Alon, T. F. Bloom, W. T. Gowers,
+D. Litt, W. Sawin, A. Shankar, J. Tsimerman, V. Wang
+and M. M. Wood,
+\emph{Remarks on the disproof of the unit distance conjecture},
+\href{https://arxiv.org/abs/2605.20695}{arXiv:2605.20695}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\title{Direction sets with few height scales\\
+\large A local prime budget for short sums and walks}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Measure the distance between two algebraic directions by
+the absolute logarithmic height of their ratio. At each
+radius $H$, suppose every ball uses rational primes of
+combined logarithmic weight $O(H)$ in the nonunit and
+ramification supports of ratios to its centre. The
+height-diameter cover from the additive-relations
+programme then gives bounded branching from diameter $H$
+to $H/2$ for nondegenerate short sums with a fixed nonzero
+value. Iteration costs one constant per occupied dyadic
+scale. It gives $n^{1+o(1)}$ edges on $n$ vertices when
+there are $o(\log n)$ such scales. The estimate also
+charges an explicit cost for covering balls by sublists
+with smaller prime unions. An example in $\Q(i)$ has
+boundedly many scales and polynomially many denominator
+primes in almost every direction after any rotation
+preserving rational directions.
+\end{abstract}
+
+\section{The metric and the counting bounds}
+
+Write $h$ for the absolute logarithmic Weil height.
+Let $S\subset\C^*$ be finite and nonempty. The only
+algebraic hypothesis on the labels is
+\begin{equation}\label{e:degree}
+          [\Q(u/v):\Q]\le b\qquad(u,v\in S),
+\end{equation}
+where all ratios are algebraic and $b$ is fixed.
+For example, $S$ can be a common complex multiple
+of a set of algebraic numbers individually of degree
+at most $d$, with $b=d^2$. Put
+\[
+        d_h(u,v)=h(u/v),\qquad
+        B_S(a,H)=\{u\in S:d_h(u,a)\le H\}.
+\]
+The scalar height inequalities give a pseudometric,
+with zero distance exactly for ratios that are roots of unity.
+
+For $z\in\A^*$ let $P(z)$ be the set of rational primes
+ramified in $\Q(z)$ or below a place at which $z$ is a
+nonunit. Write $\ell(P)=\sum_{p\in P}\log p$. For
+nonempty $U\subseteq S$ put
+\[
+        \PP(U)=\bigcup_{u,v\in U}P(u/v),\qquad
+        T_S(H)=\max_{a\in S}\ell(\PP(B_S(a,H))).
+\]
+For any centre $a\in U$ the prime set satisfies
+\begin{equation}\label{e:centre}
+                   \PP(U)=\bigcup_{u\in U}P(u/a).
+\end{equation}
+To see this, for algebraic $x,y\ne0$ use
+$P(x/y)\subseteq P(x)\cup P(y)$. At a prime outside
+the union the compositum is unramified, by the closure
+of finite unramified extensions of $\Q_p$ under
+compositum. Both elements are units at all places over
+that prime, so their ratio is a unit there and in its
+own field. Apply this to $x=u/a$, $y=v/a$.
+
+Fix $M\ge0$. For $H>0$ let $R_S(H)$ be the maximum,
+over $a\in S$, of the least number of nonempty sublists
+$U$ covering $B_S(a,H)$ with $\ell(\PP(U))\le MH$ in
+every sublist. Each $U$ is taken inside the ball.
+In particular $R_S(H)=1$ if $T_S(H)\le MH$. If all
+but at most $e$ labels in each ball fit in one such
+sublist, then $R_S(H)\le 1+e$ by using singletons.
+The centre identity allows the sublists to be tested at
+their own centres. It also makes the test hereditary
+under restriction to smaller sublists.
+
+Take any $H_0>0$ with $\operatorname{diam}_h S\le H_0$.
+For $j\ge0$ put $H_j=2^{-j}H_0$ and call level $j$
+occupied if some distance in $S$ lies in
+$(H_j/2,H_j]$. Write $J$ for the occupied levels and
+$L=|J|$. Every positive pair height lies in one of
+these intervals. Changing the dyadic origin can
+increase the count by at most a factor of two.
+
+\begin{theorem}\label{t:sums}
+Fix $k,b$ and $M$. There are constants $C,A,H_*>0$
+depending only on these parameters with the following
+property. For any $w\in\C^*$ the number of ordered
+representations
+\begin{equation}\label{e:sum}
+        u_1+\cdots+u_k=w,\qquad u_i\in S,
+        \quad \sum_{i\in I}u_i\ne0
+        \quad(\varnothing\ne I\subseteq\{1,\ldots,k\})
+\end{equation}
+is at most
+\begin{equation}\label{e:count}
+        A\prod_{\substack{j\in J\\H_j\ge H_*}}
+                           \bigl(CR_S(H_j)^k\bigr).
+\end{equation}
+In particular if $T_S(H_j)\le MH_j$ on the occupied
+levels above the cutoff, the bound is $AC^L$.
+More generally the proof bounds the branching at each
+of these levels by $CR_S(H_j)^k$, starting from a product
+of coordinate sublists each of height diameter at most
+$H_j$.
+\end{theorem}
+
+\begin{corollary}\label{c:edges}
+Let $X\subset\C$ have size $n\ge2$ and count any
+undirected graph on $X$ whose oriented displacements lie
+in $S\cup(-S)$. Under \eqref{e:degree}, for each fixed
+$k\ge1$ the number of edges is at most
+\begin{equation}\label{e:edges}
+             2^k n + A' n^{1+1/k}(C')^L
+                               \prod_{j\in J}R_S(H_j),
+\end{equation}
+where $A',C'$ depend only on $k,b,M$. The same estimate
+holds on $X\subset\C^2$ if the oriented differences
+are $(u,u^{-1})$ for $u\in S\cup(-S)$.
+In particular for families with fixed $b,M$,
+\begin{equation}\label{e:o}
+         L=o(\log n),\qquad
+         \sum_{j\in J}\log R_S(H_j)=o(\log n)
+\end{equation}
+imply an upper bound $n^{1+o(1)}$.
+\end{corollary}
+
+The measurements depend only on ratios. Multiplying
+the labels by a common complex scalar $c\ne0$ preserves
+them, and so does translating the vertex set. The
+corresponding rescaling of vertices is $x\mapsto cx$
+in the scalar setting and $(x,y)\mapsto(cx,c^{-1}y)$
+in the reciprocal setting.
+
+\section{A uniform reduction of diameter}
+
+We use the height-diameter cover of \cite[Covering by sets of small height diameter]{Companion},
+which follows from the programme's December input
+HC324. In the case needed here its statement is as follows.
+Take a finite sample $P$ in a degree-one hypersurface
+of $\mathbb G_m^k$ with arbitrary fixed coefficients.
+Suppose no sampled point lies in a positive-dimensional
+torus translate contained in the hypersurface and
+$[\Q(z_1,\ldots,z_k):\Q]\le B$ for every $z\in P$.
+For a tuple $z$, record the primes ramified in its joint
+field and those below places where some coordinate is a
+nonunit. If the union of the recorded primes weighs at
+most $T$, then for any fixed rational $\lambda>0$ there
+is a partition into at most $C_0$ parts such that
+\begin{equation}\label{e:input}
+               h(1:z_1/y_1:\cdots:z_k/y_k)
+                             \le \lambda T+C_0
+               \qquad(z,y\text{ in one part}).
+\end{equation}
+The constant $C_0$ depends only on $k,B,\lambda$.
+In particular each individual coordinate ratio has
+height bounded by the right hand side. The field in
+the degree and prime tests can vary with the row.
+
+\begin{lemma}\label{l:half}
+Fix $k,b,M$. Let $V_1,\ldots,V_k\subseteq S$ each have
+height diameter at most $H$ and let $H\ge H_*$, for a
+constant depending only on $k,b,M$. The representations
+\eqref{e:sum} in $V_1\times\cdots\times V_k$ are covered
+by at most $CR_S(H)^k$ families whose $i$th coordinate
+projection has height diameter at most $H/2$ for every $i$.
+\end{lemma}
+\begin{proof}
+For every nonempty $V_i$ choose a label in it. Its ball
+of radius $H$ contains $V_i$. Cover the ball in the
+definition of $R_S(H)$ and intersect each sublist with
+$V_i$. This gives at most $R_S(H)^k$ product choices.
+In one nonempty family of representations in such a
+product, choose a reference row $v=(v_1,\ldots,v_k)$.
+Normalize each row coordinatewise by $z_i=u_i/v_i$.
+It lies on the fixed hyperplane
+\begin{equation}\label{e:normalized}
+                   \sum_{i=1}^k (v_i/w)z_i=1.
+\end{equation}
+Each normalized row has joint degree at most $b^k$,
+by \eqref{e:degree}. The recorded prime set of the row
+is contained in the union of the $P(u_i/v_i)$, by
+the same compositum and unit facts as in \eqref{e:centre}.
+For a coordinate sublist $U$, both $u_i$ and $v_i$
+belong to $U$, so the prime union of the normalized
+sample weighs at most $kMH$. The coefficient heights
+and the prime support of the common scale of $S$ are
+absent from this budget.
+
+For the translate condition, suppose a translate $zT$
+of a positive-dimensional subtorus $T$ is contained in
+\eqref{e:normalized} for a sampled point $z$. Group the
+coordinate characters of $T$ by equality. Linear independence of distinct
+characters forces the sum of the coefficients $(v_i/w)z_i$
+in each nontrivial character class to be zero. Since
+$(v_i/w)z_i=u_i/w$, this would be a forbidden zero
+subsum. A positive-dimensional subtorus has at least
+one nontrivial coordinate character, since the inclusion
+is injective. Thus every sampled point meets the
+translate condition.
+
+Choose rational $\lambda>0$ with $\lambda kM\le1/4$,
+and apply \eqref{e:input} with $B=b^k$. Take
+$H_*=\max(1,4C_0)$ and $C=\max(1,C_0)$, raising to an
+integer if needed. For $H\ge H_*$ the resulting parts
+have every coordinate ratio height at most $H/2$.
+Indeed the ratio of normalized entries in one coordinate
+is the ratio of their original entries. Sum the covers
+over the product choices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:sums}]
+Start with the product $S^k$. At a node of height
+diameter at most $H_j$ in each coordinate, if the level
+is unoccupied then those diameters are already at most
+$H_j/2$. On an occupied level with $H_j\ge H_*$ use
+Lemma~\ref{l:half}, and continue with each resulting
+family separately, using its coordinate projections in
+the next application. One may assign a tuple to the
+first child that contains it if the children overlap.
+Stop when $H_j<H_*$. In a nonempty coordinate projection
+of a terminal family divide by any member. By
+\eqref{e:degree} the resulting labels have degree at most
+$b$ and height bounded by $H_*$. Northcott's theorem
+bounds their number by a constant $N(b,H_*)$. This also
+covers sets of diameter zero, even if their members are
+multiplicatively distinct. Thus at most $A=N(b,H_*)^k$
+ordered tuples occur per terminal family. Multiplying
+the branching bounds on the occupied levels proves
+\eqref{e:count}.
+\end{proof}
+
+\section{Signed walks}
+
+Passing from $S$ to $S\cup(-S)$ preserves all pair
+heights, ratio degree bounds and the support of each
+ratio up to sign. Indeed $h(-z)=h(z)$,
+$\Q(-z)=\Q(z)$, and a unit stays a unit upon negation.
+In the signed list, every ball is the signed enlargement
+of a ball in $S$, so its $R$ is at most $R_S(H)$ by
+adjoining the negatives in each covering sublist.
+
+\begin{proof}[Proof of Corollary~\ref{c:edges}]
+Write $m$ for the number of edges. For $m>0$ trim
+vertices of current degree less than $d=m/n$. This
+leaves a nonempty subgraph of minimum degree at least
+$d$, since otherwise the sum of the removed degrees
+would be less than $m$. Use signed increments along
+walks in the subgraph, starting at a fixed vertex.
+Retain a walk if no nonempty subsum of the increments
+vanishes. In the reciprocal setting use the first
+coordinate increments. At a vertex each increment
+specifies at most one next vertex, since it determines
+the full step in either setting.
+
+When appending the $i$th increment, at most $2^{i-1}$
+values are forbidden, those equal to the negative of a
+subset sum of the earlier increments. If $d\ge 2^k$,
+we obtain at least $(d/2)^k$ walks of length $k$. Each
+walk has nonzero total increment. At a fixed endpoint
+that total is prescribed by the two endpoints. An
+ordered increment tuple determines the walk and is a
+representation of the form \eqref{e:sum}. For the
+reciprocal setting, endpoints whose first coordinates
+agree with the starting one admit no retained walks.
+By Theorem~\ref{t:sums}, summed over the at most $n$
+endpoints,
+\[
+       (d/2)^k\le n A C^L
+                  \prod_{j\in J}R_S(H_j)^k.
+\]
+Taking $k$th roots gives \eqref{e:edges} when $d\ge2^k$.
+For $d<2^k$ the first term gives the bound.
+Under \eqref{e:o} the estimate for fixed $k$ is
+$O_{k,b,M}(n^{1+1/k+o(1)})$. Given any positive exponent
+allowance take $k$ fixed and sufficiently large before
+letting $n$ tend to infinity.
+\end{proof}
+
+\section{One scale and many denominator primes}
+
+\begin{proposition}\label{p:example}
+For every $r\ge2$ there are $2^r$ distinct unit directions
+in $\Q(i)$ with exactly one occupied dyadic level for a
+suitable dyadic origin and $T_S(H)\le4H$ for every $H>0$.
+At the diameter radius the prime union at every centre
+contains the same $2^r-1$ odd primes. After any rotation
+for which the directions still have rational components,
+all but at most one direction have at least $2^{r-2}$
+distinct denominator primes. In fact the last lower
+bound holds for the number of nonunit rational primes
+after any common nonzero algebraic rescaling.
+\end{proposition}
+\begin{proof}
+Index $2^r-1$ distinct primes $p_j\equiv1\bmod4$ by
+$j\in\F_2^r\setminus\{0\}$ and choose
+$\pi_j\in\Z[i]$ with $p_j=\pi_j\bar\pi_j$.
+Put $Q=\max_j p_j$ and let $e_j$ be the least positive
+integer with $p_j^{e_j}\ge Q$. Then
+\[
+            \log Q\le e_j\log p_j<2\log Q.
+\]
+For $x\in\F_2^r$ form
+\[
+         u_x=\prod_{j\ne0}
+                  (\pi_j/\bar\pi_j)^{e_j(x\cdot j)},
+\]
+where the bit $x\cdot j$ is used as an integer in
+$\{0,1\}$. Different words $x,y$ differ in precisely
+$q=2^{r-1}$ positions, since $(x-y)\cdot j$ equals one
+on half of $\F_2^r$. At each differing position the
+ratio $u_x/u_y$ has opposite valuations of magnitude
+$e_j$ on the two primes above $p_j$. It has no other
+nonzero finite valuations, and both archimedean
+absolute values are one. Consequently
+\begin{equation}\label{e:g-height}
+         h(u_x/u_y)=\tfrac12\sum_{x\cdot j\ne y\cdot j}
+                                   e_j\log p_j
+              \in[\tfrac{q}{2}\log Q,\,q\log Q).
+\end{equation}
+These ratios are neither $1$ nor $-1$, by their
+valuations. Their field is $\Q(i)$, so the only extra
+prime in their active set is $2$ by ramification.
+The largest height is less than twice the smallest
+positive height. With $H_0$ the largest height, only
+level zero is occupied.
+
+Below the smallest positive height every ball is a
+singleton and $T_S(H)=0$. At any larger radius the
+prime union weighs at most
+$(2^r-1)\log Q+\log 2\le 2q\log Q\le4H$.
+For every $j\ne0$ the bit $x\cdot j$ varies over the list,
+so the ball of radius $H_0$ at every centre sees every
+chosen odd prime in its ratios. This calculation allows
+the logarithmic height range to be arbitrarily high.
+
+For any nonzero algebraic scalar $c$, let $P_x'$ denote
+the nonunit rational primes of $cu_x$ in its own field.
+If both scaled terms are units at every place above a
+rational prime, their ratio is also a unit there by
+passing to the compositum.
+It follows that $|P_x'\cup P_y'|\ge q$ for $x\ne y$.
+This gives at most one label with $|P_x'|<q/2$.
+For $c\in\Q(i)$ the nonunit primes of the rotated terms,
+when $|c|=1$, are exactly the primes dividing their
+least common component denominator. In fact a norm-one
+Gaussian rational has opposite valuations at conjugate
+primes and zero valuation at primes fixed by conjugation.
+A rational prime lies in the component denominator
+exactly when some place above it has negative valuation,
+since $1,i$ form an integral basis of $\Q(i)$.
+Any rotation that makes one of the labels Gaussian
+rational belongs to $\Q(i)$, proving the claimed
+rotation statement.
+\end{proof}
+
+Choosing $2^r\asymp n^a$ for a fixed $a>0$ gives that
+many labels with a single occupied scale. The denominator
+prime bound in the example grows as $n^a$. This is a
+case of the height-scale criterion beyond the individual
+sparse-denominator hypothesis in \cite{Sparse}. The
+example is a list of allowed steps. The edge bound
+applies to whatever subset of those steps a point set
+realizes.
+
+\paragraph{Finite checks.}
+The companion \path{check_direction_scales.py} verifies
+the Gaussian ratio formula through exact denominators,
+checks the diameter and prime budget inequalities without
+computing logarithms, and tests the rotation obstruction.
+Two rational examples check the skipping of empty dyadic
+levels and the cost of using more than one sublist. An
+integer walk example compares the incremental exclusions
+with the full zero-subsum condition and reconstructs every
+retained walk from its ordered increments.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Companion} Jason Gray mathematics programme,
+\emph{Proofs and extremal families for additive relations},
+additive-relations companions,
+\href{https://github.com/Jason1649/Math/blob/f0a04da35/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/additive-relations/Proofs-and-Extremal-Families.md#covering-by-sets-of-small-height-diameter}{Covering by sets of small height diameter}.
+\bibitem{Sparse} Jason Gray mathematics programme,
+\emph{Unit distances with sparse directions},
+companion manuscript \path{sparse-directions.tex}.
+\end{thebibliography}
+\end{document}

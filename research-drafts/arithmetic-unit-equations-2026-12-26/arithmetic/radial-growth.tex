@@ -1,0 +1,666 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathfrak p}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Radial growth in all conjugates\\
+\large Degree-free bounds for algebraic difference graphs}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among $n$ complex points the number of differences
+of absolute logarithmic Weil height at most $h$ is
+$O(n^{1+Ch}\log n\log\log(4n))$, counting unordered
+pairs of distinct points with algebraic difference.
+For hyperbola steps $(u,1/u)$ one can also allow each
+edge a few arbitrarily large valuations and omit some
+embeddings in measuring height. The bound is independent
+of the degree of the common number field. In particular
+the primes and exponents at a sparse set of places per
+edge can be unrestricted even in fields of unbounded
+degree. Logarithmic energy controls the first moments
+of all large sets of neighbours. Most edges then increase
+a suitably adjusted squared radius, with few incoming
+edges at every vertex in range.
+\end{abstract}
+
+\section{Bounds independent of the degree}
+
+Write $\LL=\log(2n)$, using natural logarithms.
+The height $h(u)$ of a nonzero algebraic number is the
+absolute logarithmic Weil height. Constants $C,c$ are
+positive and absolute and may change between occurrences.
+
+\begin{theorem}\label{t:small}
+On $n\ge2$ distinct complex points the number of
+unordered pairs with algebraic difference $u$ satisfying
+$h(u)\le h$ is at most
+\begin{equation}\label{e:small}
+             C n^{1+Ch}\LL\log(2\LL).
+\end{equation}
+In particular any fixed positive gain in the exponent
+over linear forces a comparable lower bound on the
+height of most differences counted, for large $n$.
+\end{theorem}
+
+There is no modulus condition. For the next statement
+let $K$ be a number field of degree $D$ and $S$ a set of
+$a$ embeddings $K\hookrightarrow\C$, counting each complex
+embedding separately, with conjugates counted twice as
+a pair. At each finite prime $\PP$ fix a threshold
+$T_{\PP}$, a nonnegative integer or infinity. Use the
+absolute ideal norm $N\PP$ and integral additive order
+$\ord_{\PP}$. For $u\in K^*$ put
+\begin{align*}
+ s_T(u)&=\#\{\PP:\ |\ord_{\PP}u|>T_{\PP}\},\\
+ H_{T,S}(u)&=\frac1D
+   \left(\sum_{\PP}
+         \min(|\ord_{\PP}u|,T_{\PP})\log N\PP+
+   \sum_{\sigma\notin S}\big|\log|\sigma u|\big|\right).
+\end{align*}
+With every $T_{\PP}=\infty$ and $S=\varnothing$ these
+are $0$ and $2h(u)$ by the product formula.
+
+\begin{theorem}\label{t:main}
+Take $n\ge2$ distinct points in $K^2$ and count pairs
+with difference $(u,1/u)$ satisfying
+$s_T(u)\le s$ and $H_{T,S}(u)\le H$.
+For every positive integer $k$ with $k H\le c$ the count
+is at most
+\begin{equation}\label{e:k}
+             C n^{1+3/k} k\log(2k)(Ck)^{C(s+a)} .
+\end{equation}
+Consequently it is at most
+\begin{equation}\label{e:main}
+   C n^{1+CH}\LL\log(2\LL)
+        \left(C+\frac{C\LL}{s+a+1}\right)^{C(s+a)}.
+\end{equation}
+\end{theorem}
+
+To get \eqref{e:main}, take $k$ the integer part of
+$\min(c/H,\LL/(s+a+1))$ with $c/0=\infty$.
+When this is less than one the claimed bound follows
+from $n^2$ by enlarging $C$. Otherwise
+$n^{3/k}\le n^{CH}\exp(C(s+a+1))$.
+
+For $T_{\PP}=0$ throughout, $s_T(u)$ counts precisely
+the finite primes where $u$ is not a local unit.
+If additionally $|\sigma u|=1$ away from $S$ then $H=0$,
+so $s+a=o(\log n)$ gives $n^{1+o(1)}$ as an upper
+bound regardless of $D$. For instance this applies to
+planar unit distances over any CM field with the
+prescribed finite support bound per direction, taking
+$a=0$. Complex conjugation in a CM field acts as
+complex conjugation under every embedding. Thus for a
+unit step $u$ the identity $u\bar u=1$ gives modulus
+one at every embedding, and $z\mapsto(z,\bar z)$ puts
+the graph into the hyperbola setting.
+Theorem~\ref{t:any} below allows all exceptional places,
+including embeddings, to vary independently on each edge.
+The finite prime count in this conclusion is measured
+in the common field. The unit distance constructions
+in growing fields discussed in \cite{Remarks} make
+degree dependence important.
+
+Theorem~\ref{t:main} removes the $\exp(CD)$ loss in
+\cite[Theorem~1.1]{Sparse} at the expense of the
+logarithmic prefactor and allows a height contribution
+in addition to sparse places. We use the walk and tree
+reductions of \cite{Sparse}, giving their precise role
+below. Theorem~\ref{t:small} needs neither reduction.
+For very small heights there is a complementary
+$O(n\log n)$ estimate under
+$h\le c\LL^{-2}(\log(2\LL))^{-14}$ in
+\cite[Section~5]{Roots}. At zero height the bound
+$n\log n$ has sharp order by roots of unity.
+
+\section{The local inequalities}
+
+Write $G$ for a subgraph of counted edges and $x_i$
+for the first coordinate of vertex $i$. In
+Theorem~\ref{t:small}, $x_i$ is the complex position.
+Translate each component into a common number field $K$
+using sums of its algebraic edge differences. For this
+theorem take every threshold infinite, $S=\varnothing$
+and $H=2h$. At any vertex the steps
+$u_{ij}=x_j-x_i$ to its neighbours are distinct,
+since in Theorem~\ref{t:main} the other coordinate
+difference is $1/u_{ij}$. Write $B$ for the embeddings
+outside $S$ and $b=D-a$. At an embedding $\sigma$
+write
+\[
+ F_\sigma(u,v)=
+    \log \frac{|\sigma u-\sigma v|^2}{|\sigma u||\sigma v|}.
+\]
+Define $F_{\PP}$ similarly with
+$|w|_{\PP}=(N\PP)^{-\ord_\PP w}$ and no $\sigma$.
+For distinct $u,v\in K^*$ the sum of all $F$ is zero.
+
+\begin{lemma}\label{l:reduction}
+For any $k\ge1$ and nonempty graph as above, write
+$R(G)=|E(G)|/|V(G)|^{1+1/k}$. In
+Theorem~\ref{t:main} one can pass to a nonempty subgraph
+$G'$ with
+\[
+     R(G')\ge c\, n^{-2/k}(Ck)^{-C(s+a)}R(G)
+\]
+and nonnegative vertex weights $w_i$ on each component
+such that for any vertex $i$ and two distinct neighbours
+$j,j'$, writing $u=u_{ij}$ and $v=u_{ij'}$, one has
+\begin{equation}\label{e:arch}
+  \sum_{\sigma\in B} F_\sigma(u,v)
+       \ge 2w_i-w_j-w_{j'}- C_0 a-2DH
+\end{equation}
+for an absolute $C_0$. The inequality persists on
+subgraphs. If $b=0$ and $H\le1$ the reduction also
+ensures $|E(G')|\le |V(G')|\exp(Ca)$.
+
+For Theorem~\ref{t:small} one already has
+\eqref{e:arch} on $G$ itself with all $w_i=0$.
+\end{lemma}
+
+\begin{proof}
+For every finite prime,
+\[
+ F_{\PP}(u,v)\le|\ord_\PP u-\ord_\PP v|\log N\PP
+\]
+by the ultrametric inequality. This proves the last
+assertion by summation and the product formula.
+
+For the first assertion use the bipartite cut, colouring
+and \cite[Lemma~2.1]{Sparse}. Label an edge by the primes
+where $|\ord_\PP u|>T_{\PP}$, and for each such label
+use residues of both vertex coordinates modulo
+$\{z:\ord_\PP z\ge -T_{\PP}\}$. The walk argument
+still applies. If a step has this label one coordinate
+difference lies outside the indicated additive group.
+Every step without the label has both differences inside.
+Thus labels occurring only once are visible in an
+endpoint difference, and residues at a last occurrence
+are those of the final vertex. The reverse reading is
+identical. The entropy calculation depends only on these
+properties and at most $s$ labels per edge.
+The colouring, cut and walk lemma cost at most
+$C n^{2/k}(Ck)^{Cs}$ in $R$.
+Now each used colour has one label on each edge. Either
+this label is fixed at one endpoint, called its owner,
+with all neighbours of that vertex agreeing in both
+residues, or it is fixed on each component.
+
+For the first kind let $e=|\ord_\PP u|$. The sign and
+$e$ are fixed at the owner, by the coordinate with pole
+order greater than $T_{\PP}$. Assign
+$(e-T_{\PP})\log N\PP$ to its vertex weight.
+At a star centred on the owner side the two steps in
+the pole coordinate have difference of order at least
+$-T_{\PP}$ by the agreement of neighbours. Their ratio
+differs from one to order at least $e-T_{\PP}$, and
+the same holds for its reciprocal. Thus the contribution
+to $F_{\PP}$ is at most minus twice this weight.
+At a star centred on the other side use the sum of the
+two absolute orders. Each is the excess counted in the
+neighbour's weight plus the truncated order. This
+allows different labels on the two edges, with zero
+excess on an edge where that particular prime is at or
+below threshold.
+
+For the second kind pass to a component maximizing $R$,
+choose one sign of the order retaining at least half
+the edges, then use \cite[Lemma~3.1]{Sparse} with
+$\epsilon=1/k$ on the selected coordinate with positive
+order $e$. This costs at most $Ck$ in $R$.
+There is a common level $c_1\ge e$ with $e$ determined at
+the owner and its neighbours agreeing to order $c_1$.
+Assign $(c_1-e)\log N\PP$ at the owner. As before this
+gives at most minus twice the weight at that star,
+and at an opposite star the absolute order difference is
+at most $(c_1-e_j)+(c_1-e_{j'})$. Perform this once per
+such colour, passing to a best component when necessary,
+which cannot decrease $R$. Every unaccounted prime on
+both steps has only truncated orders.
+Thus at finite places the upper bound for the sum is the
+neighbour weights minus twice the centre weight,
+plus at most $2DH$ in total for truncated orders.
+
+At each embedding in $S$ use the translated dyadic
+squares and the same tree lemma, as in
+\cite[Sections~3--4]{Sparse}, costing at most $Ck$
+in $R$ per embedding. Explicitly these give levels
+$c_1\ge e$ for the selected coordinate step of magnitude
+between $2^{-e-1}$ and $8\cdot 2^{-e}$, with $e$ fixed at
+the owner. At an owner star the selected neighbour
+coordinates lie in a square of side $4\cdot 2^{-c_1}$.
+Assign $(c_1-e)\log 2$ at the owner. Then
+\[
+     F_\sigma(u,v)
+     \le C_0-2w_{i,\sigma}+w_{j,\sigma}+w_{j',\sigma},
+\]
+where $w_{i,\sigma}$ is the term in that vertex weight,
+zero on the other side. At the owner this follows by
+the diameter of the square, and at the other side by
+$F_\sigma\le 2\log2+|\log|\sigma u|-\log|\sigma v||$,
+which also allows subtracting
+$2\min(w_{j,\sigma},w_{j',\sigma})$ there, for fixed
+large enough $C_0$. The ratio in $F_\sigma$ is unchanged
+under simultaneous inversion. Summing over $S$ and all
+finite primes proves \eqref{e:arch}.
+
+When $b=0$ and $H\le1$, take a nonisolated vertex of
+maximum weight in any nontrivial remaining component.
+The total slack in the embedding bounds is at most
+$C_0 a+2DH\le (C_0+2)a$ by the product formula.
+At any one embedding the packing argument of
+\cite[Section~4]{Sparse} now applies with this slack.
+At an owner star the steps in the chosen square have
+pairwise separation $\gg 2^{-c_1}\exp(-Ca)$ by the
+lower bound for $F_\sigma$ given by the slack. At an
+opposite star delete at most one step so that all
+neighbour weights at this embedding are $O(a)$ by
+the stronger bound with the minimum. The remaining
+steps have magnitudes between
+$\tfrac12 2^{-c_1}$ and $2^{-c_1}\exp(Ca)$ and again
+separation $\gg 2^{-c_1}\exp(-Ca)$. Disjoint disks give
+degree at most $\exp(Ca)$. Repeating on subgraphs proves
+the edge bound.
+\end{proof}
+
+\section{First moments at the stars}
+
+For a nonzero complex number $z$ put
+\[
+   \ell(z)=\big|\log|z|\big|,\qquad
+   Y(z)=\frac{z}{\max(1,|z|)^2}.
+\]
+The map $Y$ folds the exterior of the disk onto the
+interior by circle inversion. For two distinct numbers
+$z,z'$ we have
+\begin{equation}\label{e:disk}
+ \log\frac{|z-z'|^2}{|z||z'|}
+ \le 2\log|1-Y(z)\overline{Y(z')}|+\ell(z)+\ell(z').
+\end{equation}
+This follows from
+$|1-w\bar w'|^2-|w-w'|^2=(1-|w|^2)(1-|w'|^2)$
+on the disk, inverting both numbers when both are
+outside. On opposite sides there is equality.
+
+For $m\ge2$ numbers $y_j$ in the closed disk put
+$r=1-1/m$. The inequality
+$|1-rz|\ge\sqrt r\,|1-z|$ for $|z|\le1$ and the
+logarithmic series give
+\begin{align}
+ \sum_{j\ne j'}2\log |1-y_j\bar y_{j'}|
+  &\le 2m\log m-m(m-1)\log r
+       -2\sum_{\ell\ge1}\frac{r^\ell}{\ell}
+                          \left|\sum_j y_j^\ell\right|^2
+       \notag\\
+  &\le C m\log(2m)-\left|\sum_j y_j\right|^2.
+                                      \label{e:energy}
+\end{align}
+Indeed each diagonal term omitted from the regularized sum
+is at least $-2\log m$.
+
+Assume $b\ge1$. Equip $\C^B$ with the average squared norm
+$\|z\|^2=b^{-1}\sum_{\sigma\in B}|z_\sigma|^2$.
+Set $Y_{ij}=(Y(\sigma u_{ij}))_{\sigma\in B}$.
+For any set $J$ of $m\ge2$ neighbours of $i$ let
+$\bar Y=m^{-1}\sum_{j\in J}Y_{ij}$ and
+$\bar w=m^{-1}\sum_{j\in J}w_j$.
+By \eqref{e:arch}, \eqref{e:disk}, \eqref{e:energy} and
+$\sum_{\sigma\in B}\ell(\sigma u_{ij})\le DH$ we obtain
+\begin{equation}\label{e:moment}
+  \|\bar Y\|^2\le C\left(\frac{\log(2m)}{m}
+                   +\frac{a+DH}{b}\right)
+                 +\frac{2(1-1/m)}{b}(\bar w-w_i).
+\end{equation}
+We will use the same size $m$ for all such sets in the
+radial argument, to keep the last coefficient fixed.
+
+\paragraph{When few embeddings remain.}
+We first dispose of the case $1\le b\le C_* a k$,
+where $C_*$ is a sufficiently large absolute constant
+to be fixed later. Here $D H\le (1+C_*)a$ by $kH\le1$.
+Take a vertex of maximum weight in a nontrivial component
+and fix one $\sigma_0\in B$. All steps at this embedding
+have magnitude between $\exp(-DH)$ and $\exp(DH)$.
+Partition the disk of outer radius $\exp(DH)$ into at
+most $\exp(C'a)$ squares so small that for two distinct
+steps in the same square
+\[
+ F_{\sigma_0}(u,v)\le -C_0a-6DH-2 .
+\]
+This is possible by the lower bound for the magnitudes,
+with $C'$ depending only on $C_*,C_0$.
+For $m\ge2$ neighbours in one square,
+\eqref{e:arch} forces an average over distinct ordered
+pairs of at least $4DH+2$ for the sum of $F_\sigma$ at
+the remaining embeddings in $B$. But
+\eqref{e:disk} and \eqref{e:energy} give the upper bound
+$2DH+C b\log(2m)/m$ for this average.
+Thus $m\ll b\log(2b)$. The degree at the chosen vertex
+is at most $\exp(Ca)k\log(2k)$.
+This estimate applies in every subgraph, hence gives
+an edge bound of this order times the number of
+vertices. The case $b=0$ was settled in
+Lemma~\ref{l:reduction}.
+
+\section{Counting outward paths}
+
+It remains to handle
+\begin{equation}\label{e:regime}
+           b>C_* a k,\qquad kH\le c.
+\end{equation}
+Here $D/b\le 2$. We use a bounded modification of the
+squared distance, to allow the possibility that a few
+conjugates of a step have arbitrarily large modulus.
+For a fixed absolute $A\ge1$ set $R^2=A k$ and
+\[
+        f(z)=R^2(1-e^{-|z|^2/R^2}),\qquad
+        V(z)=z e^{-|z|^2/R^2}.
+\]
+Thus $|V(z)|^2\le f(z)$ by $e^t\ge 1+t$ for $t\ge0$.
+For any $z\in\C$ and $u\in\C^*$ we have
+\begin{equation}\label{e:taylor}
+ \left|f(z+u)-f(z)-1
+       -2\operatorname{Re}(\overline{V(z)}Y(u))\right|
+     \le C\left(\frac{f(z)+1}{R^2}+R^2\ell(u)\right).
+\end{equation}
+Indeed for $1/2\le |u|\le2$ identify $\C$ with $\mathbb R^2$.
+The gradient is $2V(z)$ and the Hessian differs from
+$2I$ in operator norm by at most
+$C\min(1,|z|^2/R^2)$, by differentiating the exponential.
+Along $z+t u$ for $0\le t\le1$ this error is
+$O((f(z)+1)/R^2)$ since $f(z)\gg\min(|z|^2,R^2)$.
+Use Taylor's formula and
+$\big||u|^2-1\big|+|u-Y(u)|\ll\ell(u)$ in the indicated
+annulus. Outside it both $f$ terms and the first-order
+term are $O(R^2)$ and $\ell(u)\ge\log 2$.
+
+In any nontrivial connected subgraph choose a root $o$
+maximizing $w_i$. Define
+\[
+ z_{i,\sigma}=\sigma(x_i-x_o),\qquad
+ Q_i=\frac1b\sum_{\sigma\in B} f(z_{i,\sigma}),\qquad
+ V_i=(V(z_{i,\sigma}))_{\sigma\in B}.
+\]
+We have $Q_o=0$ and $\|V_i\|^2\le Q_i$.
+At vertices with $Q_i\le 2k$, averaging \eqref{e:taylor}
+on $B$ gives
+\begin{equation}\label{e:drift}
+ \left|Q_j-Q_i-1
+       -2\operatorname{Re}\langle V_i,Y_{ij}\rangle\right|
+       \le C(1/A+A k H)\le 1/8
+\end{equation}
+for every incident edge. Here we choose $A$ sufficiently
+large, then $c$ sufficiently small.
+
+Choose
+\[
+           m=\lceil C_1 k\log(2k)\rceil,\qquad
+           \lambda=32 k(1-1/m)/b.
+\]
+For any $m$ neighbours at a vertex with $Q_i\le2k$,
+\[
+  |2\operatorname{Re}\langle V_i,\bar Y\rangle|
+       \le 1/8+16 k\|\bar Y\|^2
+       \le 1/4+\lambda(\bar w-w_i)
+\]
+by Cauchy--Schwarz and \eqref{e:moment}, upon taking
+$C_1,C_*$ sufficiently large and $c$ sufficiently small
+in \eqref{e:regime}. The choices are absolute.
+Averaging \eqref{e:drift} on the same set gives
+\begin{equation}\label{e:set}
+ \left|\frac1m\sum_{j\in J}(Q_j-Q_i-1)\right|
+               \le 3/8+\lambda(\bar w-w_i).
+\end{equation}
+
+Orient a step $i\to j$ as admissible if
+\begin{equation}\label{e:good}
+         |Q_j-Q_i-1|\le 1/2+\lambda(w_j-w_i).
+\end{equation}
+At every vertex in range $Q_i\le2k$, fewer than $2m$
+outgoing choices fail \eqref{e:good}. Otherwise $m$
+would fail with the same choice of sign in the absolute
+value, contradicting \eqref{e:set}. No edge can be
+admissible in both directions, since the two left sides
+sum to at least two and the right sides to one.
+In particular fewer than $2m$ admissible edges can
+enter each vertex in range.
+
+Any path of admissible steps from $o$ stays in range
+for the first $k$ steps. Indeed after $t\le k$ steps at
+a vertex $i$ the upper inequality in \eqref{e:good}
+telescopes to
+\[
+               Q_i\le 3t/2+\lambda(w_i-w_o)\le 3t/2 .
+\]
+The opposite inequality also shows that $Q_i+\lambda w_i$
+increases by at least $1/2$ per step.
+If the minimum degree $\delta$ of this subgraph is
+at least $4m$, at least $(\delta/2)^k$ admissible paths
+of length $k$ start at $o$, while at most $(2m)^k$ can
+end at any vertex by reading backwards within range.
+On $v$ vertices we get
+\[
+                    \delta\le 4 m v^{1/k},
+\]
+also true for $\delta<4m$.
+
+\paragraph{Completion of both proofs.}
+Taking subgraphs and successively removing vertices
+of bounded degree as just proved gives
+\[
+                   R(G')\le \exp(C(a+1))k\log(2k),
+\]
+where the cases with few or no remaining embeddings used
+their direct degree bounds. In the case \eqref{e:regime}
+we apply the minimum-degree argument on a nontrivial
+connected component each time, with isolated vertices
+deleted freely. Restoring the factor in
+Lemma~\ref{l:reduction} proves \eqref{e:k}.
+In Theorem~\ref{t:small} no initial reduction was needed,
+so the number of edges is at most
+$C n^{1+1/k}k\log(2k)$ when $2kh\le c$.
+Take $k$ the integer part of $\min(\LL,c/(2h))$,
+using the trivial bound if it vanishes. This proves
+\eqref{e:small}.\qed
+
+\section{Arbitrary exceptional places on every edge}
+
+Both the prime thresholds and the fixed choice of
+exceptional embeddings can be eliminated in a useful
+form of the result. Write
+\[
+ L_v(u)=
+ \begin{cases}
+ |\ord_v u|\log Nv &\text{for a finite prime},\\
+ |\log|v u||       &\text{for an embedding}.
+ \end{cases}
+\]
+Here $v u$ in the second line means the image of $u$.
+For an integer $r\ge0$ put
+\[
+       H_r(u)=\frac1D\min_{|J|\le r}
+                                  \sum_{v\notin J} L_v(u).
+\]
+Thus $H_r$ is the residual part of $2h(u)$ after
+discarding the largest $r$ contributions in $K$.
+
+\begin{theorem}\label{t:any}
+In the hyperbola setting of Theorem~\ref{t:main},
+count any edges with $H_r(u)\le H$.
+Then \eqref{e:k} and \eqref{e:main} hold with $s+a$
+replaced by $r$, with absolute constants. In particular
+$r=o(\log n)$ and $H=o(1)$ suffice for a bound
+$n^{1+o(1)}$. No choice of the discarded places has to
+be coordinated between different edges.
+\end{theorem}
+
+\begin{proof}
+Assume $r\ge1$, since $r=0$ follows directly from
+Theorem~\ref{t:main}. Fix $k$ with $kH\le c$ for a
+sufficiently small absolute $c$. Put $t=DH/r$.
+Call the places with $L_v(u)>t$ labels of that edge.
+There are at most $2r$ of them, since at most $r$ places
+were discarded and the rest together cost at most
+$DH$. This also holds for $t=0$. The sum of
+$\min(L_v(u),t)$ over all places is at most $2DH$.
+Use the thresholds
+$T_{\PP}=\lfloor t/\log N\PP\rfloor$ at finite primes.
+
+If $D\le C_2 r k \log(2k)$, with $C_2$ a large absolute
+constant to be fixed, keep a most frequent choice of the
+set of labelled embeddings. The factor lost is at most
+$(C k)^{C r}$ since there are at most
+$\sum_{i\le2r}\binom Di\le(C+C D/r)^{2r}$ possibilities.
+Apply Theorem~\ref{t:main} with those embeddings as $S$,
+$s=2r$ and height parameter $2H$.
+This gives the desired estimate.
+
+Now suppose $D>C_2 r k \log(2k)$. Use the cut and
+colouring of Lemma~\ref{l:reduction} on all labels at
+once with $2r$ colours, paying a factor at most $\exp(Cr)$.
+For each used colour prescribe one of the following
+possibilities, keeping a most frequent joint choice.
+\begin{enumerate}
+\item A finite prime.
+\item An embedding with $e^t<\exp(L_v(u))\le 32k e^t$.
+\item An embedding with $\exp(L_v(u))>32k e^t$,
+specifying also which coordinate has modulus greater
+than one.
+\end{enumerate}
+This costs at most another $\exp(Cr)$ factor.
+Ignore the colours of the second kind throughout the
+record procedure. Each embedding in a colour of the third
+kind can only appear as an unlabelled embedding or as the
+third kind, since the colour of a place is fixed.
+
+For the third kind use the entropy proof of
+\cite[Lemma~2.1]{Sparse} with the following records.
+For a forward mark specify the embedding and record
+the square containing the new vertex in the selected
+coordinate at this embedding, using a fixed square grid
+of side $k e^t$. Do the same in reverse for a backward
+mark. For a shared mark record just the embedding in
+both readings. As in the finite case, a label to be
+specified in forward reading was either seen earlier or
+occurs only once. If it occurs once, its selected
+coordinate contributes more than $32k e^t$ in modulus
+and each other step contributes at most $e^t$ there.
+The endpoint difference thus has modulus greater than
+$k e^t$ in that coordinate at this embedding.
+Among the embeddings in its colour at most $k$ can
+pass this test, since every such embedding must occur
+as a label on the walk. Moreover after the last occurrence
+the selected vertex coordinate is within distance
+$k e^t$ of the endpoint coordinate. Hence at most a
+constant number of squares are possible given the
+endpoint and label. The reverse cost is the same.
+Thus in both readings the choices per step given marks,
+endpoints and preceding steps in the reading are bounded
+by $(C k)^{2r}$. The entropy and sampling argument of
+that lemma gives a factor at most
+$n^{2/k}(Ck)^{C r}$ in $R(G)$ for the same alternatives
+of ownership or a common label on each component.
+
+For common labels apply the trees of
+Lemma~\ref{l:reduction}, paying at most $(Ck)^{C r}$ in
+$R(G)$. For embeddings this uses the coordinate of
+modulus at most one as in that lemma, regardless of
+which coordinate was recorded. For finite primes use
+the weights and inequalities already proved.
+For an embedding $\sigma$ of the third kind owned at
+a vertex $i$ by the record procedure, let $L_i$ be
+the minimum modulus of the selected coordinate step at
+$i$ and assign the weight $\log(L_i/(k e^t))$ at $i$.
+Here $L_i>32 k e^t$. At $i$ the steps all lie in a
+square of side $k e^t$ up to translation, so
+$F_\sigma$ is at most minus twice this weight plus
+$\log 2$. Each individual step has modulus at most
+$2L_i$ in this coordinate. At an opposite star use
+\[
+    F_\sigma(u,v)\le 2\log 2+L_\sigma(u)+L_\sigma(v).
+\]
+For either step bearing that label, $L_\sigma$ is at
+most the owner's weight plus $\log(2k)+t$.
+Any other step there has $L_\sigma\le t$.
+At labels of the second kind use the same bound directly
+with $L_\sigma\le\log(32k)+t$.
+
+Use all embeddings in the radial argument with one
+modification. Set the entry of $Y_{ij}$ at any embedding
+labelled on the given edge to zero, even for labels of
+the second kind. For a pair of steps at a vertex, the
+kernel $2\log|1-y_j\bar y_{j'}|$ thus contributes zero
+at every embedding labelled on at least one step.
+At these at most $4r$ embeddings the preceding estimates,
+including the common-label tree estimates, give an
+upper bound for the sum of $F_\sigma$ by the assigned
+neighbour weights minus twice the assigned centre weights
+at these embeddings, plus $C r(t+\log(2k))$.
+At all unlabelled embeddings of the pair use
+\eqref{e:disk}; their total $\ell$ cost is at most $4DH$.
+The finite truncated orders have the same total bound.
+By the product formula and \eqref{e:energy} this gives
+exactly the following replacement for \eqref{e:moment},
+with norm and average taken over all $D$ embeddings,
+\[
+  \|\bar Y\|^2\le C\left(\frac{\log(2m)}{m}
+                   +H+\frac{r\log(2k)}{D}\right)
+                 +\frac{2(1-1/m)}{D}(\bar w-w_i).
+\]
+All weight terms are included since each assigned
+embedding weight arises only on a labelled edge.
+
+In \eqref{e:drift} the unlabelled embeddings contribute
+an error at most $C(1/A+A kH)$ as before.
+At the at most $2r$ labelled embeddings the difference
+of the $f$ terms has magnitude at most $R^2$ even for
+arbitrarily large steps, and the linear term is zero.
+The additional error after averaging is therefore
+$O(Akr/D)$. Choosing $A$ first, $C_1,C_2$ sufficiently
+large and $c$ sufficiently small, the proof of
+\eqref{e:set} and the path count apply unchanged with
+$b$ replaced by $D$. Restoring the reduction factors
+proves \eqref{e:k} and hence \eqref{e:main} as claimed.
+\end{proof}
+
+\paragraph{Exact checks.}
+The script \path{check_radial_growth.py} tests
+the disk inequality and its regularization, the accounting
+of truncated valuations, the implication from a fixed
+subset size to the restrictions on directed edges, and
+telescoping with nonconstant vertex weights. It checks
+$263{,}536$ local valuation bounds, $5{,}000$ weighted
+stars and $42{,}208$ embedding records at last marks.
+
+\begin{thebibliography}{9}
+\bibitem{Remarks} N. Alon, T. F. Bloom, W. T. Gowers,
+D. Litt, W. Sawin, A. Shankar, J. Tsimerman, V. Wang
+and M. M. Wood,
+\emph{Remarks on the disproof of the unit distance conjecture},
+\href{https://arxiv.org/abs/2605.20695}{arXiv:2605.20695}.
+\bibitem{Sparse} Jason Gray mathematics programme,
+\emph{Unit distances with sparse directions.
+A local prime budget for hyperbola differences},
+companion manuscript \path{sparse-directions.tex},
+26 December 2026.
+\bibitem{Roots} Jason Gray mathematics programme,
+\emph{Independent sums of roots of unity.
+Sharp density, rational angles and two height covers},
+companion manuscript \path{root-sums.tex}, 26 December 2026.
+\end{thebibliography}
+\end{document}

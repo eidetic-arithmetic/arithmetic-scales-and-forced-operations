@@ -1,0 +1,550 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ph}{\operatorname{ph}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Balancing singular rows in a logarithmic rank test\\
+\large A one-column estimate for binary unit equations}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If $N$ distinct nonzero algebraic numbers lie in a height
+ball of radius $N^{-4/3}(\log(2N))^{-18}$, their
+nonzero complements have multiplicative rank
+$\gg N/\log\log(10+N)$, with linear rank for distinct
+classes modulo roots of unity. We permit an arbitrary
+centre. A diagonal rescaling with many entries unchanged
+controls the singular part of the matrix of logarithms
+near one. Two different bounds on overlaps of large
+entries suffice, one per pair and one over the entire
+matrix. This allows the singular rows to be handled even
+when no entrywise bound is available on large rectangles.
+\end{abstract}
+
+\section{The bound}
+
+For distinct $x_i\in\A\setminus\{0,1\}$ put $y_i=1-x_i$,
+$1\le i\le N$. Use absolute logarithmic Weil height $h$.
+Let $s$ be the multiplicative rank of the ratios
+$y_i/y_j$, ignoring torsion. Set $L=\log(2N)$.
+
+\begin{theorem}\label{t:main}
+If $h(x_i/A)\le \rho=N^{-4/3} L^{-18}$ for every $i$,
+with $A\in\A^*$ arbitrary, then
+\[
+               N\ll (s+1)\log\log(10+N).
+\]
+If the $x_i$ are distinct modulo roots of unity,
+$N\ll s+1$. Both assertions also hold with radius
+$c N^{-4/3} L^{-19}\max(1,h(A))$ for sufficiently small
+absolute $c$.
+\end{theorem}
+
+The first estimate has sharp order even at radius zero
+by \cite[Theorem~13]{Population}.
+Theorem~180 of \cite{Population} proves these rank
+estimates at diameter $N^{-4000}$, or relative diameter
+$N^{-4010}$, using comparison with the matrix of phases.
+We follow that comparison. Our main change is a method
+of handling the unbounded logarithms in the rank test,
+using a weighted second moment of the directions of
+the large rows. We first give the matrix estimate.
+
+\section{Balancing a singular part}
+
+Let $B=(B_i)_{1\le i\le N}$ be a nonnegative random
+row vector on a finite probability space. Write
+\[
+       b_{ij}=\E\min(B_i,B_j),\quad
+       \eta=\max_{i\ne j}b_{ij},\quad
+       U=\sum_{i\ne j} b_{ij}.
+\]
+Use the Euclidean norm on rows, and the Frobenius norm
+$\|\cdot\|_{\rm F}$ on matrices. For a row $v$ and vector
+$a$, write $v_a$ for the row with entries $a_i v_i$.
+
+\begin{lemma}\label{l:balance}
+Suppose $B+R$ lies in a fixed real subspace of dimension
+$D$ almost surely, with $\E\|R\|^2\le C_0 N$.
+For $M\ge1$ there are weights $0<a_i\le1$, at least
+$3N/4$ of them equal to one, such that
+\[
+ \Pr(\|B_a\|^2\ge MN)
+    \le C_0/M+
+    \sqrt{D}\left(\frac4N+
+     \frac{C\eta}{\sqrt{MN}}
+                  \left(1+\frac{U}{\sqrt{MN}}\right)^{1/3}\right)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+For a candidate $a\in[0,1]^N$ let
+\[
+   p=\frac{B_a}{\max(\sqrt{MN},\|B_a\|)},\qquad
+   T=\E(p^{\mathsf T}p).
+\]
+There is a choice with $T_{ii}\le4/N$ and equality
+whenever $a_i<1$. Indeed take a Brouwer fixed point of
+the continuous self-map obtained by clipping the entries
+of $(a_i+4/N-T_{ii})_i$ to the unit interval.
+A zero coordinate is impossible. Since $\tr T\le1$,
+at most $N/4$ entries can be below one.
+
+For $i\ne j$, Cauchy--Schwarz gives
+\[
+ T_{ij}^2\le \E\min(p_i,p_j)\cdot
+        \E\big[\min(p_i,p_j)\max(p_i,p_j)^2\big].
+\]
+The first factor is at most $\eta/\sqrt{MN}$.
+Summing the second factors gives at most
+$2\E\|p\|_1$ since $\|p\|\le1$. For any nonnegative
+$p$ of norm at most one,
+\begin{equation}\label{e:l1}
+       \|p\|_1\le C\Big(1+\sum_{i\ne j}
+                                      \min(p_i,p_j)\Big)^{1/3}.
+\end{equation}
+Indeed the $t$ largest entries sum to at most $\sqrt t$,
+and the rest to at most the sum of minima divided by $t$.
+Take $t$ the ceiling of one plus this sum to the power
+$2/3$, or $N$ if smaller.
+By concavity and the diagonal bound,
+\[
+ \|T\|_{\rm F}^2\le\frac4N+
+      \frac{C\eta}{\sqrt{MN}}
+                   \left(1+\frac U{\sqrt{MN}}\right)^{1/3}.
+\]
+For the orthogonal projection $P$ onto the scaled
+subspace containing $B_a+R_a$ we have
+$\tr((I-P)T)\le\E\|R_a\|^2/(MN)\le C_0/M$, and
+$\tr(PT)\le\sqrt D\,\|T\|_{\rm F}$.
+The probability in the claim is at most $\tr T$.
+\end{proof}
+
+\section{The phase and overlap estimates}
+
+Work first at the absolute radius $\rho$ for sufficiently
+large $N$. Write $u_i=x_i/A$. Use a common number field
+and uniform complex embeddings $\sigma$. At all places
+use absolute values extending the usual ones on $\Q$
+with the local degree weights divided by the field
+degree. Write $\E$ for averaging at infinity,
+$\int_{\rm fin}$ for the weighted finite sum and
+$\int$ for both together. Denote by
+$\theta_i=\ph(\sigma x_i)$ the phase, where
+$\ph(z)=z/|z|$. Put
+\[
+  d_i=\log^-|y_i|,\qquad T_0=16 L,\qquad
+  c_i=(d_i-T_0)_+\quad\text{at infinity}.
+\]
+At finite places use $c_i=d_i$.
+Here $\log^- s=\max(0,-\log s)$ and
+$\log^+s=\max(0,\log s)$.
+
+\begin{lemma}\label{l:bounds}
+The following estimates hold, with
+$G=(\E\theta_i\overline{\theta_j})_{ij}$.
+\begin{align}
+   \sum_{i\ne j}\int\min(c_i,c_j)&\ll NL,               \label{e:sum}\\
+   \max_{i\ne j}\E\min(c_i,c_j)&\ll N^{-2/3}L^{-1},     \label{e:pair}\\
+            \|G\|_{\rm F}^2 &\ll N\log\log(10+N).       \label{e:gram}
+\end{align}
+For distinct classes modulo roots of unity the last
+bound is $O(N)$. Uniformly for any subset $J$ of indices
+and $1\le j\le L^{10}$,
+\begin{equation}\label{e:phase}
+         \E\left|\sum_{i\in J}\theta_i^j\right|
+                        \ll \sqrt{jNL}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For nonzero $z$ set $Y(z)=z/\max(1,|z|)^2$ at infinity.
+For a list of $m\le N$ distinct labels $u_i$ write
+$Y_i=Y(\sigma u_i)$, and for $0<r<1$ put
+\[
+       E_r=\sum_{\ell\ge1}\frac{r^\ell}{\ell}
+                           \left|\sum_i Y_i^\ell\right|^2
+          =-\sum_{i,j}\log|1-rY_i\overline{Y_j}|.
+\]
+At finite places
+\[
+  \log|u_i-u_j|\le \log^+|u_i|+\log^+|u_j|
+                                     -\min(c_i,c_j)
+             \qquad(i\ne j).
+\]
+Indeed when both $d_i,d_j$ are positive one has
+$|x_i|=|x_j|=1$ and $|1-x_i/x_j|\le\exp(-\min(d_i,d_j))$.
+At infinity
+\[
+ \frac{|\sigma u_i-\sigma u_j|}
+      {\max(1,|\sigma u_i|)\max(1,|\sigma u_j|)}
+                          \le |1-Y_i\overline{Y_j}|,
+\]
+by circle inversion and $|s-t|\le|1-s\bar t|$ on the
+closed disk. Passing to $1-rY_i\overline{Y_j}$ costs
+at most $-\frac12\log r$ in the logarithmic upper bound
+since $|1-rz|\ge\sqrt r\,|1-z|$ on the disk.
+Take $r=1-N^{-4}$. If $c_i,c_j$ are both positive
+the left side is also at most
+$4\exp(-\min(d_i,d_j))$ by taking the quotient of the
+$x$ entries. Since the regularized right side is at
+least $N^{-4}$, we may subtract $\min(c_i,c_j)$
+in that logarithmic upper bound too.
+Summing the product formula for the ordered differences
+and including the regularized diagonal yields
+\begin{equation}\label{e:master}
+   \E E_r+\sum_{i\ne j}\int\min(c_i,c_j)
+                    \le 2m^2\rho+4m\log N-\tfrac12m^2\log r .
+\end{equation}
+This gives \eqref{e:sum} and bounds the $j$th moment
+in \eqref{e:phase} first for the folded labels.
+Replacing $Y_i^j$ by $\ph(\sigma u_i)^j$ costs at most
+$2j m\rho$ in mean absolute difference, by the bound
+$j|\log|\sigma u_i||$ per term. The common rotation by
+$\ph(\sigma A)^j$ preserves absolute values.
+This proves \eqref{e:phase}.
+
+\paragraph{Two different labels.}
+For $w=u_i/u_j$ nontorsion we have $h(w)\le2\rho$
+and degree
+\[
+                    d\gg N^{4/3} L^5.
+\]
+Indeed \cite[Theorem~1.1]{AZ} gives
+$h(w)\gg1/(d\log^{13}(2d))$, since the relative degree
+over the maximal abelian extension is at most $d$.
+Separate $d>N^2$ first.
+Apply the energy calculation above to all $d$ conjugates
+of $w$ without the overlap terms, keeping the same $r$.
+There is no restriction on the list length for the
+calculation. The average of any function of the conjugates
+is unchanged by embedding, so division by $d^2$ gives
+\begin{equation}\label{e:single}
+       \sum_{\ell\ge1}\frac{r^\ell}{\ell}
+                  |\E Y(\sigma w)^\ell|^2
+        \ll \rho+\frac{\log N}d+N^{-4}\ll N^{-4/3}L^{-4}.
+\end{equation}
+In particular $|\E\ph(\sigma w)|^2\ll N^{-4/3}L^{-4}$
+by replacing the folded number by its phase in first
+mean. This handles all the nontorsion pairs in
+\eqref{e:gram}.
+
+By Cauchy--Schwarz in the logarithmic series and
+\eqref{e:single},
+\[
+       |\E\log|1-rY(\sigma w)||\ll N^{-2/3}L^{-3/2}.
+\]
+At infinity $\log|1-\sigma w|=\log^+|\sigma w|
++\log|1-Y(\sigma w)|$, so by the product formula
+$\E\log|1-Y(\sigma w)|\ge-h(w)$.
+The regularized logarithm exceeds this unregularized
+one pointwise up to an error at most $-\tfrac12\log r$.
+When both $c_i,c_j$ are positive, the increase is at
+least $\min(c_i,c_j)$ by the quotient estimate above
+and the lower bound $N^{-4}$. This proves \eqref{e:pair}
+in the nontorsion case.
+
+For a root of unity quotient of order $q>1$, a positive
+minimum at infinity requires the primitive root image
+to lie within $4e^{-T_0}$ of one, so $q\gg e^{T_0}$.
+At distance at most $z$ from one the fraction of the
+primitive roots is $O(z+q^{-1/2})$, by inclusion-exclusion
+with error $O(2^{\omega(q)}/\varphi(q))=O(q^{-1/2})$
+using the distinct prime count $\omega(q)$.
+Integrating at $z=4e^{-T_0-t}$ up to $t=\log q+O(1)$
+gives \eqref{e:pair}.
+
+\paragraph{The torsion kernel.}
+For completeness we recall the estimate of
+\cite[proof of Theorem~180]{Population} for the remaining
+terms of \eqref{e:gram}. Within a torsion class the
+kernel $|G_{ij}|^2$ is $\mu(q)^2/\varphi(q)^2$ at
+quotient order $q$ by the mean of the primitive roots,
+using the M\"obius function $\mu$. Place the class,
+after translation, in a finite cyclic group of roots
+of unity. This kernel is a tensor product over prime
+powers. At $p^a$ it splits into blocks of size $p$
+with diagonal one and constant off-diagonal
+$(p-1)^{-2}$, by agreement of exponents modulo $p^{a-1}$.
+
+Put $e=1/L$, $b=2-e$. For $p\le100/e$ the quadratic
+form of the factor is bounded by
+$(1+1/(p-1))\|v\|_b^2$ by row sums.
+For larger $p$ the factor needed is at most
+$1+C/(ep^3)$. Indeed normalize $\|v\|_2=1$ on a block,
+and let $t^2$ be the squared mass outside a largest
+coordinate. Then
+$\|v\|_b^2\ge\sum |v_i|^b\ge(1-t^2)^{-e/2}
+\ge1+et^2/2$. The off-diagonal contribution is at most
+$(2\sqrt p\,t+pt^2)/(p-1)^2\le et^2/2+C/(ep^3)$.
+The estimates hold on the block sums as $b\le2$.
+They multiply on tensor products by positive
+semidefiniteness and entrywise nonnegativity. Namely,
+bound a pairing of two slices by the geometric mean of
+their quadratic forms on the remaining factors and
+apply the first-factor estimate to the slice norms.
+The product of the constants is $O(\log(2L))$ by
+Mertens' theorem on the small primes and summation on
+the large ones. A class of size $n\le N$ has indicator
+with squared $b$-norm $n^{2/b}\ll n$.
+Summing proves \eqref{e:gram} and finishes the lemma.
+\end{proof}
+
+\paragraph{Moderate depths.}
+We record consequences of \eqref{e:phase}. For any
+$t\ge1$ the expected number of $\theta_i$ within
+$e^{-t}$ of one is
+\begin{equation}\label{e:arcs}
+                     O(N e^{-t}+N L^{-4}).
+\end{equation}
+Indeed use a Fej\'er kernel of order $\lfloor L^{10}\rfloor$
+on the circle with probability measure. Its mass outside
+angular distance $L^{-5}$ of zero is $O(L^{-5})$
+by the bound $O(L^{-10}/\theta^2)$ there.
+Convolve the indicator of the arc enlarged by $L^{-5}$
+with this kernel and double it to majorize the indicator.
+The constant term costs $O(N(e^{-t}+L^{-5}))$ and
+the other terms cost $O(L^{15}\sqrt{NL})$ in total.
+In particular, with a fixed positive $C_1$,
+\begin{equation}\label{e:arc2}
+ \sum_i\E \min(C_1 L,\log^+(1/|1-\theta_i|))^2
+                              \ll_{C_1} N
+\end{equation}
+by integration against $2t\,dt$, allowing infinity
+inside the minimum. Since $|1-x_i|<1/2$ at an embedding
+implies $|1-\theta_i|\le 2|1-x_i|$ there, this also
+gives $\sum_i\E\min(d_i,T_0)\ll N$.
+
+\section{Large centres and relative radii}
+
+If $h(A)\ge L/100$ we in fact have $s+1\gg N$.
+Consider vectors over all places
+\[
+              f_i=\log^+|A|-\log|y_i|,
+                     \qquad \dim\operatorname{span}\{f_i\}\le s+1.
+\]
+The rank bound follows by subtracting one reference
+vector and using multiplicativity of the local absolute
+values. We have
+\[
+           \int|f_i-d_i|\le 2\rho+\log 2
+\]
+because the positive logarithms of $x_i$ and $y_i$
+agree at finite places and differ by at most $\log2$
+at infinity, while $x_i/A$ has small height.
+Also $\int d_i=h(y_i)\ge h(A)-\rho-\log 2$.
+The moderate depth estimate gives
+$\sum_i\int|f_i-c_i|=O(N)$.
+For all but $o(N)$ indices we therefore have
+$\int|f_i-c_i|\le h(A)/10$ and
+$\int c_i\ge 4h(A)/5$.
+
+Keep a random small constant fraction of these indices,
+independently with probability $\delta$. The expected
+sum of the overlaps in \eqref{e:sum} among retained
+indices is $O(\delta^2 NL)$. Delete any retained index
+whose overlap sum with the others exceeds $h(A)/10$.
+The expected number deleted is $O(\delta^2 N)$, so
+a fixed sufficiently small $\delta$ gives $\gg N$
+survivors. Their $f_i$ are linearly independent.
+Indeed in any real combination of the nonnegative
+$c_i$ with coefficients $a_i$, cancellation can cost
+at most
+\[
+          2\sum_{i<j} \max(|a_i|,|a_j|)
+                              \int\min(c_i,c_j)
+                   \le (h(A)/5)\sum_i|a_i|.
+\]
+This follows by bounding the minimum of the positive
+and negative sums by the sum of pairwise minima.
+The errors from replacing $c_i$ by $f_i$ are smaller
+than the remaining first norm.
+
+There is also an estimate with no smallness assumption
+on the absolute radius for large centres.
+
+\begin{theorem}\label{t:large}
+Suppose $H=h(A)\ge100$ and $h(x_i/A)\le\Delta$.
+Then
+\[
+             s+1\gg \min\left(N,
+                    \frac H{\Delta+\exp(-H/32)}\right).
+\]
+\end{theorem}
+\begin{proof}
+We may suppose $\Delta\le H/100$, since otherwise
+the bound is trivial. Use $T_0=H/8$ in the definition
+of $c_i$ and $r=1-\exp(-H/32)$ in the proof of
+\eqref{e:master}. At a pair of positive $c_i,c_j$
+at infinity the regularized denominator is at least
+$\exp(-H/32)$ and $4\exp(-H/8)\le\exp(-H/32)$.
+Thus we can still subtract the minimum. The diagonal
+cost per entry is now at most $H/32$ and the other
+regularization errors are $O(\exp(-H/32))$ per pair.
+It follows that
+\[
+         \sum_{i\ne j}\int\min(c_i,c_j)
+             \ll N^2(\Delta+\exp(-H/32))+NH.
+\]
+Also $\int c_i\ge 4H/5$ and
+$\int|f_i-c_i|\le H/5$, directly by the truncation
+depth and the height bounds. Retain indices independently
+with probability
+\[
+     \delta=c\min\left(1,\frac H{N(\Delta+\exp(-H/32))}\right)
+\]
+for small enough absolute $c$. Delete the indices
+whose overlap sum exceeds $H/10$ as before. The expected
+number of deletions is at most $\delta N/2$, and the
+same cancellation bound proves independence for the
+survivors. This proves the theorem.
+\end{proof}
+
+In Theorem~\ref{t:main} the relative-radius version for
+$h(A)\le100L$ follows by taking $c$ sufficiently small
+to reduce to the absolute version. Above that threshold
+it follows from Theorem~\ref{t:large}, since both terms
+in the denominator are $O(h(A)/N)$.
+It remains to treat the absolute version for
+$h(A)<L/100$.
+
+\section{Completing the rank test}
+
+Use the set $E$ of embeddings at which
+\[
+      \big|\log|\sigma A|\big|\le L/2,\qquad
+      \big|\log|\sigma u_i|\big|\le1\quad\text{for all }i.
+\]
+It has probability at least $9/10$ for large $N$ by
+the height bounds, Markov's inequality and the union
+bound. Put
+\[
+     r_i=\exp(-\big|\log|\sigma x_i|\big|),\qquad
+     r_*=\exp(-\big|\log|\sigma A|\big|).
+\]
+On $E$ their ratios $r_i/r_*$ lie between $e^{-1}$
+and $e$, and $r_*^{-1}\le\sqrt{2N}$. Define
+\[
+  F(r,z)=-\frac{\log|1-rz|}{r}\quad(0<r\le1,\ |z|=1),
+                \qquad F(0,z)=\operatorname{Re}z .
+\]
+For $r=1,z=1$ allow infinity. The local logarithm
+identity gives on $E$
+\begin{align*}
+ Z_i&=\frac{\log^+|\sigma A|-\log|\sigma y_i|}{r_*}
+      =\frac{r_i}{r_*}F(r_i,\theta_i)+e_i,\\
+ e_i&=\frac{\log^+|\sigma A|-\log^+|\sigma x_i|}{r_*}.
+\end{align*}
+Thus the real row $Z$ belongs to a fixed subspace of
+dimension at most $s+1$ by the same logarithm argument.
+All quantities in the row decomposition below are set
+to zero off $E$. Then
+$\sum_i \E e_i^2\le 4N^2\rho=o(N)$, since the
+absolute numerator in $e_i$ is at most one and has
+first moment at most $2\rho$ on $E$.
+
+Split $Z=B+R$ by taking
+\[
+                 B_i=\frac{r_i}{r_*}
+                          \big(F(r_i,\theta_i)-100 L\big)_+ .
+\]
+Here $B_i\le C c_i$. Indeed if $F$ exceeds $100L$
+we have $r_i\ge1/2$ by the logarithmic series and
+$d_i\ge50 L-\log2$ by the logarithm identity.
+In that case $F(r_i,\theta_i)\le2(d_i+\log2)$.
+Also $\operatorname{Re}\theta_i>0$ whenever $B_i>0$.
+The function $F$ is bounded below by $-1$ and above by
+$C(1+\log^+(1/|1-z|))$ uniformly, by separating
+$r\le1/2$ and using $|1-rz|\ge\sqrt r\,|1-z|$
+otherwise. Hence \eqref{e:arc2} gives $\E\|R\|^2\ll N$.
+For the overlaps of $B$ in Lemma~\ref{l:balance} we have
+\[
+              U\ll NL,\qquad
+              \eta\ll N^{-2/3}L^{-1}
+\]
+by Lemma~\ref{l:bounds}. Thus the expression inside
+parentheses in that lemma is $O(1/N)$.
+
+We may assume $s+1\le c_2 N$ for sufficiently small
+absolute $c_2$, since otherwise the theorem follows.
+Taking $M$ a sufficiently large absolute constant and
+then $c_2$ small, Lemma~\ref{l:balance} gives a set
+$J$ of at least $3N/4$ coordinates with weights one
+and a set $E'\subset E$ of probability at least $1/2$
+such that
+\begin{equation}\label{e:square}
+                \sum_{i\in J}\E 1_{E'} Z_i^2\ll N.
+\end{equation}
+Indeed take the part of $E$ on which
+$\|B_a\|^2<MN$. We show also
+\begin{equation}\label{e:detect}
+         \operatorname{Re}\sum_{i\in J}
+                              \E 1_{E'}\theta_i Z_i\gg N .
+\end{equation}
+
+For this, clip $F$ above at a fixed large $K$, calling
+the resulting function $F_K$. This can only decrease
+the contribution in real part from the $F$ term, since
+$F>K$ implies $\operatorname{Re}z>0$.
+The error terms $e_i$ cost $o(N)$ by Cauchy--Schwarz.
+The clipped function is continuous jointly on the
+closed parameter range with the clipped value at the
+singularity. Hence we may replace
+$(r_i/r_*)F_K(r_i,\theta_i)$ by $F_K(r_*,\theta_i)$
+with total error $o(N)$ for fixed $K$, by uniform
+continuity and $\E|\log|\sigma u_i||\le2\rho$.
+Approximate $z F_K(r,z)$ uniformly in $z$ by trigonometric
+polynomials with bounded coefficient functions of $r$,
+using Fej\'er means. Each fixed nonconstant frequency
+contributes $o(N)$ by \eqref{e:phase}, even restricted
+to $E'$ with coefficients evaluated at the varying $r_*$.
+The constant term is $1/2+O(1/K)$ uniformly. Indeed
+the circle mean for the unclipped function is $1/2$
+by the logarithmic series, extended to $r=1$ by the
+integrable majorant above. Its square is integrable
+uniformly by that same majorant, giving the clipping
+error. First taking $K$ large and then the approximation
+sufficiently accurate proves \eqref{e:detect}.
+
+Finally project the complex phase rows on $J$ onto the
+complexification of the real row space of the restricted
+$Z$. This preserves the pairing in \eqref{e:detect}.
+The integrated squared norm of the projected phases,
+even over all embeddings, is at most
+$\sqrt{s+1}\,\|G\|_{\rm F}$ by the trace pairing with
+the projection. By \eqref{e:square}, \eqref{e:detect}
+and Cauchy--Schwarz it is at least $cN$.
+Now \eqref{e:gram} proves both estimates.\qed
+
+\paragraph{Exact checks.}
+The script \path{check_balanced_rank.py} tests
+the pointwise inequalities behind the balancing lemma,
+the projection estimate on rational examples and the
+cancellation bound for signed sums of nonnegative vectors.
+It checks $200$ projections, $5{,}410$ pairs, $78{,}125$
+nonnegative vectors and $160{,}000$ signed sums.
+
+\begin{thebibliography}{9}
+\bibitem{AZ} F. Amoroso and U. Zannier,
+\emph{A relative Dobrowolski lower bound over abelian
+extensions}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4)
+\textbf{29} (2000), 711--727.
+\href{https://www.numdam.org/item/ASNSP_2000_4_29_3_711_0/}{Numdam}.
+\bibitem{Population} Jason Gray mathematics programme,
+\emph{Proofs and extremal families}, additive relations
+companions, Theorems 13 and 180,
+\path{Proofs-and-Extremal-Families.md}.
+\end{thebibliography}
+\end{document}

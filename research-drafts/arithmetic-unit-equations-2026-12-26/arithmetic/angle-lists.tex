@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\title{How many angles must an endpoint supply?\\
+\large Unit distances, a line in three dimensions and
+conditional entropy}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every oriented unit edge in a planar graph, write its
+argument as the sum of two angles supplied at the tail
+and head. If each vertex always supplies one fixed angle
+in each role, there are $O(n^{5/4})$ edges.
+More generally, if the two choices have conditional
+entropies $h_1,h_2$ given their respective endpoints,
+the edge bound is $O(n^{5/4}\exp(3h_1/4+h_2/2))$
+and its reverse. Thus $n^{5/4+\delta}$ edges require entropy
+at least $2\delta\log n-O(1)$ in the error of every
+fit by two endpoint angles. We use
+point--line incidences in a family with at most two
+lines through any point in any plane, and convert the
+incidence exponents to entropy coefficients without a
+logarithmic loss.
+\end{abstract}
+
+\section{Endpoint angles}
+
+Let $P$ consist of $n$ distinct points in $\C$. Take a
+nonempty set $G$ of ordered pairs $(x,y)$ in $P^2$ with
+$|y-x|=1$ and write $m=|G|$. Both orientations are
+allowed. At each pair choose any factorization
+\begin{equation}\label{e:choice}
+                 y-x=a_{xy} b_{xy},\qquad
+                 a_{xy},b_{xy}\in\T=\{z\in\C:|z|=1\}.
+\end{equation}
+Thus the angles add modulo $2\pi$.
+Use a uniform random edge $(X,Y)$ and let
+$A=a_{XY}$, $B=b_{XY}$. Write $H$ for Shannon entropy
+in natural logarithms.
+
+\begin{theorem}\label{t:main}
+For $h_1=H(A\mid X)$ and $h_2=H(B\mid Y)$ one has
+\begin{equation}\label{e:entropy}
+   \log m\le \tfrac54\log n+
+       \min\{\tfrac34 h_1+\tfrac12 h_2,
+                  \tfrac12 h_1+\tfrac34 h_2\}+O(1).
+\end{equation}
+The constant is absolute.
+\end{theorem}
+
+A deterministic choice of the first factor at each
+tail and of the second at each head gives $m\ll n^{5/4}$.
+More generally, taking arbitrary functions
+$a,b:P\to\T$ and writing $Z=(Y-X)/(a(X)b(Y))$ gives
+\begin{equation}\label{e:error}
+                H(Z)\ge 2\log(m/n^{5/4})-O(1).
+\end{equation}
+Indeed put the error on the second factor and use
+$H(Z\mid Y)\le H(Z)$. Thus $q$ possible errors give
+$m\ll n^{5/4}\sqrt q$. In particular the count is
+$O(n^{5/4})$ when all alternating products around
+cycles are trivial in the following sense. Take two
+copies of $P$ for tails and heads, and put the directions
+on the edges of this bipartite graph. Require the product
+of the directions in the odd positions of each cycle
+to equal the product in the even positions.
+One can fix the factors at each vertex along a spanning
+forest, and the cycle condition then gives exact agreement
+on every other edge. The same argument modulo a finite
+subgroup of $\T$ of size $q$ gives the bound with
+$\sqrt q$.
+
+OpenAI \cite[Theorem~1.1]{OAI} proved the unrestricted bound
+$O(n^\beta)$ for an absolute $\beta<4/3$, improving the
+classical $O(n^{4/3})$ bound \cite{SST}. Our estimate
+places a condition on any excess over $5/4$ without
+an arithmetic hypothesis. In particular if
+$m\ge n^{5/4+\delta}$, then $H(Z)\ge 2\delta\log n-O(1)$
+for every choice of $a,b$. The sum $h_1+h_2$ in any
+factorization \eqref{e:choice} is at least
+$(8\delta/5)\log n-O(1)$ by averaging the two bounds.
+
+\section{The lift}
+
+\begin{theorem}\label{t:lists}
+Suppose the admissible factors at a tail $x$ lie in a
+finite list $\mathcal A_x\subset\T$, and those at a head
+$y$ in a list $\mathcal B_y\subset\T$. Write
+$L=\sum_x|\mathcal A_x|$ and $M=\sum_y|\mathcal B_y|$.
+Then the number of pairs admitting such a factorization
+is at most
+\[
+  C\left(L+M+
+       \min\{L^{3/4}M^{1/2},L^{1/2}M^{3/4}\}\right).
+\]
+\end{theorem}
+
+For the first estimate use the points
+of $\R\times\C\simeq\R^3$ and the lines described below.
+Rotate the second lists by one common factor and the
+first by its inverse so that no second label is $-1$.
+Write each second label uniquely as
+\[
+                         b=\frac{1+\mathrm i t}{1-\mathrm i t}
+                           \quad(t\in\R).
+\]
+The equation $y=x+a b$ becomes
+\[
+  (1-\mathrm i t)y=C+t D,\qquad
+            C=x+a,\qquad D=\mathrm i(a-x).
+\]
+Thus $(y,b)$ gives the point $(t,(1-\mathrm i t)y)$
+and $(x,a)$ the line $(s,C+sD)$, $s\in\R$.
+Both assignments are injective, since the parameter $t$
+determines $b$ and
+\[
+                 C-\mathrm i D=2a,\qquad C+\mathrm i D=2x.
+\]
+Any admissible pair gives at least one incidence.
+At a point $(t,z)$, every incident line has slope
+$D\in\C$ on the circle
+\begin{equation}\label{e:circle}
+                     |z-(t+\mathrm i)D|=2 .
+\end{equation}
+These slopes are distinct. In any plane through the
+point, the allowed slopes of directions $(1,D)$ lie
+in an affine real line in $\C$, or form the empty set.
+Consequently at most two lines through a point lie in
+a common plane. The next incidence estimate proves the
+first bound, and reversing ordered pairs and negating
+one factor proves the second.
+
+\begin{lemma}\label{l:inc}
+For $M$ points and $L$ distinct lines in $\R^3$, suppose
+no three lines through any of the points are coplanar.
+The incidence count is
+\[
+                 O(M+L+M^{1/2}L^{3/4}).
+\]
+\end{lemma}
+\begin{proof}
+We recall the polynomial partition argument
+\cite{GK} in the form needed here. For any $D_0\ge1$
+we can choose a list of nonzero real polynomials of
+total degree $O(D_0)$ which split the points outside
+their zero sets into strict sign classes of size at most
+$M/D_0^3$, with $O(D_0^3)$ classes. Indeed after $j$
+bisections use a polynomial in a space of dimension
+greater than $2^j$ to bisect all the current classes,
+using degree $O(2^{j/3})$ by the monomial count.
+The bisection follows by Borsuk--Ulam on a sphere of
+coefficients. For each class separately sum
+$p(x)/\sqrt{\epsilon^2+p(x)^2}$ over its points and
+solve for all sums zero simultaneously. In a subsequential
+limit of normalized coefficients as $\epsilon\to0$,
+neither strict sign can have more than half the points.
+After $\lceil\log_2 D_0^3\rceil$ steps the required
+degree and size estimates follow.
+
+Each line outside the zero set of the product $f$ of
+the polynomials visits at most $1+\deg f$ strict sign
+classes by restriction to that line. If $M_j,L_j$ count
+the points and visiting lines for one class, the number
+of incidences there is at most $L_j+M_j\sqrt{L_j}$ by
+Cauchy--Schwarz, since two points determine at most
+one line. The total over all strict classes is at most
+\[
+       O\left(LD_0+\sqrt{LD_0}
+                              \left(\sum_j M_j^2\right)^{1/2}\right)
+                  = O\left(LD_0+\frac{M\sqrt L}{D_0}\right).
+\]
+
+For points on the zero set choose a direction $v$ such
+that the highest homogeneous part of $f$ does not vanish
+at $v$. Write $f_j$ for the $j$th directional derivative
+along $v$, starting at $f_0=f$.
+For each line take the first $j$ for which $f_j$ does
+not vanish identically on it. This exists as the top
+derivative is a nonzero constant. Set aside its incidences
+at zeros of this $f_j$, at most $\deg f$ per line.
+At any point $p$ of the zero set let $t$ be the first
+index with $f_t(p)\ne0$. On any remaining line through
+$p$ the line index $j$ must equal $t$. Thus $f_{t-1}$
+vanishes on that line and has nonzero gradient at $p$,
+since $f_t(p)\ne0$. All such lines lie in its tangent
+plane and there are at most two. This gives the additional
+bound $O(LD_0+M)$ including the set-aside incidences.
+For $L>0$ take $D_0=\max(1,\sqrt M/L^{1/4})$ to conclude.
+\end{proof}
+
+\section{From lists to entropy}
+
+A loss for every size class would introduce a logarithmic
+factor in the edge count. We avoid it by using the masses
+of the classes as well as the numbers of labels.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For a tail label $(x,a)$ let $d(x,a)$ count its edges.
+On a sampled edge define the nonnegative integer
+\[
+          I=\max\left(0,\left\lceil
+                           \log_2\frac m{n\, d(X,A)}
+                           \right\rceil\right).
+\]
+Use the corresponding $J$ for the head. Put
+$\alpha_i=\Pr(I=i)$ and $\beta_j=\Pr(J=j)$.
+There are at most $n2^i\alpha_i$ distinct tail labels
+of class $i$, since each carries at least $m/(n2^i)$
+edges. This includes $i=0$. The analogous statement
+holds at the head.
+
+Fix $(p,q)=(3/4,1/2)$ or $(1/2,3/4)$.
+For any $s\ge0$, the number of edges with
+$p I+q J\le s$ is bounded by
+\begin{align}
+ C\sum_{pi+qj\le s}\left(
+ n^{5/4}2^{pi+qj}\alpha_i^p\beta_j^q
+        +n2^i\alpha_i+n2^j\beta_j\right)
+             &\ll n^{5/4}2^s+n2^{2s}.                 \label{e:strip}
+\end{align}
+Indeed the first bound is Theorem~\ref{t:lists}.
+For the second, in each unit-width strip of values of
+$pi+qj$ only a bounded number of pairs involve any given
+$i$ or any given $j$. Thus the sum of
+$\alpha_i^p\beta_j^q$ on the strip is $O(1)$ by
+Cauchy--Schwarz, since $p,q\ge1/2$. Sum a geometric
+series in the strip index. The linear terms cost at most
+$O(n2^{2s})$ by summing first the geometric series in
+one index at fixed other index, using
+$p,q\ge1/2$ and dropping the probability factors.
+For example,
+$\sum_{pi+qj\le s}2^i\ll\sum_{j\ge0}2^{(s-qj)/p}
+\ll 2^{s/p}$.
+
+If $2^s\le n^{1/4}$ then the first term of
+\eqref{e:strip} dominates. Otherwise use the elementary
+bound $m\ll n^{3/2}\le n^{5/4}2^s$. Indeed a given
+pair of distinct tails has at most two common heads,
+and counting pairs at the heads gives this bound by
+Cauchy--Schwarz. We have proved that for all $s\ge0$,
+\begin{equation}\label{e:tail}
+           \Pr(pI+qJ\le s)\ll (n^{5/4}/m)\,2^s .
+\end{equation}
+Consequently
+\[
+           p\E I+q\E J\ge\log_2(m/n^{5/4})-O(1).
+\]
+This follows by integrating the lower tail from
+$\log_2(m/n^{5/4})$ downwards, extending the probability
+by zero for negative thresholds.
+
+Let $d(x)$ be the number of edges at the tail $x$.
+Then
+\[
+  (\log 2)\E I
+     \le \log 2+\E\log\frac{d(X)}{d(X,A)}
+                     +\E\log^+\frac m{n\,d(X)}
+     \le h_1+O(1).
+\]
+Here $\log^+t=\max(0,\log t)$. For the last term
+use $\log^+t\le t$ and sum with weights $d(x)/m$
+on the nonisolated tails. The head bound is identical.
+This proves \eqref{e:entropy}.
+\end{proof}
+
+\paragraph{An information bound for every tail of the error law.}
+For the residual $Z$ in \eqref{e:error}, the same
+method gives a bound for all R\'enyi orders below two.
+Indeed if $p_1\ge p_2\ge\cdots$ are its probabilities,
+the $t$ most frequent factors have combined mass
+$\ll n^{5/4}\sqrt{t}/m$ by Theorem~\ref{t:lists}
+with $L=n,M=nt$, using the elementary $m\ll n^{3/2}$
+when $t>\sqrt n$. Thus $p_t\le C n^{5/4}/(m\sqrt{t})$.
+For $1<\alpha<2$ split the sum of $p_t^\alpha$ at
+$t=(m/n^{5/4})^2$. Use the individual bounds below this
+index and the bound at the split to control $p_t^{\alpha-1}$
+above it. When $m\ge n^{5/4}$ this gives
+\[
+        \sum_t p_t^\alpha\ll_\alpha
+                          (m/n^{5/4})^{2(1-\alpha)}.
+\]
+Thus $H_\alpha(Z)=(1-\alpha)^{-1}\log\sum_t p_t^\alpha$
+satisfies the analogue of \eqref{e:error} with a
+constant depending on $\alpha$. This also holds for
+$\alpha\le1$ in the usual range $\alpha\ge0$ by monotonicity.
+
+\paragraph{Exact checks.}
+The script \path{check_angle_lists.py} checks rational
+lifts, line incidences, noncoplanarity and the information
+classes on finite configurations. Three assignments on
+a rational grid give $6{,}816$ incidence checks and
+$47{,}124$ triples of concurrent lines.
+
+\begin{thebibliography}{9}
+\bibitem{GK}
+L. Guth and N. H. Katz,
+\emph{On the Erd\H os distinct distances problem in the plane},
+Annals of Mathematics \textbf{181} (2015), 155--190.
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/A-power-saving-for-planar-unit-distances-September-23-2026}{\emph{A power saving for planar unit distances}},
+September 23, 2026.
+\bibitem{SST}
+J. Spencer, E. Szemer\'edi and W. T. Trotter,
+\emph{Unit distances in the Euclidean plane},
+in Graph Theory and Combinatorics, Academic Press (1984),
+293--303.
+\end{thebibliography}
+\end{document}

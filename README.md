@@ -107,3 +107,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Incidence, simultaneous contact and exterior rigidity (26 December 2026)](research-drafts/necessary-methods/incidence-rigidity-2026-12-26/README.md): dated research drafts, exact sources and finite-check material, with verification boundaries preserved.
 
 - [Unit equations, cyclotomic dissociation and conjugate ranks — 26 December 2026](research-drafts/arithmetic-unit-equations-2026-12-26/README.md): exact original sources, checker materials and scope notes.
+
+- [Forced operations: observable algebras, fibre tests and simultaneous descent (26 December 2026)](research-drafts/forced-operations/observable-algebra-2026-12-26/README.md): exact updated manuscript and checker artifacts with stated verification scope.

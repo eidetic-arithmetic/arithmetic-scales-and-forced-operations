@@ -1,0 +1,12 @@
+Shifted unit: minimum power 4, three exact steps, score 1, final exit.
+CRT recovers both block identities: t**3 - 3*t**2 - 3*t - 1 t**3 - 12*t**2 - 6*t - 1
+Single-input ranks 6 and 3.
+Graph lifts (scalar, matrix): shared line no/no, independent no/yes, one edge yes/yes.
+Septic ratios bounded by 42/5 and 22/5 in dimensions 2 through 6.
+Nonsplit determinant cubic: radical 0, graph kernel dimension 3, exact shear symmetry.
+Three-layer graph normalization: zero total in gaps 1 and 2 after common shears.
+Shifted septic exponents over all possible affine dimensions: 14/3 10/3
+Grassmannian derivative on a primitive line: gap t^3 at scales 2, 8, 32.
+Elliptic multiples: 16 exact steps by homogeneous polynomial subtraction.
+Sharp (bd)^r bound: 500 dimension checks and 36 full periods.
+Cubic trace and powers: 9 full recoveries, 120 inverse steps, 3 lost pairs.

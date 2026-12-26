@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ph}{\operatorname{ph}}
+\title{Two height covers at inverse logarithmic radius\\
+\large Counting unit equations by normalized affine paths}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose that the two columns of algebraic solutions of
+$x+y=1$ are covered separately by multiplicative translates
+of sets of absolute logarithmic height at most $\rho$.
+For $V$ translates in total and $\rho$ below a positive
+absolute constant we give the bound
+$O(V^{1+C\rho}\log V\log\log(4V))$, with no dependence
+on degree or on the centres. A normalized affine path
+starts at zero and uses only the two small coefficients of
+its current edge. A radial function gives many outward
+paths with few possible incoming edges. If two such paths
+to a vertex give different states, its centre must have
+a bounded logarithmic excess above the square-root scale.
+On the centres meeting this bound we can count directly
+by a second radial function.
+\end{abstract}
+
+\section{Two covers}
+
+Write $h$ for the absolute logarithmic Weil height,
+and set
+\[
+      B(A,\rho)=\{z\in\A^*: h(z/A)\le\rho\}
+                 \qquad(A\in\A^*).
+\]
+
+\begin{theorem}\label{t:main}
+Take distinct solutions $(x,y)\in(\A^*)^2$ of $x+y=1$.
+Suppose the first column is contained in the union of
+$V_x$ balls $B(A,\rho)$ and the second in the union of
+$V_y$ such balls. Put $V=V_x+V_y\ge2$. For every
+integer $k\ge1$ with $k\rho\le c$, the number $N$ of
+solutions satisfies
+\begin{equation}\label{e:main}
+                    N\le C k\log(2k)\, V^{1+1/k},
+\end{equation}
+with absolute constants $C,c>0$.
+In particular if $\rho\le c$ then
+\begin{equation}\label{e:rho}
+    N\le C V^{1+C\rho}\log V\log\log(4V).
+\end{equation}
+\end{theorem}
+
+The restriction to a sufficiently small absolute radius
+is essential in \eqref{e:rho}. For example $x$ a root
+of unity other than one and $y=1-x$ give infinitely
+many solutions with centres one and $\rho=\log 2$.
+At $\rho\ll1/\log V$, \eqref{e:rho} has order at most
+$V\log V\log\log(4V)$. The zero radius lower bound is
+$\gg V\log V$ by the cube construction in
+\cite[Section~6]{Roots}. At sufficiently small radius
+$\rho\le c'(\log V)^{-3}(\log\log(4V))^{-14}$,
+\cite[Theorem~6.1]{Roots} gives a matching upper bound.
+Theorem~\ref{t:main} trades one $\log\log$ factor in
+the count for a larger range of radii.
+
+For \eqref{e:rho} take $k$ the integer part of
+$\min(c/\rho,\log(2V))$ using $c/0=\infty$.
+For \eqref{e:main} it suffices to work with an arbitrary
+finite family. Use all complex embeddings of a common
+number field containing the data, with uniform probability.
+Thus
+\[
+              \E_\sigma\big|\log|\sigma z|\big|\le 2h(z)
+\]
+for nonzero $z$ in this field, by the product formula.
+
+\section{Energy of the labels}
+
+Assign each row to one centre in each column. Use a
+bipartite multigraph of centres with an edge for the row
+\begin{equation}\label{e:edge}
+           uA+vB=1,\qquad h(u),h(v)\le\rho ,
+\end{equation}
+where $x=uA$ and $y=vB$. At either endpoint the
+incident labels on its side are distinct, since either
+entry of the row determines the other. For a traversal
+in either direction write $u$ for the starting label
+and $v$ for the other label, and similarly for $A,B$.
+Define
+\[
+             T_{u,v}(z)=\frac{1-u z}{v}.
+\]
+This transformation sends $A$ to $B$ and has inverse
+$T_{v,u}$. We also apply it to a state $z$ that need
+not equal $A$.
+
+For $a\in\C^*$ let $\ph(a)=a/|a|$.
+The following estimate uses the disk energy calculation
+of \cite[Section~3]{Radial}. We give the details to make
+the two frequencies needed here explicit.
+
+\begin{lemma}\label{l:energy}
+If $u_1,\ldots,u_m$ are distinct nonzero algebraic
+numbers of heights at most $\rho$ and $m\ge2$, then
+for $j=1,2$,
+\[
+       \E_\sigma\left|\frac1m\sum_{\ell=1}^m
+                       \ph(\sigma u_\ell)^j\right|^2
+         \le C\left(\rho+\frac{\log(2m)}{m}\right).
+\]
+\end{lemma}
+\begin{proof}
+At each embedding put $a_\ell=\sigma u_\ell$ and
+$y_\ell=a_\ell/\max(1,|a_\ell|)^2$. For $i\ne\ell$,
+\[
+  \frac{|a_i-a_\ell|}
+       {\max(1,|a_i|)\max(1,|a_\ell|)}
+                \le |1-y_i\overline{y_\ell}|.
+\]
+This follows by circle inversion and the inequality
+$|s-t|\le |1-s\bar t|$ on the closed disk.
+On averaging over embeddings the logarithm on the left
+is at least $-2\rho$, by the product formula for
+$u_i-u_\ell$ and the ultrametric inequality at finite
+places. With $r=1-1/m$, use
+$|1-rw|\ge\sqrt r\,|1-w|$ on the disk and include the
+diagonal terms, each bounded below by $-\log m$.
+Then
+\[
+  2\rho m^2+C m\log(2m)
+      \ge -\E_\sigma\sum_{i,\ell}
+                          \log|1-r y_i\overline{y_\ell}|
+       =\sum_{j\ge1}\frac{r^j}{j}
+                        \E_\sigma\left|\sum_\ell y_\ell^j\right|^2.
+\]
+Retain the first two terms. Replacing $y_\ell^j$ by the
+phase power costs $O(\rho)$ in the resulting mean square
+bound after division by $m^2$, since their difference
+has magnitude at most
+$\min(1,j|\log|a_\ell||)$. This proves the lemma.
+\end{proof}
+
+\section{An outward step from a prescribed state}
+
+For $R\ge1$ use
+\[
+ f_R(z)=R^2\log(1+|z|^2/R^2),\qquad
+ Q_R(z)=\E_\sigma f_R(\sigma z),\qquad
+ M_R(z)=\E_\sigma(1+|\sigma z|^2/R^2)^{-2}.
+\]
+The first expression is on $\C$ and the other two
+are on algebraic states. For $z\in\C$ put $s=|z|^2/R^2$.
+Taylor expansion in an increment $w$ of modulus one gives
+\begin{align}
+ f_R(z+w)-f_R(z)
+   &= \frac{2\operatorname{Re}(\bar z w)}{1+s}
+      +\frac1{(1+s)^2}
+      -\frac{\operatorname{Re}(\bar z^2w^2)}{R^2(1+s)^2}
+      +O(1/R).                                    \label{e:taylor}
+\end{align}
+Indeed the second-order term before simplification is
+$1/(1+s)-2(\operatorname{Re}(\bar z w))^2/(R^2(1+s)^2)$.
+The third derivatives are bounded by $C/R$ by scaling
+from $R=1$, where they are bounded rational functions.
+
+For arbitrary $a,b\in\C^*$ the value of
+$f_R((1-a z)/b)$ differs from $f_R(z-\overline{\ph(a)})$
+by at most
+\begin{equation}\label{e:error}
+            C R^2\big(\big|\log|a|\big|+
+                                  \big|\log|b|\big|\big).
+\end{equation}
+First remove $b$ using the bound $2R^2$ on the derivative
+with respect to logarithmic scale. Next vary $a$ along
+its ray to modulus one. At $p=1-a z$ the derivative in
+$\log|a|$ has magnitude at most
+$2|p|(|p|+1)/(1+|p|^2/R^2)\le C R^2$.
+Rotation leaves the function unchanged, giving
+\eqref{e:error}.
+
+\begin{lemma}\label{l:out}
+Fix a sufficiently large absolute $A$. Set $R^2=A k$.
+There are constants $c_A>0$, $C_A>0$ such that if
+$k\rho\le c_A$ and
+$m=\lceil C_A k\log(2k)\rceil$, the following holds at
+every vertex and for every fixed state $z$.
+If at least half the embeddings have $|\sigma z|\le R$,
+all but fewer than $2m$ incident edges satisfy
+\[
+             0<Q_R(T_{u,v}(z))-Q_R(z)\le2 .
+\]
+\end{lemma}
+\begin{proof}
+Choose any $m$ incident edges, assuming that many exist.
+Apply \eqref{e:taylor} to $\sigma z$ with
+$w=-\overline{\ph(\sigma u)}$ and use \eqref{e:error}.
+The average change of $Q_R$ on these edges differs from
+$M_R(z)$ by at most
+\[
+    C\left(\frac1R+R^2\rho+
+                   R\sqrt{\rho+\frac{\log(2m)}{m}}\right).
+\]
+Indeed the linear coefficient has magnitude at most
+$R$, the coefficient of the second frequency at most
+one, and Lemma~\ref{l:energy} applies at both frequencies
+by Cauchy--Schwarz. The logarithmic errors have average
+$O(R^2\rho)$. Choose $A$ large, then $C_A$ sufficiently
+large and $c_A$ sufficiently small. The displayed error
+is at most $1/16$ whereas $1/8\le M_R(z)\le1$ under
+the hypothesis. Thus $m$ failures in either direction
+would contradict the average bound on that very set.
+\end{proof}
+
+\section{Large and small terminal centres}
+
+Fix one $A=A_0$ as in Lemma~\ref{l:out}, sufficiently
+large that $2/(A_0\log 2)\le1/2$, and write
+$R_0^2=A_0 k$. Define the excess
+\[
+             L(z)=\E_\sigma \log\max(1,|\sigma z|/\sqrt{k}).
+\]
+This quantity measures only the part of the archimedean
+size larger than $\sqrt{k}$. We have the implication
+\begin{equation}\label{e:excess}
+   Q_{R_0}(z)\le2k
+    \quad\Longrightarrow\quad
+    L(z)\le \tfrac12\log A_0+1/A_0=:B_0
+     \quad\text{and}\quad
+      \Pr_\sigma(|\sigma z|\le R_0)\ge1/2.
+\end{equation}
+The first claim follows from
+$\log\max(1,t)\le\tfrac12\log(1+t^2)$ for $t\ge0$
+applied at $t=|\sigma z|/R_0$, and the second from
+$f_{R_0}(R_0)=A_0 k\log2$.
+
+Starting from one centre $A_{\rm start}$ use state $z=0$
+and multiplier $q=1$. Update the state and multiplier
+on a traversal \eqref{e:edge} by
+\begin{equation}\label{e:step}
+                  z'=T_{u,v}(z),\qquad q'=-q v/u .
+\end{equation}
+If the current centre is $A$, then at every stage
+\begin{equation}\label{e:inv}
+                     A_{\rm start}=q(A-z).
+\end{equation}
+Indeed $B-z'=-(u/v)(A-z)$. Both updates are reversible,
+and after at most $k$ steps $h(q)\le2k\rho$.
+The normalization in \eqref{e:step} is important.
+The current increment is tested using the labels $u,v$
+of the current edge alone, even when $q$ is a product
+from many previous steps.
+
+\begin{lemma}\label{l:end}
+Suppose $k\rho\le1$. For any terminal centre $B$
+with $L(B)>B_1:=2B_0+12$, paths from the fixed start
+of length at most $k$ with terminal $Q_{R_0}(z)\le2k$
+all give the same state and multiplier.
+\end{lemma}
+\begin{proof}
+The state is determined by the multiplier by
+\eqref{e:inv}. For two different multipliers we would
+have
+\[
+                   B=\frac{q_1z_1-q_2z_2}{q_1-q_2}.
+\]
+Bounding the absolute value of the numerator by twice
+the larger summand at each embedding gives
+\[
+     L(B)\le\log 2+L(z_1)+L(z_2)
+          +h(q_1)+h(q_2)+h(1/(q_1-q_2)).
+\]
+The last term is at most $h(q_1)+h(q_2)+\log2$.
+Thus \eqref{e:excess} contradicts $L(B)>B_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+On each edge we have
+\[
+                   |L(A)-L(B)|\le \log2+2\rho\le3
+\]
+by $B=(1-uA)/v$ and the reverse equation, using
+$\sqrt k\ge1$. Put in the first graph every edge with
+at least one endpoint exceeding $B_1+3$ in $L$.
+In this graph both endpoints exceed $B_1$.
+The second graph consists of the other edges.
+
+In the first graph take $m$ as in Lemma~\ref{l:out}
+for $A_0$. If there are $N_1>0$ edges, remove vertices
+of degree less than $d=N_1/V$ successively. A nonempty
+subgraph remains, counting parallel edges in the degrees.
+If $d\ge4m$, start from any of its vertices and use
+walks with the update \eqref{e:step} for which
+$Q_{R_0}$ strictly increases by at most two each step.
+At every step through length $k$ the state satisfies
+$Q_{R_0}(z)\le2k$, so \eqref{e:excess} and
+Lemma~\ref{l:out} give at least $d/2$ choices. Thus we
+have at least $(d/2)^k$ walks of length $k$.
+
+Given one terminal vertex there is at most one terminal
+state by Lemma~\ref{l:end}. From any such state the
+previous edge must decrease $Q_{R_0}$ in reverse,
+because $T_{v,u}$ is the inverse of $T_{u,v}$.
+There are fewer than $2m$ choices by Lemma~\ref{l:out},
+and each determines the preceding state.
+All states along the actual walks satisfy the range
+condition, so there are at most $V(2m)^k$ walks in all.
+This proves $N_1\le 4m V^{1+1/k}$, also true for
+$d<4m$.
+
+In the second graph use
+$A=A_1\ge \max(A_0,\exp(4(B_1+3)))$ in
+Lemma~\ref{l:out}, and $R_1^2=A_1 k$.
+At every nonisolated vertex of centre $B$, the bound
+$L(B)\le B_1+3$ gives
+$\Pr_\sigma(|\sigma B|\le R_1)\ge1/2$ by Markov's
+inequality. Now use the centre itself as state at every
+vertex. Every edge sends its starting state exactly to
+the other centre. Take a vertex maximizing $Q_{R_1}$
+among the nonisolated vertices. No edge out of it
+increases this quantity, so its degree is at most
+$2\lceil C_{A_1} k\log(2k)\rceil$. This persists in all
+subgraphs, giving a bound of this order times $V$.
+
+Taking $c$ no larger than $1,c_{A_0},c_{A_1}$ and
+adding the estimates proves \eqref{e:main}.
+\end{proof}
+
+\paragraph{Exact checks.}
+The companion \path{check_radial_covers.py} tests
+the normalized recurrence in both directions, verifies
+the terminal identity when different states meet, and
+checks the first two Taylor coefficients by rational
+polynomial arithmetic. It tests $37{,}440$ steps,
+$31{,}064$ terminal comparisons with unequal multipliers
+and $3{,}888$ Taylor coefficient pairs.
+
+\begin{thebibliography}{9}
+\bibitem{Radial} Jason Gray mathematics programme,
+\emph{Radial growth in all conjugates.
+Degree-free bounds for algebraic difference graphs},
+companion \path{radial-growth.tex}, 26 December 2026.
+\bibitem{Roots} Jason Gray mathematics programme,
+\emph{Independent sums of roots of unity.
+Sharp density, rational angles and two height covers},
+companion \path{root-sums.tex}, 26 December 2026.
+\end{thebibliography}
+\end{document}

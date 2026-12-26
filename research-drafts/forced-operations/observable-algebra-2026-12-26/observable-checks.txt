@@ -1,0 +1,10 @@
+Nonlinear polynomial comparison: word dimensions [3, 4, 4]; both inverses verified.
+Mixed words: dimensions [2, 3, 4, 5, 5]; individual generators miss two coordinates.
+Translation of a square: unequal outputs 4 and 0; generic degrees 2 and 1.
+Cusp comparison: ordinary fibres and the generic field agree; the scheme test fails.
+Seventh powers: scheme descent passes, polynomial descent fails; 676 old-core monomials checked.
+Nodal comparison: generic recovery succeeds, but the exceptional fibre gives outputs 3 and -1.
+Translated cusp: 36 bounded word checks pass; the next word rejects each candidate.
+Characteristic 3: reduced agreement misses a nonzero generic difference of nilpotence order 3.
+Overlaps: sampled agreement, tangent branches, and three pairwise-compatible patches.
+All observable comparison regressions passed.

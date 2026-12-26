@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Rad}{\operatorname{Rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Unit distances in radical directions\\
+\large A reduction to the original degree via Galois correlations}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose that for each unit edge in a plane graph the complex
+direction $u$ has some positive power of algebraic degree
+at most $d$. The exponent and field can vary from edge to
+edge. Up to factors polynomial in $\log n$ for fixed $d$,
+its edge bound reduces to that for directions in a single
+number field of degree at most $d$. There is no restriction
+on the primes or heights. For radicals of one given field
+we give a loss $(\log n)^{3+\epsilon}$ times a Cartesian
+product estimate. We use a character sum over radical
+classes. Its fourth moment can diverge even on the unit
+circle, while all higher moments are bounded uniformly
+over base fields with bounded Galois exponent.
+\end{abstract}
+
+\section{The reduction}
+
+Use either of two geometries throughout. In the plane
+$\C$ the allowed differences are $u$ with $|u|=1$.
+In $\C^2$ they are $(u,1/u)$ with $u\ne0$. In both
+write $u$ for the direction. Vertices are distinct.
+Given $A\subset\C^*$ stable under negation, let $U_A(n)$
+denote the largest number of unordered edges on $n$
+vertices in the chosen geometry with directions in $A$.
+For a field $F$ write $U_F=U_{F^*}$. Define
+\[
+ \Rad F=\{u\in\C^*:u^m\in F\text{ for some }m\ge1\},
+ \qquad \LL=\log(2n).
+\]
+All logarithms are natural.
+
+\begin{theorem}\label{t:reduction}
+For any number field $F$ of degree at most $d$, $n\ge2$
+and $\epsilon>0$,
+\begin{equation}\label{e:single}
+ U_{\Rad F}(n)\ll_{d,\epsilon} \LL^{3+\epsilon}\,
+       n\log n\max_{2\le b\le n}\frac{U_F(b)}{b\log b}.
+\end{equation}
+More generally put
+\[
+   A_d=\{u\in\C^*: [\Q(u^m):\Q]\le d
+                   \text{ for some }m\ge1\}.
+\]
+Then for a constant $C_d$ depending only on $d$,
+\begin{equation}\label{e:moving}
+ U_{A_d}(n)\le C_d\LL^{C_d}\, n
+      \max_{\substack{2\le b\le n\\{[F:\Q]}\le d}}
+                                    \frac{U_F(b)}{b}.
+\end{equation}
+\end{theorem}
+
+Thus the upper growth exponent $\limsup_{n\to\infty}
+\log U_{A_d}(n)/\log n$ equals that of
+$\max_{[F:\Q]\le d} U_F(n)$. The reverse inequality
+follows by inclusion, and both exponents are at least
+one by integer translates of the unit step. In the
+plane, for $F=\Q(i)$, \eqref{e:single} handles directions
+with angles that are rational multiples of angles of
+rational points on the unit circle. In particular all such
+directions have a near-linear bound $n^{1+o(1)}$ if and
+only if the rational unit direction problem does.
+The theorem does not decide that last problem.
+
+In \eqref{e:single} one may start on arbitrary points,
+even in counting $U_F$, since translating each component
+to put one vertex at zero puts its vertices in $F$ or
+$F^2$. Place the components disjointly by field translations.
+The proof of \eqref{e:moving} will use the field reduction
+for bounded individual degrees in \cite[Theorem~5.1]{Sparse}.
+We first treat all radicals at once, over a field that
+can have arbitrarily large degree.
+
+\section{A sharp summability threshold}
+
+For a number field $L$, let $G_L=\Gal(\A/L)$ and define
+\[
+ \rho_L(v)=\E_{\sigma\in G_L}\frac{\sigma(v)}{v},
+ \qquad v\in\Rad L .
+\]
+The average is over any sufficiently large finite Galois
+extension of $L$. It depends only on $vL^*$.
+The integrand is a root of unity and
+$\rho_L(1/v)=\overline{\rho_L(v)}$. Write
+$t(v)$ for the order of the finite group generated
+by all these roots of unity, also constant on the class.
+For $s\ge1$ write $\mu_s$ for the group of $s$th roots
+of unity, and $\omega(s)$ for the number of distinct
+primes dividing $s$.
+
+\begin{theorem}\label{t:moment}
+Suppose the Galois group of the normal closure of $L$
+over $\Q$ has exponent dividing $M$. For every $q>4$,
+\[
+               \sum_{v\in\Rad L/L^*}|\rho_L(v)|^q
+                          \le C(M,q).
+\]
+For $L=\Q(i)$ and $q=4$ this sum diverges even when
+restricted to classes having representatives of modulus one.
+\end{theorem}
+
+\begin{proof}
+Write $U_s=(\Z/s\Z)^*$ and $H_s$ for the image of
+$G_L$ on $\mu_s$. We have
+\begin{equation}\label{e:index}
+       U_s^M\subset H_s,\qquad [U_s:H_s]\le M^{\omega(s)+1}.
+\end{equation}
+Indeed every automorphism of the cyclotomic field extends
+to $\A$ and its $M$th power fixes $L$.
+The group $U_s$ is a product of at most $\omega(s)+1$
+cyclic groups by the structure of the units modulo a
+prime power. In particular any subgroup has at most this
+many generators, as also follows by successively projecting
+onto the cyclic factors.
+
+Fix $v$ with nonzero average and write $t=t(v)$.
+The case $t=1$ gives just the identity class. The function
+$\sigma\mapsto\sigma(v)/v$ is a crossed homomorphism to
+$\mu_t$. Restricted to the subgroup fixing $\mu_t$ it
+is a homomorphism. If nontrivial there, its mean on every
+coset vanishes, contrary to the hypothesis. It therefore
+factors through $H_t$. In exponents with respect to
+$\zeta_t=\exp(2\pi i/t)$ write it as
+$f:H_t\to\Z/t\Z$. Then
+\[
+               f(hh')=f(h)+h f(h').
+\]
+The function $f$ determines the class of $v$, since two
+elements with the same ratios differ by a factor fixed
+by $G_L$.
+
+Choose $a\in U_t^M$ so that
+\begin{equation}\label{e:g}
+    g=\gcd(a-1,t)\ \le\
+    G_M=2^{2+\ord_2 M}\!\!
+        \prod_{\substack{p>2\ {\rm prime}\\p-1\mid M}}
+                                       p^{1+\ord_p M}.
+\end{equation}
+Here $\ord_p M$ is the exponent of $p$ in $M$.
+Take $a$ to be the $M$th power of a primitive root at
+each odd prime power dividing $t$, and the $M$th power
+of $5$ at $2$. The orders of these elements before
+powering, on reduction to $p^j$, are $p^{j-1}(p-1)$
+for odd $p$ and $2^{\max(j-2,0)}$ for $p=2$.
+This proves the bound.
+
+Commutativity gives
+$(a-1)f(h)=(h-1)f(a)$ modulo $t$. With integer lifts of
+$a$ and $f(a)$ choose an integer $\beta$ satisfying
+\[
+                 ((a-1)/g)\beta\equiv f(a)\pmod{t/g}.
+\]
+Then
+\begin{equation}\label{e:cross}
+                g f(h)\equiv(h-1)\beta\pmod t.
+\end{equation}
+There are at most $t$ choices of $\beta\bmod t$.
+Once chosen, each generator of $H_t$ has at most $g$
+possible images under $f$. Thus at this $t$ there are at
+most $t G_M^{\omega(t)+1}$ classes of nonzero average.
+
+To estimate the average, lift to the full preimage $H$
+of $H_t$ in $U_{tg}$, using the surjectivity of reduction
+for unit groups. For $h\in H$ put
+\[
+       \lambda(h)=\zeta_{tg}^{g f(h\bmod t)-(h-1)\beta}
+                     \in\mu_g,\qquad
+       \xi=\zeta_{tg}^\beta .
+\]
+The membership follows from \eqref{e:cross}. This lift
+allows division in the exponent even when $\beta$ need
+not be divisible by $g$. The function $\lambda$ is a
+crossed homomorphism with the powering action of $H$.
+Its kernel $H_0$ has index at most $g$ in $H$, since
+the fibres are exactly the cosets of the kernel.
+Writing $N$ for the order of $\xi$ we have
+\[
+  \zeta_t^{f(h\bmod t)}=\lambda(h)\xi^{h-1},\qquad
+         t/g\le N\le tg.
+\]
+Indeed the values on the left generate $\mu_t$ and
+those on the right belong to $\mu_{\operatorname{lcm}(g,N)}$.
+
+The average of $\xi^h$ on a coset of $H_0$ has magnitude
+at most
+\begin{equation}\label{e:gauss}
+      [U_{tg}:H_0]\frac{\sqrt N}{\varphi(N)}
+       \le G_M M^{\omega(t)+1}\frac{\sqrt N}{\varphi(N)} .
+\end{equation}
+To see this, reduce modulo $N$. The image subgroup
+$J\le U_N$ has index at most $[U_{tg}:H_0]$, and the
+average reduces to the uniform average on its coset.
+Expand the coset indicator by the $[U_N:J]$ characters
+trivial on $J$. Each complete sum
+$\sum_{h\in U_N}\chi(h)\xi^h$ has magnitude at most
+$\sqrt N$. Indeed at every primitive frequency the sum
+has the same magnitude, while Parseval on the additive
+group bounds the sum of squared magnitudes over all
+frequencies by $N\varphi(N)$. This proves
+\eqref{e:gauss}, since $g\mid t$. The same bound holds
+for $|\rho_L(v)|$ by averaging over the cosets.
+
+For every $\eta>0$, \eqref{e:g} and \eqref{e:gauss}
+give $|\rho_L(v)|\ll_{M,\eta}t^{-1/2+\eta}$, and
+the class count is $O_{M,\eta}(t^{1+\eta})$.
+Here $C^{\omega(t)}\ll_{C,\eta}t^\eta$ for fixed $C$
+by separating bounded primes, and
+$N/\varphi(N)\le 2^{\omega(N)}$.
+Summing over $t$ with $\eta$ sufficiently small gives
+the assertion for $q>4$.
+
+For sharpness take primes $p\equiv1\bmod 4$, a Gaussian
+integer $\pi_p$ of norm $p$, and the quadratic character
+$\chi$ modulo $p$. Let $T_p=\sum_{a\in U_p}\chi(a)\zeta_p^a$.
+Here $|T_p|=\sqrt p$ by the Parseval argument, since
+only frequency zero is omitted and its sum vanishes.
+For $b=1,\ldots,p-1$ take
+\[
+                     v_{p,b}=T_p\zeta_p^b/\pi_p .
+\]
+The action of $G_{\Q(i)}$ on $\mu_p$ is all of $U_p$
+by the cyclotomic degree for $4p$. On $T_p$ it acts
+by $\chi$. Thus $v_{p,b}$ has modulus one,
+$v_{p,b}^{2p}\in\Q(i)$, and
+\[
+ t(v_{p,b})=2p,\qquad
+ |\rho_{\Q(i)}(v_{p,b})|
+    =\left|\frac1{p-1}\sum_{a\in U_p}
+                              \chi(a)\zeta_p^{b(a-1)}\right|
+    =\frac{\sqrt p}{p-1}.
+\]
+The ratios of conjugates generate $\mu_{2p}$ because
+$\chi$ takes both signs and a nonsquare $a$ has $a\ne 1$.
+The classes for fixed $p$ are distinct by their quotients,
+and different primes give different $t$.
+At the fourth power the contribution is at least $1/p$
+per prime, giving divergence by the prime number theorem
+in progressions.
+\end{proof}
+
+\section{Short relations and products}
+
+\begin{lemma}\label{l:thin}
+In the setting of Theorem~\ref{t:moment}, give finitely
+many radical classes nonnegative weights. For $k\ge1$ an
+integer and $q>4$ one can retain at least
+$c(M,q) k^{1-q}$ of the weight so that any at most $2k+1$
+distinct retained classes have representatives linearly
+independent over $L$. The same holds simultaneously for
+their reciprocals.
+\end{lemma}
+\begin{proof}
+Retain classes independently with probability
+$p=c k^{1-q}$, where $c$ is sufficiently small depending
+only on $M,q$. Conditional on retaining the class of $v$,
+the expected sum of $|\rho_L(w/v)|^q$ over all other
+retained classes is at most $p C(M,q)$ by
+Theorem~\ref{t:moment}. Delete $v$ if this sum exceeds
+$2^{-q}(2k)^{1-q}$. By Markov's inequality its conditional
+survival probability is at least $1/2$. Fix a choice
+retaining at least $p/2$ of the weight.
+
+On any $2k+1$ or fewer remaining classes use the Gram
+matrix of the functions $\sigma\mapsto\sigma(v)/v$
+with the uniform probability measure. It has diagonal
+one, and magnitudes $|\rho_L(w/v)|$ off the diagonal.
+Every off-diagonal row sum in absolute values is at most
+$1/2$ by H\"older's inequality. Hence the functions are
+independent over $\C$. A relation $\sum a_v v=0$ over
+$L$ would give a relation on these functions with
+coefficients $a_v v$ by applying $\sigma$. The functions
+for reciprocals are the complex conjugates, giving the
+simultaneous statement.
+\end{proof}
+
+Call a graph monochromatic if all its directions belong
+to a single class in $\Rad L/L^*$. Reversing an edge
+does not change the class.
+
+\begin{lemma}\label{l:box}
+Let $G$ be an $n$-vertex graph in either geometry whose
+directions lie in $\Rad L$. Suppose that in every
+monochromatic subgraph with $b\ge 2$ vertices the edge
+count is at most $B b\log b$. Under the exponent
+hypothesis of Theorem~\ref{t:moment},
+\[
+                |E(G)|\ll_{M,q} B n \LL^{q}
+                      \qquad(q>4).
+\]
+\end{lemma}
+\begin{proof}
+Take $k=\lceil\LL\rceil$. Apply Lemma~\ref{l:thin}
+weighted by edge count. In the retained graph every
+closed walk of length at most $2k+1$ has zero sum
+separately in each class. Indeed in the plane this follows
+by grouping the sum of the oriented directions by class,
+with coefficients in $L$ after dividing by representatives.
+In the second geometry apply the reciprocal assertion
+for the second coordinates as well.
+
+If there are $E>0$ retained edges, trim vertices of
+degree below $E/n$ repeatedly. A nonempty graph remains.
+For a fixed remaining vertex take the graph balls $V_j$
+of radii $j=0,\ldots,k$. Some $j<k$ has
+$|V_{j+1}|\le n^{1/k}|V_j|\le e |V_j|$.
+The induced graph on $V=V_{j+1}$ has at least
+$|V| E/(2en)$ edges by counting at $V_j$.
+
+For each vertex in $V$, choose a path of length at most
+$k$ from the centre. Map the vertex to a tuple with one
+coordinate per retained class, the sum in that class
+along the chosen path. In the second geometry the entries
+of the tuple are themselves pairs. Adding the entries
+recovers the displacement, so this is injective.
+Each edge in $V$ changes just its own class coordinate.
+Indeed the two chosen paths and this edge form a closed
+walk of length at most $2k+1$.
+
+Let $X$ be a uniform tuple from $V$. For each coordinate
+$c$ sum the monochromatic bound in the fibres with all
+other coordinates fixed. With $H$ denoting Shannon entropy
+in nats, this bounds the number of edges in that coordinate
+by $B |V| H(X_c\mid (X_j)_{j\ne c})$. The sum of these
+conditional entropies is at most $H(X)=\log |V|$, by the
+chain rule and conditioning. Thus $E\le 2e B n\log n$.
+Restoring the factor from Lemma~\ref{l:thin} proves
+the result.
+\end{proof}
+
+For \eqref{e:single} take $L=F$, $M=d!$, $q=4+\epsilon$.
+On a monochromatic graph with direction $u_0$ on one edge,
+normalize by $u_0$. This is rotation by $1/u_0$ in the
+plane, or $(x,y)\mapsto(x/u_0,u_0y)$ in $\C^2$.
+Every new direction lies in $F$.
+We may therefore take $B=\max_{2\le b\le n}
+U_F(b)/(b\log b)$. This proves \eqref{e:single}.
+
+The proof also gives a bound when very few edges per
+vertex use any one class. If each vertex has at most
+$r$ neighbours per class, then
+$|E(G)|\ll_{M,\epsilon} r n\LL^{4+\epsilon}$.
+For instance this applies with $r=2$ if each class
+contains at most a single direction up to sign.
+
+\section{Recovering the original degree}
+
+We prove \eqref{e:moving}. For each edge direction
+$u_e$ choose an exponent $m_e\ge1$ with
+\[
+                      F_e=\Q(u_e^{m_e}),\qquad
+                      [F_e:\Q]\le d .
+\]
+Take $L$ to be the compositum of the normal closures of
+all $F_e$. Its Galois group embeds in a product of
+permutation groups of degrees at most $d$, so has
+exponent dividing $M=d!$ independently of the number
+of fields. Its group of roots of unity has order at most
+$G_M$ in \eqref{e:g}. Indeed $\mu_t\subset L$ implies
+$H_t$ trivial in \eqref{e:index}, and hence $t\le G_M$
+by the construction of $a$.
+
+Write
+\[
+                W=\max_{\substack{2\le b\le n\\{[F:\Q]}\le d}}
+                                               U_F(b)/b .
+\]
+We have $W\ge1/2$. We claim that every monochromatic
+subgraph with $b\ge2$ vertices has at most
+$C_d b W\LL^{C_d}$ edges. By Lemma~\ref{l:box} with
+$q=5$ and $B=C_d W\LL^{C_d}/\log 2$ this suffices.
+
+Normalize such a subgraph at one edge $e_0$ as before.
+Its directions are $w_e=u_e/u_{e_0}\in L$ and
+\[
+                w_e^{m_e m_{e_0}}\in F_e F_{e_0}.
+\]
+Every conjugate of $w_e$ over this compositum differs
+from $w_e$ by a root of unity in $L$, since $L$ is normal.
+Consequently $[\Q(w_e):\Q]\le d^2 G_M=:d_1$.
+This gives an absolute bound in terms of $d$ on individual
+degrees. The initial normalization need not preserve the
+original degree $d$.
+
+Now apply the field reduction of \cite[Theorem~5.1]{Sparse}
+with degree bound $d_1$, embedding plane points as
+$(z,\bar z)$ when needed. In its notation it gives a
+subgraph $G'$ for which the field $\Q(w_e)$ is common
+on each component and the number of edges before this
+last reduction is at most
+\[
+                C_d \LL^{C_d}\big(b+|E(G')|\big).
+\]
+There is no prime hypothesis in that theorem.
+
+In a component with common field $J$, put
+$P=J F_{e_0}$. It has degree at most $d_1 d$.
+For every edge there we have
+\[
+           u_e^{m_e m_{e_0}}\in P,\qquad
+           K_e:=\Q(u_e^{m_e m_{e_0}})\subset F_e.
+\]
+Thus the $K_e$ belong to a bounded list of subfields of
+$P$, all of degree at most $d$. The bound on their number
+follows by passing to a normal closure of degree at most
+$(d_1 d)!$.
+
+Group the edges of the component by $K=K_e$. Fix one
+edge $e_1$ of each nonempty group. The elements
+\[
+                 v_e=u_e/u_{e_1}=w_e/w_{e_1}
+\]
+belong to $J$ and have some powers in $K$. There are at
+most $O_d(1)$ different classes $v_e K^*$. Indeed take
+the normal closure $P'$ of $P$. The list of quotients
+$\sigma(v_e)/v_e$ for $\sigma\in\Gal(P'/K)$ determines
+the class and consists of roots of unity in $P'$.
+Their number is bounded in terms of $[P':\Q]$ by
+cyclotomic degrees. This proves the class count.
+
+Each class separately can now be normalized at one of
+its own edges to give directions in $K$ itself.
+On $b'$ vertices in that component this gives at most
+$W b'$ edges for each of the boundedly many groups and
+classes. Sum over components and use $W\ge1/2$ to prove
+the claim. This completes Theorem~\ref{t:reduction}.\qed
+
+\begin{corollary}\label{c:sparse}
+In \eqref{e:moving} suppose, for each counted edge,
+that $u_e^{m_e}$ has nonzero order at most at $s$ finite
+primes of $F_e=\Q(u_e^{m_e})$ for some $m_e$ with
+$[F_e:\Q]\le d$. Then for fixed $d$ the count is at most
+\[
+             C_d n\LL^{C_d}
+                     \left(C_d+\frac{C_d\LL}{s+1}\right)^{C_d s}.
+\]
+In particular it is $n^{1+o(1)}$ as an upper bound
+when $s=o(\log n)$, with arbitrary exponents, heights,
+fields and choices of primes subject to the given bounds.
+\end{corollary}
+\begin{proof}
+Repeat the reduction with this choice of $m_e$.
+In the final normalization at an edge $e_2$, each
+direction $u_e/u_{e_2}\in K$ has a positive power equal
+to a quotient of powers of $u_e^{m_e}$ and
+$u_{e_2}^{m_{e_2}}$, both raised to suitable multiples
+to lie in $K$. A power taken in a subfield has no more
+support primes there than the original has in the larger
+field, by extension of primes. Thus each new direction
+has at most $2s$ support primes in $K$.
+Use \cite[Theorem~1.1]{Sparse} instead of $W$ for this
+final graph. Its logarithmic factor from the at most $d$
+embeddings is absorbed by increasing $C_d$.
+\end{proof}
+
+\paragraph{Exact checks.}
+The script \path{check_radical_directions.py} tests
+$2{,}402$ crossed homomorphisms, including $1{,}284$
+of full order. It checks the conductor bounds and lifted
+coset calculation there, the sharp Gauss sum identity for
+$2{,}004$ quadratic twists and the Cartesian product
+inequality on $1{,}755$ sets, including all nonempty
+subsets of a three-dimensional binary cube.
+
+\begin{thebibliography}{9}
+\bibitem{Sparse}
+Jason Gray mathematics programme,
+\emph{Unit distances with sparse directions.
+A local prime budget for hyperbola differences},
+companion manuscript \path{sparse-directions.tex},
+26 December 2026.
+\end{thebibliography}
+\end{document}
