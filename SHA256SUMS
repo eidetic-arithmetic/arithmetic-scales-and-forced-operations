@@ -15,7 +15,6 @@ e94ed29087d060d9aca0d4b14bb0acbb2de1e1e4ba0ec1d9455ca58a8cb252c8  ./Lean/Arithme
 ad207d5ad1502a73395371e2bfbfccbd0a277c4b1ee271d4f4fc24a66d51e104  ./Lean/lake-manifest.json
 922edb3deddaf86b3c09ef0f3d4769f24637976cdbcee578922a9acecdb93929  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-ed89881202014a0c43eeb21cdcc32936acd084331cbdfae87b17cc65ef4e42bd  ./README.md
 a10e51a392243a3c4fec945279c74de1ee57175d547c6e49099744c15d8300b4  ./papers/arithmetic-scales-and-forced-operations/Arithmetic-Scales-and-Forced-Operations.pdf
 914d137684fef7e551682ac46cd7c59b2ec107666e045f11e5a5ab1f771d6148  ./papers/arithmetic-scales-and-forced-operations/Arithmetic-Scales-and-Forced-Operations.tex
 c32e73dcea8264f7193e37bcf3c3b9f888f919a54c389f7721674eeed704e314  ./papers/arithmetic-scales-and-forced-operations/PROOF-AUDIT.md
@@ -56,3 +55,16 @@ cf995a191e99aa96dc3527bff61fc958cf7f518f77bd72ddf781c51cdfca8703  ./research-dra
 61a8d6b4700b01d5d9641c037366365640d3651f9ed493a54f2a6f7020e8a6b2  ./research-drafts/field-intersection-alternation/many-rectangles.tex
 38e7d6914ae952e40c6230fdae14edff5b0c5ab301b7c463f02d89d9fb27b244  ./research-drafts/field-intersection-alternation/many_rectangles_check.py
 06f49a39f7d5ff46c1fa69d18523da90942008a002b41bd30cb09112153401c9  ./research-drafts/field-intersection-alternation/corners.py
+305b7771b3dcacd6cfdcdc97d706259982d5a60ea66865e3b63d18356e35d8ab  ./README.md
+303085257a5c8bf5eaef88a120a46ea3902a524211eb0322957a89d35875357b  ./research-drafts/forced-operations/continuation-2026-12-26/APPENDIX.md
+3c927e28949e0f530ef91fa39c411987f33d6d912551c72aebc8e8817f8b9aa4  ./research-drafts/forced-operations/continuation-2026-12-26/Arithmetic-Scales.pdf
+81bde8d2a7b45a461983f2e0c990d1a79c02be7b4c599b710675c3e668c577ef  ./research-drafts/forced-operations/continuation-2026-12-26/Arithmetic-Scales.tex
+273bce3fc1e8a3cf7bba59a7d2e2448225b41c34a1237566d527de5654ed9f0c  ./research-drafts/forced-operations/continuation-2026-12-26/Forced-Operations.pdf
+5c2711bfbef096dd9a74c750c9fc5a13c70e13a5415916b073de9ef89bd8606c  ./research-drafts/forced-operations/continuation-2026-12-26/Forced-Operations.tex
+3e05f8ed629f3a460aa8a4d24763288e7b704498394b0d644065ac198549ad90  ./research-drafts/forced-operations/continuation-2026-12-26/check.py
+7e22cc0ba5e794b8874c9cfa6d67511dd1a55409cbeb59e0c4532e4b9953e278  ./research-drafts/forced-operations/continuation-2026-12-26/check_scales.py
+9cde450a43551fa44ce97baa112e725e12def0cbcabc32e38b4b6a92c3e20090  ./research-drafts/forced-operations/continuation-2026-12-26/checks.txt
+0183ee18ad6275bb595614ce37a590541095b8a3bf3725691d504d4a8b894533  ./research-drafts/forced-operations/continuation-2026-12-26/scales-checks.txt
+37efc54f6e354de443075c24e55556ae194bd40fea3701f46594881f04d9f3d9  ./research-drafts/forced-operations/continuation-2026-12-26/SOURCE-BLOBS.tsv
+7a44dfe67cd5187115ab8c09169264cd5679c2074fdc1db970e48347740affe3  ./research-drafts/forced-operations/continuation-2026-12-26/README.md
+d3855377b1c1ec0949bac789422dd1f97d157b16918f44d11e35b077120665af  ./research-drafts/forced-operations/continuation-2026-12-26/SHA256SUMS

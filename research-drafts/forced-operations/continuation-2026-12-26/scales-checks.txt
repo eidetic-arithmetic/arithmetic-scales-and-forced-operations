@@ -1,0 +1,19 @@
+Slope tangent: four exact t^3 ratios, invariant under changing lift.
+Real vs congruence scales: 3587 lattices, both winners and the wall.
+Changing root selections: 33 moduli, all local lifts and gap bounds.
+Compressed weight and prefix-rank identities: 210 full-rank frames.
+Six puncture permutations share one radical. Rank increments 1, 0, 1.
+Irrational root at 7: 24 depths, both reduced vectors and primitive losses.
+Square covers, elliptic point and power intersections: union degree away from 0 and infinity = 22.
+Crossing: 576 exact determinant comparisons, including bad primes.
+Projection height eliminated on 3125 grid profiles for five rows of rank two.
+Half depth: 92 branches, 4060 full chart lifts, 588 accepted.
+Osculating lines: 18 exact expansions, orders 1 through 9.
+Half-depth reconstruction: 7041 primitive directions, no collisions mod 19.
+Third-block Hessian: 5336 corners including powers of two.
+Zero tables recover all 2x2 nonzero pairings up to scale over F2, F3 and F5.
+Trace: 80 conjugate pairs of weighted squares. Positive mixed degree cost verified on grid.
+Quartic: 80 two-report gcd recoveries over eight fibres, including P+2P.
+Sextic: 54 pair recoveries; 36 exact cubic tangent steps and square identities.
+Root orders: [(4, 2), (4, 4), (6, 2)] and 500 local decompositions of the lost radical.
+Curved arc: 324 tangent minors, orders [12, 10, 8, 8] and total exponent -2/3
