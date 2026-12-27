@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ph}{\operatorname{ph}}
+\setlength{\emergencystretch}{1.3em}
+\title{Two possible phases suffice\\
+\large Complementary pairs under relative elementary abelian actions}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An elementary abelian group of order $p^m$ moves a binary unit
+solution freely while fixing roots of unity. The conjugate
+ratios require $\gg m\log m$ character lines, uniformly for $p$
+at most any fixed power of $\log m$. The field can be arbitrary.
+On one coset both radii are almost fixed on most of the short
+products isolating a character. The equality $x+y=1$ leaves
+just two possible phases for $y$ at fixed radii. Thus many
+different lines must give nearly the same phase. Small-height
+equidistribution for their quotients rules this out.
+\end{abstract}
+
+\section{The relative bound}
+\begin{theorem}\label{t:main}
+Let $K$ be any number field, $x\in K\setminus\{0,1\}$,
+$y=1-x$, and $A$ an elementary abelian group of order $p^m$
+acting by automorphisms of $K$, fixing $\mu(K)$ pointwise.
+Suppose $x$ has trivial stabilizer in $A$. For every fixed $B>0$,
+uniformly in primes $p\le(\log m)^B$ and sufficiently large
+$m$ depending on $B$, the number of nonconstant character
+lines in $([x],[y])$ is $\gg m\log m$. In particular
+\[
+ \operatorname{rank}\left\langle
+ (g(x)/x,g(y)/y):g\in A\right\rangle
+                    \gg (p-1)m\log m .
+\]
+The implied constants are absolute.
+\end{theorem}
+
+Brackets denote passage to $K^*\otimes_{\mathbb Z}\mathbb C$.
+A line is counted if some nonzero character on it has nonzero
+projection. Rationality gives all $p-1$ nonzero characters,
+and their projections are independent. This improves the relative
+bound of \cite[Theorem 49]{Old}. We use the elementary part of
+\cite{Lines} through the local estimates and remove its reliance
+on a positive lower bound for nontorsion heights. All logarithms
+are natural unless a base is shown.
+
+\section{Two small-height estimates}
+
+Use absolute logarithmic heights. Write $\ph(z)=z/|z|$,
+$\log^- r=\max(0,-\log r)$, and take embeddings $\sigma$ of
+$K$ uniformly. At finite places use absolute values extending
+those of $\Q$ and local degree weights $w_v$ divided by $[K:\Q]$.
+
+\begin{lemma}\label{l:tiny}
+For nontorsion $z\in K^*$ with $h(z)\le m^{-1/4}$ we have
+\begin{align}
+ \Pr_\sigma[|\ph(\sigma z)-1|\le m^{-1/200}]&\ll m^{-1/200},
+                                                 \label{e:arc}\\
+ \sum_{v\ {\rm finite}}w_v\log^-|1-z|_v+
+ \E_\sigma(\log^-|1-\sigma z|-U)_+ &\ll m^{-10^{-8}},
+                \qquad U=10^{-8}\log m.             \label{e:tail}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $1\le j\le m^{1/50}$ we have $h(z^j)\le m^{-23/100}$.
+The elementary height gap of \cite[Lemma 2.2]{Moving}
+gives $[\Q(z^j):\Q]\gg m^{23/200}$. Apply the phase
+estimate \cite[Lemma 2.1]{Moving} over $\Q$ with
+$r=1-m^{-1/8}$. It gives
+\[
+              |\E_\sigma\ph(\sigma z)^j|\ll m^{-1/20}.
+\]
+For $l=\lfloor m^{1/200}/4\rfloor$, the average of
+$1,\ph(\sigma z),\ldots,\ph(\sigma z)^{l-1}$ has modulus
+at least $1/2$ on the indicated arc. Its mean square is
+$O(l^{-1}+m^{-1/20})$, proving \eqref{e:arc}.
+
+For \eqref{e:tail}, the product formula bounds the left side by
+\[
+       h(z)+\E_\sigma\max(\log|1-\sigma z|,-U).
+\]
+Passing to phases costs at most $2(1+e^U)h(z)$, by differentiating
+in log radius where the function is not clipped. On the circle
+the clipped function has Lipschitz constant $e^U$, supremum in
+absolute value at most $U+1$ and integral mean $O(e^{-U})$.
+Indeed the unclipped log has mean zero by the log-sine integral,
+and integrating the change on the arc $|1-e^{it}|<e^{-U}$
+costs $O(e^{-U})$. Its Fej\'er mean of order $J_0=\lfloor
+m^{1/50}\rfloor$ differs uniformly by
+$O(e^U\log(2J_0)/J_0)$, by integrating $|t|$ against
+the kernel bounded by $O(\min(J_0,1/(J_0t^2)))$ on
+$[-\pi,\pi]$. The nonzero frequencies cost
+$O(J_0(U+1)m^{-1/20})$ in expectation. This proves the lemma.
+\end{proof}
+
+\section{The data from the two biases}
+
+Suppose the line count $\ell(A)$ gives
+$C=\lceil4(1+\ell(A)/m)\rceil\le10^{-10}\log_2 m$.
+We recall exactly which conclusions of \cite[Sections 2--3]{Lines}
+are available before its use of the height floor. Its restriction
+$p\le(\log m)^2$ can throughout be replaced by $p\le(\log m)^B$.
+In the variance estimate the three error terms are respectively
+$m^{-1/5+o(1)},m^{-2/5+o(1)},m^{-3/10+o(1)}$, since
+$p,C=m^{o(1)}$. All remaining polynomial savings also absorb
+any fixed powers of $p,C$.
+
+On a subgroup $H$ of dimension at least $3m/4$ there are $b\gg m$
+distinct lines of $[y]$, with one representative $\chi$ each.
+Put $k=4C+1$ and $J=p^2 2^k\le m^{10^{-9}}$ for large $m$.
+There are fixed nontorsion $z_\chi$ supported on the corresponding
+lines, each with at most $p$ translates under $H$, such that
+\begin{equation}\label{e:sum}
+          \sum_\chi h(z_\chi)^2\le m^{1/100}h(y)^2.
+\end{equation}
+This follows directly from the bound $\sqrt{p-1}\,JLh(y)$
+on the Euclidean norm in that proof, where $L=2((p-1)C+1)$.
+
+
+At a place $v$ write $X(g)=\log|g(x)|_v$, $Y(g)=\log|g(y)|_v$,
+$D_v=\|X\|_1+\|Y\|_1+{\bf1}_{v\mid\infty}$ on uniform $H$.
+We have $\|X\|_2\le L\|X\|_1$ and likewise for $Y$.
+Retain the $\lfloor m^{19/20}\rfloor$ largest nonconstant
+Fourier coefficients in absolute value for \emph{each}
+of $X,Y$ (or all if fewer). Take $W$ to be the joint
+span of the frequencies, so $\dim W\le2m^{19/20}$. With
+subscript $W$ denoting projection onto all frequencies in
+this span, the two biases give
+\begin{equation}\label{e:err}
+ \|X-X_W\|_2^2+\|Y-Y_W\|_2^2\ll m^{-3/20+o(1)}D_v^2.
+\end{equation}
+Indeed the sum of the absolute nonconstant coefficients
+is $O(pCLm^{2/5}D_v)$ and squaring this and dividing
+by $\lfloor m^{19/20}\rfloor$ bounds the discarded energy.
+
+For all but $O(C\dim W)=o(b)$ lines the same fixed $z_\chi$
+has an expression
+\begin{equation}\label{e:prod}
+ g(z_\chi)=\prod_{I\subseteq\{1,\ldots,k\}}
+ ((g+u_I)(y))^{p^2(-1)^{|I|}},\qquad
+ u_I=\sum_{i\in I}h_i,\quad h_i\in W^\perp .
+\end{equation}
+Indeed remaximize $\dim H'-\ell(H')/(2C)$ on subgroups
+of $W^\perp$ as in \cite[Section 3]{Lines}. The codimension in
+$H$ is at most $2\dim W$, so only $O(C\dim W)$ lines vanish
+or merge. On each remaining line the shifts may be chosen in
+$H'$ with the same prescribed character value as before.
+The factor $p^2$ in the exponents removes all torsion ambiguity
+by the norm over two shifts. The shifts may vary with the
+place and line. The products being evaluated do not.
+
+\section{The two ranges of height}
+\paragraph{Large radii or small radii at some places.}
+Suppose first $h(x)\ge10^{-4}\log m$. Retain places with
+$D_v>0$ and $\E_g X^-\ge D_v/16$. Their total weighted
+$D_v$ is at least $h(x)/2$, since $\sum_v w_v\E_g X^-=h(x)$
+and $\sum_v w_vD_v\le4h(x)+2\log2+1$. There
+$\Pr_g[X\le-D_v/32]\ge(32L)^{-2}$ by Cauchy--Schwarz.
+For each available product \eqref{e:prod}, except with probability
+$O(2^k m^{-3/20+o(1)})$ all subset translates satisfy
+$|X-X_W|\le D_v/128$ by \eqref{e:err}. Since $X_W$ is
+unchanged by these translations, some $g$ gives
+$X(g+u_I)\le-D_v/64$ simultaneously. Thus one translate
+$Z=g(z_\chi)$ satisfies
+\[
+       \log^-|1-Z|_v\ge D_v/64-{\bf1}_{v\mid\infty}\log(4J).
+\]
+At a finite place all factors are units congruent to one at
+this precision. At infinity, when the right side is positive,
+sum the logarithms near one and use that the total absolute
+exponent is $J$.
+
+Sum over the at most $p$ translates per line and use
+$h(1-Z)\le h(z_\chi)+\log2$. By \eqref{e:sum},
+\[
+ \frac b2\left(\frac{h(x)}{128}-\log(4J)\right)
+   \le p\left(\sqrt b\,m^{1/200}h(y)+b\log2\right).
+\]
+In particular $h(x)\le m^{1/100}$ for large $m$, since
+otherwise division by $b h(x)$ gives a contradiction.
+Now $h(y)\le h(x)+\log2$, so all but $o(b)$ lines have
+$h(z_\chi)\le m^{-1/3}$ by \eqref{e:sum}. Keep only those
+lines and repeat the sum with the archimedean negative log
+replaced by its excess over $U$. There are still at least
+$b/2$ available lines at every retained place. By \eqref{e:tail},
+\[
+ \frac b2\left(\frac{h(x)}{128}-\log(4J)-U\right)
+                 \ll bp\,m^{-10^{-8}} .
+\]
+This is impossible since $\log(4J)\le2\cdot10^{-9}\log m$
+for large $m$.
+
+\paragraph{Two phases.}
+Suppose $h(x)<10^{-4}\log m$. Again all but $o(b)$
+lines have $h(z_\chi)\le m^{-1/3}$.
+Choose an embedding $\sigma$ and $g\in H$ independently
+and uniformly. At least half of the embeddings satisfy
+$D_\sigma\le0.002\log m$ by the total weight bound.
+At such an embedding we have
+$|X(g)|,|Y(g)|\le0.01\log m$ with probability at least $4/5$.
+For each available product, the probability that either
+log differs from its projection by more than $m^{-1/20}$
+at any subset translate is at most
+$O(2^k m^{-3/20+1/10+o(1)})=o(1)$ by \eqref{e:err}.
+By Markov's inequality a positive absolute fraction of all
+$(\sigma,g)$ have the two moderate logs and at least $b/2$
+available small-height lines passing every such test.
+
+For each of these lines both logs at each subset translate
+differ from their values at $g$ by at most $2m^{-1/20}$.
+Put $\eta=\ph(\sigma g(y))$. The real part of this phase
+is determined by the two logs through
+\[
+     \Re\eta=\frac{1+e^{2Y(g)}-e^{2X(g)}}{2e^{Y(g)}}.
+\]
+On the rectangle of variation the derivatives are $O(m^{3/100})$,
+so the real parts of all the phases in \eqref{e:prod} differ
+from $\Re\eta$ by $O(m^{-1/50})$. On the same closed semicircle
+above or below the real axis, two unit complex numbers with
+real parts differing by $t$ in absolute value have distance
+at most $2\sqrt t$, by squaring the imaginary parts.
+Each phase is therefore within $O(m^{-1/100})$ of either
+$\eta$ or $\bar\eta$. By multiplying on the circle,
+$\ph(\sigma g(z_\chi))$ lies within $O(Jm^{-1/100})$
+of $\eta^a$ for some integer $|a|\le J$.
+
+There are only $2J+1$ choices of $a$. Cauchy--Schwarz and
+removal of the diagonal give $\gg b^2/J$ ordered distinct
+pairs of these lines with
+\[
+          |\ph(\sigma g(z_\chi/z_\psi))-1|\le m^{-1/200}.
+\]
+For each fixed distinct pair of small-height lines the quotient
+is nontorsion by its two disjoint nonzero projections and has
+height at most $2m^{-1/3}\le m^{-1/4}$. The embedding
+$\sigma g$ is uniform, without any conditioning. By
+\eqref{e:arc} the expected count over all $(\sigma,g)$ is
+$O(b^2m^{-1/200})$, contradicting the positive fraction above.
+This proves Theorem~\ref{t:main}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Lines} Jason Gray mathematics programme,
+\emph{A logarithmic factor for every abelian orbit},
+\path{abelian-orbits.tex}, Sections 2--3.
+\bibitem{Moving} Jason Gray mathematics programme,
+\emph{Unit equations with moving coefficients},
+\path{moving-units.tex}, Lemmas 2.1--2.2.
+\bibitem{Old} Jason Gray mathematics programme,
+\emph{Proofs and extremal families},
+\path{Proofs-and-Extremal-Families.md}, Theorem 49,
+in the additive relations and multiplicative rank companions.
+\end{thebibliography}
+\end{document}

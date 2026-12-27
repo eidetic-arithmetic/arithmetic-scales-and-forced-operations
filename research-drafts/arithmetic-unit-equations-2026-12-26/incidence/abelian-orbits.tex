@@ -1,0 +1,478 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\setlength{\emergencystretch}{1.2em}
+\title{A logarithmic factor for every abelian orbit\\
+\large Prime powers and the action on roots of unity}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose $x$ generates an abelian extension of $\Q$ of
+degree $D$. The multiplicative rank of the pairs of
+conjugate ratios of $x$ and $1-x$ is at least a constant
+times $\log D\log\log D$. We extend the argument with two
+opposite biases to elementary abelian groups for primes
+up to the square of the logarithm of their dimension.
+To pass to arbitrary abelian groups, we count the prime
+powers required by each cyclotomic subfield. At small
+rank this bounds the number of distinct prime divisors
+of the order of the roots of unity strongly enough to
+handle all elementary subgroups together.
+\end{abstract}
+
+\section{The orbit bound}
+
+Let $K=\Q(x)$ be abelian over $\Q$, $x\ne0,1$,
+$y=1-x$, $G=\operatorname{Gal}(K/\Q)$ and
+$M=\log[K:\Q]$. Take multiplicative rank in $(K^*)^2$.
+\begin{theorem}\label{t:main}
+For sufficiently large $M$,
+\[
+ r=\rk\left\langle
+      \left(\frac{g(x)}x,\frac{g(y)}y\right):g\in G
+             \right\rangle\ \gg\ M\log M
+\]
+with an absolute constant.
+\end{theorem}
+
+Thus the group of all scalar entries also has rank
+$\gg M\log M$. The theorem concerns a complete orbit.
+The previous lower bound in \cite[Theorem~48]{Proofs}
+was $\gg M\log\log M$. The proof below uses the three
+local directions of \cite{Tilt} together with the
+character lines and elementary subgroups of \cite{Proofs}.
+The main issue in summing over the subgroups is that one
+may have to restrict each subgroup to fix all roots of
+unity in $K$. A bound using the degree of $K$ alone can
+charge too much for these restrictions. We use the rank
+itself to bound their total cost.
+
+Write $[u]$ for the class of $u\in K^*$ in
+$K^*\otimes_{\Z}\C$. For a finite abelian group $A$ of
+automorphisms of $K$ and a character $s$ put
+\[
+        \pi_s=|A|^{-1}\sum_{g\in A}\overline{s(g)}g .
+\]
+A character is present if $\pi_s([x],[y])\ne0$. The
+number of nonconstant present characters is exactly
+the rank of the pairs of ratios for $A$. Indeed the
+projections are orthogonal idempotents summing to the
+identity. Each nonconstant component of the pair is
+a linear combination of the differences, and the
+differences lie in the span of these components.
+Restricting to a subgroup merges equal restrictions,
+without cancellation since the original components
+belonged to distinct summands. A present character
+of order $q$ brings all its $\varphi(q)$ generating
+powers with it, by rationality of the original vector
+and action before extending scalars.
+
+\section{Elementary groups and opposite biases}
+
+Suppose $A$ is elementary abelian of order $p^m$.
+The nonconstant present characters form a union of
+punctured lines in $A^*$, a vector space over $\F_p$.
+Write $\ell(A)$ for the number of these lines. We use
+additive notation for groups and duals and multiplicative
+notation for character values.
+
+\begin{theorem}\label{t:elementary}
+Suppose $A$ fixes the roots of unity in $K$ pointwise
+and acts freely at $x$. For sufficiently large $m$ and
+$p\le(\log m)^2$ one has $\ell(A)\gg m\log m$
+uniformly. In particular the rank on this orbit is
+$\gg(p-1)m\log m$.
+\end{theorem}
+
+We use only the absolute height floor for nontorsion
+elements of $K$ from Amoroso--Dvornicich \cite{AD}
+and the hypotheses on the action in this elementary
+assertion. Let $C=\lceil4(1+\ell(A)/m)\rceil$. We
+shall contradict $C\le(\log_2 m)/100$.
+Choose $H\le A$ maximizing $\dim H-\ell(H)/C$, so
+$n=\dim H\ge3m/4$. Write $S$ for its nonconstant
+present characters, $N=|S|\le(p-1)Cm$. For every
+subspace $W$ of $H^*$,
+\begin{equation}\label{e:loss}
+               \ell(H)-\ell(W^\perp)\le C\dim W .
+\end{equation}
+This counts both the lines collapsing to zero and the
+loss from mergers. Thus representatives of the lines
+split into $C$ independent sets by the matroid partition
+theorem \cite{Edmonds}. The characters in $S$ split
+into $(p-1)C$ independent sets by using each nonzero
+multiple separately.
+
+As in \cite[Section~2]{Tilt}, every function $f$ with
+support in $S\cup\{0\}$ satisfies
+\begin{equation}\label{e:mom}
+             \|f\|_2\le L\|f\|_1,\qquad L=2((p-1)C+1)
+\end{equation}
+under uniform probability on $H$. Indeed on an independent
+part the variables are independent uniform $p$th roots.
+In the fourth absolute moment only terms without a singleton
+can contribute, giving at most three times the square of the
+second moment. Apply the triangle inequality in fourth norm,
+Cauchy--Schwarz over the parts including the constant,
+and interpolation. Also any nonzero difference has at most
+$P=p(p-1)C$ ordered representations in $S\cup\{0\}$. In
+the quotient by its span at most $(p-1)C$ characters
+are lost by \eqref{e:loss}. Each class of size $d\le p$
+contributes at most $d(d-1)\le p(d-1)$ ordered pairs.
+
+Let $\mathcal R$ be the union of the three rays with
+directions $(-1,0),(0,-1),(1,1)$ in $\R^2$.
+\begin{lemma}\label{l:bias}
+Suppose $F:H\to\R^2$ is within distance $e$ of
+$\mathcal R$ everywhere and $F=\sum_{s\in S\cup\{0\}}A_s s$
+with $A_s\in\C^2$. Then
+\[
+          \sum_{s\in S}|A_s|
+              \ll p C m^{2/5}(\|F\|_2+e).
+\]
+\end{lemma}
+\begin{proof}
+Choose an independent part $B$ carrying at least
+$1/((p-1)C)$ of the left side. Choose a coordinate
+$j$ with $\sum_{b\in B}|A_{b,j}|\ge\frac12\sum_{b\in B}|A_b|$.
+Let $|\lambda_b|=1$ with $\lambda_b A_{b,j}=|A_{b,j}|$,
+taking real signs for $p=2$. For $\delta=m^{-2/5}$
+use the two densities
+\[
+      \prod_{b\in B}\left(1\pm\delta
+                         \Re(\overline{\lambda_b} b)\right).
+\]
+The variables on $B$ remain independent. Their means are
+$\pm\delta\lambda_b/2$ for odd $p$ and
+$\pm\delta\lambda_b$ for $p=2$. All other nonconstant
+multiples on the same line except the negatives have
+zero mean. Outside $\langle B\rangle$ all means vanish,
+and at weight $i$ in this basis the absolute mean is
+at most $\delta^i$. By conjugate symmetry the two means
+of $F$ therefore equal
+\[
+            A_0\pm\delta U+O(\delta^2\sqrt N\,\|F\|_2),
+            \qquad U_j=\sum_{b\in B}|A_{b,j}|.
+\]
+
+The contribution of all the lines of $B$ has variance
+$O(\|F\|_2^2)$ by independence between lines and the
+density bound $1+\delta$ on each. On the remaining
+set $T$ we bound the second moment. The diagonal and
+differences of weight at least three cost at most
+$(1+\delta^3N)\|F\|_2^2$. In the graph on $T$ joining
+two characters when their difference has weight one,
+the degree is at most $P$, since each such neighbour
+gives a representation of the vertex as a difference
+in $S$.
+
+For weight two the number of common neighbours $z$
+of distinct $s,t\in T$ is at most
+$16p^2+4pP$. Indeed $s-t$ has support of size at most
+four. If $s-z$ is supported there, there are at most
+$16p^2$ choices. Otherwise an outside coordinate must
+also occur with the same coefficient in $t-z$. There
+cannot be two such coordinates since $s\ne t$. Thus
+$s-z=\alpha b+\beta c$ with $b$ in the support of $s-t$
+and $c$ outside it, both in $B$, with nonzero coefficients.
+Then $z+\beta c=s-\alpha b\ne0$ since $s\in T$.
+There are at most $4p$ choices of $\alpha b$ and at most
+$P$ representations for each. The square of the adjacency
+matrix has row sums at most $(1+16p^2+4pP)N$, so the
+two graphs together cost at most
+\[
+   \left(\delta P+
+          \delta^2\sqrt{(1+16p^2+4pP)N}\right)\|F\|_2^2 .
+\]
+All these bounds are $O(\|F\|_2^2)$ since $p,C$ grow
+at most polylogarithmically. Hence under both measures
+some value of $F$ lies within $O(\|F\|_2)$ of its mean.
+Both $\delta U$ and $-\delta U$ are therefore within
+$O(\|F\|_2+e)$ of $\mathcal R$. The rays contain no pair
+of opposite directions, so $\delta|U|\ll\|F\|_2+e$.
+\end{proof}
+
+\section{Isolating an entire line}
+
+Let $\mathcal B$ consist of one representative for each
+present line of $[y]$ on $H$. Its size $b$ is at least
+$n-1$. Indeed the common kernel sends $y$ to root-of-unity
+multiples of itself. The ratios define a homomorphism
+into the $p$th roots of unity because $H$ fixes torsion,
+and this homomorphism is injective by freeness.
+Put $k=4C+1$, $J=p^2 2^k$, and fix a primitive $p$th
+root $\xi$ in $\C$.
+
+\paragraph{A prescribed value on the surviving line.}
+For each $\chi\in\mathcal B$ choose $k$ shifts $h_i\in H$
+with $\chi(h_i)=\xi$ so that
+\[
+                     D=\prod_{i=1}^k(1-h_i)
+\]
+annihilates every present character off the punctured
+line through $\chi$, including the constant if present.
+Indeed, modulo the line through $\chi$, representatives
+of all other lines occupy at most $C(d+1)$ positions
+counted with multiplicity in any $d$-space, by
+\eqref{e:loss} on its inverse image. None is zero.
+Partition them into $2C$ sets independent modulo $\chi$.
+For each choose one shift trivial on its members and
+with the prescribed value on $\chi$, possible by
+independence. Pad with further shifts having the prescribed
+value. On each $a\chi$, $a\in\F_p^*$, the multiplier
+is always $(1-\xi^a)^k$.
+
+In the multiplicative group let $z_\chi=(Dy)^{p^2}$
+where the operator $1-h$ sends $u$ to $u/h(u)$.
+This is nontorsion and independent of all choices.
+Indeed for two constructions $Dy/D'y$ is torsion by
+the multipliers just computed. The group-ring norm
+over the span of $h_1,h'_1$ annihilates both products
+since each includes a difference along one of these
+shifts. On torsion the norm raises to the size of the
+span, a divisor of $p^2$. Likewise $g(z_\chi)$ depends
+only on $\chi(g)$, using the same norm comparison on
+two translates. Thus there are at most $p$ translates
+to count, all of the same height. Prescribing the value
+$\xi$ on every shift keeps this number independent of $k$.
+
+\paragraph{Height and local variation.}
+Write $w_v$ for the usual local degree weights divided by
+$[K:\Q]$, and $X=X_v(g)=\log|g(x)|_v$,
+$Y=Y_v(g)=\log|g(y)|_v$ for absolute values extending
+the usual ones on $\Q$. Both have support in
+$S\cup\{0\}$ by applying the local logarithm to the
+projections. At each place $\log|z_\chi|_v$ is a sum
+of $p-1$ Fourier coefficients of $Y$ on its line with
+multipliers of absolute value at most $J$. Cauchy--Schwarz
+on each line, Parseval, \eqref{e:mom} and the triangle
+inequality for Euclidean vectors give
+\begin{equation}\label{e:height}
+  \left(\sum_{\chi\in\mathcal B}h(z_\chi)^2\right)^{1/2}
+          \le \sqrt{p-1}\,JL h(y).
+\end{equation}
+Here $2h(z)=\sum_v w_v|\log|z|_v|$ and
+$\sum_v w_v\|Y_v\|_1=2h(y)$. The height floor \cite{AD}
+implies $h(y)\gg\sqrt{b/p}/(JL)$, so $h(x)$ grows faster
+than every fixed power of $\log m$ under our assumption
+on $C$.
+
+Put $e_v={\bf1}_{v\mid\infty}$ and
+$D_v=\|X\|_1+\|Y\|_1+e_v$. Retain places with $D_v>0$
+and $\E X^-\ge D_v/16$, where $X^-=\max(0,-X)$.
+Their $D_v$ have weighted sum at least $h(x)/2$, since
+$\sum_v w_v\E X^-=h(x)$ and
+$\sum_v w_vD_v\le4h(x)+O(1)$. At such a place set
+$a=D_v/32$. Cauchy--Schwarz and \eqref{e:mom} give
+$\Pr[X\le-a]\ge(32L)^{-2}$.
+
+As the largest two of $|g(x)|_v,|g(y)|_v,1$ coincide
+at a finite place and differ by a factor at most two
+at infinity, $(X,Y)$ is within $e_v\log2$ of
+$\mathcal R$. By Lemma~\ref{l:bias} the absolute sum
+of the nonconstant Fourier coefficients of $X$ is
+$\ll pCLm^{2/5} D_v$. Take the span $W$ of the
+$\lfloor m^{19/20}\rfloor$ frequencies with largest
+absolute coefficients there, or all if fewer. Retaining
+all coefficients on $W$ including the constant gives
+$X_W$ with
+\[
+       \|X-X_W\|_2^2\ll (pCL)^2 m^{-3/20}D_v^2 ,
+\]
+by bounding each omitted coefficient by the absolute sum
+divided by $\lfloor m^{19/20}\rfloor$.
+
+\paragraph{Using the same line at different places.}
+Choose $H'\le W^\perp$ maximizing $\dim H'-\ell(H')/(2C)$.
+By comparison with $W^\perp$ its codimension $d$ in $H$
+satisfies $d-\dim W\le(\ell(W^\perp)-\ell(H'))/(2C)\le d/2$
+by \eqref{e:loss}. Thus $d\le2\dim W$. At most $2Cd$
+lines collapse or are in nonsingleton restriction classes.
+For at least $b/2$ representatives in $\mathcal B$ the line
+therefore survives alone. For each separately, all $k$
+shifts can now be chosen in $H'$. Indeed \eqref{e:loss}
+holds there with $2C$ by maximality, so at most $4C$
+independent classes are needed and the same construction
+works using the restricted character. We obtain exactly
+the original $z_\chi$.
+
+All subset sums $u$ of the shifts preserve $X_W$ by
+translation. The probability over $g\in H$ that some
+$|X(g+u)-X_W(g+u)|>a/4$ is
+$O(2^k(pCL)^2m^{-3/20})<(32L)^{-2}$ for large $m$.
+Taking $X(g)\le-a$ and using also the empty sum, we get
+a $g$ with $X(g+u)\le-a/2$ for all these $u$. Consequently
+$Z=g(z_\chi)$ is a product of factors within
+$\exp(-a/2)$ of one with total absolute exponent at most
+$J$. At a finite place $\log^-|1-Z|_v\ge a/2$.
+At infinity the same holds with $\log(4J)$ subtracted,
+by summing logarithms near one if $a/2>\log(4J)$ and
+by nonnegativity otherwise.
+
+Sum over the at most $p$ translates for each line and all
+places. The sum for each translate equals
+$h(1-Z)\le h(z_\chi)+\log2$ by the product formula.
+The retained weight bound and \eqref{e:height} give
+\[
+       \frac b2\left(\frac{h(x)}{128}-\log(4J)\right)
+           \le p\left(\sqrt{(p-1)b}\,JLh(y)+b\log2\right).
+\]
+Divide by $b h(x)$. Since $b\gg m$, $J\le 2p^2m^{1/25}$
+and $h(y)\le h(x)+\log2$, the right side tends to zero
+while the left side tends to $1/256$. This proves
+Theorem~\ref{t:elementary}.
+
+\section{How many primes can occur in the torsion?}
+
+For a finite abelian group $B$ put
+\[
+   n_{p,j}(B)=\dim_{\F_p}(B[p]\cap p^{j-1}B),\qquad
+   a(B)=\sum_{p,j\ge1} n_{p,j}(B)\varphi(p^j),
+\]
+where $p$ runs over primes and $j\ge1$. A cyclic factor
+of order $p^e$ contributes one to each $n_{p,j}$ for
+$j\le e$ and $p^e-1$ to $a(B)$. These quantities are
+additive on direct products, invariant under duality
+and nonincreasing on passage to a subgroup or quotient,
+using duality for quotients. Also
+$\log|B|=\sum_{p,j}n_{p,j}(B)\log p$.
+
+\begin{lemma}\label{l:cost}
+For the group in Theorem~\ref{t:main}, $a(G)\le8r+1$.
+If $w=|\mu(K)|$ then
+\[
+         \sum_{\substack{\ell\mid w\\ \ell\ {\rm prime}}}
+                 a(\Z/(\ell-1)\Z)\le a(G).
+\]
+\end{lemma}
+\begin{proof}
+Choose one representative from each rational conjugacy
+class of nonconstant present characters, with orders
+$q_i$, so $\sum_i\varphi(q_i)=r$. Their generated
+subgroup $B\le G^*$ has index at most two. Indeed its
+annihilator sends both $x$ and $y$ to root-of-unity
+multiples of themselves, so at a fixed embedding all
+the distinct images of $x$ lie on two circles with
+distinct centres simultaneously.
+
+For a cyclic group of order $q>1$,
+\[
+         a(\Z/q\Z)=\sum_{p^e\Vert q}(p^e-1)
+           \le 2\sum_{p^e\Vert q}\varphi(p^e)\le4\varphi(q).
+\]
+For the last inequality all the factors in the product
+for $\varphi(q)$ are at least two except possibly one
+factor equal to one. Therefore $a(B)\le4r$ by the
+surjection from the product of the cyclic groups of
+orders $q_i$. In the index-two case the layer counts
+of $B$ and $G^*$ differ by one in exactly one layer
+$2^j$, by monotonicity and the order formula.
+All lower layers for two then have count at least one
+in $B$, so $a(B)\ge2^{j-1}-1$. Hence
+$a(G)=a(G^*)\le2a(B)+1$ in every case.
+Finally $G$ maps onto the Galois group of $\Q(\mu_w)$,
+which maps onto the product of the cyclic groups of orders
+$\ell-1$ for the distinct primes $\ell\mid w$.
+\end{proof}
+
+\begin{lemma}\label{l:torsion}
+If $M\to\infty$ and $r=o(M\log M)$, then
+\[
+                    \omega(w)=o\left(
+                         \frac M{\log M\log\log M}\right),
+\]
+where $\omega$ counts distinct prime divisors.
+\end{lemma}
+\begin{proof}
+There is an absolute $\epsilon>0$ for which at most
+$M^{1/2}$ positive integers $q$ satisfy
+$a(\Z/q\Z)\le R=\epsilon(\log M)^2\log\log M$ for large
+$M$. To see this, encode $q$ by its exact prime powers.
+Allowing arbitrary finite subsets of prime powers can
+only increase the count. For $0<t<1/4$ the logarithm of
+the resulting bound is at most
+\[
+       tR+\sum_{p^e}\exp(-t(p^e-1))
+                      \le tR+\frac{c}{t\log(1/t)} .
+\]
+Indeed there are $O(z/\log z)$ prime powers up to $z\ge2$
+by Chebyshev's prime bound and the elementary estimate
+$O(\sqrt z\log z)$ for higher powers. Split at $1/t$ and
+sum dyadic intervals above it. Take
+$t=A/(\log M\log\log M)$ with $A$ sufficiently large,
+then take $\epsilon$ sufficiently small. This proves
+the count. Apply it to the distinct integers $\ell-1$
+in Lemma~\ref{l:cost}. The others number at most
+$(8r+1)/R$, which gives the assertion.
+\end{proof}
+
+\section{Summing over elementary subgroups}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Suppose instead that $r=o(M\log M)$ on a sequence with
+$M\to\infty$. Put $Y=\log M\log\log M$. The layers of
+$G$ with $p^j>Y$ contribute
+\[
+       \sum_{p^j>Y} n_{p,j}(G)\log p
+          \ll\frac{\log Y}{Y} a(G)=o(M)
+\]
+by Lemma~\ref{l:cost}, since $\varphi(p^j)\ge p^j/2$.
+For each $p^j\le Y$ let $A_{p,j}$ be the subgroup of
+$G[p]\cap p^{j-1}G$ fixing all the roots of unity in $K$,
+and write $m_{p,j}=\dim_{\F_p} A_{p,j}$. The action on
+torsion has image in $(\Z/w\Z)^*$, with at most one
+cyclic factor per odd prime and two at two. Thus the
+dimension lost in each layer is at most $\omega(w)+1$.
+Since $\sum_{p^j\le Y}\log p\ll Y$, Lemma~\ref{l:torsion}
+shows that the total loss in log order is $o(M)$.
+Discard also the layers with $m_{p,j}<\sqrt M$, losing
+$O(\sqrt M Y)=o(M)$. Consequently
+\[
+             \sum_{\rm retained} m_{p,j}\log p=(1-o(1))M.
+\]
+
+On every retained layer the action is free at $x$ and
+$p\le Y\le(\log m_{p,j})^2$ for large $M$.
+Theorem~\ref{t:elementary} gives
+$\ell(A_{p,j})\gg m_{p,j}\log M$. Each rational class
+on $G$ of order $q_i$ contributes at most one line
+on $A_{p,j}$ and contributes none unless $p^j\mid q_i$,
+since $A_{p,j}\subseteq p^{j-1}G$ has exponent $p$.
+We obtain
+\[
+          M\log M\ll\sum_{\rm retained}\ell(A_{p,j})\log p
+                            \le\sum_i\log q_i\ll r .
+\]
+For the last bound use $\log q\le a(\Z/q\Z)\le4\varphi(q)$
+for $q>1$. This contradicts the assumed sequence.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AD} F. Amoroso and R. Dvornicich,
+\emph{A lower bound for the height in abelian extensions},
+J. Number Theory \textbf{80} (2000), 260--272.
+\bibitem{Edmonds} J. Edmonds,
+\emph{Minimum partition of a matroid into independent subsets},
+J. Res. Nat. Bur. Standards Sect. B \textbf{69B} (1965), 67--72.
+\bibitem{Proofs} Jason Gray mathematics programme,
+\emph{Proofs and extremal families},
+\path{Proofs-and-Extremal-Families.md}, Theorems~47--49,
+in the additive relations and multiplicative rank companions.
+\bibitem{Tilt} Jason Gray mathematics programme,
+\emph{The multiplicative rank of a multiquadratic orbit},
+\path{tilted-orbits.tex}.
+\end{thebibliography}
+\end{document}

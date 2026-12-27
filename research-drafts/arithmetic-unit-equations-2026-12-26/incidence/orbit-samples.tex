@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}{\operatorname{span}}
+\setlength{\emergencystretch}{1.2em}
+\title{How much of a conjugate orbit can be missing?\\
+\large Orthogonal differences on a sample of an abelian group}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a multiquadratic field of log degree $M$ is generated
+by $x$. Retain a fraction $e^{-D}$ of its conjugates.
+The multiplicative rank of the pairs of ratios of $x,1-x$
+is at least a constant times
+$M\min(\log M,\sqrt{M/(1+D)})$ when $D\le M/2$.
+We get the same square root up to logarithms in arbitrary
+abelian fields. Subtracting successive conditional means of
+character evaluations creates orthogonal functions at total
+squared cost at most $2D$. A comparison of two such systems
+bounds the sum of squared correlations, even when the
+characters have different orders.
+\end{abstract}
+
+\section{Bounds for a selection}
+
+Let $K=\Q(x)$ be abelian over $\Q$, $x\ne0,1$,
+$G=\operatorname{Gal}(K/\Q)$, $M=\log|G|$.
+For a nonempty subset $P$ of the conjugates of $x$ put
+\[
+ D=M-\log|P|,\qquad H=\frac M{1+D},\qquad
+ R=1+\rk\left\langle
+   \left(\frac{z}{z'},\frac{1-z}{1-z'}\right):z,z'\in P
+                          \right\rangle .
+\]
+\begin{theorem}\label{t:main}
+For sufficiently large $M$ and $D\le M/2$, in a
+multiquadratic field
+\begin{equation}\label{e:multi}
+           R\gg M\min\{\log M,\sqrt H\}.
+\end{equation}
+In arbitrary abelian fields we have
+\begin{align}
+ R&\gg M\min\left\{\frac{\log M}{\log\log M},
+                         \frac{\sqrt H}{\log^2(2+H)}\right\},
+                                                    \label{e:ab}\\
+ R&\gg M\min\left\{\log M,
+                    \frac{\sqrt H}{(\log(2+H))^{11/2}}\right\}.
+                                                    \label{e:full}
+\end{align}
+All implied constants are absolute.
+\end{theorem}
+
+Thus the full lower bound of order $M\log M$ survives
+$D\ll M/(\log M)^2$ in the multiquadratic case, and
+$D\ll M/((\log M)^2(\log\log M)^{11})$ in the abelian
+case. For arbitrary $D=o(M)$ the gain over $M$ tends to
+infinity. The latter qualitative conclusion is due to
+\cite[Theorem~55]{Proofs}, which gives the factors
+$\min(\log\log M,H^{1/10})$ and
+$\min((\log\log M)^{1/20},H^{1/240})$ respectively.
+We keep the comparison of two sets of characters there
+and change the functions whose correlations are tested.
+
+Use brackets for passage to $K^*\otimes_{\Z}\C$.
+For $J\le G$ let $S_J$ be the nonconstant characters
+of $J$ present in $v=([x],[1-x])$, meaning those with
+nonzero projection of $v$. They restrict to the present
+characters on smaller subgroups after deleting constants
+and repetitions, since distinct components are independent.
+They occur with all generating powers by rationality.
+On any sample of elements of $J$, the matrix of evaluations
+of $S_J$ has rank at most the dimension of the span of
+the corresponding translates of $v$. Indeed these are
+the coefficients in their common independent components.
+The same holds on a coset, since an initial translation
+acts invertibly and commutes with $J$. On any part of
+the original sample this gives rank at most $R$.
+
+\section{Two orders of revelation}
+
+Let $U$ be a finite abelian group carrying a probability
+law $\mu$ of relative entropy at most $D$ with respect to
+uniform probability. An ordered list of characters will be
+called a batch if each lies outside the subgroup generated
+by its predecessors. For such a list $X_1,\ldots,X_n$ let
+\[
+    a_i=\E_\mu[X_i\mid X_1,\ldots,X_{i-1}],\qquad
+    X_i^\circ=X_i-a_i .
+\]
+Under uniform probability each conditional mean is zero,
+by averaging on a coset of the common kernel. The chain
+rule for relative entropy, its monotonicity under taking
+the observations, and Pinsker's inequality give
+\begin{equation}\label{e:mart}
+                    \sum_i\|a_i\|_2^2\le 2D .
+\end{equation}
+All norms are in $L^2(\mu)$. Indeed the change in the
+mean of a unit complex variable is bounded by twice the
+total variation distance. The functions $X_i^\circ$
+are orthogonal and have norm at most one.
+
+\begin{lemma}\label{l:batch}
+Suppose there are $l$ batches of $n$ characters each,
+of orders at most $e^h$ with $h\ge1$. Suppose characters
+in different batches satisfy
+\[
+                      |\E_\mu X\overline Y|\le \beta
+\]
+where $0<\beta\le1/10$ and $D\le n\beta^2/100$.
+The rank $r$ of all their evaluations on the support
+of $\mu$ satisfies
+\begin{equation}\label{e:batch}
+                r\gg\frac{ln}{1+l\sqrt h\,\beta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In each batch first centre all characters as above.
+Ignore positions with $\|a_i\|_2>\beta$ but keep the
+original centring on the other positions. At most $n/50$
+positions are ignored. Use zeros there in all centred
+lists. For two batches $X,Y$ let $\Gamma$ be the matrix
+of inner products between the two centred lists. Each
+list is orthogonal with norms at most one, so $\Gamma$
+has operator norm at most one and all entries have
+modulus at most $3\beta$.
+
+Include each position of $Y$ in $J$ independently with
+probability $q$. Starting with $Y_J$ in its original order,
+append $X$ in order, skipping an index if its character
+is already in the generated subgroup. Use the original
+characters throughout this procedure, even at ignored
+positions. The skipped set $I$ has
+\begin{equation}\label{e:skip}
+                      |I|\le h|J|/\log 2 .
+\end{equation}
+Indeed the incremental subgroup orders for $X$ only
+decrease in the presence of $Y_J$, and each skipped one
+drops by a factor at least two. The product of all ratios
+of old to new orders is
+$|\langle X\rangle||\langle Y_J\rangle|/
+   |\langle X,Y_J\rangle|\le e^{h|J|}$.
+
+The new joint list is a batch. Centre it in this order,
+zeroing the same ignored positions afterwards. By
+\eqref{e:mart} the sum of squared changes from the two
+previously centred lists on $I^c,J$ is $O(D)$.
+The new cross matrix is zero by orthogonality. Thus
+\begin{equation}\label{e:keep}
+                     \|\Gamma_{I^c,J}\|_F^2\ll D ,
+\end{equation}
+where $\|\cdot\|_F$ is the Frobenius norm. Indeed on
+changing first one list then the other, Bessel's inequality
+for the unchanged orthogonal list bounds the squared
+change by the sum of squares just estimated.
+
+For the removed rectangle put $w_i=\sum_{j\in J}|\Gamma_{ij}|^2$.
+Then $\E_J w_i\le q$ and $\operatorname{Var}_J(w_i)
+\le9q\beta^2$, using the row norm bound. Even with $I$
+depending on $J$, Cauchy--Schwarz and \eqref{e:skip} give
+\[
+ \E_J\sum_{i\in I}w_i
+  \le q\E_J|I|+
+     \sqrt{\E_J|I|\ \sum_i\operatorname{Var}_J(w_i)}
+  \ll n(hq^2+\sqrt h\,q\beta).
+\]
+Adding \eqref{e:keep} and dividing by $q=\beta/\sqrt h$
+gives $\|\Gamma\|_F^2\ll n\sqrt h\,\beta$.
+
+The full Gram matrix of all centred lists has trace
+$\gg ln$ and squared Frobenius norm
+$O(ln+l^2n\sqrt h\,\beta)$. Its rank alone need not
+lower bound $r$. Instead project the centred functions
+onto the span of the original characters on the sample.
+The trace drops by at most $2lD$ by \eqref{e:mart},
+so remains $\gg ln$. The Gram matrix decreases in
+positive semidefinite order and hence in Frobenius norm.
+The trace bound for rank now proves \eqref{e:batch}.
+\end{proof}
+
+\section{Keeping enough characters after restriction}
+
+We need the full-orbit bound on subgroups of nearly full
+log size. The field generated by $x$ can be much larger
+than the degree of an orbit over a fixed field.
+
+\begin{lemma}\label{l:subgroup}
+There are absolute constants $\delta,c>0$ with the
+following property for sufficiently large $M$.
+Let $2\le T\le\log M$, $1\le a\le\log(2T)$ and
+$T\log(2T)\le a\log M$. If $J\le G$ has
+$\log[G:J]\le\delta M/a$, then
+\[
+                          |S_J|\ge c MT .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $|S_J|<cMT$. Use the cost on finite abelian groups
+from \cite[Lemma~4.1]{Abelian}, denoted here by $u$.
+A cyclic factor of prime power order $p^j$ costs $p^j-1$,
+additively on direct products. Equivalently
+\[
+            u(B)=\sum_{p,j\ge1}
+                (p^j-p^{j-1})\dim_{\F_p}(B[p]\cap p^{j-1}B).
+\]
+By the character argument there, $u(J)\le8|S_J|+1$,
+since the action is free at $x$ and the common kernel
+on the pair of vectors has order at most two.
+
+We use also $u(B)\ge u(B')+u(B/B')$ for $B'\le B$.
+To verify this, work one prime at a time. The log orders
+to base $p$ of $p^i B$ on the primary parts dominate the
+sum for $B'$ and $B/B'$, by mapping onto the latter
+and noting the kernel contains $p^i B'$. These log
+orders are the tail sums over $j>i$ of the dimensions
+in the display. The weights there are increasing, so
+summation by parts proves the assertion.
+
+Put $w=|\mu(K)|$. Restriction maps $G$ onto the product
+of cyclic groups of orders $\ell-1$ for the distinct
+primes $\ell\mid w$. Project the image of $J$ successively
+onto the initial segments of these factors. The kernels
+of the maps from each segment to the preceding one are
+cyclic of orders $d_\ell\mid\ell-1$. Thus
+\[
+     \sum_{\ell\mid w}u(\Z/d_\ell\Z)\le8cMT+1,\qquad
+     \sum_{\ell\mid w}\log\frac{\ell-1}{d_\ell}
+                               \le\delta M/a ,
+\]
+with sums over distinct primes. By the integer count in
+\cite[Lemma~4.2]{Abelian}, at most $M^{1/2}$ positive
+integers have cyclic cost at most
+$\epsilon(\log M)^2\log\log M$ for absolute $\epsilon>0$.
+For these $d_\ell$, allowing $(\ell-1)/d_\ell\le M^{1/4}$
+gives at most $M^{3/4}$ possibilities for $\ell$. Counting
+the other cases by the two sums, we have
+\begin{equation}\label{e:omega}
+ \omega(w)\ll M^{3/4}+\frac{\delta M}{a\log M}
+                +\frac{cMT+1}{(\log M)^2\log\log M}.
+\end{equation}
+
+Set $Y=T\log(2T)$. The contribution to $\log|J|$ from
+the layers $J[p]\cap p^{j-1}J$ with $p^j>Y$ is at most
+$O(u(J)\log(2Y)/Y)=O(cM+1)$ by the displayed formula
+for $u$. In the remaining layers pass to the subgroups
+$J_{p,j}$ fixing all roots of unity of $K$. The dimension
+lost per layer is at most $\omega(w)+1$, using the cyclic
+factors of $(\Z/w\Z)^*$. Since $\sum_{p^j\le Y}\log p\ll Y$,
+the total log loss by \eqref{e:omega} is at most
+$O((c+\delta)M)+o(M)$, using $Y\le a\log M$ and
+$T\le\log M$. Discarding the layers with
+$m_{p,j}=\dim J_{p,j}<\sqrt M$ costs another
+$O(\sqrt M Y)=o(M)$. Hence for small absolute $c,\delta$
+the remaining $\sum m_{p,j}\log p$ is at least $M/2$.
+
+Each remaining layer has $p\le(\log m_{p,j})^2$ for
+large $M$. By \cite[Theorem~1.1]{Phase} there are
+$\gg m_{p,j}\log M$ character lines on it. As in
+\cite[Section~5]{Abelian}, one rational class of order
+$q$ on $J$ contributes at most one line in each layer,
+and only for $p^j\mid q$. Hence
+\[
+                   M\log M\ll\sum_q\log q\ll |S_J|
+\]
+where classes are counted with multiplicity of their
+orders. This contradicts the assumption for sufficiently
+small $c$.
+\end{proof}
+
+\section{Choosing the batches}
+
+Here is a parameter form of the abelian estimates. For
+$T,a$ in the range of Lemma~\ref{l:subgroup},
+\begin{equation}\label{e:param}
+   H\ \ge\ T^2 a^7(\log(2T))^4
+                        \quad\Longrightarrow\quad R\gg MT.
+\end{equation}
+We may suppose $T$ sufficiently large by the finite rank
+unit equation theorem \cite{ESS}, which gives $R\gg M$
+since $\log|P|\ge M/2$. Suppose also $R\le MT$.
+
+\paragraph{Bounding the orders.}
+Take $h=Aa\log(2T)$ with a sufficiently large absolute
+constant $A$. As in \cite[Theorem~55]{Proofs}, choose
+successively characters of $S_G$ of order greater than
+$e^h$ modulo the subgroup generated by earlier choices
+until none remains. There are $k\le M/h$ choices. Write
+$U$ for their common kernel. All characters in $S_U$
+have order at most $e^h$.
+
+The number of different joint labels on the selected points
+is at most $\binom{R+3k}{3k}$. Indeed every power of a
+chosen character of order $q$ is a product of at most
+three generating powers. At odd prime powers every
+residue is a sum of two units and also of three units,
+by avoiding at most two forbidden residues in the
+two-unit case. At a power of two use two units for even
+residues and three for odd residues, and combine by the
+Chinese remainder theorem. The generating powers are all
+present. Products of powers of the $k$ characters span
+all functions of the joint labels by interpolation. On
+the sample these products are polynomials of degree at
+most $3k$ in at most $R$ functions, giving the claim.
+
+It follows that
+\[
+  \log[G:U]\le D+\log\binom{R+3k}{3k}
+          \le D+\frac{3M}{h}\log\big(e(1+Th/3)\big)
+          \le \frac{\delta M}{3a}.
+\]
+Indeed the largest joint label fibre is a subset of one
+coset of $U$, and the binomial estimate is increasing in
+$k$. The final inequality uses \eqref{e:param}, first
+choosing $A$ large and then taking $T$ large.
+Use a most densely sampled coset of $U$. Translate it to
+$U$ and let $\mu$ be the uniform law on its selected
+points. Its relative entropy is at most $D$.
+
+\paragraph{Separating the characters.}
+Put
+\[
+        n=\left\lfloor\frac{\delta M}{8ah}\right\rfloor,
+        \qquad \beta=10\sqrt{(1+D)/n}.
+\]
+Then $n\asymp M/(ah)$, and $\beta\le1/10$ for sufficiently
+large $T$ by \eqref{e:param}. Among quotients of characters
+of $S_U$ whose mean under $\mu$ has modulus greater than
+$\beta$, choose successively one outside the subgroup
+generated by earlier choices until no such quotient remains.
+There are at most $2D/\beta^2$ choices by
+\eqref{e:mart} and Jensen's inequality. Their common kernel
+$V\le U$ has log index in $U$ at most $4hD/\beta^2$,
+since each quotient has order at most $e^{2h}$.
+
+Choose characters of $S_U$ in batches of $n$, requiring
+all restrictions to $V$ to be distinct and each new
+restriction within a batch to lie outside the subgroup
+generated by its predecessors there. This is possible
+until at least $c MT$ positions in total. Indeed, in the
+current batch take the common kernel $J$ in $V$ of those
+already chosen in it. Then
+\[
+             \log[G:J]\le\frac{\delta M}{3a}
+                         +4hD/\beta^2+nh\le\frac{\delta M}{a}.
+\]
+By Lemma~\ref{l:subgroup} at least $cMT$ nonconstant
+restrictions to $J$ occur. Choose one unused on $J$ by
+any earlier position. Its representative gives the
+required next character. In particular the cross means
+between batches have modulus at most $\beta$, by the
+choice of $V$. The batches satisfy the order condition
+in $U$ since they do so even on $V$.
+
+Take $l=\lfloor c MT/n\rfloor$ complete batches.
+Their total size is $\gg MT$ for large $T$, and
+\[
+       l\sqrt h\,\beta
+         \ll \frac{T a^{3/2}h^2}{\sqrt H}\ll 1
+\]
+by \eqref{e:param}. Lemma~\ref{l:batch} and the sample
+rank bound prove \eqref{e:param}.
+
+\paragraph{The two abelian bounds.}
+For \eqref{e:ab} take $a=1$ and $T$ a sufficiently small
+constant times the indicated minimum. For \eqref{e:full}
+take $a=\log(2T)$ and $T$ a sufficiently small constant
+times its minimum. In both cases the range conditions and
+\eqref{e:param} follow from $\log(2T)\ll\log(2+H)$.
+Bounded minima were already covered by \cite{ESS}.
+
+\paragraph{The multiquadratic case.}
+Use $U=G$ from the outset, $h=a=1$, $n=\lfloor M/8\rfloor$
+and the same $\beta$ as above. Put $T=\min(\log M,\sqrt H)$,
+assuming again that $T$ is large. Every subgroup $J$ reached
+in the construction of the batches now has
+$\log[G:J]\le4D/\beta^2+n<M/2$. The multiquadratic
+subgroup theorem \cite[Theorem~1.1]{Tilt} gives
+$|S_J|\gg M\log M$. Thus we can use $\gg T$ batches,
+taking $l\asymp T$. Since $l\beta\ll T/\sqrt H\le1$
+up to an absolute constant, Lemma~\ref{l:batch} proves
+\eqref{e:multi}. This finishes Theorem~\ref{t:main}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative
+group}, Ann. of Math. (2) \textbf{155} (2002), 807--836.
+\bibitem{Abelian} Jason Gray mathematics programme,
+\emph{A logarithmic factor for every abelian orbit},
+\path{abelian-orbits.tex}.
+\bibitem{Phase} Jason Gray mathematics programme,
+\emph{Two possible phases suffice},
+\path{phase-pairs.tex}.
+\bibitem{Proofs} Jason Gray mathematics programme,
+\emph{Proofs and extremal families},
+\path{Proofs-and-Extremal-Families.md}, Theorem~55, in
+the additive relations and multiplicative rank companions.
+\bibitem{Tilt} Jason Gray mathematics programme,
+\emph{The multiplicative rank of a multiquadratic orbit},
+\path{tilted-orbits.tex}.
+\end{thebibliography}
+\end{document}

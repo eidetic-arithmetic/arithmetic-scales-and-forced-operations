@@ -1,0 +1,8 @@
+Translation: diagonal dimensions [1, 2, 2]; linear dimensions [2, 4, 6, 8] exceed the bound 7.
+Two word readings recover x, and the single reading 1/x has explicit inverse rational updates.
+Reflection at 3: index 2, word dimensions [2, 3, 3], and exactly one extra affine register.
+Degree-two homogenization includes the pole at infinity of x^2/(x-1).
+Noncommuting plane comparisons: index 18, bound 326, dimensions [2, 5, 5], three extra registers.
+Good primes: 72 exact valuation checks and a rank-9 exponential-polynomial matrix.
+Bad primes: reflection reduces to 1 at 2, and a primitive cube root reduces to 1 at its ramified prime.
+All rational observer regressions passed.

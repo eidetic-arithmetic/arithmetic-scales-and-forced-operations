@@ -1,0 +1,1224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\op}{\mathrm{op}}
+\setlength{\emergencystretch}{1.5em}
+\title{Sparse samples of finite linear orbits\\[2pt]
+\large From a gap on matrices to an invariant rational subspace}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an algebraic number of log degree $M$, keep a fraction
+$\exp(-E)$ of its conjugates. If $E=o(\sqrt M)$, the
+multiplicative rank of the observed pairs $(z,1-z)$ is
+superlinear in $M$. For $E\le M^{1/2-\epsilon}$ the
+factor over $M$ is at least
+$c_\epsilon\log M/(\log\log M)^4$. The theorem applies
+to every finite group of field automorphisms. For
+all finite abelian groups the full orbit bound is
+$\gg M\log M$, without restrictions on the action on
+roots of unity. We isolate many torsion primes at once
+and count simultaneous phase restrictions under
+arbitrary embeddings. The proof also uses
+two results about finite linear groups. A large spectral
+bias on matrix space gives a density increase on a
+coset with log index proportional to the gain times
+the log dimension. A change of invariant metric then
+turns mixing of the matrices into a bound on exact
+intersection dimensions. The proof uses the classification
+of finite simple groups.
+\end{abstract}
+
+\section{The rank theorem}
+
+Let $G$ be a finite group of automorphisms of a number
+field containing $x\ne0,1$. Choose $P$ nonempty in
+$X=Gx$ and set
+\[
+ M=\log |X|,\qquad E=\log(|X|/|P|),\qquad
+ U=\log\frac{\sqrt M}{1+E}.
+\]
+All logarithms are natural. Write
+\[
+ R=1+\rk\left\langle
+          (z/z',(1-z)/(1-z')):z,z'\in P\right\rangle .
+\]
+\begin{theorem}\label{t:main}
+For sufficiently large $U$, with an absolute constant,
+\[
+                       R\gg \frac{MU}{(\log U)^4}.
+\]
+\end{theorem}
+Apply this in the normal closure to get the statement
+in the abstract. The companion \cite{Sparse} proves
+a bound with $\log M$ in place of $\sqrt M$
+inside $U$ and exponent six in the denominator. That argument passes to the kernel of
+an entire low-dimensional part of a regular representation.
+Here the density cost can be exponentially larger.
+We will need a single biased representation at each
+step, charged against a density increase. The conclusion
+for all conjugates in \cite{All} gives a stronger
+factor on full orbits. For abelian extensions of $\Q$,
+\cite{Samples} gives a diverging factor for $E=o(M)$.
+We adapt the projected group count from \cite{Sparse}.
+Sections 2--5 work for all finite linear orbits over
+$\Q$. Section 6 proves the full logarithmic factor
+for abelian orbits by removing the torsion hypothesis
+of \cite{Phase}. Section 7 combines the estimates.
+
+\section{An induced representation of controlled size}
+
+We use unitary realizations for finite complex representations.
+A constituent is an irreducible summand. In this section
+put $V$ for a rational representation of dimension $d\ge2$
+of a finite group $G$. On $\End(V_\C)$ the group acts
+by conjugation, where $V_\C=V\otimes_{\Q}\C$.
+
+\begin{lemma}\label{l:induce}
+For a constituent $\sigma$ of $\End(V_\C)$ of degree
+$k$, there are $H\le G$ and an irreducible complex
+representation $\theta$ of $H$ of degree $l\le k$ such that
+\begin{align}
+   &\sigma\ \text{embeds into }\Ind_H^G\theta,\qquad
+         \log[G:H]\ll\log(2k), \label{e:ind}\\
+   &\log|\theta(H)|\ll \log d+\log(2k)\log(2l).\label{e:res}
+\end{align}
+All constants are absolute.
+\end{lemma}
+
+We give the details about alternating groups in a separate
+lemma. The purpose is to allow the alternating order to
+be much larger than the square of the log dimension.
+
+\begin{lemma}\label{l:alt}
+Suppose $T$ is quasisimple with $T/Z(T)\cong\Alt(n)$
+and has a faithful irreducible complex representation
+of degree $b$. At least one of the following holds,
+with an absolute constant $C$.
+\begin{enumerate}
+\item $n\log n\le C(\log(2b))^2$.
+\item $T=\Alt(n)$ up to isomorphism, and its representation
+has a nonzero fixed vector for a subgroup of log index
+at most $C\log(2b)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take $n$ sufficiently large. A bounded range is covered
+by the first case. We use Schur's multiplier theorem
+for $\Alt(n)$, of multiplier order two for $n\ge8$
+as in \cite[Theorem 60]{Orbit}.
+In the nontrivial double cover, disjoint four-letter
+sets give $s=\lfloor n/4\rfloor$ commuting families
+of pairs of elements $u_i,v_i$ with $[u_i,v_i]$ the
+central involution. Here $u_i,v_i$ lift $(12)(34)$
+and $(13)(24)$ on the corresponding four letters.
+
+For completeness these relations follow in the real
+Clifford algebra on $e_1,\ldots,e_n$, with $e_i^2=1$
+and $e_i e_j=-e_j e_i$ for $i\ne j$. Lift a transposition
+$(ij)$ by the unit vector $(e_i-e_j)/\sqrt2$. Negative
+conjugation on the vector space is its reflection.
+Even products act by ordinary conjugation, with kernel
+contained in $\{\pm1\}$. Indeed an even element commuting
+with all $e_i$ is scalar by the monomial basis, and
+reversing a product of unit vectors gives its inverse.
+Conjugation by the second double transposition exchanges
+the two anticommuting factors of the first lift.
+This gives $[u_i,v_i]=-1$, so the extension is nonsplit
+and realizes the nontrivial cover by the multiplier theorem.
+Disjoint even products commute. In the representation
+the central involution acts by $-1$. Starting with a
+common eigenvector of the $u_i$, the products of the
+$v_i$ give $2^s$ different systems of eigenvalues.
+Thus the first case holds.
+
+For ordinary $\Alt(n)$, use the classical branching and
+hook length rules for the symmetric groups and restriction
+to $\Alt(n)$, as in \cite{JK}. Our representation occurs
+in the restriction for a diagram $\lambda$ of size $n$
+whose number of standard tableaux $f^\lambda$ is at
+most $2b$. Transpose if necessary so that its first row
+has length $m$ at least the first column length. If
+$m\le n/10$ the hook formula gives
+$f^\lambda\ge n!/(2m)^n\ge(5/e)^n$.
+Otherwise let $t=n-m$. If $t\ge \lfloor n/100\rfloor$,
+take a subdiagram retaining the first row and
+$q=\lfloor n/100\rfloor$ boxes below. Fill the first
+$q$ boxes of the first row, then interleave the rest
+of that row with any fixed standard ordering of the
+lower boxes. This gives $\binom mq$ tableaux, each
+extendible to $\lambda$, so the first case holds again.
+
+In the remaining range the same interleaving gives
+$f^\lambda\ge\binom mt$. For $t\ge\sqrt n$ this
+implies $\log(2b)\gg\sqrt n\log n$ by monotonicity
+up to $m/2$. For $t<\sqrt n$, it gives
+$t\log n\ll\log(2b)$ using $\binom mt\ge(m/t)^t$
+when $t>0$. Here the diagram is not self-conjugate,
+so the restriction is irreducible. Restricting first
+to the symmetric group on the first $m$ letters
+contains the trivial representation by branching.
+Its alternating subgroup has log index at most
+$t\log n$, giving the second case.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l:induce}]
+Choose a transitive system of linear blocks of smallest
+dimension in $\sigma$. The stabilizer of one block has
+index at most $k$ and acts irreducibly and primitively
+on the block, since any invariant subspace or finer
+system would propagate across the blocks. Write $J$
+for its finite linear image there and $Z$ for the scalars
+in $J$. We have
+\begin{equation}\label{e:scalar}
+                         |Z|\le4d^4 .
+\end{equation}
+Indeed every eigenvalue in the block is an eigenvalue
+on $\End(V_\C)$, hence is a root of unity of order
+$q$ with $\varphi(q)\le d^2$ by rationality. Use
+$\varphi(q)\ge\sqrt{q/2}$ on the order of a generator
+of the cyclic group $Z$.
+
+We recall the primitive linear argument of
+\cite[Lemma 4.1]{Cost}, including its group structure
+inputs. Let $F$ be the Fitting subgroup of $J$.
+All abelian normal subgroups are scalar. The generalized
+Fitting theorem gives a central product of $F$ with
+the components $T_i$, the subnormal quasisimple groups,
+which contains its own centralizer. Each component
+has scalar centre, since the product of those centres
+is abelian normal. The restriction to the product of
+components is homogeneous by primitivity, since any
+distinct isotypic spaces would give blocks. Thus
+one irreducible constituent pulls back on the direct
+product to a tensor of faithful component representations
+of degrees $b_i\ge2$, with
+$\prod_i b_i\le k$. Each $T_i/Z(T_i)$ has a faithful
+projective representation of degree $b_i$.
+
+Write $L=\log(2k)$. Call a component large if it has
+alternating quotient of degree $n_i$ and
+\[
+                       n_i\log n_i>C_0 L\log(2b_i)
+\]
+for a sufficiently large absolute $C_0$. By
+Lemma~\ref{l:alt}, every large component is itself
+alternating, and a subgroup of log index $O(\log(2b_i))$
+has fixed vectors in its representation. Also $n_i\le8b_i$
+by the elementary projective degree estimate recalled in
+\cite[Lemma 4.1]{Cost}. Consequently $n_i\gg L$ on large
+components and their number is $O(L/\log(2+L))$.
+The product $A$ of these components is a direct product
+and is normal in $J$, since the choice is preserved by
+conjugation. Let $C$ be its centralizer in $J$.
+Then
+\begin{equation}\label{e:index}
+                          \log [J:A\times C]\ll L.
+\end{equation}
+Indeed permuting the large components and taking their
+outer automorphisms costs at most the factorial of their
+number times four to that number. Every remaining
+conjugation on $A$ is inner.
+
+The restriction to $C$ is homogeneous as well, since
+$C$ is normal. Let $W$ denote its irreducible constituent,
+of dimension $l$. It is faithful by homogeneity.
+All components outside $A$ and the full $F$ lie in
+$C$, so
+\[
+                       \prod_{i:T_i\not\le A} b_i\le l .
+\]
+This follows by comparing the restrictions to the product
+of those remaining components. We claim
+\begin{equation}\label{e:cent}
+                      \log|C|\ll \log d+L\log(2l).
+\end{equation}
+
+First, $Z(F)=Z$ because it is abelian normal and
+contains $Z$. The class of $F$ is at most two. In higher
+class the penultimate term of the lower central series
+would be characteristic abelian and noncentral.
+On $W$ nonscalar elements of $F$ have trace zero, as
+some conjugation in $F$ multiplies them by a nontrivial
+scalar. Thus $|F/Z|\le l^2$ by orthogonality of matrices
+representing different cosets. Conjugation by $C$ on $F$
+costs $O((\log(2l))^2)$ in log order by counting images
+of at most $\log_2|F/Z|$ generators modulo $Z$, then
+at most $|F/Z|$ scalar characters, since $Z$ is fixed.
+
+Conjugation on $F$ and all components detects $C/Z$
+by the generalized Fitting theorem, since the centre of
+the generalized Fitting subgroup is abelian normal.
+Conjugation on $A$ is trivial. Permuting the other
+components costs $O((\log(2l))^2)$ in log order, as
+there are at most $\log_2 l$ of them. An automorphism of
+a quasisimple group trivial on its simple quotient
+is trivial by perfectness. For the remaining alternating
+quotients, log automorphism orders are
+$O(L\log(2b_i))$ by the defining cutoff and the
+outer automorphism bound. For nonalternating simple
+quotients $S_i$ we use
+\[
+                \log|\Aut S_i|\le 2\log |S_i|
+                             \ll(\log(2b_i))^2.
+\]
+The first inequality uses generation by two elements
+\cite{GK}. The second is the classification and
+Landazuri--Seitz estimate stated in
+\cite[Theorem 60]{Orbit} and \cite[Lemma 4.1]{Cost}.
+Summing gives \eqref{e:cent} by \eqref{e:scalar} and
+the product bound on $b_i$.
+
+Take in $A$ the product $A_0$ of the fixed-vector
+subgroups from Lemma~\ref{l:alt}. On $A_0\times C$
+the block representation contains the constituent
+trivial on $A_0$ and isomorphic to $W$ on $C$.
+Indeed its $A_0$-fixed space is nonzero by the tensor
+description and is $C$-invariant. Take $H$ to be the
+preimage of $A_0\times C$ in the block stabilizer,
+and $\theta$ the pullback of that constituent.
+The block index, \eqref{e:index}, and
+$\sum_i\log(2b_i)\ll L$ give the index bound.
+Frobenius reciprocity gives the embedding, and
+\eqref{e:cent} gives \eqref{e:res}.
+\end{proof}
+
+\section{Bias or mixing}
+
+For a law $\mu$ on $G$ let $T_\mu$ be the average
+of conjugations on $\End(V_\C)$ and $T_G$ the average
+for uniform probability. Use the Hilbert--Schmidt
+inner product in a $G$-invariant metric on $V_\C$.
+Operator norms of these averages and their differences
+are independent of the invariant metric. This follows
+by decomposition into unitary irreducibles, or by
+conjugating the two metrics by a commuting isometry.
+
+\begin{theorem}\label{t:gap}
+If $\|T_\mu-T_G\|_{\op}>1/4$, there is a coset $aJ$,
+$J\le G$, with log density gain
+\[
+       \gamma=\log\big(\mu(aJ)[G:J]\big)
+              \ \gg\ 1+\frac{\log[G:J]}{\log d}.
+\]
+\end{theorem}
+
+\begin{proof}
+Some nontrivial $\sigma$ as in Lemma~\ref{l:induce}
+has $\|\EE_\mu\sigma(g)\|_{\op}>1/4$. Work inside the
+unitary induced representation in that lemma. It has
+$s=[G:H]$ blocks of size $l$ indexed by the cosets
+$g_i H$. Write
+\[
+             p_{ij}=\Pr_\mu(g g_j H=g_i H).
+\]
+This is a doubly stochastic matrix. If any
+$p_{ij}>(1+1/32)/s$, the coset
+$g_i H g_j^{-1}$ suffices since $k\le d^2$.
+Otherwise the difference between $(p_{ij})$ and the
+uniform matrix has absolute row and column sums
+at most $1/16$, hence operator norm at most $1/16$.
+This rules out $\theta$ trivial, since in that case
+the representation is the permutation action and
+the nontrivial $\sigma$ is orthogonal to constants.
+
+For $\theta$ nontrivial, the average operator from
+block $j$ to block $i$ equals $p_{ij}$ times the
+conditional mean of $\theta(g_i^{-1}g g_j)$ on that
+event, in the standard identifications of the blocks.
+Some $p_{ij}\ge1/(16s)$ has conditional operator norm
+greater than $1/8$. Otherwise the array of norms of
+all the averaged blocks has row and column sums at
+most $1/16+1/8$. This bounds the norm of the whole
+operator by applying the scalar bound to the list
+of block norms of each input vector.
+
+Let $\nu$ be the conditional law on $C=\theta(H)$
+for the indicated pair. For some unit vectors $u,v$
+we have $\EE_\nu f>1/8$ where
+$f(c)=\Re\langle u,cv\rangle$. Under uniform probability
+on $C$ the mean is zero and the second moment at most
+$1/l$ by irreducibility and Schur orthogonality.
+Under $\nu$ the event $f>1/16$ has probability
+at least $1/16$. Under uniform probability it has
+probability at most $256/l$. Thus some single value
+of $c$ on this event has $\nu(c)|C|\gg l$.
+With $p_{ij}\ge1/(16s)$ this gives a coset of a
+conjugate of $\ker\theta$ with relative density
+$\gg l$, proving the result for all sufficiently large
+$l$ by \eqref{e:ind}--\eqref{e:res}.
+
+For bounded $l$, if any coset of a conjugate of
+$\ker\theta$ has density at least $1+1/32$ relative
+to uniform, that suffices. If all have smaller
+density, the average block operator from $j$ to $i$
+has norm at most
+\[
+                            (1+1/32)/s-p_{ij}.
+\]
+Indeed replace the mass at each possible $c$ by
+$(1+1/32)/(s|C|)$, adding only nonnegative masses.
+The resulting block is zero by nontriviality.
+The displayed bounds sum to $1/32$ on every row
+and column, an impossibility.
+\end{proof}
+
+\section{Exact intersection dimensions by a change of metric}
+
+We need to use mixing without losing exact rank in
+passing to a norm. Intersections can be much smaller
+than traces of products of orthogonal projections.
+We choose an invariant metric after projecting away
+the invariant subspace most heavily occupied by
+the sample.
+
+\begin{lemma}\label{l:metric}
+Let a finite group act on a complex vector space $Y$.
+Let $B\le Y$ satisfy
+\[
+                   \dim(B\cap L)\le\tfrac12\dim L
+\]
+for every invariant subspace $L$. There exists an
+invariant Hermitian metric in which the orthogonal
+projection $P$ onto $B$ satisfies
+\[
+                     \EE_{g\in G} gP g^{-1}\le(2/3) I .
+\]
+\end{lemma}
+
+\begin{proof}
+Work first in any invariant metric. Let $Q$ have
+orthonormal columns spanning $B$. On positive definite
+operators $S\le I$ commuting with $G$, minimize
+\[
+                F(S)=\log\det(Q^*S Q)-\tfrac23\log\det S .
+\]
+We check attainment. Decompose $S$ into eigenspaces
+ordered by increasing eigenvalue, joining equal values.
+The initial sums give a flag of invariant spaces.
+There is a maximal minor of $Q$ in this basis which
+is nonzero and has at most half of the rows in each
+initial sum, measured against that sum's dimension.
+Indeed choose independent rows greedily starting at
+the last eigenspace. The number needed in an initial
+sum $L$ equals $\dim(B\cap L)$, by projection onto
+the remaining coordinates.
+
+The absolute value of a minor obeying these row
+counts can be bounded below by a positive constant
+uniform in $S$. For each possible list of eigenspace
+dimensions use compactness of the orthonormal bases
+whose associated blocks span invariant spaces, and
+take the maximum of the absolute values of the finitely
+many permitted minors. This continuous maximum is
+positive everywhere by the greedy argument.
+By Cauchy--Binet, using just this minor,
+\[
+                    \log\det(Q^*S Q)\ge
+                              \tfrac12\log\det S-O(1).
+\]
+Indeed the sum of $-\log$ eigenvalues over the chosen
+rows is at most half the full sum, by the initial
+counts and summation by parts. Hence $F(S)$ tends to
+infinity at the singular boundary and attains its
+minimum.
+
+At the minimum vary $S$ through
+$S^{1/2}\exp(-tD)S^{1/2}$ for $t\ge0$, with $D$ any
+positive semidefinite commuting operator (commuting
+with $G$). The right derivative is
+\[
+               -\tr(P' D)+\tfrac23\tr D\ge0 ,
+\]
+where $P'$ projects onto $S^{1/2}B$ in the starting
+metric. This follows by the logarithmic determinant
+derivative and the projection formula for $S^{1/2}Q$.
+Averaging $P'$ over $G$ leaves the inequality unchanged
+for every such $D$, so its average is at most $(2/3)I$
+by testing spectral projections. Use the metric pulled
+back under $S^{1/2}$ to conclude.
+\end{proof}
+
+\begin{theorem}\label{t:rank}
+Let $B$ be a rational subspace of $V$ and $\mu$ a law
+on $G$ with $\|T_\mu-T_G\|_{\op}\le1/4$.
+Let $\nu$ be the law of $g h^{-1}$ for independent
+$g,h$ of law $\mu$. There is an invariant rational
+subspace $W$ with
+\begin{align*}
+         \dim W&\le2\dim B,\\
+         \dim B-\dim(B\cap W)&\le
+          4\EE_{a\sim\nu}\big(\dim B-\dim(B\cap aB)\big).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Over $\C$ choose an invariant subspace $W$ maximizing
+$\dim(B_\C\cap W)-\frac12\dim W$, of largest possible
+dimension among maximizers. The sum of any two
+maximizers is one by supermodularity of the intersection
+dimension, so $W$ is unique. It is rational because
+it is fixed by every field automorphism of $\C$ over
+$\Q$ (apply this to a reduced row echelon basis).
+The maximum is nonnegative, giving the size bound.
+
+In $Y=V_\C/W$ the image $B'$ of $B_\C$ satisfies
+the hypothesis of Lemma~\ref{l:metric} by maximality,
+using preimages of invariant spaces. Use that metric
+on $Y$, and write $P$ for the projection onto $B'$,
+of rank $m=\dim B-\dim(B\cap W)$. The mixing bound
+holds on $\End(Y)$ as well, since it is isomorphic
+to a subrepresentation by complete reducibility.
+Moreover $T_\nu-T_G=(T_\mu-T_G)(T_\mu-T_G)^*$,
+of norm at most $1/16$. Consequently
+\[
+ \EE_\nu\dim(B'\cap a B')
+    \le\tr(P T_\nu(P))\le
+       \tr(P T_G(P))+\tfrac1{16}\tr(P^2)
+    \le (2/3+1/16)m .
+\]
+Here the first inequality holds for any two orthogonal
+projections, by taking a basis starting in the
+intersection. Projection to a quotient cannot increase
+$\dim B-\dim(B\cap aB)$ since this is
+$\dim(B+aB)-\dim(aB)$. As $2/3+1/16<3/4$,
+this proves the result.
+\end{proof}
+
+\section{Pruning a finite linear orbit}
+
+The next theorem is independent of the arithmetic
+equation. Let $G$ act transitively on a finite set
+$X$, with an equivariant map $z\mapsto v_z\in V$.
+For a nonempty sample $P\subseteq X$ use
+$E=\log(|X|/|P|)$ and suppose its vectors span
+dimension at most $R\ge1$.
+
+\begin{theorem}\label{t:prune}
+For any real $t$ with $0<t\le R$ set
+\[
+           h=\lfloor R/(10t)\rfloor,\qquad
+           D=2^h\big(1+E+\log(2R/t)\big).
+\]
+There are a subgroup $H\le G$, an orbit $X_0$ of
+$H$ on $X$, a sample $A\subseteq P\cap X_0$, and an
+$H$-invariant rational subspace $W$ with
+\begin{align*}
+     \log[G:H]&\ll D\log d,\qquad
+             \log(|X_0|/|A|)\le D,\qquad \dim W\le2R,\\
+     \dim B-\dim(B\cap W)&\le 44t,
+                 \qquad B=\langle v_z:z\in A\rangle .
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Start with group $G$, orbit $X$ and sample $P$.
+Write $J,Y,A$ for the current group, orbit and
+sample, and $B$ for the current sample span.
+Write $\beta=|A|/|Y|$. Choose a basepoint $y\in Y$,
+and let $\mu$ be uniform on elements $g$ of $J$
+with $g y\in A$.
+
+If $\|T_\mu-T_J\|_{\op}>1/4$, apply
+Theorem~\ref{t:gap} inside $J$. For the coset $aJ_1$
+obtained there, the image of its uniform measure
+at $y$ is uniform on $Y_1=aJ_1y$. Therefore the
+density of $A\cap Y_1$ on $Y_1$ equals
+$\beta\mu(aJ_1)[J:J_1]$. Replace the current group
+by $aJ_1a^{-1}$, orbit by $Y_1$ and sample by
+$A\cap Y_1$. The log density gain is at least a
+fixed positive constant and the log index costs
+$O(\log d)$ times the gain.
+
+Otherwise use $\nu$ as in Theorem~\ref{t:rank}.
+Its density at $a\in J$ relative to uniform is
+\[
+                     \frac{|A\cap a A|}{\beta^2 |Y|}.
+\]
+Call $a$ popular if this density is at least $t/R$.
+If some popular $a$ has
+\[
+                \dim\langle v_z:z\in A\cap aA\rangle
+                                      <\dim B-10t ,
+\]
+replace $A$ by that intersection. This changes the
+log density deficit $D_0=\log(1/\beta)$ to at most
+$2D_0+\log(R/t)$ and can occur at most $h$ times.
+
+These operations terminate. Indeed every density
+increase lowers the current deficit, and each
+intersection at most doubles the deficit plus the
+indicated amount. At every stage the current deficit
+plus the sum of all earlier gains is at most $D$,
+by induction on the number of intersections. This
+also gives the total log index bound.
+
+When neither operation applies, every popular $a$
+has $\dim(B\cap aB)\ge\dim B-10t$, by equivariance.
+The other elements have $\nu$-mass at most $t/R$
+in total and cost at most $R$ each in codimension.
+Apply Theorem~\ref{t:rank} to the final group to
+obtain the asserted $W$.
+\end{proof}
+
+\section{Removing the restriction on roots of unity}
+
+We prove a relative form of the elementary abelian orbit
+bound of \cite{Phase}. In the usual isolation of a
+character line by short products \cite{Lines}, different
+constructions of the same multiplicative class can leave
+different torsion factors. The issue is that the products
+are chosen separately at different places. We show that
+if there really are too many independent torsion actions,
+the products can instead isolate many different torsion
+primes at once. The cost of listing the possible large
+Fourier coefficients is small enough to apply the Chinese
+remainder theorem simultaneously.
+
+\begin{theorem}\label{t:elementary}
+Let $A$ be elementary abelian of order $p^m$, acting by
+automorphisms of an arbitrary number field $K$, freely
+at $x\ne0,1$. Let $y=1-x$. In
+$([x],[y])$ in the complexification of the rational
+multiplicative classes, the nonconstant characters
+present occupy $\gg m\log m$ lines in the dual over
+$\mathbb F_p$, for any $p\le(\log m)^B$ with $B$ fixed
+and $m$ sufficiently large in terms of $B$.
+The implied constant is absolute. There is no hypothesis
+on the action on roots of unity.
+\end{theorem}
+
+\begin{proof}
+Here and below a character is present if the projection
+of the indicated vector to its character space is
+nonzero. Rationality gives all nonzero characters on
+each present line. Under restriction a set of lines
+is simply restricted, dropping zeros and repetitions,
+because distinct weight components are independent.
+The joint support spans at least $m-1$ dimensions.
+In fact a member of its common kernel preserves the
+two absolute values of the pair at a fixed embedding,
+allowing at most two rows by intersecting circles.
+The same argument applies on every subgroup.
+
+Restrict first to the kernel on the $p$-primary roots
+of unity of $K$, losing at most two dimensions by
+the unit groups of prime powers. Denote this subgroup
+by $A'$. Let $\ell(H)$ denote the number of joint
+present lines on a subgroup $H$. Suppose
+\[
+                C=\lceil 8(1+\ell(A)/m)\rceil
+                                     \le10^{-13}\log_2 m .
+\]
+Choose $H\le A'$ maximizing $\dim H-\ell(H)/C$.
+Then $\dim H\ge3m/4$ for large $m$. As in
+\cite[Section 2]{Lines}, on projecting its dual
+modulo any subspace $W$ the number of lines lost,
+including mergers, is at most $C\dim W$. Let
+$\mathcal S$ be the joint line set on $H$.
+
+\paragraph{The torsion actions.}
+For each $z=x,y$ let $B_z$ be the subgroup of
+$K^*$ generated by its $H$-translates. The torsion
+of $B_z$ is cyclic and finite. For each prime $\ell\ne p$
+dividing its order, the action of $H$ on the
+$\ell$-primary part is described by a linear form
+$\lambda_\ell$ on $H$, possibly zero. Indeed its
+image is cyclic of order dividing $p$, since
+reduction modulo $\ell$ is injective on a $p$-group
+of units modulo a power of $\ell$. Choose an
+identification with a subgroup of $\mathbb F_p$.
+For nontrivial actions the choice up to scaling
+will suffice.
+
+Consider all spaces $W$ spanned by at most
+$2\lfloor m^{19/20}\rfloor$ present characters
+in $H^*$. For each fix $H_W\le W^\perp$
+maximizing $\dim H_W-\ell(H_W)/(2C)$.
+It has codimension at most $2\dim W$ in $H$,
+since the loss bound on $H$ and comparison
+with $W^\perp$ give
+\[
+  \dim H-\dim H_W
+      \le \dim W+\frac{\ell(H)-\ell(H_W)}{2C}
+      \le \dim W+\tfrac12(\dim H-\dim H_W).
+\]
+On $H_W$ the loss bound holds with $2C$.
+Let $b=\lfloor m^{49/50}\rfloor$.
+
+\paragraph{If the missing actions have small rank.}
+Suppose that for each $z=x,y$ there is such a $W$
+for which the nonzero $\lambda_\ell|_{H_W}$ from $B_z$
+outside the joint present lines span dimension less
+than $b$. In each case take their common kernel in
+$H_W$, and intersect the two resulting subgroups. We obtain a subgroup
+$H_0$ of codimension $o(m)$ in $H$ on which
+every $\lambda_\ell$ is either zero or lies on
+a joint present line. This last property persists
+on every further subgroup.
+
+Now apply the proof of \cite[Theorem 1.1]{Phase}
+on $H_0$, with its dimension $m_0$ in place of $m$.
+Its smallness hypothesis is satisfied, since
+$m_0\ge m/2$ and
+$\lceil4(1+\ell(H_0)/m_0)\rceil\le10^{-10}\log_2 m_0$.
+Use $B+1$ as the fixed exponent in its prime range.
+We detail the changes which permit this use.
+On the subgroup obtained by its maximization, the
+joint support spans at least the dimension minus one.
+Interchanging $x$ and $y$ if needed, we have
+$\gg m$ lines of $[y]$. This is all that is needed
+in place of injectivity into the $p$th roots of unity
+in \cite[Section 3]{Lines}.
+
+In constructing a product of differences
+$D=\prod_i(1-h_i)$ for a target line of $[y]$, kill
+all other \emph{joint} lines. This uses the same
+number of shifts, since the loss bound and the
+matroid partition there hold for the joint lines.
+As in those proofs choose the same prescribed value
+on the target character in every shift, including
+when the construction is repeated on subgroups
+annihilating the large local Fourier coefficients.
+For that repetition discard target lines merging with
+any joint line, at the same $o(m)$ loss.
+We write the group ring multiplicatively on field
+elements, so $(1-h)y=y/h(y)$.
+
+For two constructions $D,D'$ their multipliers agree
+on every present character and both vanish at the
+constant. Thus $(D-D')y$ is torsion. On its $p$-part
+the norm over the span of one shift from each
+construction kills the element and acts as raising
+to a divisor of $p^2$, by our first restriction.
+On the $\ell$-part for $\ell\ne p$ use the norm
+over $\ker\lambda_\ell$ on the current subgroup.
+It acts on the torsion part as a power of $p$, and
+annihilates $D-D'$ in the group ring since the latter
+vanishes at every character trivial on that kernel.
+This uses exactly the property of $H_0$.
+The same argument applies comparing two translates
+of $D$ with the same target character value.
+Consequently $(Dy)^{p^2}$ is independent of the
+construction and has at most $p$ translates.
+This restores the product identity of
+\cite[Section 3]{Phase}. All its local estimates,
+height bounds and final two-phase contradiction now
+apply unchanged. This rules out the small rank case.
+
+\paragraph{Many separate torsion primes.}
+In the remaining case, after choosing the names
+$x,y$ once and for all, \emph{every} $W$ admits
+$b$ independent forms
+$\lambda_{\ell_i}|_{H_W}$ from $B_y$ outside the
+joint present lines. Fix such a list for each $W$.
+For each $i$ there are $k=4C+3$ shifts $h_{ij}\in H_W$
+with $\lambda_{\ell_i}(h_{ij})=1$, such that
+\[
+                     D_i=\prod_{j=1}^k(1-h_{ij})
+\]
+kills all joint present characters and at least one
+shift is in $\ker\lambda_{\ell_{i'}}$ for each $i'\ne i$.
+Indeed the joint lines in any subspace of dimension
+$d$ in $H_W^*$ number at most $2Cd$ by the loss bound.
+The selected forms add at most $d$. Modulo the $i$th
+form all other representatives are nonzero, with at
+most $(2C+1)(d+1)$ in each $d$-space. By the matroid
+partition theorem \cite{Edmonds} they split into
+at most $4C+2$ independent lists in the quotient.
+For each list solve for one shift zero on that list
+and one on the $i$th form, padding with further shifts
+as needed. All choices are fixed for each $W$.
+
+Thus $\zeta_i=D_i y$ is a root of unity. Its order
+is divisible by $\ell_i$. In fact $D_i$ acts invertibly
+on the $\ell_i$-primary torsion in $B_y$, since each
+factor acts by an exponent prime to $\ell_i$. If
+$\zeta_i$ had trivial $\ell_i$-part, then $D_i$
+would map all of $B_y$ to roots of unity of order
+prime to $\ell_i$, since it commutes with the
+generators' translations by $H$. This is impossible.
+Also $\zeta_i$ has order prime to every $\ell_{i'}$
+with $i'\ne i$. The norm over the cyclic group
+generated by the corresponding killing shift
+annihilates $\zeta_i$ and raises the $\ell_{i'}$-part
+to the power $p$.
+
+\paragraph{Local estimates.}
+Use the notation of \cite[Section 3]{Phase}. At
+each place $v$ let $X(g)=\log|g(x)|_v$ and
+$Y(g)=\log|g(y)|_v$ on uniform $g\in H$, and put
+$D_v=\|X\|_1+\|Y\|_1+\mathbf 1_{v\mid\infty}$.
+We take $W$ to be the span of the
+$\lfloor m^{19/20}\rfloor$ largest nonconstant Fourier
+frequencies by absolute coefficient of each of
+$X,Y$, omitting zeros. The loss bound on $H$
+is precisely the hypothesis used for the moment
+and two-bias estimates in \cite[Section 2]{Lines}.
+Consequently, as in \cite[Section 3]{Phase},
+\begin{align}
+    &\|X\|_2\le L_0\|X\|_1,\qquad L_0=2((p-1)C+1),
+             \label{e:l2}\\
+    &\|X-X_W\|_2^2+\|Y-Y_W\|_2^2
+                      \ll m^{-3/20+o(1)} D_v^2,
+             \label{e:tail}
+\end{align}
+where the subscripts denote Fourier projection
+onto $W$. These estimates involve only multiplicative
+classes. Each projected function is unchanged under
+every subset sum of the $h_{ij}$. The number of
+subset sums per product is at most
+$J_*=2^k\le m^{10^{-10}}$ for large $m$.
+The number of possible spaces $W$ is
+$\exp(O(m^{19/20}\log m))$ by the size of the support.
+
+\paragraph{A simultaneous arc estimate.}
+For fixed $W$ and uniform embeddings $\sigma$ of
+$K$ in $\C$, condition on the restriction to the
+roots of unity of order coprime to
+$\prod_{i=1}^b\ell_i$. The variables
+$\sigma\zeta_i$ are then independent, and each
+is a fixed phase times a uniform primitive
+$\ell_i^{a_i}$th root for some $a_i\ge1$.
+Indeed the embeddings extend equally often from
+the cyclotomic field of the roots of unity in $K$,
+and the Chinese remainder theorem gives independent
+choices at the distinct primes. The order properties
+just proved isolate these choices.
+
+For any set $\mathcal D$ of at most $2J_*+1$ phases,
+the conditional probability for a given $i$ to have
+$\sigma\zeta_i$ within $m^{-10^{-8}}$ of some phase
+in $\mathcal D$ is at most
+\[
+              O\big(J_*(m^{-10^{-8}}+1/\ell_i)\big).
+\]
+This follows by counting grid points, since primitive
+roots occupy at least half the grid. All but $o(b)$
+of the primes exceed $m^{1/4}$. By independence,
+the probability that at least $b/2$ of the events
+hold is $\exp(-\Omega(b\log m))$, using a union bound
+over subsets. This bound survives the union over $W$,
+and also over any polynomial number of choices for
+$\mathcal D$. It applies to $\sigma g$ for independent
+uniform $\sigma,g$ since $\sigma g$ is uniform.
+Importantly $W$ itself may depend on the embedding.
+
+\paragraph{Large height.}
+Suppose $h(x)\ge10^{-4}\log m$, with $h$ the
+absolute logarithmic height. With the standard
+local degree weights $w_v$, the places with
+$D_v>0$ and $\EE_g X^-\ge D_v/16$ carry total
+weighted $D_v$ at least $h(x)/2$. Indeed the
+total weighted negative part is $h(x)$ and
+$\sum_v w_v D_v\le4h(x)+2\log 2+1$. We may discard
+also the infinite places with $D_v<h(x)/8$.
+
+At any retained place \eqref{e:l2} implies
+$\Pr_g[X\le-D_v/32]\ge (32L_0)^{-2}$.
+For each $i$, all subset translates of $g$ in
+$D_i$ have $|X-X_W|\le D_v/128$ except with
+probability $O(J_*m^{-3/20+o(1)})$ by
+\eqref{e:tail}. By Markov's inequality, with
+probability $\gg L_0^{-2}$ we have $X(g)\le-D_v/32$
+and the subset tests succeed for at least $b/2$
+indices. At their translates $X\le-D_v/64$.
+
+A finite place cannot occur here. For each successful
+$i$ all factors from $y=1-x$ reduce to one, so the
+nontrivial root $g(\zeta_i)$ reduces to one. Its
+order must be a power of the residue characteristic,
+impossible at two different selected primes.
+At an infinite place represented by $\sigma$ we obtain
+\[
+                |1-\sigma g(\zeta_i)|
+                       \le 4 J_*\exp(-D_v/64)
+\]
+for at least $b/2$ indices, by multiplying the factors
+near one. The right side is below $m^{-10^{-8}}$
+since $D_v\ge h(x)/8$.
+
+This controls unbounded $D_v$ as well. For any fixed
+nontrivial root $\zeta$ of order $q$, the probability
+that $|1-\sigma\zeta|\le s$ for $0<s<1$ is
+$O(s^{1/4})$. It vanishes unless $q\gg1/s$.
+Inclusion-exclusion in the arc gives probability
+$O(s+2^{\omega(q)}/\varphi(q))$, where $\omega$ counts
+distinct primes. Use $\varphi(q)\ge\sqrt{q/2}$ and
+$2^{\omega(q)}\ll q^{1/4}$, the latter by treating
+primes below sixteen separately.
+For any $u\ge h(x)/8$, the probability over $\sigma,g$
+of a retained embedding with $D_v\ge u$ and the
+indicated successes is at most
+\[
+  \min\left\{\exp(-\Omega(b\log m)),\
+     \exp(O(m^{19/20}\log m)-u/256)\right\},
+\]
+using the simultaneous bound with $\mathcal D=\{1\}$
+and, separately, a union bound over $W,i$ for one root.
+By taking the geometric mean the last display is
+$O(e^{-\Omega(b\log m)-u/512})$. Divide by the lower
+bound $\gg L_0^{-2}$ on the conditional probability
+of success to bound the mass of the retained embeddings
+with $D_v\ge u$. Integrating in $u$, including
+the contribution at the initial threshold
+$h(x)/8$, shows their weighted $D_v$ is $o(1)$,
+contrary to the retained weight.
+
+\paragraph{Moderate height.}
+Suppose $h(x)<10^{-4}\log m$. Choose $\sigma,g$
+independently as above. At least half the embeddings
+have $D_v\le0.002\log m$. At each of these we have
+$|X(g)|,|Y(g)|\le0.01\log m$ with probability at
+least $4/5$. For each $i$, both logs differ from
+their projections by at most $m^{-1/20}$ at every
+subset translate, except with probability
+$O(J_* m^{-3/20+1/10+o(1)})$ by \eqref{e:tail}.
+Hence with positive absolute probability we have
+the moderate logs and at least $b/2$ successful indices.
+Their translates have both logs within $2m^{-1/20}$
+of those at $g$.
+
+Put $\eta=\sigma(g y)/|\sigma(g y)|$. As in
+\cite[Section 4]{Phase},
+\[
+              \Re\eta=
+                \frac{1+e^{2Y(g)}-e^{2X(g)}}{2e^{Y(g)}} .
+\]
+The derivatives on the rectangle of variation are
+$O(m^{3/100})$. Thus the real parts of all translated
+phases at these indices are within $O(m^{-1/50})$
+of $\Re\eta$, and the phases are within
+$O(m^{-1/100})$ of either $\eta$ or $\bar\eta$ by
+taking square roots for the imaginary parts.
+Consequently $\sigma g(\zeta_i)$ is within
+$O(J_* m^{-1/100})$ of a power $\eta^a$, $|a|\le J_*$.
+Taking a grid of mesh $1/m$ for $\eta$ changes
+each such power by at most $O(J_*/m)$.
+The simultaneous arc estimate for the polynomially
+many lists of powers of grid points makes this
+probability $o(1)$. This final contradiction proves
+the theorem.
+\end{proof}
+
+\begin{corollary}\label{c:ab}
+For any finite abelian group acting by automorphisms
+of any number field, a full orbit of $x\ne0,1$
+of log size $M$ has tuple difference rank
+$\gg M\log M$ for large $M$, with an absolute
+constant.
+\end{corollary}
+
+\begin{proof}
+Pass to the faithful image on the field generated
+by the orbit. It acts freely. Write $r$ for the rank,
+and $q_i$ for the orders of the rational classes of
+nonconstant present characters, one per class. We
+have $\sum_i\varphi(q_i)=r$ by the character formula
+of \cite[Section 1]{Lines}. These characters generate
+a subgroup of index at most two in the dual by the
+two-circle argument.
+
+Use the summation in \cite[Section 9]{Split}.
+For the abelian group $T$ put
+\[
+       T_{p,j}=T[p]\cap p^{j-1}T,\qquad
+       m_{p,j}=\dim_{\mathbb F_p}T_{p,j}.
+\]
+The dimensions count cyclic factors of order at least
+$p^j$ in the primary part, also on the dual. Hence
+$\sum_{p,j} m_{p,j}\log p=M$ and
+$\sum_{p,j}\varphi(p^j)m_{p,j}\ll r+1$.
+Indeed for the generated subgroup of the dual the
+second bound follows by surjection from the product
+of the cyclic groups of orders $q_i$, since the
+dimensions of consecutive quotients by multiplication
+by $p$ cannot increase. One uses
+$\sum_{p^a\parallel q}(p^a-1)\ll\varphi(q)$, as
+$p^a\le2\varphi(p^a)$ and at most one totient is one.
+In the index-two case passing to the whole dual adds
+one to just one layer, by monotonicity under inclusion
+and log orders. If this is at $2^j$ with $j>1$ the
+subgroup already has a cyclic factor of order at
+least $2^{j-1}$, so the added weight is absorbed.
+
+We can assume $r\le M\log M$. Dropping $p^j>(\log M)^2$
+costs $O(r\log\log M/(\log M)^2)=o(M)$ in log order.
+Dropping layers of dimension below $\sqrt M$ among
+the remaining ones costs $o(M)$ as well.
+Theorem~\ref{t:elementary} on each retained elementary
+subgroup gives $\gg m_{p,j}\log M$ nonconstant lines,
+since $p\le(\log m_{p,j})^3$. A rational character
+class of order $q_i$ gives at most one line there and
+only for $p^j\mid q_i$. Thus
+\[
+       M\log M\ll (\log M)\sum_{\rm retained} m_{p,j}\log p
+                          \ll\sum_i\log q_i\ll r .
+\]
+\end{proof}
+
+\section{The binary equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+As in \cite[Section 1]{Sparse}, write
+$v_z=([z],[1-z])$ in the rational multiplicative
+classes of the field generated by $X$. Take for
+$V$ the rational span of all $v_z$, of dimension
+$d$. The rank of the sample span is at most $R$.
+We may assume $R\le MU$. The binary unit equation
+bound of Beukers--Schlickewei \cite{BS} gives $R\gg M$
+since $\log|P|\ge M/2$. We have $R-1\le d\le e^E R$
+as in \cite[equation (1)]{Sparse}, by normalizing
+the orbit to have identity second moment. In
+particular $d\ge2$ and
+\[
+                            \log d\ll E+\log M .
+\]
+
+Take $t=R/U$ in Theorem~\ref{t:prune}. We may
+assume $t\le cM$ with a sufficiently small absolute
+constant $c$, since otherwise the conclusion already
+holds. Then
+\[
+ D\le 2^{U/10}(1+E+\log(2U))\ll \sqrt M e^{-0.8 U},
+ \qquad
+                \log[G:H]\ll D\log d\ll M e^{-U}.
+\]
+Here $U\le(\log M)/2$ and $1+E=\sqrt M e^{-U}$.
+Consequently $\log|X_0|\ge 0.99M$ for large $U$,
+since each subgroup orbit has size at least
+$|X|/[G:H]$. Take $X_0=H x_0$. With an equivariant
+rational projection $\pi$ onto $W$, write
+$w_z=\pi v_z$ and $w=w_{x_0}$. Take $\bar H$ for
+the image on the span of $w_z$, $z\in X_0$,
+of dimension $n\le 2R$.
+
+We specify the modifications needed in the projected
+count of \cite[Sections 3 and 4]{Sparse}. For each
+subgroup $J\le H$, averaging translates of $A$
+gives a sample $A_J\subset Jx_0$ of density at least
+$e^{-D}$, with
+\[
+      \dim\langle v_z:z\in A_J\rangle\le R,\qquad
+      \dim\langle v_z-w_z:z\in A_J\rangle\le44t.
+\]
+The second inequality follows from equivariance
+and Theorem~\ref{t:prune}. On $A$ each fibre of
+$w_z$ has tuple difference rank at most $44t$,
+so size at most $\exp(O(t))$ by \cite{BS}.
+Thus $\log|\bar H w|\ge M/2$ for sufficiently small $c$.
+
+\paragraph{An abelian orbit after a commutator test.}
+We claim that $\log|J x_0|\ll t$ whenever $J'$
+fixes $w$. As in \cite[Lemma 3.1]{Sparse}, if
+$|J'x_0|\ge3$, some two elements of $J'$ produce
+three distinct images including the original on
+at least $2/9$ of $A_J$. Their two differences have
+combined rank at most $44t$ since the projected
+vectors on $Jx_0$ are fixed. The fixed-pair test
+of \cite[proof of Theorem 1]{Orbit} gives
+$\log|J x_0|\ll t+D+1\ll t$.
+
+In the remaining cases the central interchange
+argument in \cite[Lemma 3.1]{Sparse} gives a subgroup
+of $J$ acting through a free abelian group $T$ on
+its orbit of $x_0$, with
+\[
+                 \log|Jx_0|\le \log d+2\log|T|.
+\]
+Indeed the two-point $J'$-orbits, if present,
+have at most $d$ interchange characters. To recall
+why, a commutator fixing both multiplicative classes
+of $z,1-z$ fixes $z$. Otherwise $z$ belongs to a
+cyclotomic field by solving
+$\zeta z+\xi(1-z)=1$ for distinct roots of unity
+$\zeta,\xi$, but commutators fix roots of unity.
+Thus the two-point differences are nonzero and
+carry the interchange characters. The stabilizer
+of one character acts on its orbit through a central
+extension by at most one involution. A complementary
+isotropic subspace for the commutator pairing gives
+the free abelian subgroup as in the cited lemma.
+When $J'$ fixes $x_0$ take the image directly.
+The group $T$ acts on the field generated by its
+orbit.
+
+\paragraph{Removing a residual representation.}
+There is a subgroup $T_0\le T$ of log index $O(t)$
+such that the full vector span over $T_0 x_0$ has
+dimension at most $2R+1$. To see this, on the
+$T$-orbit decompose the residual vector
+$r_{x_0}=v_{x_0}-w_{x_0}$ into characters. The action
+on this span factors through $T$, by equivariance of
+both vectors. On the available sample for the subgroup
+lifting $T$, the evaluations of all the occurring
+characters have rank at most $44t$, since each is a
+linear functional on the translated residual vectors.
+By rationality each such character of order $q$ occurs
+with all its generating powers.
+
+Take a minimal generating sublist of length $s$ of
+the occurring characters and put $T_0$ equal to their
+common kernel. Write $a=\lceil44t\rceil+1$. Then
+\begin{equation}\label{e:labels}
+      s\log2\le \log[T:T_0]\le D+\log\binom{a+3s}{a}.
+\end{equation}
+Indeed every power of any listed character is a
+product of at most three generating powers, since
+each residue is a sum of two or three units. At odd
+prime powers one can use either number of summands
+by avoiding the two forbidden residues in writing
+a sum of two. At powers of two choose the number
+according to parity, and combine by the Chinese
+remainder theorem. Thus all functions of the joint
+labels on the sample are spanned by polynomials of
+degree at most $3s$ in at most $a$ functions, by
+Fourier inversion. Each label has at most $|T_0|$
+preimages, proving \eqref{e:labels} since the sample
+density is at least $e^{-D}$. This uses the interpolation
+argument of \cite[Section 4]{Samples} on the residual
+vectors alone.
+As $D\ll t$ and
+$\log\binom{a+3s}{a}\le a\log(e(1+3s/a))$, it follows
+that $s\ll t$ and $\log[T:T_0]\ll t$. On $T_0x_0$
+the residual is constant, proving the asserted dimension.
+
+Let $M_1=\log |T_0|$. If $M_1>\sqrt M$, use
+Corollary~\ref{c:ab} on this full orbit to get
+$R\gg M_1\log M$. Since $U\le(\log M)/2$, in
+either range $M_1\ll t$. As $\log d\ll t$ also,
+the claim is proved.
+
+\paragraph{Completing the projected count.}
+Apply \cite[Lemma 3.2 and Section 4]{Sparse} with
+$U$ in place of the parameter there. We record the
+losses to clarify why the commutator estimate just proved is sufficient.
+Every nonidentity odd-order element of $\bar H$
+has displacement rank $\gg M$. Indeed if the rank
+were at most $c_1 M$, choose at most $n$ conjugates
+whose common fixed space equals that for all
+conjugates. This space is proper invariant and hence
+misses every vector of the spanning orbit. A lift
+$g$ of some conjugate thus gives distinct first
+three images on at least $|A|/n$ rows by odd order.
+The combined rank of $g-1,g^2-1$ on these rows
+is at most $c_1 M+44t$, contradicting the fixed-pair
+test for $c_1,c$ sufficiently small.
+
+As $n\le 2R\le 2MU$, the relative displacement is
+$\gg1/U$. The large scales in \cite[Section 4]{Sparse},
+using \cite[Theorem 60]{Orbit}, therefore cost $O(t)$
+in log order from dimensions $U^{30}$ upwards.
+For nilpotent subgroups of $\bar H$ the log orbit
+cost at $w$ is $O(t\log U)$. Indeed the simultaneous
+monomial restriction with blocks at most $U^4$
+costs $O(n\log U/U^4)=O(t)$, and
+\cite[Lemma 2.1]{Cost} reduces the remaining orbit
+to one with derived subgroup fixing $w$ at a factor
+$O(\log U)$. Use the commutator estimate on the preimage
+in $H$.
+
+The remaining kernel has $O(\log U)$ layers of
+products of an abelian group and nonabelian simple
+groups as in \cite[Section 4]{Sparse}. Its alternating
+factors have degrees $U^{O(1)}$ and the others have
+log orders $O((\log U)^2)$. Here we used the improvement
+from exponent four to two in the local estimate of
+\cite[Lemma 4.1]{Cost}, justified by
+$|\Aut S|\le|S|^2$ for nonabelian simple groups
+as in Lemma~\ref{l:induce}. Explicitly, for primitive
+linear groups the cost outside the alternating
+components and scalars consists of $O((\log a)^2)$
+in log order on the Fitting subgroup, permutations
+of $O(\log a)$ components and their outer actions
+or nonalternating automorphism groups, in dimension
+$a\ge2$. The latter cost $O((\log a)^2)$ in total
+by the tensor product bound. For primitive permutation
+groups the estimate with exponent two already holds
+in the cited lemma. This controls simple factors in
+the subdirect and extension steps there.
+
+By the quotient tests in \cite[Section 4]{Sparse},
+each layer costs at most the nilpotent bound times
+$O((\log U)^2)$. These tests use a nilpotent supplement
+for abelian quotients and simultaneous involutions for
+simple quotients, packing five-letter sets in the
+alternating factors. Summing gives
+\[
+                  M/2\le\log|\bar H w|
+                            \ll t(\log U)^4 .
+\]
+Since $t=R/U$, this proves Theorem~\ref{t:main}.
+\end{proof}
+
+\paragraph{Exact checks.}
+The companion \path{spectral_orbits_check.py} tests
+$54$ scaled planes and $1{,}296$ invariant flags,
+$28$ relations among double lifts in the Clifford
+algebra, $888$ products isolating torsion primes
+with $480$ distinct joint conjugate labels, and
+$4{,}095$ abelian samples over a splitting field
+of characteristic $13$. The asymptotic estimates
+use the proofs above.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BS} F. Beukers and H. P. Schlickewei,
+\emph{The equation $x+y=1$ in finitely generated groups},
+Acta Arith. \textbf{78} (1996), 189--199.
+\bibitem{Edmonds} J. Edmonds,
+\emph{Minimum partition of a matroid into independent subsets},
+J. Res. Nat. Bur. Standards Sect. B \textbf{69B} (1965), 67--72.
+\bibitem{GK} R. M. Guralnick and W. M. Kantor,
+\href{https://doi.org/10.1006/jabr.2000.8357}
+{\emph{Probabilistic generation of finite simple groups}},
+J. Algebra \textbf{234} (2000), 743--792.
+\bibitem{JK} G. James and A. Kerber,
+\emph{The Representation Theory of the Symmetric Group},
+Addison-Wesley, 1981.
+\bibitem{Orbit} Jason Gray mathematics programme,
+\emph{Proofs and extremal families},
+\path{Proofs-and-Extremal-Families.md}, Theorems 1 and
+60 in the companion series on additive relations and
+multiplicative rank.
+\bibitem{Cost} Jason Gray mathematics programme,
+\emph{Prime costs in the rank of a Galois orbit},
+companion \path{orbit-cost.tex}.
+\bibitem{Sparse} Jason Gray mathematics programme,
+\emph{Keeping a sparse sample of conjugates},
+companion \path{sparse-orbits.tex}.
+\bibitem{Split} Jason Gray mathematics programme,
+\emph{Splitting the characters of abelian orbits},
+companion \path{binary-split.tex}.
+\bibitem{Lines} Jason Gray mathematics programme,
+\emph{A logarithmic factor for every abelian orbit},
+companion \path{abelian-orbits.tex}.
+\bibitem{Phase} Jason Gray mathematics programme,
+\emph{Two possible phases suffice},
+companion \path{phase-pairs.tex}.
+\bibitem{All} Jason Gray mathematics programme,
+\emph{The cost of conjugation in arbitrary number fields},
+companion \path{all-orbits.tex}.
+\bibitem{Samples} Jason Gray mathematics programme,
+\emph{How much of a conjugate orbit can be missing?},
+companion \path{orbit-samples.tex}.
+\end{thebibliography}
+\end{document}

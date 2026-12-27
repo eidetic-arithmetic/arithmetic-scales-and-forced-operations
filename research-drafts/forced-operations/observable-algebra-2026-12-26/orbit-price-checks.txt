@@ -1,0 +1,12 @@
+t+t^-1: rational dimension 1 at degree 2, polynomial dimension 2 at degree 1.
+1/(1+t): rational dimension 1; every polynomial dimension is ruled out by the pole.
+(t^2,t^3): dimension 2 at degree 2 and dimension 1 at degree 3. A half-character also replays exactly.
+1+t+...+t^5: rational dimension 2 via (1-t^6)/(1-t); polynomial dimension 5 at degree 1.
+1/(1+t), 1/(1-t): individually dimension 1 at degree 1; jointly dimension 2 with a common denominator.
+A common factor cancels before the Laurent pole and lattice-rank tests.
+Quadratic Galois inversion forces two slots; coefficients and decoder identities replay over Q(sqrt(2)).
+An order-three lattice action forces a three-slot orbit in rank two.
+Zero-slot constants pass; nonconstant degree zero, insufficient rank, and five malformed inputs are rejected.
+Five arbitrary offsets give a rank-three interpolation pencil recovering four character values.
+A common formal shift preserves the rank-one hidden pencil and all denominator functions.
+All finite character-price regressions passed.

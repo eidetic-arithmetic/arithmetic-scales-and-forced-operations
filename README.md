@@ -109,3 +109,8 @@ Part of the `eidetic-arithmetic` release series.
 - [Unit equations, cyclotomic dissociation and conjugate ranks — 26 December 2026](research-drafts/arithmetic-unit-equations-2026-12-26/README.md): exact original sources, checker materials and scope notes.
 
 - [Forced operations: observable algebras, fibre tests and simultaneous descent (26 December 2026)](research-drafts/forced-operations/observable-algebra-2026-12-26/README.md): exact updated manuscript and checker artifacts with stated verification scope.
+
+## Public research-draft continuation — 27 December 2026 UTC
+
+- [Closed-walk angle fields and sparse Galois-orbit rank](research-drafts/arithmetic-unit-equations-2026-12-26/README.md#27-december-2026-utc--cycle-fields-and-sparse-galois-orbits): new manuscripts and exact source checkers, with dependent arithmetic inputs stated.
+- [Rational observations and exact decoder prices](research-drafts/forced-operations/observable-algebra-2026-12-26/README.md#27-december-2026-utc--rational-observations-and-exact-decoder-prices): new manuscripts, exact finite solver and checker transcripts.

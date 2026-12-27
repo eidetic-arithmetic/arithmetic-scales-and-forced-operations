@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\setlength{\emergencystretch}{1.2em}
+\title{The cost of conjugation in arbitrary number fields\\
+\large A nearly logarithmic factor over the log degree}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $M$ for the logarithm of the degree of an algebraic
+number $x\ne0,1$. The multiplicative rank of the pairs of
+conjugate ratios of $x$ and $1-x$ is at least
+a constant times
+$M\log M/(\log\log M\,\log\log\log M)$. Any fraction $\alpha$ of the orbit
+retains at least this bound times $\alpha$, up to an additive
+constant. The proof uses the elementary abelian orbit theorem
+and the finite group reduction for arbitrary fields. A new
+estimate for abelian quotients of finite rational matrix
+groups bounds the combined cost of fixing roots of unity
+across the Sylow subgroups.
+\end{abstract}
+
+\section{Arbitrary selections}
+
+Let $x\ne0,1$ be algebraic of degree $D$, put $M=\log D$,
+and take a nonempty subset $P$ of its conjugates.
+Write $\alpha=|P|/D$ and
+\[
+  r(P)=\rk\left\langle
+    \left(\frac{z}{z'},\frac{1-z}{1-z'}\right):
+                   z,z'\in P\right\rangle .
+\]
+All ranks are of abelian groups. For sufficiently large $z$ put
+\[
+    L(z)=\log z,\qquad
+    T(z)=\frac{L(z)}{\log L(z)\,\log\log L(z)} .
+\]
+\begin{theorem}\label{t:main}
+Uniformly over the fields and the selections, for large $M$,
+\[
+                        r(P)+1\ \gg\ \alpha M T(M).
+\]
+\end{theorem}
+
+In particular the log size is $o(r(P))$ whenever
+$\alpha T(M)\to\infty$. Theorem~63 of \cite{Proofs}
+gives a factor $(\log\log M)^{1-o(1)}$ in place of $T(M)$.
+We keep its reduction to abelian actions on parts of the
+orbit, including its uses of the classification of finite
+simple groups. The central character lemma of \cite{Cost} saves
+another logarithm over a recursion through the derived series.
+That paper also treats relative orbits and gives a stronger
+sample bound at sufficiently small densities. To apply the stronger elementary
+estimate \cite[Theorem~1.1]{Phase} we also need control
+of the action on roots of unity even when a relevant
+Sylow orbit is much smaller than the number of prime
+divisors in the torsion. We first give the group
+estimate for this purpose.
+
+\section{Abelian quotients of rational matrix groups}
+
+For a finite group $A$ put
+\[
+                 b(A)=\sum_p (p-1)v_p(|A|),
+\]
+where $v_p$ is the ordinary integer exponent.
+\begin{lemma}\label{l:quotient}
+If $G\le{\rm GL}_d(\Q)$ is finite and $A$ is any abelian
+quotient, then $b(A)\ll d$ with an absolute constant.
+\end{lemma}
+\begin{proof}
+Take a subgroup $J$ minimal by inclusion mapping onto $A$.
+Its kernel is contained in every maximal subgroup of $J$,
+by minimality. Thus all maximal subgroups are normal since
+$A$ is abelian. This makes $J$ nilpotent. Indeed a proper
+Sylow normalizer contained in a maximal normal subgroup
+would contradict the Frattini argument in that subgroup.
+Write $J=\prod_p J_p$ as a product of its Sylow groups.
+
+We construct faithful complex representations of the $J_p$
+of dimensions $d_p$ with Galois-invariant characters and
+$\sum_p d_p\ll d$. Decompose the original representation
+of $J$ over $\C$. Keep one copy of each orbit of irreducible
+constituents under Galois conjugation, with every member of
+that orbit. The sum remains faithful and has dimension at
+most $d$ by rationality. A representative has the form
+$\bigotimes_p V_p$, with $V_p$ irreducible for $J_p$.
+Denote by $a_p$ the product of $\dim V_p$ and the size of
+its character orbit. Since character values lie in cyclotomic
+fields of pairwise coprime prime power conductors, the
+conjugations can be made independently. Hence the entire
+orbit of this tensor has dimension $\prod_p a_p$.
+
+For each nontrivial $V_p$ its character orbit has size at
+least $p-1$. In fact the nontrivial image is a $p$-group
+with a central element of order $p$ acting by a primitive
+$p$th root scalar by irreducibility. Its trace has at least
+$p-1$ conjugates. Thus among nontrivial factors only at two
+can $a_p=1$, and
+\[
+                  \sum_{V_p\ {\rm nontrivial}}a_p
+                                \le 3\prod_p a_p.
+\]
+Give $J_p$ one copy of the orbit of $V_p$ for each tensor
+orbit with $V_p$ nontrivial. Summing proves the dimension
+bound. Each representation is faithful since its kernel acts
+trivially in the original restriction to that Sylow group.
+
+Use a monomial basis for this representation of $J_p$,
+as in \cite[Theorem~50, estimate 3]{Proofs}. To recall the
+reason, in a primitive irreducible action every abelian normal
+subgroup is scalar by its simultaneous eigenspaces. A
+nonabelian $p$-group has a nonscalar element central modulo
+its centre, generating an abelian normal subgroup with the
+centre. Thus primitive constituents have dimension one,
+and imprimitivity gives the monomial basis by choosing
+blocks of smallest dimension in each irreducible summand.
+
+The permutation image contributes at most $d_p/(p-1)$ to
+the valuation of the order by Legendre's formula. The
+diagonal kernel is an abelian $p$-group with a faithful
+Galois-invariant multiset of characters by restriction.
+Taking one character from each nontrivial orbit of order
+$p^j$ charges $\varphi(p^j)$ dimensions and contributes
+at most $j$ to the valuation, since these representatives
+generate the dual and $j(p-1)\le\varphi(p^j)$. Thus
+$(p-1)v_p(|J_p|)\le 2d_p$. Sum over $p$ and use that
+$A$ is a quotient of $J$.
+\end{proof}
+
+\begin{lemma}\label{l:torsion}
+If $F/\Q$ is Galois with group $G$ as in
+Lemma~\ref{l:quotient}, write $w=|\mu(F)|$. Then for large
+$d$,
+\[
+      \omega(w)\ll \frac d{(\log d)^2},\qquad
+      \sum_{p>\log d}v_p(\varphi(w))\log p
+                \ll \frac{d\log\log d}{\log d}.
+\]
+Here $\omega$ counts distinct prime factors.
+\end{lemma}
+\begin{proof}
+The cyclotomic quotient is $(\Z/w\Z)^*$, so
+$\sum_p(p-1)v_p(\varphi(w))\ll d$. This immediately
+gives the second assertion. For the first,
+$\prod_{\ell\mid w}(\ell-1)$ over distinct primes divides
+$\varphi(w)$. Thus the distinct integers $q=\ell-1$ have
+total cost $O(d)$ where the cost of $q$ is
+$\sum_p(p-1)v_p(q)$.
+
+There are at most $\exp(O(\sqrt R))$ integers of cost at
+most $R\ge1$. Encode one by a partition with $v_p(q)$
+parts equal to $p-1$. For $t=R^{-1/2}$ the logarithm of
+the count is at most
+\[
+        tR+\sum_{j\ge1}\frac1{j(e^{tj}-1)}
+                \le tR+t^{-1}\sum_{j\ge1} j^{-2},
+\]
+by the partition generating function. Take
+$R=c(\log d)^2$ with $c$ small so that this counts at most
+$\sqrt d$ integers. At most $O(d/R)$ further integers can
+occur, proving the claim.
+\end{proof}
+
+\section{Reduction to abelian actions}
+
+Let $F$ be the normal closure of $\Q(x)$, $G$ its Galois
+group, and $v_z=([z],[1-z])$ in two copies of
+$F^*\otimes_{\Z}\Q$. Write $v=v_x$ and let $d$ be the
+dimension of the linear span of the full vector orbit.
+The two absolute values at a fixed embedding determine
+at most two points by intersecting two circles, so
+$|Gv|\ge D/2$. Also $d\to\infty$ by the finite rank unit
+equation theorem \cite{ESS}. If some vector has two
+preimages, write $\zeta z+\xi(1-z)=1$ for the distinct
+row with the same vector. Then $\zeta,\xi$ are roots of
+unity and $\zeta\ne\xi$, so $z=(1-\xi)/(\zeta-\xi)$ lies
+in a cyclotomic field. Hence the extension is abelian and
+$d\gg M\log M$ by \cite[Theorem~1.1]{Abelian}. Otherwise
+the action on the span is faithful because the conjugates
+generate $F$. We now work in this faithful case.
+
+Suppose $M>d/T(d)$ and abbreviate $L=L(d)$ and $T=T(d)$.
+We recall the two group estimates from
+\cite[Theorems~60 and 63]{Proofs}, checking their ranges
+with this choice of $T$. There is an absolute fixed $A>1$
+such that for $B=T^A$,
+\begin{equation}\label{e:primes}
+                \sum_{p>B}v_p(|G|)\log p=o(d/T).
+\end{equation}
+For $p\le B$ put $m_p=v_p(|Gv|)\log p$. There is a
+$p$-subgroup $Q_p$ whose commutator fixes $v$ and for
+which
+\begin{equation}\label{e:extract}
+        m_p\le d/B^4+
+             C_1\frac{\log L}{\log p}\,\log|Q_pv|
+\end{equation}
+for an absolute $C_1$.
+
+\paragraph{The large primes.}
+For precision about \eqref{e:primes}, we use the section
+and dyadic decomposition estimates in the proof of
+\cite[Theorem~60, (372)--(376)]{Proofs} with the
+odd-order reduction in \cite[Theorem~63, (383)]{Proofs}.
+For $t=\lfloor c d/T\rfloor$ with sufficiently small
+absolute $c>0$, the subgroup generated by elements of
+displacement rank at most $t$ is normal. By the
+three-image estimate \cite[Theorem~56, (358)]{Proofs},
+at least one vector has orbit of size at most two under
+this subgroup. Indeed the log exceptional count is
+$O(\log d)+4\cdot30^{15}(t+1)<d/T$. Here the cost on the
+difference space is bounded by that on the linear span.
+By normality all vector orbits under the subgroup have
+size at most two. Hence a nonidentity element of odd
+order has displacement rank at least $cd/(2T)$.
+
+In the proof of (372) the displacement assumption is
+used only on elements of odd prime order. The estimate
+for a section which is a product of alternating groups of
+degrees $n_i\ge u$ is $\sum_i n_i\ll d/\sqrt u$ uniformly
+for $u\ge T^{20}$. Indeed the required step in (374)
+uses a prime $\sqrt u<p<3\sqrt u$ and
+$k\ge u/(2p)$ cycles when there is a good factor. The
+lower bound $((p-1)/2)^{ck/(2T)}$ then exceeds $p^2k$
+uniformly, since $k/T\gg u^{9/20}$. All other constants
+in (372) are absolute. The dyadic decomposition following
+(376) therefore costs $O(dT^{-6}\log^3(2T))$ in log order
+over scales at least $T^{30}$. Below that cutoff the local
+prime bound $(2a)^{C_2}$ at dimension $a$ from the proof of
+(383) is less than $T^A$ for $A>100(C_2+1)$. The remaining
+scalar kernel costs $O(d\log B/\sqrt B)$ above $B$ by the
+rational character estimate there. This gives
+\eqref{e:primes}. These inputs use the same finite simple
+group results as (383). No comparison of $T$ with
+$\log\log d$ is needed.
+
+\paragraph{The smaller primes.}
+For \eqref{e:extract} take a Sylow $p$-subgroup. Its
+log orbit at $v$ is at least $m_p$ by the stabilizer formula.
+In a monomial basis let $k$ be least with $p^k\ge B^4$.
+Restrict to permutations internal to the blocks of size
+at most $p^k$ in a Sylow group of the symmetric group.
+The log index is at most
+$d\log p/(p^k(p-1))\le d/B^4$ by the wreath product
+description. The remaining group $J$ acts on a direct sum of invariant
+coordinate blocks of dimension at most $p^k$. Hence all its
+irreducible constituents have dimension at most $p^k$.
+
+Apply \cite[Lemma~2.1]{Cost} with $b=p^k$. It gives a
+subgroup $Q_p\le J$ whose commutator fixes $v$ with
+\[
+             \log |Jv|\le(1+k)\log |Q_pv| .
+\]
+The key saving there comes from tracking each central
+character as it lifts to a larger abelian normal subgroup.
+If a lift has $s$ conjugates then its weight space has at
+most $1/s$ of the old constituent dimension, paying the
+index for fixing that lift. We use the estimate on the
+actual orbit span, without assuming the action of $J$ on
+that span is faithful. Since $k\log p=O_A(\log L)$,
+including the discarded index proves \eqref{e:extract}.
+
+\section{Fixing torsion and summing}
+
+Let $K_p$ be generated over $\Q$ by the $Q_p$-orbit of
+$x$. Since vectors distinguish the rows in the case at
+hand, the commutator of $Q_p$ fixes $x$ and, by normality,
+every translate in that orbit. Thus the image $A_p$ on
+$K_p$ is an abelian $p$-group acting freely at $x$. Write
+$U_p=\log|A_p|=\log|Q_pv|$. We will prove
+\begin{equation}\label{e:sum}
+                   \sum_{p\le B}\frac{U_p}{\log p}
+                         \ll_A\frac{d\log\log L}{L}.
+\end{equation}
+
+\paragraph{Truncating the orders.}
+The nonconstant characters present on this orbit come in
+rational classes of orders $q_i$ which are powers of $p$,
+and $\sum_i\varphi(q_i)\le d$. This follows by projecting
+$v$ on its components over $\C$ as in
+\cite[Section~1]{Abelian}. They generate the dual by
+freeness at $v$. For $j_p=\lfloor 10A\log L/\log p\rfloor$,
+restrict $A_p$ to $A_p[p^{j_p}]$. The log loss is at most
+\[
+      \sum_{q_i>L^{10A}}\log q_i\ll_A
+                         d\frac{\log L}{L^{10A}},
+\]
+since the smaller orders generate a subgroup killed by
+$p^{j_p}$ in the dual, of size at most $|A_p[p^{j_p}]|$,
+and $\varphi(q_i)\ge q_i/2$. These losses total $o(d/L)$.
+
+\paragraph{The action on roots of unity.}
+Now pass to the subgroup $E_p$ of $A_p[p^{j_p}]$ fixing
+all roots of unity of $K_p$. For $p>L$ the log loss divided
+by $\log p$ is at most $v_p(\varphi(w))$, where $w=|\mu(F)|$.
+Indeed this action is induced by elements of $G$ on a
+subgroup of $\mu(F)$, and hence factors through the image
+of the corresponding subgroup on $\mu(F)$. By
+Lemma~\ref{l:quotient} applied to the cyclotomic quotient,
+$\sum_{p>L}v_p(\varphi(w))\ll d/L$.
+
+For $p\le L$, the image on roots of unity has at most
+$\omega(w)+1$ cyclic factors, by the unit groups of prime
+powers. Each factor has order at most $p^{j_p}$. Thus
+the total log loss even before dividing by $\log p$ is
+\[
+       \ll \frac{L}{\log L}(\omega(w)+1)\,10A\log L\ll_A d/L
+\]
+by Chebyshev's prime bound and Lemma~\ref{l:torsion}.
+This is where the estimate for a rational matrix group
+saves a factor of $\log d$ over counting prime divisors
+from a bound on $\log w$ alone.
+
+\paragraph{Elementary subgroups.}
+Consider all the layers
+\[
+       E_{p,j}=E_p[p]\cap p^{j-1}E_p,\qquad
+       a_{p,j}=\dim_{\F_p} E_{p,j},\qquad 1\le j\le j_p.
+\]
+Cyclic decomposition gives $\log|E_p|/\log p=\sum_j a_{p,j}$.
+All terms with $a_{p,j}<\sqrt d$ cost $o(d/L)$ together
+since $B\le L^A$ and $j_p=O_A(\log L)$. Otherwise
+$p\le L^A\le(\log a_{p,j})^{2A}$ for large $d$.
+The action of $E_{p,j}$ on $K_p$ fixes its roots of unity
+and is free at $x$. Applying \cite[Theorem~1.1]{Phase}
+with fixed exponent $2A$ gives
+$\ell(E_{p,j})\gg_A a_{p,j}L$ distinct nonconstant
+character lines.
+
+Each rational character class of order $p^i$ present on
+the $E_p$-orbit contributes at most one line on each
+$E_{p,j}$ and none if $j>i$. It contributes
+$\varphi(p^i)\ge i(p-1)$ dimensions to the orbit span.
+Thus, for each $p$,
+\[
+        d\ge(p-1)\sum_j\ell(E_{p,j})
+            \gg_A(p-1)L\sum_{j:\,a_{p,j}\ge\sqrt d}a_{p,j}.
+\]
+Summing proves \eqref{e:sum}, since
+$\sum_{p\le B}1/(p-1)\ll\log\log L$ by partial summation
+of Chebyshev's bound and $B\le L^A$.
+
+\paragraph{Conclusion.}
+Since $M-\log2\le\log|Gv|$, combining
+\eqref{e:primes}, \eqref{e:extract} and \eqref{e:sum} gives
+\[
+     M-\log2\ll o(d/T)+d/B^3+
+                  \frac dL\log L\,\log\log L \ll d/T .
+\]
+This proves $M\ll d/T(d)$ also in the case $M>d/T(d)$
+under consideration. Thus $d\gg M T(M)$ by eventual
+monotonicity of $T$. The same bound holds in the abelian
+case as seen earlier.
+
+Finally give the real span of the full orbit an invariant
+inner product. Its second moment operator is positive
+definite on the span and commutes with the action.
+Applying its inverse square root to the orbit gives
+second moment the identity and constant squared length
+$d$. Projection on the transformed sample span has mean
+squared length equal to its dimension, and at least
+$\alpha d$ by the sampled points alone. The sample
+span has dimension at most $r(P)+1$. This proves
+Theorem~\ref{t:main}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative
+group}, Ann. of Math. (2) \textbf{155} (2002), 807--836.
+\bibitem{Abelian} Jason Gray mathematics programme,
+\emph{A logarithmic factor for every abelian orbit},
+\path{abelian-orbits.tex}.
+\bibitem{Cost} Jason Gray mathematics programme,
+\emph{Prime costs in the rank of a Galois orbit},
+\path{orbit-cost.tex}, Lemma~2.1.
+\bibitem{Phase} Jason Gray mathematics programme,
+\path{phase-pairs.tex}, Theorem~1.1.
+\bibitem{Proofs} Jason Gray mathematics programme,
+\emph{Proofs and extremal families},
+\path{Proofs-and-Extremal-Families.md}, Theorems~50, 56,
+60 and 63, in the additive relations and multiplicative
+rank companions.
+\end{thebibliography}
+\end{document}

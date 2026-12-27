@@ -1,0 +1,4 @@
+Degree two: (3,5,7) costs 2 numerical and 3 rational-function registers. Two-weight integer solver agrees on 196 primitive triples.
+Recovery: 20 ordered pairs of shifts, a folded observation, a cusp, and a singular word invertible on the five-dimensional span.
+Symmetric squares: lattice covers of size 2k-1 and the strict two-color lower bound verified for k=2,...,17.
+Veronese: 21272 exact monomial decodings with minimal residue menus, including proper divisors of the degree.

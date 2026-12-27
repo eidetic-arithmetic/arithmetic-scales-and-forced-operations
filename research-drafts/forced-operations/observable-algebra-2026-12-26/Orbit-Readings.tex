@@ -1,0 +1,943 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{154D63}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small Orbit readings}\fancyfoot[C]{\thepage}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\T}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{What an arbitrary reading of a multiplicative orbit forces\\[5pt]
+\large Recovering the translations and pricing the hidden coordinates}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Observe a dense cyclic orbit on a torus by any nonconstant rational map.
+The observations may forget directions, identify many points and have poles.
+Encode the answers by arbitrary numbers and allow a new choice of affine
+instruction at every step. With a bounded number of rational readouts
+of bounded degree, a sufficiently large finite experiment forces a
+translation of the entire observable torus. It is witnessed on actual
+records. The proof uses nondegenerate multiplicative equations on the
+minors of a matrix of readings. A valuation then bounds the number of
+different ways the columns can move. We obtain an exact finite test for
+the least dimension of a code at each decoding degree, also over a number
+field. When the input must be retained, even one genuine pole prevents
+affine descent with any finite number of extra registers. On the original
+observations we characterize descent by arbitrary polynomial and rational
+lists.
+\end{abstract}
+
+\section{The arithmetic to be recovered}\label{start}
+Take $s_0,e$ in a complex torus $\T$ with character lattice
+$M\simeq\Z^\ell$. Write $s^\alpha$ for evaluation. Assume
+\[
+            M\longrightarrow\C^*,\qquad \alpha\longmapsto e^\alpha
+                  \quad\text{is injective}.
+\]
+This is equivalent to density of the powers of $e$. Let
+$x=(x_1,\ldots,x_n)$ be a nonconstant rational map to affine space.
+In split coordinates write
+\begin{equation}\label{presentation}
+            [1:x_1:\cdots:x_n]=[Q:P_1:\cdots:P_n]
+              =\sum_{\alpha\in S}v_\alpha s^\alpha
+                  \quad\text{in projective coordinates}.
+\end{equation}
+Use Laurent polynomials with no common nonunit factor. The support
+$S$ consists of the exponents with nonzero coefficient vector. It is
+unique up to translation by a single character. Set
+\[
+       L=\langle S-S\rangle_\Z,\qquad
+       \T_L=\operatorname{Hom}(L,\C^*),\qquad s_j=s_0 e^j,\quad x_j=x(s_j).
+\]
+We use $s_j$ only where $Q(s_j)\ne0$. A nonzero Laurent polynomial
+vanishes at only finitely many such orbit parameters, with a bound
+in terms of the number of terms alone, by Lemma~\ref{partition}.
+We use the same letters for the images of $s_0,e$ in $\T_L$.
+After subtracting a base exponent $\alpha_0\in S$ the display
+defines $x$ on this quotient.
+
+The translations fixing $x$ are precisely the common kernel of $L$.
+Indeed translation preserves coprimeness, so equality of the projective
+tuples forces a common Laurent unit multiplier. Equality of the finite
+supports makes its character part zero. Comparing coefficients proves
+the assertion, including finite kernels. The observation need not be
+birational on $\T_L$. For instance $t+t^{-1}$ has this whole torus
+as its observable torus and still identifies $t$ with $t^{-1}$.
+
+\paragraph{Experiments.}
+Use the experiments of \cite[\S19]{Forced}. There are $N$ records in
+$\C^r$, at most $m$ affine instructions and at most $c$ rational readout
+formulas to $\C^n$ of degree at most $b$ (a numerator vector and a
+common denominator of degrees at most $b$). Assume $m,c,b\ge1$.
+At least $\eta N$ positions, $0<\eta\le1$, are selected. At each, one
+of the formulas is defined with nonzero denominator and gives an $x_j$,
+with all selected answers distinct. There is no condition on the
+encoder or on the choice of instructions, positions or formulas.
+Use either of the following.
+\begin{itemize}
+\item A path. Each successive record is obtained from its predecessor
+by one instruction. Singular instructions are allowed.
+\item A forest of distinct records with at most $R$ roots. Each nonroot
+has its parent given by one instruction. The instructions are invertible.
+\end{itemize}
+A comparison on a path is a forward segment. In a forest it goes from
+one source to another through an actual common ancestor, using inverses
+on the return. Length counts instructions.
+
+\begin{thm}[An observable translation]\label{translation}
+For all sufficiently large $N$ there are an irreducible affine variety
+$V$ of records, a readout $\pi$ from the list, a bounded comparison
+word $T$ preserving $V$ and invertible on its affine span, and rational
+functions $h_\alpha$ on $V$ for $\alpha\in S$, with $h_{\alpha_0}=1$,
+having the following properties.
+\begin{enumerate}
+\item A positive proportion of the original positions on $V$ use
+$\pi$ and have
+\[
+       h_\alpha(y)=s_j^{\alpha-\alpha_0},\qquad \pi(y)=x_j .
+\]
+On a positive proportion of the positions there is an actual comparison
+$y\mapsto Ty$ between such records, with indices $j\mapsto j+a$
+for one nonzero integer $a$.
+\item On $V$ the functions define a dominant rational map
+$h:V\dashrightarrow\T_L$ with
+\begin{equation}\label{intertwine}
+           \pi=x\circ h,\qquad h(Ty)= e^a h(y).
+\end{equation}
+In particular multiplication in the entire character lattice is recovered
+by multiplying nonzero rational functions. Distinct characters pull back to linearly
+independent eigenfunctions on this very same variety.
+\item The $h_\alpha$ are quotients of polynomials of degrees at most
+$(|S|-1)b$. If $x$ is Laurent polynomial and the readouts are polynomial,
+one may take $Q=1$, $\alpha_0=0$, and polynomials of degrees at most $b$.
+\end{enumerate}
+The size threshold, reciprocal proportions, degree of $V$ and word
+length have computable upper bounds in terms of
+$r,m,c,b,R,\eta,n$ and the integral relations among the $|S|$
+exponents relative to $\alpha_0$. If one asks only for the individual
+eigenfunctions and the projective readout identity in those functions,
+the bound needs only $|S|$ in place of the exponent data.
+We assert no bound on $|a|$.
+\end{thm}
+
+For the lattice assertion we mean a multiplicative embedding of its
+characters into $\C(V)^*$. We will obtain all the identities on $V$
+from bounded families of equations at actual records. In particular,
+arbitrary permutations of the time indices are allowed in the experiment.
+
+\paragraph{Prices.}
+We also give the converse on a tail of the orbit, ordered by $j$.
+Theorem~\ref{price} replaces the search over all encoders by a search
+for $r$ rational vectors in $L\otimes\Q$. It allows rational or
+polynomial readout. The vectors must be permuted by Galois if the
+method is to be defined over the ground field. A finite system of
+linear equalities and inequations, followed by ordinary linear algebra,
+decides the test. Theorem~\ref{menus} treats arbitrary polynomial or
+rational instructions on the original observations.
+The earlier finite birational Laurent case in \cite[\S\S21--22]{Forced}
+used integral units on the normalization. Our first problem here is
+that a single reading can have several inequivalent inverses or no
+generically finite inverse at all.
+
+\section{Repeated tables of readings}\label{tables}
+
+\begin{lem}[Making the equations persist]\label{partition}
+Let $\mathbf j=(j_1,\ldots,j_q)\in\Z^q$ range over a family of rows,
+with repetitions allowed. Suppose finitely many Laurent equations
+in the $q$ torus variables hold at
+$(s_0e^{j_1},\ldots,s_0e^{j_q})$ for every row. Partition the rows into
+a bounded number of classes. In each class the equations remain true
+under the formal substitutions
+\begin{equation}\label{formal}
+       s_0e^{j_i}\longmapsto s_0e^{j_i} u^{\delta_i},
+       \qquad u\in\T ,
+\end{equation}
+for every row of the class and every integral vector $\delta$ in the
+lattice generated by differences of its rows. The bound is computable
+from $q$ and the term counts of the equations. In one variable a
+nonzero Laurent polynomial with $w$ terms has at most $Z(w)$ zeros
+among the $s_j$, for a computable function $Z$.
+\end{lem}
+\begin{proof}
+In one equation, each term after evaluation is a nonzero constant
+times a homomorphism $\Z^q\to\C^*$. Omit zero terms. Partition its
+terms at each row into minimal vanishing blocks. There are at most
+the Bell number of the term count many choices. On a block of size
+$d+1$ divide by the negative of one term. The $d$ ratios of the
+variable parts lie in a subgroup of $(\C^*)^d$ of rank at most $q$.
+The equation is nondegenerate. By Evertse, Schlickewei and Schmidt
+\cite[Theorem 1.1]{ESS} there are at most
+$\exp((6d)^{3d}(q+1))$ possibilities for the tuple of ratios
+(use one when $d=1$). Refine by all such tuples for all equations.
+Constant ratios imply for each difference $\delta$ of retained rows
+\[
+               \sum_i (\alpha_i-\beta_i)\delta_i=0\quad\text{in }M
+\]
+for any two monomials of a block, by injectivity at $e$. This gives
+\eqref{formal} by linearity, since every term of a block acquires
+one common factor. In one variable two distinct exponents in a block
+determine $j$ uniquely by their ratio. Thus the same bound on the
+number of classes works for $Z(w)$, taking maxima over fewer terms.
+We can use $Z(1)=0$.
+\end{proof}
+\begin{lem}[How many different columns can move?]\label{valuation}
+Let a table have $q$ columns and at least two rows. Column $i$ in
+row $z$ reads a nonconstant scalar rational function $f(s_{j_i(z)})$.
+Assume a common vector $w_z\in\C^D$ for the row explains all entries
+by fixed linear forms in each column,
+\begin{equation}\label{pencil}
+         f(s_{j_i(z)})=p_i(w_z)/q_i(w_z),\qquad q_i(w_z)\ne0 .
+\end{equation}
+Suppose for each $i$ the indices $j_i(z)$ are distinct as $z$ varies.
+After partition into a bounded number of classes, each nonsingleton
+class has at most $2D(D-1)$ kinds of columns. Two columns have the
+same kind if $j_i(z)-j_{i'}(z)$ is constant throughout that class.
+The partition bound depends effectively only on $D,q$ and the number
+of monomials in the numerator and denominator of $f$.
+\end{lem}
+\begin{proof}
+Write $f=P/Q$ and use the matrix with rows
+\[
+                 Q(s_{j_i})p_i-P(s_{j_i})q_i .
+\]
+Partition first by its rank $d<D$. All its $(d+1)$-minors vanish.
+Apply Lemma~\ref{partition} to those equations. There are at most
+$\binom{q}{d+1}\binom{D}{d+1}$, each with at most $(d+1)!$ times the
+$(d+1)$st power of a common term bound for an entry. A smaller
+presentation of $f$ is unnecessary.
+
+In a nonsingleton class choose a single integral combination $\delta$
+of differences of rows so that no $\delta_i$ is zero and
+$\delta_i=\delta_{i'}$ only for columns of the same kind. These
+requirements avoid finitely many proper rational hyperplanes in
+the span of the differences. Fix a row of the class. Make the
+substitution \eqref{formal} and then put
+$u=t^\omega$ for a cocharacter $\omega$ separating the exponents
+of $P,Q$ in their combined support. Over $\C(t)$ the rank is still
+$d$, by specialization at $1$ and the vanishing minors. Each $q_i$
+is still outside the row span, by a nonzero minor at $1$ after
+appending it. Thus one vector $w(t)$ in the kernel makes all $q_i$
+nonzero, by avoidance of finitely many proper subspaces over this
+infinite field. It realizes \eqref{pencil} with the substituted
+parameters. The fact that the new vector might have no interpretation
+as an encoded record is harmless.
+
+Let $W$ be the complex span of the $D$ components of $w(t)$. The
+orders at zero of the nonzero functions in $W$ form a set of size at
+most $D$, since distinct orders imply independence. For either sign
+of $\delta_i$ there is a scalar $c_\pm$ and a fixed nonzero integer
+$m_\pm$ with
+\[
+      \ord_{t=0}\big(f(s_{j_i} t^{\delta_i\omega})-c_\pm\big)
+                             =m_\pm\delta_i.
+\]
+For positive sign compare the least exponents against $\omega$ in
+$P,Q$. If they differ, use $c_+=0$. If they agree, the same monomial
+is leading in both. Subtract its coefficient ratio times $Q$ from
+$P$, leaving a nonzero numerator with a different least exponent.
+The factors from $s_{j_i}$ cancel in that ratio. For negative sign
+use the greatest exponents. Each order displayed is a nonzero
+difference of two orders on $W$, by \eqref{pencil}. This leaves at
+most $D(D-1)$ different $\delta_i$ for each sign.
+\end{proof}
+
+The common denominator need only be common to the coordinates at a
+single position. There is no common denominator requirement across
+columns. That distinction is the reason for using orders of functions
+in the kernel.
+
+\begin{lem}[Recovering a character from arbitrary offsets]\label{offsets}
+Fix distinct integers $a_i$ in number greater than $Z(|S|^2)$.
+At every parameter $s$ where all the $x(e^{a_i}s)$ are defined with
+nonzero $Q$, these observations determine the full list
+$(s^{\alpha-\alpha_0})_{\alpha\in S}$. A finite list of determinant
+formulas suffices, each using at most $|S|-1$ rows of scalar
+equations linear in the observations. For Laurent polynomial $x$ one
+can use fixed affine linear expressions in the observations.
+\end{lem}
+\begin{proof}
+For unknowns $d_\alpha$ form $Q_d,P_{k,d}$ by multiplying each
+coefficient at $\alpha$ by $d_\alpha$. Require
+\[
+       P_{k,d}(e^{a_i})-x_k(e^{a_i}s)Q_d(e^{a_i})=0
+              \quad\text{for all }i,k .
+\]
+The vector $d_\alpha=s^\alpha$ works. For any solution the Laurent
+polynomials
+\[
+             P_{k,d}(u)Q(us)-P_k(us)Q_d(u)
+\]
+vanish identically, by the bound on zeros and their support in
+$S+S$. The original tuple at $us$ has no common factor. Hence the
+new tuple is a Laurent polynomial multiple of it, by unique
+factorization, including the zero multiple. In the nonzero case the
+convex hull of the combined support of the product is the Minkowski
+sum of that for the tuple and that for the multiplier. This follows
+by maximizing a generic real linear functional on the two supports.
+The sum lies inside the original hull, so the multiplier is constant.
+All $v_\alpha$ are nonzero, hence the solution space has dimension
+one. Impose $d_{\alpha_0}=1$ and solve on a nonvanishing minor.
+For $Q=1$ one can take $\alpha_0=0$. Now the coefficient matrix for
+the other unknowns is independent of the observations.
+\end{proof}
+
+\section{From the table to a comparison on one variety}\label{extract}
+
+\begin{lem}[Repeated comparisons with fixed offsets]\label{repeated}
+Retain a proportion $\rho>0$ of positions in an experiment. On these
+records a fixed rational function in the hidden coordinates of degree
+at most $B$ gives $f(s_j)$ for some fixed nonconstant rational $f$,
+and the attached indices are distinct. Given $u\ge2$, find a positive
+proportion of pairwise disjoint ordered groups of $u$ retained positions
+each, with the following common properties.
+\begin{itemize}
+\item The other records in each group are obtained from its first by
+the same list of bounded comparison words, with identity in first place.
+On a path the positions are in increasing path order.
+\item Their indices are the first index plus the same list of $u$
+distinct integer offsets, including zero.
+\end{itemize}
+This holds above a computable threshold with effective bounds for
+the word lengths and reciprocal proportion, using only
+$r,m,R,\rho,B,u$ and a term bound for $f$.
+\end{lem}
+\begin{proof}
+Take $D=\binom{r+B}{B}$ and $q=2D(D-1)(u-1)+1$,
+increasing $q$ to at least $u$. We first obtain disjoint groups of
+$q$ positions without the offset condition. Put $s=\lceil 4q/\rho\rceil$
+and $E=(m+1)^s$. On a path split into successive blocks of size $s$
+and a possible last part. Blocks with fewer than $q$ retained positions
+account for at most $q\lceil N/s\rceil\le\rho N/2$ once $N\ge s$.
+Thus at least $\rho N/(2s)$ blocks supply groups.
+
+In a forest each vertex has at most $m$ children by invertibility.
+At most $RE$ vertices have depth below $s$. When $\rho N\ge2RE$,
+follow each remaining retained source for $s$ visits including itself.
+There are at least $2qN$ visits, and at most $E$ at a vertex. At
+least $N/E$ vertices receive visits from at least $q$ sources each.
+Select $q$ at each. One source participates in at most $s$ meetings,
+so greedy selection leaves at least $N/(Eqs)$ disjoint groups.
+This is the counting argument of \cite[\S19]{Forced}.
+
+Pass to one common list of words, costing at most $(E^2)^q$ choices.
+In each group compare the first source to each of the others.
+Substituting the corresponding affine maps in the fixed hidden
+function represents the table by \eqref{pencil}, using for $w_z$
+all monomials of degrees at most $B$ at the first source. Apply
+Lemma~\ref{valuation}. In the largest class, containing at least
+two groups for sufficiently large $N$, there are $u$ columns of
+one kind. Keep just those columns, rebase at their first and use
+the common subwords on the path or the paths through the common
+meeting in the forest. In the forest one may retain the forward
+words to the meeting from each of the $q$ positions at the outset,
+within the same bound. In a path retain the actual prefix strings
+so that taking a subword is well defined. The same offsets now
+work for this entire class.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{translation}]
+Pass to at least $\eta N/c$ selected records with the same readout
+$\pi$. Use a nonconstant scalar component of $x$ in
+Lemma~\ref{repeated}, with $u\ge2$ greater than $Z(|S|^2)$.
+At the first records of the groups, Lemma~\ref{offsets} recovers
+the monomial ratios by rational functions of those records. Indeed
+the observations in group position $i$ are $\pi(T_i y)$ for a fixed
+affine word $T_i$. Clear the denominator separately in each scalar
+row of the linear system. Each entry then has degree at most $b$.
+Select one common nonzero minor on a positive proportion, costing
+at most $\binom{nu}{|S|-1}$ choices. Cramer's rule gives the stated
+bound, and the polynomial case follows by affine interpolation.
+Keep these first records as a new selected set. At all of them the
+same functions $h_\alpha$ are defined and equal the desired characters.
+The readout $\pi$ remains the original one.
+
+We give the dimension argument explicitly because a word certified
+only between points of two algebraic closures would not suffice.
+Start with $V=\A^r$. Maintain a positive proportion of the new
+selected positions on an irreducible $V$. Impose $\pi=x(h)$ by
+using the linear expressions in the ratios from \eqref{presentation}
+and clearing denominators. For the moment require just these linear
+fractional formulas, without assuming the character relations.
+For the full assertion also impose the monomial equalities for a
+$\Z$-basis of the kernel of $\Z^{S}\to L$, sending the $\alpha$-th
+letter to $\alpha-\alpha_0$. They hold at all retained records.
+If any equation cuts $V$ properly, pass to a component of the cut
+carrying the largest number of retained positions and repeat.
+All denominators are generically nonzero by the retained positions.
+
+Now use Lemma~\ref{repeated} again, with $u=2$ and any single
+$h_\alpha$ for $\alpha\ne\alpha_0$ as the hidden function. Its
+orbit value is one nonconstant character. We obtain disjoint pairs
+at a positive proportion of positions with one word $T$ and
+one difference $a\ne0$. Both records lie on $V$. If
+$T(V)\not\subseteq V$, a defining equation of $V$ pulled back by
+$T$ cuts $V$ properly at the sources. If
+$\overline{T(V)}\subsetneq V$, pass to the image closure containing
+the targets. Otherwise $T$ is an affine automorphism of the span of
+$V$ since its image spans that space. Then $T(V)=V$. Test on $V$
+the identities
+\begin{equation}\label{own}
+       h_\alpha(Ty)= (e^{\alpha-\alpha_0})^a h_\alpha(y).
+\end{equation}
+Any failure after clearing denominators gives a proper cut carrying
+the sources. After every proper cut or drop repeat the argument on
+one component of largest retained size.
+
+For effectiveness, a degree $D_V$ variety is cut out set-theoretically
+by equations of degrees at most $D_V$. This follows by linear
+projection away from each exterior point as in \cite[\S19]{Forced}.
+The degree of an affine image closure is at most $D_V$ by taking
+general linear sections and slicing the generic fibres. The remaining
+equations have degrees bounded by $2b(|S|+1)$ using the common
+Cramer denominator, except for the optional monomial relations.
+For each such relation multiply the bound by one plus its sum of
+absolute coefficients, computable by integer linear algebra.
+For a cut multiply $D_V$ by the maximum of
+these bounds and $D_V$, by B\'ezout. The same product bounds the
+number of components to divide the retained proportion by. Take the
+lower bounds in Lemma~\ref{repeated} anew at each step and use at
+most $r$ dimension drops. The resulting finite recursion supplies
+all bounds in the theorem. Reaching a point with a positive proportion
+would contradict distinct observations for large $N$.
+
+At termination we have \eqref{own} and the actual pairs. With the
+relations imposed, the nonzero $h_\alpha$ give a map to $\T_L$.
+Pullbacks of distinct characters are nonzero eigenvectors for $T^*$
+with distinct eigenvalues by injectivity at $e$ and $a\ne0$. They
+are linearly independent. No nonzero Laurent polynomial vanishes
+on the image, proving dominance and completing the proof.
+\end{proof}
+
+\section{The exact price of an arbitrary code}\label{pricing}
+Let $k\subset\C$ be a field. Suppose $\T,x,s_0,e$ are defined over $k$,
+with $s_0,e\in\T(k)$. The lattice $L$ is Galois stable since a conjugate
+primitive presentation of the same tuple differs by one common
+Laurent unit. Write $G$ for the finite Galois image on $L$. For
+unrestricted complex methods take $k=\C$, $G=1$. A method over $k$
+has affine instructions and readout formulas over $k$. In the lower
+bound even its records may be complex.
+
+For $\gamma=(\gamma_1,\ldots,\gamma_r)$ in $L_\Q=L\otimes\Q$ work
+in the group algebra of any common overlattice $\frac1H L$ containing
+all these vectors. Write $z^\beta$ for its basis monomials and put
+\[
+    U_b(\gamma)=
+      \Span_\C\{ z^{\sum a_i\gamma_i}:a_i\in\N,\ \sum_i a_i\le b\},
+              \qquad 0\in\N .
+\]
+In its fraction field the rational test is
+\begin{equation}\label{pricecondition}
+       B\ne0,\qquad B,\ Bx_1,\ldots,Bx_n\in U_b(\gamma)
+                         \quad\text{for some }B .
+\end{equation}
+In the polynomial test take $B=1$. Both tests require the multiset
+$\gamma$ to be $G$-stable, including multiplicities.
+
+\begin{thm}[Character test for the price]\label{price}
+Fix $r,b$ and use either polynomial readout or rational readout.
+The following are equivalent.
+\begin{enumerate}
+\item Experiments in dimension $r$ over $k$ exist at arbitrarily large
+sizes with some fixed bounds $m,c,R$ and some fixed $\eta>0$, and
+readout degrees at most $b$. The instructions and readouts may change
+with the size.
+\item Some multiset $\gamma$ as above passes the corresponding test.
+\item On all sufficiently late indices there is a code in $k^r$ with
+a single invertible $k$-linear instruction sending $j$ to $j-H$ for
+one positive integer $H$, and a fixed finite list of readouts over $k$
+of degrees at most $b$.
+\end{enumerate}
+For algebraic input with effective splitting and Galois action this is
+a finite decision and construction, including minimization over $r$.
+For polynomial readout, any genuine pole on $\T$ makes every $r$
+impossible. For rational readout some finite $r$ always works.
+\end{thm}
+
+\begin{proof}
+Take the comparison of Theorem~\ref{translation} and a successful
+actual source $y_*$ of index $j_*$. For $l\ge0$ we have on $V$
+\[
+                 \pi(T^l y)=x(e^{al}h(y)).
+\]
+Clear denominators before evaluating at $y_*$. The denominator in the
+linear fractional expression \eqref{presentation} and the denominator
+of $\pi$ are both nonzero at $l=0$. We obtain identities of sequences
+for all $l\ge0$, even at later points where a quotient might become
+undefined. On the right use the Laurent tuple at $s_{j_*}e^{al}$.
+
+\paragraph{Forgetting the unipotent part and unused characters.}
+Let $\lambda_1,\ldots,\lambda_t$ be the nonzero eigenvalues with
+multiplicity of the linear part of the affine word $T$ on the
+\emph{original} ambient space. Then $t\le r$, and the multiset is
+Galois stable even if $V$ is not. The coordinates of $T^l y_*$
+are sums of polynomials in $l$ times $1,\lambda_1^l,\ldots,\lambda_t^l$.
+Indeed homogenize the affine map and restrict to the invariant
+homogenized span where it is invertible. Jordan form there has only
+these bases, including the extra eigenvalue $1$.
+
+Use the finitely generated multiplicative group $\Lambda$ generated
+by the $\lambda_i$ and all $e^\beta$, $\beta\in L$. Write
+$\Lambda_\Q=\Lambda\otimes_\Z\Q$ additively, using $[u]$ for the
+image of $u$. The map
+\[
+                   L_\Q\longrightarrow\Lambda_\Q,\qquad
+                   \beta\longmapsto a[e^\beta]
+\]
+is an equivariant injection. A torsion value for a nonzero lattice
+element would give a nonzero character equal to one at $e$.
+The action on both spaces factors through a finite group, so averaging
+a linear left inverse gives an equivariant left inverse $p$. Put
+$\gamma_i=p([\lambda_i])$, padding the list with zeros to length $r$.
+
+Use only $l$ divisible by the order of the torsion of $\Lambda$.
+Distinct bases modulo torsion remain distinct after raising to this
+order. Polynomial multiples of the resulting exponential sequences
+are independent for distinct bases, in the sense that in a zero sum
+every coefficient polynomial is zero. This follows by applying powers
+of the shift minus each unwanted base. Consequently in the cleared
+identities one may replace every $u^l$ by $z^{p([u])}$ and then set
+the polynomial variable $l$ to zero. This substitution respects products.
+
+The hidden coordinates become affine linear combinations of the
+$z^{\gamma_i}$. The orbit side becomes $x(s_{j_*} z)$. Both new
+denominators are nonzero by evaluating at $z=1$ and using $l=0$.
+Thus \eqref{pricecondition} holds with $x(s_{j_*}z)$ in place of $x(z)$,
+and with $B=1$ in the polynomial case. Translation by $s_{j_*}^{-1}$
+lifts to the cover because a complex nonzero scalar has every root.
+It preserves each monomial line, so removes the translate.
+This proves necessity.
+
+\paragraph{Building the code and descending its coefficients.}
+Suppose a multiset works. Choose $H>0$ with $H\gamma_i\in L$. Order
+the multiset as a permutation set for $G$, using the same copy numbers
+along each orbit. Write $j=d+Hq$ with $0\le d<H$. Use the $r$ readings
+\begin{equation}\label{records}
+                     w_i(j)=(e^{H\gamma_i})^q .
+\end{equation}
+In split coordinates the backward instruction multiplies by the
+diagonal $(e^{-H\gamma_i})_i$. The permutation action together with
+conjugation of entries gives descent to a $k$-space of dimension $r$.
+Explicitly, for each orbit take coordinates in the field fixed by
+a point stabilizer in the splitting extension of $L$. The tuple in
+\eqref{records} is a $k$-point in those coordinates and the diagonal
+operator is $k$-linear.
+
+For each residue $d$ we need a formula in the variables $t^{H\gamma_i}$
+for $x(s_d t^H)$. Substitute $z^\beta\mapsto
+s_d^\beta t^{H\beta}$ in the test, extending $s_d$ to the fractional
+lattice over $\C$. The result provides such a formula of degree
+at most $b$. To descend it, use the $k$-coordinates just described
+and equate the numerator vector to the target times the denominator
+as rational functions on $\T_L$. These are linear equations over $k$
+on the coefficients, with the condition that the substituted denominator
+be nonzero as a function. Indeed both maps from the torus, the
+monomial tuple in descended coordinates and the target, are defined
+over $k$. Existence over $\C$ gives existence over $k$ by linear
+algebra, including avoidance of the proper subspace of identically
+zero denominators. For the polynomial case use denominator one.
+At $t=e^q$ a nonzero denominator vanishes only finitely often by
+Lemma~\ref{partition}. The resulting finite list decodes all late
+indices. The residue determines which entry to use.
+
+This gives the third assertion. Conversely take a long segment in one
+residue class. Each value of a nonconstant scalar component of $x$
+occurs at most $Z(|S|)$ times by Lemma~\ref{partition}, applied to
+$P_i-cQ$. Thus a fixed positive proportion of distinct observations
+can be selected.
+
+\paragraph{The finite test.}
+Enumerate the permutation actions of $G$ on $r$ slots. Equivariance
+of the unknown $\gamma_i\in L_\Q$ is linear. List the exponents
+\[
+               \sum_i a_i\gamma_i+\alpha-\alpha_0,
+                \qquad \sum_i a_i\le b,\quad a_i\in\N,\quad\alpha\in S.
+\]
+Enumerate partitions into equality classes. Exact equality of the
+indicated expressions and inequivalence between classes are rational
+linear tests. Solve the equalities and avoid the indicated proper
+affine subspaces over $\Q$. For such a partition, after multiplying
+\eqref{pricecondition} by the denominator of the presentation, the
+coefficient equations are a single finite linear system, using one
+row per resulting monomial and coordinate. The partition with
+$\alpha=\alpha_0$ also tests nonvanishing of $B$. Thus testing one
+rational choice per feasible partition suffices. A finite upper bound
+for $r$ in the rational case uses the whole $G$-orbit of $S-\alpha_0$
+at degree one. In the polynomial case a Laurent tuple works using all
+its nonconstant exponents. Conversely a Laurent expression in a
+fractional lattice for a rational function of $L$ already belongs to
+$\C[L]$. This follows by taking invariants of the characters of
+$(\frac1H L)/L$, or directly by the monomial basis. A pole on $\T$
+therefore precludes every polynomial solution.
+\end{proof}
+
+The exponent $H$ can be larger than one. The list in the proof is
+fixed in advance, with one formula for each residue. Even if records
+are required to be different for different indices, multiply the
+entire tuple in residue $d$ by a scalar $c_d\in k^*$, choosing the
+scalars in distinct cosets modulo the group generated by the finitely
+many $e^{H\gamma_i}$. This is possible already with rational primes
+by finite generation. At least one $\gamma_i$ is nonzero, so records
+within a residue were already distinct. Undo the scalar in its
+readout. The linear instruction commutes with this change.
+The bounds on $m,c$ in the equivalence are existential. The theorem
+does not minimize the number of readouts. Also the finite decision
+constructs the formulas and proves finiteness of exceptions. A
+bound for their last index is a separate question.
+
+\begin{cor}[When the readout degree is free]\label{free}
+With arbitrary finite rational readout degree the minimum dimension
+is the least size of a $G$-stable multiset spanning $L_\Q$. Equivalently
+it is the least size of a permutation $G$-set whose rational
+permutation module surjects onto $L_\Q$. Over $\C$ this is $\rk L$.
+\end{cor}
+\begin{proof}
+Let $L'$ be the subgroup generated by the $\gamma_i$ in a common
+overlattice. Every translation annihilating $L'$ fixes a tuple
+satisfying \eqref{pricecondition}. By the primitive presentation
+argument of \S\ref{start}, now on the cover, it annihilates $L$.
+Indeed coprimeness survives finite torus covers because a common
+divisor would have a codimension-one image inside the common zero
+locus. Thus $L\subseteq L'$ by separation of characters of a finitely
+generated abelian group. Conversely, given a spanning multiset,
+divide all its entries by one common integer so that their integral
+span contains $L$. Express the tuple using Laurent monomials in
+these variables and clear all negative powers in one denominator.
+The equivalence with permutation modules uses the images of their
+basis vectors, and one may enumerate sizes up to the union of the
+orbits of a basis.
+\end{proof}
+
+\begin{cor}[The exact price of retaining the input]\label{retained}
+If $x_j$ must itself be present as $n$ of the coordinates at selected
+records, unbounded experiments are possible exactly for Laurent
+polynomial $x$. Write
+\[
+             x=v_0+\sum_{\alpha\in I} v_\alpha s^\alpha,
+         \qquad 0\notin I,\quad v_\alpha\ne0 .
+\]
+The least number of additional coordinates is
+\[
+                         |I|-\rk(v_\alpha)_{\alpha\in I}.
+\]
+This holds over $k$, even with arbitrary extra numerical readings
+allowed by the lower bound. On the forced functions the algebra
+generated by the comparison over a splitting field is the full
+diagonal algebra. Over $k$ the eigenvalues on the moving characters
+give one field factor for each Galois orbit of exponents.
+\end{cor}
+\begin{proof}
+Use polynomial readout of degree one by projection. Theorem~\ref{price}
+rules out poles. In the Laurent case Theorem~\ref{translation} with
+the projection gives affine functions on the extracted variety for
+all the characters in $I$. Together with $1$ they have dimension
+$1+|I|$. The old coordinates and $1$ span dimension at most
+$1+\rk(v_\alpha)$. Each extra register can add at most one. Conversely
+the span of all these characters and $1$ has a $k$-form by permutation
+descent. Complete the span of $1$ and the original readings to it over
+$k$. Translation by $e^{-1}$ preserves the full span and fixes $1$,
+giving an affine automorphism on the affine span of the enlarged
+records. Extend it invertibly to the ambient space by a complement.
+The constructed method uses consecutive indices.
+
+The eigenvalues on the moving characters are $(e^\alpha)^a$. They
+are distinct and distinct from $1$, so interpolation gives every
+projection. In the rational case the product of the linear factors
+for the moving eigenvalues belongs to $k[X]$, with irreducible factors
+indexed by $G$-orbits since evaluation at $e^a$ is equivariant and
+injective. The algebra generated over $k$ on these functions, meaning
+the image of $k[X]$ by substitution, is therefore the product of
+the corresponding fields.
+\end{proof}
+
+\section{Descending on the original observations}\label{desc}
+Now allow an arbitrary finite list of polynomial maps on the observation
+coordinates, or rational maps with nonzero denominators at the positions
+where used. We require just one successful entry at each sufficiently
+large index. The output must have smaller nonnegative index tending
+to infinity with the input. The following argument also handles
+successes on an infinite sparse set.
+
+\begin{lem}[One step must be a translation]\label{step}
+Suppose a rational instruction $F$ gives $F(x_j)=x_{j'}$ for infinitely
+many pairs with $j>j'\ge0$ and $j'\to\infty$. There is an integer
+$h>0$ with
+\[
+                            F(x(s))=x(e^{-h}s)
+\]
+as a rational identity. Infinitely many of the pairs have $j'=j-h$.
+In particular the $x_j$ are pairwise distinct on a sufficiently late
+tail.
+\end{lem}
+\begin{proof}
+Clear denominators in the equalities for the two columns. Apply
+Lemma~\ref{partition} to infinitely many pairs with both indices
+tending to infinity. In one infinite class choose two pairs with
+both differences $d,d'$ positive. For a base pair $(i,i')$ of this
+class the identity
+\[
+                      F(x(s_i u^d))=x(s_{i'}u^{d'})
+\]
+holds rationally in $u\in\T$, by \eqref{formal}. Denominators are
+nonzero at $u=1$. The left side is invariant under the annihilator
+of $dL$. The translation kernel of the right side is exactly the
+annihilator of $d'L$, by surjectivity of the power map. Thus
+$d'L\subseteq dL$ and $d$ divides $d'$. The same argument uses
+every difference of pairs for which both entries are positive.
+
+In particular, compare the fixed base pair with all sufficiently
+late pairs of this class. For their differences one has
+$0<d'<2d$ since $j'<j$. Hence $d'=d$, giving a fixed difference
+$h=i-i'>0$. Surjectivity of the power map now gives the asserted
+identity. For $F$ the identity map it is impossible, since $L\ne0$
+and $e$ is dense. This rules out infinitely many collisions with both
+indices escaping. Bounded smaller indices can occur in only finitely
+many collisions by Lemma~\ref{partition}.
+\end{proof}
+
+\begin{thm}[Arbitrary lists on the observations]\label{menus}
+For rational instructions descent with escaping outputs is possible
+exactly when $\C(x_1,\ldots,x_n)=\C(L)$, the fraction field of $\C[L]$.
+For polynomial instructions the exact condition is that $x$ be Laurent
+polynomial and
+\[
+                \C[x_1,\ldots,x_n]=\C[s^\alpha:\alpha\in I],
+\]
+where $I$ is its nonconstant support. One instruction of the indicated
+kind then gives $j\mapsto j-1$ on the late tail. The criteria descend
+for data over $k$. Even an infinite set of successful decreasing pairs
+with escaping outputs forces the respective condition if a fixed
+finite list supplies them.
+\end{thm}
+\begin{proof}
+Some entry supplies infinitely many pairs as in Lemma~\ref{step}.
+Substitution of its identity shows that the field, respectively
+the ring, contains all coordinates of $x(e^{-lh}s)$ for $l\ge0$.
+Here substitution is defined since translation is dominant.
+Lemma~\ref{offsets} at the generic point for sufficiently many such
+offsets recovers all generating characters of $L$ rationally.
+
+For the polynomial case all the shifted coordinates are regular away
+from the fixed union of poles of $x$ in the torus. Every translate
+of an irreducible pole divisor would have to be one of these finitely
+many components. Some nonzero power of $e$ would then preserve that
+divisor, impossible because the orbit of each of its points is dense.
+Thus all coordinates are Laurent polynomials, by unique factorization.
+Linear interpolation at the shifts now puts every individual
+$s^\alpha$ into the observation ring.
+
+Conversely the stated equalities put $x(e^{-1}s)$ in the indicated
+field or ring. Choose rational or polynomial representatives. In the
+rational case the denominator after substitution is nonzero as a
+function and hence nonzero at all but finitely many indices. The
+same linear descent argument as in Theorem~\ref{price} gives
+representatives over $k$. The criteria can be checked by elimination
+for exact data, using the membership tests of
+\cite[\S24]{Observers} in the Laurent coordinate ring.
+\end{proof}
+
+For a finite birational observation from a torus, the polynomial
+condition recovers normality of the closed image. Indeed integrality
+of $s^{-\alpha}$ implies some negative multiple of $\alpha$ lies
+in the support monoid by comparing the leading monomial in a
+monic equation. Hence $s^{-\alpha}$ lies in the ring. Birationality
+gives the full character lattice and conversely normality forces
+the ring to equal the finite birational Laurent extension. Without
+finiteness the cusp $(t^2,t^3)$ already supports linear descent.
+Without birationality $t+t^{-1}$ admits no rational list, even though
+the closed image is the affine line.
+
+\section{Comparing two different orbits}\label{two}
+Use two sets of data as in \S\ref{start}, with observable tori
+$T,U$, steps $e,f$, initial points $s_0,t_0$ and readouts $x,z$.
+By passage to the observable tori each readout has trivial translation
+kernel. For a fixed rational instruction $F$, consider successful
+pairs of nonnegative indices
+\begin{equation}\label{pairs}
+                   F(x(s_0e^i))=z(t_0 f^j),
+\end{equation}
+where all indicated denominators are nonzero. Assume $F\circ x$
+is nonconstant. Polynomial instructions are included.
+
+\begin{thm}[The arithmetic of an infinite comparison]\label{comparison}
+There are infinitely many successful pairs if and only if there
+are a surjective homomorphism $A:T\to U$, a point $v\in U$, positive
+integers $d,d'$ and nonnegative integers $i_0,j_0$ such that
+\[
+        F(x(s))=z(vA(s)),\qquad
+        A(e)^d=f^{d'},\qquad v A(s_0 e^{i_0})=t_0 f^{j_0}.
+\]
+In this case $A,v$ are unique. Apart from a finite set, the successful
+pairs are exactly the nonnegative solutions of
+\[
+                      vA(s_0 e^i)=t_0 f^j .
+\]
+They form a single progression up to those exceptions. Its step in
+the index plane is the least positive relation $(d,d')$ between
+$A(e)$ and $f$, including any torsion constraint.
+\end{thm}
+
+\begin{proof}
+If either index is bounded there are only finitely many successes,
+by the one-variable zero bound and nonconstancy of both sides. In
+the proof of Lemma~\ref{partition}, use the two different steps in
+the two columns. Each term still has a variable part which is a
+homomorphism from $\Z^2$. After refining by the block ratios, fix
+an infinite class and two pairs with positive differences $d,d'$.
+For a base pair $(i_0,j_0)$ of the class all cleared equations hold
+after substituting
+\[
+            (s_0 e^{i_0}p,t_0 f^{j_0}q),\qquad
+            (p,q)\in H=\overline{\langle(e^d,f^{d'})\rangle}
+                            \ \subset T\times U.
+\]
+Indeed each block ratio is constant along the powers and hence the
+cleared equation holds on the closure. Both projections are onto,
+as the image of an algebraic group homomorphism is closed. Even the
+identity component projects onto both tori, by connectedness of the
+targets and finite index. Thus denominators are generically nonzero
+on every component.
+
+If $(1,q_0)\in H$, translation by it preserves the left side and
+therefore fixes $z$ as a rational map by surjectivity of the second
+projection. Thus $q_0=1$. The first projection is an isomorphism,
+by the character description of diagonalizable groups, including their
+finite components. The second is consequently a surjection $A:T\to U$.
+Put $v=t_0 f^{j_0}A(s_0 e^{i_0})^{-1}$. This gives the displayed
+identities. In fact for every difference $(b,b')$ of pairs in the
+same class, the block ratios are unchanged by $(e^b,f^{b'})$.
+The same identities hold on the translate $(e^b,f^{b'})H$. Comparing
+with the graph on $H$ forces $f^{b'}=A(e^b)$ by the trivial translation
+kernel of $z$.
+
+If another infinite class gives $A',v'$, then $\ker A=\ker A'$ since
+both are the translation kernel of $F\circ x$. Thus $A'=\theta A$
+for an automorphism of $U$. The positive power relations for $A(e)$
+and $A'(e)$ give $\theta(f)^a=f^{a'}$ for positive integers $a,a'$.
+Evaluation at $f$ is injective on the character lattice, so
+$a\theta^*=a'\mathrm{Id}$. An invertible integral matrix that is a
+positive scalar is the identity. Hence $A'=A$, and $v'=v$ by the
+translation kernel once more. All infinite classes belong to the same
+solution set. The remaining finitely many classes are finite.
+
+Conversely all pairs on the asserted progression give the identity
+where defined. There are finitely many exceptions there by the
+one-variable zero bound. The subgroup of relations in $\Z^2$ injects
+into each coordinate by density and is nonzero. Its positive generator
+gives exactly the stated progression after intersection of the coset
+with the nonnegative quadrant.
+\end{proof}
+
+For a specified $A,v$ the existence of the instruction in the theorem
+is an ordinary field membership test for the coordinates of $z(vA)$
+in $\C(x)$. For polynomial instructions use membership in $\C[x]$.
+For example with $x(t)=z(t)=t$, $s_0=t_0=1$, $e=2$, $f=-2$
+and $F$ the identity, the successful pairs are $(2l,2l)$. Replacing
+the relation by its saturation would give an incorrect answer.
+
+\begin{cor}[Effective lines and bounded exceptions]\label{lines}
+Over algebraic numbers one can compute all the lines of solutions
+in the full integer plane, up to a computably bounded number of
+exceptional pairs. There are at most two lines, each with its precise
+lattice step. This decides infinitude in the nonnegative quadrant.
+The exceptional count is bounded in terms of the term counts of the
+primitive presentations of $F\circ x$ and $z$ and any extra denominators
+required to be nonzero. No bound on the
+locations of the isolated exceptions is used.
+\end{cor}
+\begin{proof}
+Perform the same argument with any class containing two distinct
+pairs. Neither difference can be zero. For example, if only the
+first difference were zero, the equations would persist with that
+input fixed and the outputs dense, contrary to nonconstancy.
+One gets a graph as above with $d>0$, $d'\ne0$ of either sign.
+Two graphs of the same sign coincide by the uniqueness argument.
+Each class without a second pair contributes at most one exception,
+and the number of classes is bounded by Lemma~\ref{partition}'s
+block count with rank two. Conversely each graph gives all pairs
+on its lattice line except zeros of the denominators. Use the
+denominators of the primitive presentations and any additional
+denominators required in \eqref{pairs}. Their exceptional counts
+are bounded by the one-variable zero test, including for negative
+indices. For additional excluded domains include their term counts
+in this bound.
+
+To compute the graphs, write $y=F\circ x$ in primitive form.
+A surjective $A$ pulls a primitive presentation of $z$ back to a
+primitive presentation. Indeed all fibres have the same dimension,
+so common zeros of codimension at least two still have codimension
+at least two. The support for $y$ is therefore the image of the
+support for $z$ under $A^*$ up to translation. Enumerate bijections
+of these supports. Their differences specify $A^*$ on generators
+of the target character lattice. Check the integral relations and
+injectivity. At each exponent the corresponding coefficient vectors
+must be proportional. Ratios of the proportionality constants
+relative to one exponent give $v^\alpha$ for the generating
+differences $\alpha$. Check their relations as well. These checks
+are sufficient by the primitive presentation and yield the unique
+$v$ for this $A$.
+
+Finally solve $A(e)^i f^{-j}=t_0/(vA(s_0))$ in integers, keeping the
+whole relation subgroup. This uses elementary multiplicative relations
+in a number field. Factor the fractional ideals, solve the valuation
+equations by integer linear algebra, then use coordinates in the unit
+group, including roots of unity. One may equivalently use the standard
+algorithms for the unit group and principal ideals in \cite{Cohen}.
+Keep classes of rank one and intersect with the given quadrant.
+\end{proof}
+
+\section{Small distinctions in price}\label{examples}
+\paragraph{Cancelling a long numerator.}
+For $x(t)=1+t+\cdots+t^s$ with $s\ge2$ the minimum number of coordinates
+at degree one is $s$ for polynomial readout and two for rational
+readout, over the split torus. The first count is the support test.
+For the second use $t,t^{s+1}$ and the quotient
+$(1-t^{s+1})/(1-t)$. With one nonconstant monomial coordinate a
+linear fractional function cannot have this many terms. Indeed
+if its denominator involves two terms, coprimeness for a nonconstant
+linear fractional expression forces a pole on the covering torus.
+A monomial denominator leaves at most two terms. This also explains
+why \eqref{pricecondition} permits multiplication by an arbitrary
+common factor before counting terms.
+
+\paragraph{An affine input that cannot be kept.}
+For $x(t)=1/(1+t)$ one scalar coordinate $t$ suffices at rational
+degree one. Keeping $x$ itself in the record rules out every finite
+affine code. On the observation alone a rational move for $e=2$ is
+$x\mapsto2x/(1+x)$. A polynomial list cannot do it.
+
+\paragraph{A Galois price at arbitrary decoding degree.}
+Over $\Q$ take the norm-one torus of $\Q(\sqrt2)$ and step
+$3+2\sqrt2$, with initial point one. Read the trace $t+t^{-1}$.
+There is no rational list on the original observations. With arbitrary
+coding and unconstrained rational readout degree the complex price is
+one. The rational price is two, by Corollary~\ref{free} since the
+nonzero characters come in opposite pairs. The two rational coordinates
+of $t$ in the quadratic field attain it, even with linear readout.
+The trace and one complementary reading can equally well be kept.
+
+\begin{thebibliography}{9}
+\bibitem{Forced} \href{https://github.com/Jason1649/Math/blob/35b2daf584cc16255d8dd801b86f7dd41d198bda/research/tensor-galois/forced-operations/Forced-Operations.tex}{The Galois Theory of Forced Operations}, \S\S19--22.
+\bibitem{Observers} \href{https://github.com/Jason1649/Math/blob/e7307326c/research/tensor-galois/forced-operations/observable-core.tex}{The Galois Theory of Forced Operations}, \S\S23--27.
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+\href{https://arxiv.org/pdf/math/0409604}{Linear equations in variables
+which lie in a multiplicative group}, \emph{Ann. of Math.} \textbf{155}
+(2002), 807--836, Theorem 1.1.
+\bibitem{Cohen} H. Cohen, \emph{A Course in Computational Algebraic
+Number Theory}, Graduate Texts in Mathematics 138, Springer, 1993,
+Chapter 6.
+\end{thebibliography}
+\end{document}

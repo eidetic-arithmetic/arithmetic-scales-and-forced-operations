@@ -1,0 +1,699 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}{\operatorname{rank}}
+\title{The field of the angles on closed walks\\
+\large Unit distances, several embeddings and the curvature of a helix}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In any planar unit-distance graph form the field $K$ generated
+by the alternating products of directions around closed walks
+of even length. Discard $O_\eps(n^{9/7+\eps})$ edges.
+Each surviving connected component can be translated and rotated
+so that all its points belong to $K$. With a cost of
+$O_\eps(n^{5/4+\eps})$ one can use fields of degree bounded in
+terms of $\eps$ over $K$. No algebraicity assumption is needed.
+We lift a point simultaneously under several field embeddings.
+Three tangent spaces supplied by incident edges form a direct sum
+before taking a quotient by one angle. In the case of equality
+in the resulting dimension bound we use second derivatives.
+The curvature of the lifted unit circle forces two embeddings
+to agree on every ratio of directions in a star.
+\end{abstract}
+
+\section{Field descent}
+
+Let $G$ be a simple graph on $n$ distinct points of $\C$. Write
+$z_p$ for a point and $u_{pq}=z_p-z_q$ for the direction of an
+edge, so $|u_{pq}|=1$. Let $K\subset\C$ be a subfield containing
+\begin{equation}\label{e:cycle}
+      \prod_{j=1}^{2m} u_{p_{j-1}p_j}^{(-1)^j}
+        \qquad (p_0,p_1,\ldots,p_{2m}=p_0\text{ a walk in }G).
+\end{equation}
+It suffices to take the field generated over $\Q$ by these
+numbers. Call the field generated over $K$ by the ratios
+$u_{pq}/u_{p'q'}$ on a nonempty edge set its \emph{direction field}.
+On an empty set use $K$. If a connected component has direction
+field $L$, translate one vertex to zero and divide by any one
+of its edge directions. Every vertex now belongs to $L$ by
+summing along paths. Its complex conjugate belongs to $L$ as
+well since $\bar u_{pq}=1/u_{pq}$.
+
+\begin{theorem}\label{t:main}
+Let $D\ge2$ be an integer and $\eps>0$. After deleting at most
+\[
+                  C_{D,\eps}\, n^{1+D/(4D-1)+\eps}
+\]
+edges of $G$, each connected component has direction field of
+degree at most $(D-1)^2$ over $K$.
+\end{theorem}
+
+Taking $D=2$ gives descent to $K$ at cost $O_\eps(n^{9/7+\eps})$.
+As $D/(4D-1)=1/4+1/(16D-4)$ we obtain the following as well.
+
+\begin{corollary}\label{c:few}
+For each $\eps>0$ there is $b=O(1+\eps^{-2})$ with the following
+property. Discarding $O_\eps(n^{5/4+\eps})$ edges suffices to
+realize each remaining component, by its own direct Euclidean
+isometry, in a field of degree at most $b$ over $K$.
+In particular, if every pair of nonparallel edge directions
+has ratio of degree $>b$ over $K$ (allowing transcendental
+ratios), then $G$ has $O_\eps(n^{5/4+\eps})$ edges.
+\end{corollary}
+\begin{proof}
+Take $D$ large enough and apply Theorem~\ref{t:main}
+with $\eps/2$. In the final assertion all surviving
+components have only parallel edges, hence maximum degree two.
+\end{proof}
+
+This is a structural result for unrestricted configurations.
+The field in \eqref{e:cycle} can already contain all the
+coordinates. OpenAI \cite[Theorem~1.1]{OAI} proved the
+unrestricted count $O(n^\beta)$ for some absolute $\beta<4/3$.
+Their proof uses heights of alternating products on rectangles
+of pairs obtained by passing through common neighbours, followed
+by differentiation over a small-height field. Here we study
+exact field membership of products on the graph itself.
+When all products in \eqref{e:cycle} are one,
+\cite[Theorem~1.1]{Angles} directly gives $O(n^{5/4})$
+edges by a line construction. The issue in field descent is
+that the residual angles after choosing factors at the vertices
+may range over an infinite group.
+
+\paragraph{Endpoint factors.}
+Use two copies of the vertices, with both orientations of
+each original edge joining the two copies. There are unit
+complex numbers $a_p,b_q$ with
+\begin{equation}\label{e:factors}
+                 u_{pq}=a_p b_q c_{pq},\qquad c_{pq}\in K .
+\end{equation}
+Indeed choose factors on a spanning forest by setting
+$c_{pq}=1$ there. Each remaining edge closes an even walk,
+and its residual is the corresponding alternating product
+or its inverse, up to sign. We will use both the fact that
+$c_{pq}$ is fixed by our embeddings and that it has modulus one.
+
+
+\section{Several embeddings and the star estimate}
+
+Fix $l\ge D$ automorphisms $\sigma_i$ of $\C$ over $K$.
+Write
+\[
+   Z_i(p)=\sigma_i(z_p),\quad W_i(p)=\sigma_i(\bar z_p),
+   \qquad A_i(p)=\sigma_i(a_p),\quad B_i(q)=\sigma_i(b_q).
+\]
+The two coordinates $Z_i,W_i$ need not be complex conjugates.
+Each point in the first copy gives a point $P$ of the real
+manifold
+\[
+   \mathcal M=\big((\C^2\times\C^\times)^l\big)/\T,
+                  \qquad \T=\{z\in\C:|z|=1\},
+\]
+by taking the orbit of $(Z_i(p),W_i(p),A_i(p))_i$.
+The circle acts by multiplying all the third coordinates by
+the same phase. Normalize the first label $A_1$ to be
+positive real for a semialgebraic chart. Write $\pi$ for the
+quotient map. Each vertex $q$ of the second copy defines a
+smooth surface $S_q\subset\mathcal M$ by projecting the equations
+\begin{equation}\label{e:helix}
+         Z_i=Z_i(q)+t_i,\qquad W_i=W_i(q)+1/t_i,
+                 \qquad t_i=A_i B_i(q)\quad(1\le i\le l).
+\end{equation}
+The restriction of $\pi$ to this product of curves is a
+diffeomorphism onto $S_q$. The inverse recovers $A_i$ from
+$Z_i$. The same surface results from replacing $B_i(q)$
+by $\gamma B_i(q)$ with any common $\gamma\in\T$.
+Thus \eqref{e:factors} gives the incidence $P\in S_q$
+on every edge, with $t_i=\sigma_i(u_{pq})$. We count only
+the prescribed incidences. Any two of our points have at
+most two common neighbours, and for fixed $p$ the values
+$t_i$ at its neighbours are distinct at each $i$.
+
+\begin{theorem}[Stars]\label{t:stars}
+For fixed $l\ge D$ and $\eps>0$, discard at most
+$C_{l,D,\eps} n^{1+D/(4D-1)+\eps}$ directed edges.
+At each $p$ its remaining edges $pq$ can be partitioned
+into at most $6l$ classes. For each class there is a partition
+of $[l]$ into at most $D-1$ parts such that
+\begin{equation}\label{e:agree}
+     \sigma_i(u_{pq}/u_{pq'})=\sigma_j(u_{pq}/u_{pq'})
+\end{equation}
+for all edges in the class and all $i,j$ in the same part.
+\end{theorem}
+
+Here are the two ingredients of the proof. On any real
+analytic semialgebraic manifold $M\subset\mathcal M$
+of dimension $r$, the portions of $S_q\cap M$ of dimension
+at most $\rho r$, where
+\[
+                          \rho=\frac D{3D-1},
+\]
+are suited to polynomial partition. On higher-dimensional
+portions, three incidences constrain the tangent space of
+$M$. When sufficiently many such incidences occur,
+second derivatives give \eqref{e:agree} simultaneously
+for all of them. We prove this local assertion first.
+
+\section{The exceptional dimension}
+
+Use a lift of $P$ to
+$\widetilde M=\pi^{-1}(M)$ of real dimension $r+1$.
+Around this lift take logarithms $L_i=\log A_i$ as
+local complex coordinates for the third entries.
+Complexify the real analytic manifolds locally. Concretely,
+write all real and imaginary coordinates as complex variables
+in their convergent power series and use the invertible
+complex-linear change from these coordinates to the following
+$2l$ blocks of three coordinates each,
+\begin{equation}\label{e:blocks}
+       (Z_i,W_i,L_i),\qquad
+       (\overline{W_i},\overline{Z_i},-\overline{L_i}).
+\end{equation}
+The bars specify the expressions on the original real
+manifold. The two blocks are independent coordinates in
+the complexified ambient space. Every identity of real
+analytic functions on an open part of the real manifold
+persists in its local complexification by the power series.
+The infinitesimal circle action, divided by $\mathrm i$,
+gives the vector with entry $(0,0,1)$ in every block.
+
+Through our fixed lift of $P$, choose the product
+\eqref{e:helix} with the common phase giving that lift,
+separately for each incident $q$. Its complexified tangent
+space is
+\[
+   T_q=\bigoplus_{i=1}^{2l} \C k(t_i(q)),\qquad
+       k(t)=(t,-1/t,1).
+\]
+In the second group of $l$ blocks $t_{l+i}=1/\bar t_i$.
+In either group the helix, parametrized by increment $h$
+of the logarithmic coordinate, has increments
+\begin{equation}\label{e:increments}
+                 (t(e^h-1),\, t^{-1}(e^{-h}-1),\, h).
+\end{equation}
+Thus three different neighbours give three spaces $T_q$
+in direct sum. In each block this is the Vandermonde
+determinant for three distinct nonzero numbers.
+
+\begin{lemma}\label{l:local}
+A smooth real analytic semialgebraic $M$ of dimension $r>0$
+can be restricted to a dense relatively open semialgebraic
+subset, with complement of dimension $<r$, so that the
+following holds. At each $P$ there, take the neighbours $q$
+for which $S_q\cap M$ contains through $P$ a real analytic
+submanifold of dimension $>\rho r$. If there are at least
+nine such neighbours, all these edges satisfy
+\eqref{e:agree} with one common partition into at most
+$D-1$ parts. The restriction is independent of the neighbours.
+For bounded semialgebraic complexity of $M$ its complexity
+is bounded in terms of that bound and $l$.
+\end{lemma}
+
+\begin{proof}
+Let $U$ be the tangent space of the complexified
+$\widetilde M$ at the lift. The high-dimensional submanifold
+for a neighbour lifts to its chosen product of helices
+by the local inverse above. Consequently
+\[
+                     \dim(U\cap T_q)\ge s:=\lfloor\rho r\rfloor+1 .
+\]
+Three neighbours force $3s\le r+1$. Since $s>r/3$ this
+means $r=3s-1$ and the three intersections all have
+dimension exactly $s$. The inequality $s>\rho(3s-1)$
+then gives $s<D$.
+
+\paragraph{Choosing projection coordinates.}
+Choose three neighbours. Their intersections with $U$
+decompose $U$ as a direct sum. Identify each intersection
+with a subspace $E_a\le\C^{2l}$ of the coefficients of its
+vectors on the respective block lines, $1\le a\le3$.
+A fourth neighbour gives a space $E_4$ of the same dimension.
+In each block decompose its vector $k(t)$ in the basis of
+the first three. All three coefficients are nonzero by
+the determinant observation, so
+\[
+                   E_a=\Delta_a E_4\qquad(1\le a\le3)
+\]
+for invertible diagonal matrices $\Delta_a$, by projection
+and equality of dimensions. Choose $s$ indices $I$ giving
+an isomorphism from $E_4$ by coordinate projection.
+They work for all three $E_a$. It follows that projection
+to the \emph{whole blocks} of $I$ maps $U$ isomorphically
+onto $(\C^3)^I$. The implicit function theorem makes the
+other blocks holomorphic functions $F_j$ of these blocks
+on the complexified manifold near the lift.
+
+For each of our neighbours the projection of $U\cap T_q$
+onto the $s$ selected lines is an isomorphism by dimension.
+In fact the incident submanifold projects locally onto an
+open subset of the product of the $s$ selected helices,
+after complexification. Its dimension is exactly $s$ and
+we just checked the derivative. In particular, varying
+one selected helix alone, the function $F_j$ traces a
+curve on the $j$th helix.
+
+
+\paragraph{Testing a derivative on a conic.}
+For $i\in I$ and $j\notin I$ write $C=\partial_i F_j$ for
+the $3$ by $3$ derivative with respect to block $i$. Then
+\begin{equation}\label{e:map}
+                    C k(t_i(q))\in\C k(t_j(q))
+\end{equation}
+for every one of the neighbours. Use the complex quadratic
+form
+\[
+                Q(x,y,z)=xy+z^2
+\]
+and write $\langle\cdot,\cdot\rangle$ for its symmetric
+bilinear form. The polynomial $t^2 Q(Ck(t))$ has degree
+at most four and has at least five distinct zeros.
+Thus $Q(Cv)=\lambda Q(v)$ for all $v$, since a quadratic
+form vanishing on $k(t)$ for all $t$ is a multiple of $Q$
+by comparing Laurent coefficients. If $\lambda=0$ the
+image is totally isotropic and has dimension at most one.
+By \eqref{e:map} at most one of the tested directions can
+then have nonzero image. Three independent vectors are
+killed, so $C=0$. Otherwise $C$ is invertible.
+
+We specify the open restriction in the lemma so these
+conformality identities can be differentiated. For every
+possible $I$ of the prescribed size, on the open set of
+nonsingular projection, test each $\partial_i F_j$ for
+being zero and for satisfying $Q(Cv)=\lambda Q(v)$ with
+$\lambda\ne0$. Also test whether its last row equals
+$(0,0,1)$ or $(0,0,-1)$. Discard the relative boundaries of these
+tests and of the projection domains. Use the normalized
+lift with $A_1>0$. These are semialgebraic tests on $M$,
+since their matrices use tangent spaces and the logarithmic
+differentials $dA_i/A_i$ and their conjugates. For example
+one can use a semialgebraic graph chart for $M$ and solve
+the tangent equations by matrix inversion. The discarded
+sets have closures of dimension $<r$. The tests are
+unchanged by translating all logarithmic coordinates by
+the circle action. Hence at a remaining point each of
+the found identities holds on a real neighbourhood in
+$\widetilde M$, and consequently on a complex neighbourhood
+in the graph coordinates. In the conformal case $\lambda$
+is a holomorphic function there, given by one matrix entry
+of the transformed quadratic form.
+
+\paragraph{Curvature.}
+Suppose $C\ne0$. Holding the other selected blocks fixed,
+let $F=F_j$ be a function of the $i$th block.
+For every null vector $v$ we have
+\begin{equation}\label{e:second}
+                       F''(v,v)\in\C Cv.
+\end{equation}
+Indeed differentiate
+$\langle Cv,Cv\rangle=\lambda Q(v)$ in an arbitrary
+direction $w$, obtaining $\langle F''(w,v),Cv\rangle=0$.
+Differentiating $\langle Cv,Cw\rangle
+=\lambda\langle v,w\rangle$ in direction $v$ now gives
+$\langle F''(v,v),Cw\rangle
+=(\partial_v\lambda)\langle v,w\rangle$, proving
+\eqref{e:second} by invertibility.
+
+For $v=k(t_i(q))$ the helix has acceleration
+$b=(t_i(q),1/t_i(q),0)$ with $Q(b)=1$ and
+$\langle b,v\rangle=0$. Its image under $F$ has acceleration
+$Cb+F''(v,v)$, of quadratic form $\lambda$ by
+\eqref{e:second}. On the target helix the change of parameter
+has speed $\mu=(Cv)_3$ by the last component in
+\eqref{e:increments}. Its acceleration therefore has quadratic
+form $\mu^4$. This proves
+\[
+                    ((Ck(t_i(q)))_3)^4=\lambda .
+\]
+We have at least nine distinct values, so after multiplication
+by $t^4$ the polynomial of degree at most eight vanishes
+identically.
+Hence $(Ck(t))_3$ is a nonzero constant, say $\mu$.
+The last row of $C$ is $(0,0,\mu)$.
+Conformality implies $\mu^2=\lambda$, by applying the dual
+form to this row, so $\mu=\pm1$.
+
+\paragraph{A single source for each block.}
+For each $j\notin I$ some $\partial_i F_j$ is nonzero,
+because the tangent space contains the common vertical
+vector from the circle action.
+By the open restriction each nonzero derivative has the
+same last row $(0,0,\mu)$ throughout a complex neighbourhood.
+It preserves $Q$ there, so its last column is
+$(0,0,\mu)^{\mathsf T}$. Its spatial block must be
+$\operatorname{diag}(a,1/a)$ or the corresponding
+antidiagonal matrix since it preserves $xy$.
+The choice is locally fixed as $a\ne0$.
+Thus $Z_j$ as a function of the selected coordinates
+depends on at most one of $Z_i,W_i$ for each $i$,
+and $W_j$ only on the complementary coordinates.
+The two nonzero spatial derivatives within a block have
+product one and depend on disjoint variables. Both are
+constant. This proves that $F_j$ is affine.
+
+Two nonzero blocks would now allow independent variation
+on their helices, producing in the spatial coordinates
+the sum of two independently varying curves, always in
+a translate of $xy=1$. Holding the second parameter at
+two distinct values would place the first curve in two
+distinct such translates. This is impossible since these
+meet in at most two points, by subtracting their equations.
+Thus just one block $i$ contributes. The common vertical
+vector gives $\mu=1$. The spatial part cannot be
+antidiagonal, since then the first spatial increment
+would be a nonzero multiple of $e^{-h}-1$, while the
+target helix has increment $t_j(q)(e^h-1)$ by the
+logarithmic increment $h$. We conclude
+\[
+                           t_j(q)=a\,t_i(q)
+\]
+with $a$ independent of $q$ at our point. Grouping the
+original $l$ blocks by their source in $I$ (a selected
+block is its own source) gives \eqref{e:agree}, even if
+the source is one of the second group of blocks. There
+are at most $s<D$ parts.
+\end{proof}
+
+\section{Partition and incidence count}
+
+We give the details of the incidence estimate to control
+both the exceptional sets and the number of classes at
+each point. Semialgebraic complexity is bounded when a set
+has a description with a bounded number of bounded-degree
+real polynomials in bounded dimension. We use the following
+standard facts.
+\begin{itemize}
+\item Sets of bounded complexity admit partitions into
+boundedly many real analytic semialgebraic graph charts
+of bounded complexity, each projecting bijectively onto
+an open set of its own dimension in a coordinate subspace.
+One can split into lower-dimensional charts as necessary.
+This is cylindrical algebraic decomposition, using the
+open intervals between successive roots and the root
+sections of the lifting polynomials. On each base cell
+the root sections are analytic by applying the implicit
+function theorem to a derivative at the fixed multiplicity.
+Quantifier elimination gives uniform bounds also for
+projections, closures, relative boundaries and tangent
+spaces of smooth charts. See \cite{BPR}. The boundary
+of a semialgebraic subset relative to a smooth manifold
+has smaller dimension than the manifold.
+\item The number of strict sign patterns of $s_0$ real
+polynomials of degrees $\le B$ on a bounded-complexity
+set of dimension at most $h$ is
+$O((s_0 B)^h)$ for $s_0,B\ge1$, with constants depending
+on the complexity bound. This follows from Barone--Basu
+\cite[Theorem~1.1]{BB}. Indeed split the set into basic
+sign conditions and implement each strict inequality
+$g>0$ by $g y^2=1$ with a new variable. The resulting
+variety has the same real dimension by finite fibres.
+The tested polynomials need no new variables.
+\end{itemize}
+
+For a chart of dimension $r>0$, work on its projection
+to $\R^r$. For $m$ points and a sufficiently large
+integer $B$, take $O_r(\log B)$ nonzero polynomials
+of total degree $O_r(B)$ partitioning the points off
+their zeros into $O_r(B^r)$ strict sign classes of size
+at most $m/B^r$. This is the ham sandwich construction
+of polynomial partition \cite{GK}. After $j$ bisections use
+polynomials of degree $O_r(2^{j/r})$ in a space of
+dimension greater than $2^j$ to bisect every current
+class. For finite sets, Borsuk--Ulam applied to the sums
+of $f(x)/\sqrt{\delta^2+f(x)^2}$ on the coefficient
+unit sphere gives simultaneous zero sums. In a limit
+as $\delta\to0$ each strict side has at most half the
+points. Take $\lceil r\log_2 B\rceil$ bisections.
+The part on the zeros has dimension less than $r$ in
+the chart since the projection domain is open.
+
+
+\begin{proof}[Proof of Theorem~\ref{t:stars}]
+Write
+\[
+              a=\frac{2\rho}{1+\rho},\qquad
+              b=\frac1{1+\rho}.
+\]
+Then $a/2+b=1$, $1-a-b+\rho b=0$, and
+$a+b=1+D/(4D-1)$. We prove by induction on dimension
+$r\le6l-1$ that for a bounded-complexity set of dimension
+$r$ containing $m$ of our points, and any $N$ of the
+surfaces, we can leave at most $r$ classes per point
+as in the theorem, discarding at most
+\begin{equation}\label{e:count}
+                C(m^{a+\eps}N^b+m^{1+\eps}+N)
+\end{equation}
+incidences. The assertion allows any subset of the
+prescribed incidences. The constant may depend on
+$\eps,l,D$ and the complexity. It is enough to handle
+one smooth graph chart, by adding the estimates over a
+bounded decomposition of the point set. In dimension
+zero there are boundedly many points so we discard all
+incidences.
+
+For positive $r$ first set aside the exceptional set
+of dimension $<r$ from Lemma~\ref{l:local} and use
+induction there. On the remainder split each surface's
+intersection with this open chart into a bounded number
+of smooth real analytic pieces. At each point take all
+incidences belonging to pieces of dimension $>\rho r$.
+If there are at least nine, keep them as one class by
+Lemma~\ref{l:local}. Otherwise discard them at cost at
+most $8m$. The remaining incidences are on sets of
+dimension at most $\lfloor\rho r\rfloor$, one
+bounded-complexity set per surface by taking unions.
+Only $r-1$ further classes per point may now be used.
+
+For these last sets use induction on $m$ within the
+\emph{same} chart. The sets remain unchanged whenever
+we pass to a strict sign class, restricting only the
+finite lists of points and surfaces. We claim a deletion
+bound
+\[
+                   C_*(m^{a+\eps}N^b+m^{1+\eps})+4N .
+\]
+The empty cases are immediate. For $m\le\sqrt N$ one
+can discard all incidences by the bound
+$N+2m\sqrt N$, obtained by counting pairs of points
+at a surface and using Cauchy--Schwarz, since each pair
+occurs at most twice.
+
+Otherwise take the sign partition above, with large
+fixed $B$. Write $m_i,N_i$ for the number of points and
+the number of visiting low-dimensional sets in a strict
+class. We have
+\[
+        m_i\le m/B^r,\qquad
+        \sum_i N_i\le C_1 N (B\log B)^{\rho r}
+\]
+by the sign-pattern bound. There are $O_r(B^r)$ classes.
+Consequently
+\begin{align*}
+ \sum_i m_i^{a+\eps} N_i^b
+   &\le C_2 m^{a+\eps}N^b
+       B^{r(1-a-\eps-b+\rho b)}(\log B)^{\rho rb},\\
+ \sum_i m_i^{1+\eps}
+   &\le m^{1+\eps} B^{-r\eps}.
+\end{align*}
+Choose $B$ large enough that both coefficients are at
+most $1/3$. Then use the induction on $m$ for all strict
+classes. On the zero set apply the lower dimension
+assertion \eqref{e:count}, using at most $r-1$ classes
+and with a constant now allowed to depend on $B$.
+Both this contribution and the sum of $4N_i$ are
+absorbed by increasing $C_*$ after choosing $B$, since
+$m>\sqrt N$ gives $N\le m^aN^b$. Each point goes to
+just one of these subproblems. This proves the claim
+and \eqref{e:count}. Taking $m=N=n$ on $\mathcal M$
+gives the theorem.
+\end{proof}
+
+\section{Making the field common on components}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Put $l=(D-1)^2+1$, $b_0=l-1$ and
+$\beta=1+D/(4D-1)+\eps$.
+A connected graph of direction field $L$ with $[L:K]>b_0$
+has $l$ automorphisms $\sigma_i$ of $\C$ over $K$
+with distinct restrictions to $L$. For finite extensions
+this follows by separability and extension of embeddings
+to an algebraic closure, then fixing a transcendence
+basis. In the transcendental case take a transcendence
+basis over $K$ containing an element $w$ of $L$ and
+send $w$ to distinct integer translates, fixing the
+remaining basis elements, then extend algebraically.
+
+Apply Theorem~\ref{t:stars} to these embeddings.
+Delete an undirected edge if either orientation was
+discarded. For a partition $\mathcal P$ of $[l]$
+write
+\[
+     F_{\mathcal P}=\{x\in\C:
+                  \sigma_i(x)=\sigma_j(x)
+                    \text{ whenever $i,j$ lie in the same part}\}.
+\]
+This is a field containing $K$. Each retained directed
+edge has a label at its tail comprising the class number
+in a local enumeration and its partition $\mathcal P$.
+The set of possible labels has size bounded in terms of
+$D$ alone.
+
+\paragraph{Two end labels.}
+On the bipartite double cover colour each directed edge
+$pq$ by the label at $p$ and the label of $qp$ at $q$.
+For each colour work on its connected components in
+the double cover, omitting isolated vertices.
+Write $\mathcal P,\mathcal Q$ for the two partitions.
+At each tail all ratios of incident directions belong
+to $F_{\mathcal P}$, so the corresponding $b_q$ in
+\eqref{e:factors} have all their ratios in this field.
+Along paths this holds for every pair of heads in
+the component. Similarly all ratios of $a_p$ lie in
+$F_{\mathcal Q}$ by the head labels, using the fact
+that reversing both directions preserves their ratio.
+Thus the direction field of each such component lies in
+the compositum $F_{\mathcal P}F_{\mathcal Q}$. There
+are at most $(D-1)^2$ distinct restrictions of the
+$\sigma_i$ to the compositum, by taking the two part
+indices together. In particular, some two of the
+chosen automorphisms agree on this component's
+direction field.
+
+
+\paragraph{Separating a component from the rest of the graph.}
+For each such component let $F$ be a field of equality
+of two of the chosen embeddings on its directions,
+meaning that the two agree on all ratios and
+$F=\{x:\sigma_i(x)=\sigma_j(x)\}$ for such a pair.
+With $z_0$ one vertex and $u$ one edge direction,
+all vertices of this component project to points with
+\begin{equation}\label{e:flat}
+                  ((z-z_0)/u,\ (\bar z-\bar z_0)u)\in F^2 .
+\end{equation}
+This follows by summing steps and their reciprocals.
+Take the entire set of original vertices satisfying
+\eqref{e:flat}. It cannot be the full vertex set, as then
+all ratios in the original graph would belong to $F$,
+contrary to the choice of the embeddings.
+
+An exterior vertex has at most two neighbours in
+\eqref{e:flat}, even using the original edges. Indeed,
+in the displayed coordinates an exterior pair $(Z,W)$
+is moved by $\sigma_j^{-1}\sigma_i$, while each interior
+pair is fixed. Every interior neighbour $(X,Y)$ satisfies
+$(X-Z)(Y-W)=1$ and the equation obtained by applying
+the automorphism. The two distinct translates of the
+hyperbola meet in at most two points.
+
+\paragraph{A balanced or an inexpensive split.}
+The sum of vertex counts of the coloured components
+in the double cover is $O_D(n)$, since there are
+boundedly many colours. Those with at most $n^{3/4}$
+vertices each account in total for $O_D(n^{5/4})$
+edges by the classical planar unit distance bound
+\cite{SST} on the projected sets, counting each edge
+at most twice per component. There are only
+$O_D(n^{1/4})$ larger components.
+
+If one of the larger components gives a set
+\eqref{e:flat} of size greater than $n/2$, split the
+original graph there. For $m$ vertices outside, the
+cost is at most $2m$ edges. In this case the preceding
+deletions need not be charged, since we recurse on
+the original induced graphs on both sides.
+
+Otherwise take the sets \eqref{e:flat} for the larger
+components in any order, assigning every still unassigned
+vertex in the current set to one new part. Put remaining
+vertices in singleton parts. All part sizes are at most
+$n/2$. The number of edges crossing the split is
+$O_{D,\eps}(n^\beta)$. The discards and small components
+already fit this bound. Each of the larger sets costs
+at most $2n$ crossing edges by the exterior bound,
+charging edges when the earlier endpoint is assigned.
+An edge with both endpoints left over cannot come from
+a larger component.
+
+Recurse on the induced subgraphs, keeping $K$ fixed
+throughout. Disconnected graphs are processed component
+by component for free. To check the cost by induction,
+in the second split the sum of the $\beta$-powers of
+the part sizes is at most $2^{1-\beta}n^\beta$. In
+the first split $1\le m<n/2$ and
+\[
+        n^\beta-(n-m)^\beta-m^\beta
+                  \ge (1-2^{1-\beta})m n^{\beta-1}.
+\]
+Thus a sufficiently large constant times $n^\beta$ pays
+all costs. The recursion stops on components of direction
+field degree at most $b_0$, proving the theorem.
+\end{proof}
+
+\paragraph{A count over small extensions.}
+For $K$ fixed, let $U_b(N,K)$ be the maximum number
+of unit edges on $N$ points in a single field of
+degree at most $b$ over $K$. If $U_b(N,K)\le C N^\alpha$
+for all $N$, $\alpha\ge1$, Theorem~\ref{t:main} gives
+\[
+             |E(G)|\le Cn^\alpha+C_{D,\eps}n^{1+D/(4D-1)+\eps}
+                     \qquad(b=(D-1)^2).
+\]
+Indeed one uses the assumed estimate on each surviving
+component, and sums. No single extension containing all
+components is required.
+
+
+\paragraph{Exact checks.}
+The companion \path{check_helices.py} verifies $495$
+tangent decompositions and $17{,}856$ curvature tests
+on matrices induced by fractional linear transformations
+with rational coefficients. A box generated by four actual
+unit directions with independent square-root denominators
+gives $216$ edges and $38{,}880$ exterior-vertex tests.
+These computations use rational arithmetic and the signs
+of the radicals. The arguments above supply the general
+geometric and asymptotic statements.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BB}
+S. Barone and S. Basu,
+\emph{Refined bounds on the number of connected components of
+sign conditions on a variety},
+\href{https://arxiv.org/abs/1104.0636}{arXiv:1104.0636},
+Theorem~1.1.
+\bibitem{BPR}
+S. Basu, R. Pollack and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Springer, 2006.
+\bibitem{GK}
+L. Guth and N. H. Katz,
+\emph{On the Erd\H os distinct distances problem in the plane},
+Annals of Mathematics \textbf{181} (2015), 155--190.
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/A-power-saving-for-planar-unit-distances-September-23-2026}{\emph{A power saving for planar unit distances}},
+September 23, 2026.
+\bibitem{SST}
+J. Spencer, E. Szemer\'edi and W. T. Trotter,
+\emph{Unit distances in the Euclidean plane},
+in Graph Theory and Combinatorics, Academic Press (1984),
+293--303.
+\bibitem{Angles}
+\emph{How many angles must an endpoint supply?}
+Companion \path{angle-lists.tex}.
+\end{thebibliography}
+\end{document}
