@@ -1,0 +1,9 @@
+A subcritical three-register switch has slopes one and one half for all seven tested depths.
+A primitive pair of powers recovers the signed torus parameter exactly.
+The equality-width square-root schedule replays exactly and repeats a parent on odd inputs.
+Six stable shifts recover every vertex and mixed monomial in the three-variable block.
+Exact elimination tests both unequal slopes and opposite parity at equal slopes.
+The equal-slope, matching-scale control has a zero leading equation.
+A singular affine linear part mixes the blocks. Both real restriction ranks exceed the bound.
+The tested complex pencil member has exact rank lower bound 36.
+The fractional-power Hessian agrees with direct differentiation and stays nonzero on a cut.

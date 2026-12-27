@@ -1,0 +1,180 @@
+\section{The price of two independent readings}\label{it:chapter}
+
+The image dimension in Theorem~\ref{sl:main} is
+only the first obstruction to using an independent
+index. We now give a computable replacement that
+can gain arbitrarily many registers even on curves.
+
+Take two independent generic points $z,w$ of $T$
+over $\C$. Define $\tau_b(x)$ as in \eqref{ts:def},
+using an extension field of $\C(z,w)$ and imposing
+also
+\begin{equation}\label{it:extra}
+       B'\ne0,\qquad B',\ B'x_1(w),\ldots,B'x_n(w)
+                                                    \in W^b .
+\end{equation}
+The same $W=\Span(1,y_1,\ldots,y_r)$ must work
+for all $x(tz)$ and the single extra $x(w)$. For
+polynomial decoding use $B=B'=1$. Continue to write
+$a$ for the dimension of the affine span of $x(T)$
+and $\rho$ for the dimension of its closure.
+
+\begin{thm}\label{it:main}
+For algebraic input $\tau=\tau_b(x)$ is computable.
+For finite $\sigma=\sigma_b(x)$ one has
+\[
+                         \sigma+\rho\le \tau\le\sigma+a .
+\]
+Theorems~\ref{sl:main} and~\ref{dr:rank} apply for every
+$r<\tau$, and Theorem~\ref{rr:cover} and
+Corollary~\ref{tb:test} apply for $r=\sigma+1<\tau$
+even for curves. The bridge tests in this last
+assertion use the finite slopes from
+Theorem~\ref{sl:main} in its enlarged range.
+\end{thm}
+\begin{proof}
+For the lower bound the record field contains $z$
+and $x(w)$, of joint dimension $d+\rho$. Apply
+Corollary~\ref{ts:dimension}. For the upper bound
+extend any minimum static presentation by the
+independent point $w$ and use $a$ additional
+coordinates for $x(w)$. The elimination argument
+of Theorem~\ref{ts:main} works unchanged with
+\eqref{it:extra} and dominance over $T^2$ in place
+of dominance over $T$. If $\sigma$ is infinite
+so is $\tau$.
+
+In the proof at \eqref{sl:incidence}, dominance
+would give exactly the two presentations required
+here, by the same rank calculation on the first
+$u$ observations. Hence $r<\tau$ suffices for
+nondominance and gives every line and recovery
+assertion there. The proof of Theorem~\ref{dr:rank}
+uses only the lines. In \S\ref{rr:chapter} the
+index and recovery statements were the only use of
+$\rho\ge2$ in addition to $r=\sigma+1$. Thus the
+density-one cover follows as before. For the last
+step, \S\ref{tb:chapter} turns this into an actual
+cover. The proof of Theorem~\ref{fb:main} starting
+with an elementary cover needs no dimension inequality.
+Over the split real torus the direct proof of
+Theorem~\ref{apg:real} likewise needs only that cover
+and the bounded slopes.
+\end{proof}
+
+\subsection{Simultaneous Hilbert bounds}
+
+Put
+\[
+    H(j)=\dim_\C\Span\{x(w)^u: |u|\le j\}
+\]
+using nonnegative integral tuples. This is the
+projective Hilbert function of the image closure
+in coordinates $[1:x]$.
+\begin{prop}\label{it:hilbert}
+For a joint presentation in $r$ registers there is
+a nonzero scalar Laurent multiplier $B_*$ as in
+Theorem~\ref{ts:hilbert}, with support $A$ of
+$[B_*:B_*x]$, such that for $j\ge1$
+\[
+ \binom{r+bj}{r}\ \ge\ \dim W^{bj}\ \ge\
+    \max\left\{|jA|+H(j)-1,\
+              \max_{0\le i\le j}|iA| H(j-i)\right\}.
+\]
+Here $0A=\{0\}$. In the polynomial case $B_*=1$.
+\end{prop}
+\begin{proof}
+Choose a valuation as in Theorem~\ref{ts:hilbert},
+now taking together the basis characters of $z$
+and of $w$ with rationally independent values.
+The proof there gives elements of $W^{bi}$ with
+values $i m_0+\nu(z^\alpha)$ for every
+$\alpha\in iA$, with the scalar offset adjusted
+in case of a common translation of $A$. In
+particular use the same $A$ at every $i$.
+
+The additional functions $(B')^l x(w)^u$ with
+$|u|\le l$ have a basis of their span with $H(l)$
+distinct values, all belonging to
+$l\nu(B')+\nu(w^L)$. Indeed clear a common
+denominator in $w$ and row-reduce the resulting
+Laurent polynomials in order of their terms.
+Taking $i+l=j$ and forming products gives distinct
+values by independence of the two groups of
+character values. Taking the two extreme lists
+for $i=j$ and $l=j$ together loses at most one
+value, since their two cosets have intersection
+of size at most one. Both bounds follow.
+\end{proof}
+
+\begin{cor}\label{it:linear}
+In degree one,
+\[
+                             \tau_1(x)=\sigma_1(x)+a .
+\]
+\end{cor}
+\begin{proof}
+The case $j=1$ gives $r+1\ge |A|+a$. The first
+presentation alone is possible in $|A|-1$ registers,
+by keeping all the characters of $A$ relative to
+one of them. In the polynomial case use zero as
+reference since $B_*=1$. Thus $|A|-1\ge\sigma_1(x)$.
+The upper bound was given in Theorem~\ref{it:main}.
+\end{proof}
+
+\begin{cor}\label{it:curve}
+Fix $b\ge1$, $n\ge2$, and take
+\[
+        B=\{0,1,b+1,(b+1)^2,\ldots,(b+1)^{n-1}\},
+          \quad S=bB,\qquad
+              x(z)=(z^\alpha)_{\alpha\in S\setminus\{0\}} .
+\]
+For either kind of decoder on the split one-dimensional
+torus one has
+\[
+              r_0=\sigma_b(x)=n,\qquad
+        \binom{\tau_b(x)+b}{b}\ \ge\
+                             2\binom{n+b}{b}-1 .
+\]
+In particular the gain in the line threshold over
+$\sigma+\rho$ is unbounded for every fixed $b$.
+\end{cor}
+
+\begin{proof}
+Base $b+1$ gives $|S|=\binom{n+b}{b}$, and storing
+the nonconstant characters of $B$ works. The static
+lower bound follows from $H(1)=|S|$ at one translate.
+The same identity and $|A|\ge H(1)$ give the last
+inequality in Proposition~\ref{it:hilbert} at $j=1$.
+Indeed $H(1)$ independent Laurent polynomials must
+use at least that many monomials. For fixed $b$ the
+ratio of the two binomial coefficients at widths
+$n+O(1)$ and $n$ tends to one.
+\end{proof}
+
+\subsection{Failure at the improved threshold}
+
+If $\tau=r_0+a$ the line threshold is sharp. This
+includes degree one whenever $r_0=\sigma_1(x)$.
+Use one chart and stride update $C$ on one progression
+as in Theorem~\ref{oi:reset}, refining its stride $H$
+to at least two. On that progression use the same
+records $(u_j,0)$. Elsewhere choose a member $l$
+of that progression with $l=\sqrt j+O(1)$ and store
+\[
+                      (u_l,Q(u_l)x_j-P(u_l))
+\]
+in affine output coordinates. Use the same decoder
+and step as in Theorem~\ref{oi:reset}. The parent
+index $l-H$ escapes but is sublinear, which violates
+the line conclusion. If $x$ is not birational onto
+its image this example also violates recovery.
+On any infinite subset outside the progression,
+the powers determining $u_l$ on its chart and the
+powers $e^j$ are jointly dense in $T^2$ by the
+minimal-block argument of \S\ref{sl:sharp}.
+Recovery would put the second torus variable in the
+field generated by the first variable and the
+observation of the second. Specialize the first
+variable generally to obtain a rational inverse,
+a contradiction.

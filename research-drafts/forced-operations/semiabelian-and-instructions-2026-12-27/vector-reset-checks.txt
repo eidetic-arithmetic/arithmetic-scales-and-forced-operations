@@ -1,0 +1,6 @@
+With 2 outputs, one reset step passes all 16 positions on 42 registers.
+With 3 outputs, one reset step passes all 16 positions on 93 registers.
+The residue check exercises a rank drop modulo two. The exact face still meets both blocks.
+Six stable shifts recover every vertex and mixed monomial in the three-variable block.
+Exact elimination tests both unequal slopes and opposite parity at equal slopes.
+The equal-slope, matching-scale control has a zero leading equation.

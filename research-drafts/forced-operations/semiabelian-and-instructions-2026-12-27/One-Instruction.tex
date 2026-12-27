@@ -26,9 +26,8 @@
 \newcommand{\Mult}{\mathcal M}
 \title{One instruction above the character rank\\[5pt]
 \large A finite set of monomial charts for arbitrary numerical records}
-\author{Jason Gray and Nick Etz\\[3pt]\small Tensor Galois research notes}
+\author{Tensor Galois research notes}
 \date{27 December 2026}
-\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
 \begin{document}
 \maketitle
 
@@ -56,7 +55,19 @@ rational map extending a given chart yields a decision over
 number fields and a description of all successful degrees.
 We give an effective lower bound on the rank of every
 recurrent word of instructions using a single presentation
-of all translates. For scalar observations one extra register always suffices for one decoder and one singular instruction. The saving in decoders compared with arbitrary invertible menus at that same width can be arbitrarily large.
+of all translates. For scalar observations one extra register always suffices for one decoder and one singular instruction. The saving in decoders compared with arbitrary invertible menus at that same width can be arbitrarily large. For vector observations a single quadratic decoder can require
+as many extra registers as the dimension of the output span,
+even with arbitrary switching. Below the static width plus
+the dimension of the observed variety we recover the torus
+point at every late position, with slopes from one finite
+set at every fixed depth. In this range every word used
+with positive upper density has rank at least the full
+dynamic minimum. At that minimum even arbitrary menus
+therefore have the invertible decoder criterion.
+One register above the static width, for image dimension
+at least two, we reduce arbitrary singular menus over
+number fields to finite coefficient systems and decide
+existence on split real tori with algebraic input.
 \end{abstract}
 
 \section{The coefficient criterion}\label{oi:main}
@@ -458,6 +469,25 @@ Use \eqref{oi:seeds}, splitting the depths modulo $N$.
 
 \input{singular-separation}
 
+\input{vector-resets}
+
+\input{sparse-lines}
+
+\input{switching-resets}
+
+\input{anchor-programs}
+
+\input{density-rank}
+
+\input{finite-bridges}
+
+\input{return-rank}
+
+\input{thin-bridges}
+
+\input{independent-translation}
+\input{linear-stride}
+
 \begin{thebibliography}{9}
 \bibitem{Orbit} Tensor Galois,
 \href{https://github.com/Jason1649/Math/blob/8a874d4a2/research/tensor-galois/forced-operations/Orbit-Readings.tex}{What an arbitrary reading of a multiplicative orbit forces},
@@ -465,5 +495,16 @@ Theorems 1.1 and 4.1.
 \bibitem{Charts} Tensor Galois,
 \href{https://github.com/Jason1649/Math/blob/2b4509e5f/research/tensor-galois/forced-operations/Residue-Charts.tex}{How many decoders does a torus orbit need?},
 \S\S1--4.
+\bibitem{Corvaja} P. Corvaja,
+\href{https://www.numdam.org/item/ASNSP_2007_5_6_4_561_0.pdf}{Rational fixed points for linear group actions},
+Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{6} (2007), 561--597.
+\bibitem{FMZ} C. Fuchs, V. Mantova and U. Zannier,
+\href{https://arxiv.org/abs/1412.4548}{On fewnomials, integral points and a toric version of Bertini's theorem},
+Theorem~1.2 and \S1.7.
+
+\bibitem{Zannier} U. Zannier,
+\href{https://arxiv.org/abs/1001.3079}{Hilbert irreducibility above algebraic groups},
+Theorem~1 and Proposition~2.1.
+
 \end{thebibliography}
 \end{document}

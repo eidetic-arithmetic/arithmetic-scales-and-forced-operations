@@ -1,0 +1,12 @@
+Dropping one of the 30 product twists misses every index congruent to 29 modulo 30.
+The 100 separate square, cube and fifth-power maps have maximum degree five.
+The degree-only exponent is 60. The simultaneous exact exponent for these powers is 30.
+The translate based at minus one can omit its origin without losing the generic lift.
+A genuine half-speed bridge moves source minus 19 and anchor minus 17 to the new anchor origin.
+Its common decoder denominator is negative. The sparse register has 41 reduced numerator terms.
+Stride six works separately but fails under the common anchor stride.
+Stride 36 reaches both reserved progressions modulo 12 via the tested adjustments.
+The Cayley fraction descends by the cross-product test while neither part is fixed.
+The step is a square over the splitting field, but its two roots have norm minus one.
+A Laurent quadratic root turns monic with four terms after shifting negative exponents.
+Reducing the original fraction first would expose 47 numerator terms.

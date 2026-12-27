@@ -1,0 +1,262 @@
+\section{Recovery below the cost of an independent observation}\label{sl:section}
+
+Return to arbitrary observation and decoder degree, with
+arbitrary finite menus including singular instructions.
+Fix the choices at each position of a code with escape.
+Let $\rho=\dim\overline{x(T)}$ and write $\sigma=\sigma_b(x)$
+for the static width of \S\ref{ts:chapter} in the chosen
+version. In particular $\rho$ measures algebraic dimension,
+which can be smaller than the dimension of the affine span.
+Write $j^{(l)}$ for the index reached after $l$ steps,
+with $j^{(0)}=j$.
+
+\begin{thm}\label{sl:main}
+If $r<\sigma+\rho$, the following hold.
+\begin{enumerate}
+\item A fixed finite list of rational formulas over $k$
+recovers $s_j$ from $y_j$ at every sufficiently late
+position, including on arbitrarily sparse subsets.
+The choice among the formulas need not be given.
+\item There is a finite set of positive rational numbers,
+independent of $l$, such that for each fixed $l\ge1$
+the pairs $(j,j^{(l)})$ lie, with finitely many exceptions,
+on finitely many affine lines with slopes in that set.
+A containing set of slopes is computable from the
+character support, $r,b$ and the output dimension
+alone, including no slopes greater than one. The lines
+and exceptional set may depend on $l$.
+\end{enumerate}
+\end{thm}
+
+The proof uses the inverse in \cite[Lemma~2.1]{Charts}
+for a primitive pair of powers. Above character rank the
+records may lie in proper subvarieties. The role of
+Corollary~\ref{ts:dimension} is to bound the dimension
+available on those subvarieties.
+
+\subsection{A fixed comparison on each class}\label{sl:windows}
+
+We make precise the simultaneous chart information we
+will need. It holds even without the inequality on $r$.
+
+\begin{lem}\label{sl:ancestor}
+There is a finite partition of the late indices such
+that on each infinite class there are a fixed bounded
+visit with index $t=t(j)$, the affine word $A$ up to
+that visit, its decoder $F$, a comparison word $C$ and
+an integer $h\ne0$, with
+\begin{equation}\label{sl:compare}
+         F(C^n A y_j)=x(s_t e^{hn})\qquad(n\ge0)
+\end{equation}
+as cleared identities. The points $A y_j$ belong to the
+stable affine image of $C$. On the class $s_t$ is given
+by fixed rational functions of $y_j$.
+
+If $x$ is Laurent and decoding polynomial, for each
+$\alpha$ in the support there is a polynomial
+$D_\alpha$ of degree at most $b$ on the register space with
+\[
+                  D_\alpha(Ay_j)=s_t^\alpha.
+\]
+For each record in the class there is one affine
+monomial chart $Y(z)$ over $k$ through $Ay_j$ such that
+\begin{equation}\label{sl:chart}
+      F(Y(z))=x(s_t z),\qquad
+      D_\alpha(Y(z))=(s_t z)^\alpha
+                         \quad\text{for all these }\alpha .
+\end{equation}
+For a split torus the nonconstant part of $Y$ is a sum
+of distinct nonzero rational weights with independent
+coefficient vectors over $k$.
+\end{lem}
+
+\begin{proof}
+Use the partition and the first conclusion of
+Lemma~\ref{oi:shared}, taking the visit from the
+large set $I'$ of positions with fixed offsets across
+the class. The length there can be increased so this
+set also suffices for \cite[Lemma~2.3]{Orbit}. That
+lemma gives the rational functions for $s_t$ after
+a finite refinement. Escape allows the table argument
+as in \S\ref{oi:switch} even if distinct starting records
+reach a common index. To check the stable image assertion,
+the rows chosen for \eqref{oi:span} have it by the
+parallel comparison. The coordinates $1,y_j$ occur
+in that spanning list since $0\in S$, so the chosen
+starting records affinely span all the starting records
+of the class. Apply $A$.
+
+In the polynomial case apply Vandermonde inversion to
+the functions $F(C^n Y)$ for $0\le n<|S|$, using the
+distinct bases $e^{h\alpha}$. At a given exponent
+choose any component with nonzero coefficient and
+divide out that coefficient. This gives $D_\alpha$,
+using split coordinates over a splitting field for
+the characters. For $\alpha=0$ use $D_0=1$.
+To see the assertion on the chart,
+use the spectral projection of \S\ref{oi:extract}
+on the stable affine image of $C$ and the identities
+\eqref{sl:compare}. Apply it to the whole list
+$F(C^n Y)$, each of which reads $x(s_t e^{hn}z)$
+on the same chart by shifting the identities.
+Vandermonde inversion now gives \eqref{sl:chart}.
+One uses the actual projected weights divided by
+$h$ here, without replacing their pattern. For the
+split torus the distinct projected spectral spaces
+are defined over $k$ and in direct sum, as in
+\S\ref{vr:section}. Omit zero vectors and absorb
+weight zero into the constant term.
+\end{proof}
+
+
+\subsection{Uniform directions}\label{sl:uniform}
+
+\begin{proof}[Proof of Theorem~\ref{sl:main}]
+Take a class of Lemma~\ref{sl:ancestor}, with
+$s_t=H(y_j)$. We bound the relations uniformly in
+the entire code. Use enough visits in $I'$ to provide
+a fixed number $u$ of distinct offsets $a_i$ from $t$,
+where $u>Z(|qS|)$ for $q=(n+1)\binom{r+b}{b}$ as in
+the proof of Theorem~\ref{ts:main}. Here $n$ is the
+number of outputs. Each visit reads $G_i(y_j)$ for a
+fixed decoder composed with an affine word. Fix any
+further visit $l\ge0$. Partition by the affine word
+up to that visit and the decoder there, so its observation
+is $G(y_j)$. The degrees of $G_i,G$ are at most $b$,
+independently of $l$.
+
+Consider the constructible set of $(z,w)\in T^2$
+for which some $y\in\A^r$ satisfies
+\begin{equation}\label{sl:incidence}
+       G_i(y)=x(e^{a_i} z)\quad(1\le i\le u),
+                  \qquad G(y)=x(w)
+\end{equation}
+with all denominators nonzero. We claim this set
+is not dense. Otherwise an irreducible component
+of the incidence with $y$ retained dominates $T^2$.
+In its function field the translates at the $u$
+offsets give the static presentation \eqref{ts:def}
+by the rank argument of Theorem~\ref{ts:main}.
+Consequently $z$ is rational in $y$ and
+\[
+             \dim\overline{\{y\}}\le d+r-\sigma
+\]
+by Corollary~\ref{ts:dimension}, where the closure
+means the image closure on this component. But
+$(z,G(y))=(z,x(w))$ has dimension $d+\rho$ by
+dominance. This contradicts the hypothesis.
+
+The nondensity gives a nonzero Laurent equation
+on $(z,w)$ from a \emph{bounded} support. Indeed in
+\eqref{sl:incidence} take the coefficients of all
+maps and the $u$ translating points as parameters
+and eliminate $y$ over algebraically closed fields.
+Write the answer as a finite disjunction of conjunctions.
+After specialization discard empty clauses. In each
+remaining clause some equality is nonzero as a Laurent
+polynomial on $T^2$, since inequalities alone give
+an open subset. Multiply one such equality per clause.
+The possible supports are bounded effectively by the
+formula before specialization. This uses only the data
+in the theorem. The estimate $u$ likewise uses only
+these data.
+
+Substitute $(s_t,s_{j^{(l)}})$ in this equation.
+Apply \cite[Lemma~2.1]{Orbit} to the two indices. In each
+minimal vanishing block the ratios of terms are
+constant on each class of a finite partition.
+For two distinct monomials in such a block, let
+$(\alpha,\beta)\ne(0,0)$ be their exponent difference.
+Differences of rows in that class satisfy
+\[
+              \alpha\,\Delta t+\beta\,\Delta j^{(l)}=0
+                    \qquad\text{in }L,
+\]
+by injectivity of character evaluation at $e$.
+Both indices escape, so on an infinite class this
+forces a positive rational slope from a fixed finite
+set. Take also $l=0$ to relate $t$ to $j$ and divide
+the slopes. Decrease gives the upper bound one on
+each infinite class. This proves the second assertion.
+
+Finally on the lines for $(t,j)$ use a primitive
+direction $(p,q)$ with $p,q>0$. Starting from a
+fixed pair of values $c_1,c_2$ on the orbit, the map
+\[
+                    u\longmapsto(c_1u^p,x(c_2u^q))
+\]
+is birational onto its image. As in the recovery
+argument of \cite[\S2]{Charts}, a second generic point
+would differ by a $p$-torsion translation whose
+$q$th power fixes $x$, impossible by coprimality.
+The inverse succeeds off finitely many positions
+by the one-variable zero bound, since the parameters
+are powers of $e$ and $j$ is distinct. Apply it to
+$(H(y_j),x_j)$ and return $c_2u^q$. All formulas
+may be taken over $k$. In detail the formulas for
+$H$ can be expressed in affine $k$-coordinates
+and averaged over the splitting group since their
+values at the assigned records are rational over $k$.
+All conjugate denominators remain nonzero there.
+The birational inverse descends by uniqueness.
+If a formula into an ambient affine space is only
+known to land on $T$ at the assigned points, its
+coordinates there are all that is asserted.
+\end{proof}
+
+\begin{cor}\label{sl:loss}
+Under the hypotheses of Theorem~\ref{sl:main} there
+is an integer $M$ such that for each fixed length $l$,
+every sufficiently late path of length $l$ has at most
+$M$ steps of slope less than one, using the single-step
+lines there. All other steps subtract members of a fixed
+finite set of positive integers.
+\end{cor}
+\begin{proof}
+At fixed length pass to each sequence of single-step
+lines occurring infinitely often. The product of their
+slopes lies in the same fixed finite set by comparing
+with the $l$-step lines on an infinite class. Thus the
+minimum slope and the largest one below unity bound
+the number of strict contractions. If there are none
+use $M=0$. Escape takes care of the finite exceptions
+at each of the $l$ visits.
+\end{proof}
+
+
+\subsection{Failure at equality}\label{sl:sharp}
+
+For every $1\le\rho\le d$, both conclusions can fail
+simultaneously at $r=\sigma+\rho$ with one instruction
+and one rational decoder over $\Q$. On the split
+torus with $d$ coordinates partition the coordinates
+into $\rho$ nonempty blocks $B_l$. Use distinct prime
+coordinates for $e$, initial point $1$ and
+\[
+              x_l(z)=\sum_{i\in B_l}(z_i+z_i^{-1}).
+\]
+The translation stabilizer is trivial, the image is
+dense in $\A^\rho$, and the values are distinct on
+the positive orbit. Use degree $b=d+1$, writing
+$x=P/Q$ with $Q=\prod_i z_i$. Then $\sigma=d$
+by the rank bound and the direct presentation. On
+even indices $j$ store $(e^j,0)$. On odd indices set
+$l=2\lfloor\sqrt j\rfloor$ and store
+\[
+             (e^l,Q(e^l)x(e^j)-P(e^l)).
+\]
+Use the decoder $(u,v)\mapsto(P(u)+v)/Q(u)$ and
+step $(u,v)\mapsto(e^{-2}u,0)$. The parent of a
+late odd index is $l-2$ and that of an even index
+is $j-2$. This gives escape and violates the
+single-step line assertion.
+
+Any infinite subset of the odd pairs $(e^l,e^j)$
+is dense in $T^2$. A Laurent relation would force
+infinitely many index pairs on one affine line
+by the same minimal-block argument, impossible
+since $l$ tends to infinity sublinearly. Thus a
+rational formula recovering $e^j$ at infinitely
+many odd records would recover $w$ rationally from
+$(z,x(w))$ on $T^2$. Inverting one coordinate of
+$w$ rules this out, even with complex coefficients.

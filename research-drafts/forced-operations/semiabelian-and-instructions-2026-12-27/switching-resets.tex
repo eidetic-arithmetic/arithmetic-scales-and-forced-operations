@@ -1,0 +1,234 @@
+\section{The full reset cost even with arbitrary switching}\label{sr:section}
+
+The bound in Theorem~\ref{oi:reset} is sharp for a
+single decoder even against arbitrary finite instruction
+menus. We use larger blocks than in \S\ref{vr:section}.
+Their different sizes will rule out exchanges of
+quadratic forms between outputs.
+
+\begin{thm}\label{sr:main}
+For each $m\ge2$ take the observation of
+\S\ref{vr:section} with block sizes
+\[
+              n_l=32m^2\,3^{l-1}\quad(1\le l\le m),
+                \qquad d=\sum_l n_l.
+\]
+Over $\Q$, and over every subfield of $\R$, the exact
+widths with polynomial decoders of degree at most two
+and arbitrary finite menus of affine instructions are
+\[
+   \begin{array}{c|c}
+    \text{one decoder}& d+m\\
+    \text{two or more decoders}&d .
+   \end{array}
+\]
+One rank-$d$ instruction attains the first bound
+and one invertible instruction attains the second.
+\end{thm}
+
+All coefficients of the observations and of the
+two attaining constructions are rational. For the
+lower bound it suffices to work over $\R$.
+
+\subsection{A chart at an ancestor}\label{sr:chart}
+
+The rank argument and upper bounds of
+\S\ref{vr:section} apply block by block. The static
+width is $\sigma=d$, by the rank bound and the
+monomial presentation on the cover with the half
+weights. The observation has image dimension $m$.
+
+Suppose a code has a single decoder $F$ on
+$r=d+s$ registers with $0\le s<m$. In
+Lemma~\ref{vr:leading} use real vectors instead
+of rational ones. Its proof uses just rational
+exponents, coefficient comparison and linear
+algebra, giving at least $n_l-4s$ selected axes
+in each block and at least $d-2ms-2s$ altogether.
+Thus for each chart $Y$ at index $t$ there is a
+real subspace
+\[
+         W=\bigoplus_l W_l,\qquad
+         w_l=\dim W_l\ge n_l-4s,\qquad
+         h=\operatorname{codim}_{\R^r}W\le 2ms+3s
+\]
+on which the quadratic part of each $F_l$ is a
+definite quadratic form on the $l$th block of
+sign $(-1)^t$, pulled back by the coordinate
+projection. The intersection of any two such
+spaces is nonzero. On a nonzero vector there
+some output component has nonzero quadratic part.
+All charts of this one decoder therefore have
+the same index parity.
+
+Charts exist by Lemma~\ref{sl:ancestor} on at least
+one infinite class of the original code. Apply
+the lemma starting at the infinitely many indices
+$j$ of the opposite parity. Fix an infinite class
+of these starts, its word $A$ and visit index
+$t=t(j)$. By Theorem~\ref{sl:main} restrict further
+to one affine line and write
+\[
+              j=j_0+a q,\qquad t=t_0+a' q,
+                           \qquad a\ge a'>0,
+\]
+using an actual pair as base point and integers
+$q,a,a'$. Indeed $t\le j$ and both escape.
+
+Use the ancestor chart of that base point and
+its space $W$. The polynomials
+$D_{li}=D_{2\delta_{li}}$ on the ancestor space
+have degree at most two and satisfy
+\begin{equation}\label{sr:vertex}
+  D_{li}(Ay_j)=e^{2t\delta_{li}},\qquad
+  (D_{li})_2|_W=e^{2t_0\delta_{li}}u_{li}^2 .
+\end{equation}
+Here $u_{li}$ is the indicated coordinate on $W$,
+zero if unselected. Use \eqref{sl:chart} followed
+by Lemma~\ref{vr:leading}. The same polynomials
+work on the entire class for the first equality.
+
+Let $B$ be the linear part of $A$. The joint vertex
+values in \eqref{sr:vertex} have closure of dimension
+$d$ since their exponents are independent, the
+indices $t$ escape, and every infinite subset of
+the powers of $e$ is dense. Thus $\rank B\ge d$ and
+the projective closure $\overline V\subset\mathbf P^r$
+of the initial records $y_j$ has dimension at least
+$d$. All projective dimensions below are over $\C$.
+
+For any linear space $U\subseteq\R^r$ of dimension
+greater than $m$, view $\mathbf P(U)$ at infinity.
+The projective intersection theorem gives
+\begin{equation}\label{sr:lower}
+       \dim(\overline V\cap\mathbf P(U))\ge
+                  \dim U-1-s > \dim U-1-m .
+\end{equation}
+We will find $U$ with at least $m$ independent
+conditions in the sense of codimension. We can
+choose different spaces for the two slope cases.
+
+\subsection{A strictly smaller ancestor slope}\label{sr:strict}
+
+Suppose $a>a'$. For each output use the elimination
+of \S\ref{vr:section} with $F_l(y)$ in the leading
+variable and $D_{li}(Ay)$ in the other variables.
+In detail the roots in block $l$ satisfy
+\[
+              T_i^{2a'}=c_iD_{li}(Ay)^a,\qquad
+              c_i=e^{(a'j_0-at_0)2\delta_{li}}\ne0.
+\]
+At each actual record a choice gives $P(T)=F_l(y)$.
+The product of $F_l(y)-P(T)$ over all root choices
+is polynomial in $F_l$ and the $D_{li}\circ A$.
+By the weight calculation there, before substitution
+its greatest total degree terms come only from its
+constant coefficient in the leading variable.
+
+Use $W_l'=W_l\cap\operatorname{im}B$ and take $U$
+mapping isomorphically by $B$ onto $\bigoplus_l W_l'$.
+Each $W_l'$ has codimension at most $s$ in its own
+block. By \eqref{sr:vertex} the predicted top equation
+at infinity on $U$ is the product of $P(T)$, up to sign,
+with $T_i=0$ on unselected axes and
+\[
+      T_i=\xi_i u_{li}^{\,\kappa},\qquad
+      \kappa=a/a'>1,\qquad \xi_i\in\C^*
+\]
+on selected ones, using the coordinates of $By$.
+We show this polynomial is nonzero on $W_l'$.
+
+Drop the at most $s$ coordinates identically zero
+on $W_l'$. Near a generic point choose analytic
+branches in the remaining coordinates. If the product
+is identically zero, one branch
+$f=P((\xi_i u_i^\kappa)_i)$ vanishes on an open
+part of this linear space, suppressing $l$.
+Writing $S=\sum_i T_i$, its ambient Hessian is
+a matrix of rank at most one plus a diagonal with
+entries
+\[
+     2\kappa \xi_i u_i^{\kappa-2}
+          \big((2\kappa-1)T_i+(\kappa-1)S\big).
+\]
+At a generic point at most $s+1$ of these entries
+vanish. Indeed simultaneous identical vanishing
+makes those $T_i$ equal, so the corresponding
+nonzero linear coordinates are proportional on
+$W_l'$. Their number minus one cannot exceed the
+codimension. The ambient Hessian thus has rank at
+least $w_l-2s-2$. Restricting a bilinear form to a
+subspace of codimension at most $s$ loses at most
+$2s$ more. Since $w_l>4s+2$, this contradicts
+vanishing of the restricted Hessian.
+
+The predicted degree is consequently attained
+and the top equations are valid on the intersection.
+They are nonzero polynomials in disjoint blocks of
+independent coordinates on $U$. Their common zero
+locus has codimension $m$, contradicting
+\eqref{sr:lower}.
+
+\subsection{Equal slopes and mixing between blocks}\label{sr:equal}
+
+Now $a=a'$. Use
+\[
+                    U=W\cap B^{-1}(W)
+\]
+of codimension at most $h$ in $W$. Here
+$j_0-t_0$ is odd. As in \S\ref{vr:section}, eliminate
+the roots with $T_i^2=c_iD_{li}(Ay)$ for
+$c_i=e^{(j_0-t_0)2\delta_{li}}<0$.
+In the homogeneous equation at infinity substitute
+the quadratic parts on $U$. On removing the common
+sign $(-1)^{t_0}$, the resulting product has factors
+of the form
+\begin{equation}\label{sr:pencil}
+       Q_l(y)=R_l(y_l)+S_l((By)_l).
+\end{equation}
+Both forms $R_l,S_l$ are real positive definite on
+$W_l$. Indeed the square roots in the second term
+give a common complex phase with square of sign
+$(-1)^{t_0+1}$ times nonzero real diagonal scales
+and independent signs on the selected axes. The
+minus in $F_l-P$ gives the displayed plus.
+The first form is just the signed restriction of
+the quadratic part of $F_l$. The second comes from
+the same positive definite $P$. Here $y_l$ and
+$(By)_l$ mean projections in $W$.
+
+
+Choose one factor for each $l$. In any nontrivial
+real linear combination let $l$ be the last index
+with nonzero coefficient. Restrict it to
+\[
+         \{y\in W_l\cap U:(By)_i=0\ \text{for }i<l\}.
+\]
+All earlier forms vanish there and the last one is
+definite. Consequently the rank of the combination
+is at least
+\[
+      w_l-h-\sum_{i<l}w_i
+          \ \ge\ 32m^2-4s-h\ >\ 4m.
+\]
+In particular none of the top products vanish
+identically, so these equations do come from the
+leading homogeneous parts. The argument does not
+require $B$ to preserve a single block.
+
+Every nontrivial complex linear combination has
+rank greater than $2m$, by taking a nonzero real
+or imaginary part, which has rank at most twice
+the complex rank. Hence the simultaneous zero locus
+of the chosen $Q_l$ has codimension at least $m$
+in $U_\C$. Indeed at points with independent
+gradients the assertion follows by the Jacobian
+criterion. Points of dependent gradients lie in
+the union of the kernels of the combinations
+parametrized by $\mathbf P^{m-1}$, of dimension at
+most $\dim U-(2m+1)+(m-1)$ by the fibre bound.
+This works for each of the finitely many factor
+choices, so the same codimension bound holds for
+the products. As $\dim U\ge r-2h>m$, this again
+contradicts \eqref{sr:lower}. This proves
+Theorem~\ref{sr:main}.
