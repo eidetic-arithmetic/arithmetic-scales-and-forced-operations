@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\len}{\operatorname{np}}
+\setlength{\emergencystretch}{1.5em}
+\title{Products of nilpotent subgroups in finite linear groups\\[2pt]
+\large A logarithmic bound independent of the number of representations}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite group with a faithful family of complex representations
+of degrees at most $n$ is a setwise product of $O(\log(2n))$
+nilpotent subgroups. The dependence on $n$ is optimal in order
+even for permutation groups. No bound on the size of the family
+is needed. The main step permits different local factorizations
+to start and finish at different times. When a new simple factor
+is linked diagonally to an older one, its remaining factors are
+specified by the progress already made on the older copy.
+As an application, for a fraction $e^{-E}$ of a conjugate
+orbit of log size $M$, the multiplicative rank of the observed
+complementary pairs is $\gg MU/(\log U)^2$ at large
+$U=\log(\sqrt M/(1+E))$.
+\end{abstract}
+
+\section{The number of subgroups}
+
+For a finite group $G$ let $\len(G)$ be the least $l\ge0$
+for which there are nilpotent subgroups $N_1,\ldots,N_l$
+of $G$ such that
+\[
+                           G=N_1\cdots N_l
+\]
+as sets. Every element is required to be a product in
+the displayed order with one element from each subgroup.
+There is no normality, conjugacy or uniqueness requirement.
+The empty product is the trivial group.
+For nontrivial finite groups the minimum is finite by
+taking a list of cyclic subgroups covering the group.
+Each factor can be enlarged to an inclusion-maximal
+nilpotent subgroup of $G$ without affecting the equality.
+No assertion about maximal proper subgroups of $G$ is needed.
+
+\begin{theorem}\label{t:main}
+If a finite group $G$ embeds in a product of groups
+$\GL_{n_i}(\C)$ with $n_i\le n$, then
+\[
+                        \len(G)\ll\log(2n)
+\]
+with an absolute constant. This holds also for every
+section of $G$, meaning a quotient of a subgroup.
+\end{theorem}
+
+Throughout, logs are natural unless indicated otherwise.
+Only finitely many factors are needed for faithfulness,
+by choosing one detecting each nonidentity element.
+The statement for sections follows from the subgroup
+case by taking images of the factors.
+The proof uses the classification of finite simple groups.
+
+\paragraph{Sharpness in order.}
+For $n\ge2$ we have
+\[
+             \len(\Sym(n))\ge \frac{\log(n!)}{(n-1)\log2}
+                           =\log_2 n-O(1) .
+\]
+Indeed every nilpotent permutation group on $n$ letters
+has order at most $2^{n-1}$. It suffices to prove this
+on transitive orbits, taking products. In a faithful
+transitive action of a nilpotent group, the point
+stabilizer splits over Sylow subgroups, so the coset
+action is the product of transitive actions of those
+subgroups on $n_p$ points with $\prod_p n_p=n$.
+Each action is faithful by faithfulness of the whole.
+Thus the order is at most
+$\prod_p p^{(n_p-1)/(p-1)}\le2^{\sum_p(n_p-1)}\le2^{n-1}$
+by Legendre's formula. The bound on $\len$ follows by
+cardinality. Permutation matrices give a faithful
+representation of degree $n$.
+
+\paragraph{Orbit consequence.}
+On any finite set with a $G$-action and at any point
+$x$ there is a nilpotent subgroup $N\le G$ with
+\[
+                  \log|Nx|\gg\frac{\log|Gx|}{\log(2n)} .
+\]
+In fact the largest orbit size at $x$ among nilpotent
+subgroups bounds their sizes at every translate of $x$
+by conjugation. Successively applying the factors gives
+the assertion. The same applies to sections.
+
+\section{Scheduling parts of a normal series}
+
+Let $\mathcal B$ consist of direct products of a finite
+abelian group and finitely many nonabelian simple groups,
+allowing either part to be trivial. Normal subgroups
+and quotients of a group in $\mathcal B$ again lie there.
+This follows by taking commutators with individual
+simple coordinates. A normal subgroup contains each
+simple factor to which it projects nontrivially.
+A subdirect product of members of $\mathcal B$ belongs
+to $\mathcal B$ as well. Its nonabelian part is a
+product of diagonal simple groups on disjoint sets
+of coordinates, with isomorphisms allowed in the
+diagonals. To see this first project onto all simple
+coordinates, adding one at a time. The kernel at the
+previous step projects normally to the new coordinate.
+If the projection is onto then that factor is independent.
+Otherwise the new surjection is from the previous
+product, hence factors through a single simple factor
+by commutation and normality of the images.
+This entire nonabelian projection is realized with
+abelian coordinates trivial by taking commutators.
+The remaining part is abelian.
+
+\begin{lemma}[Lifting]\label{l:lift}
+In a surjection of finite groups, every nilpotent
+subgroup of the target is the image of a nilpotent
+subgroup of the source.
+\end{lemma}
+\begin{proof}
+Choose a subgroup minimal under inclusion mapping
+onto the specified group. Its kernel lies in every
+maximal subgroup by minimality. Thus each maximal
+subgroup is normal by the same fact in a finite
+nilpotent group. This implies nilpotence. Indeed,
+if the normalizer of a Sylow subgroup were proper,
+put it in a maximal subgroup, which would be normal.
+Sylow conjugacy inside that maximal subgroup implies
+that the latter together with the normalizer generates
+the whole group, a contradiction.
+\end{proof}
+
+Consider integer times $1,\ldots,L$. A list of tests
+on a finite group $G$ is specified as follows.
+For each $i$ fix a start $s_i$ and finish $e_i$
+with $1\le s_i\le e_i\le L$. Starting at $K_1=G$,
+the tests beginning at time $a$ are homomorphisms
+$\pi_i:K_a\to D_i$ with $D_i\in\mathcal B$. Put
+\[
+       K_{a+1}=K_a\cap\bigcap_{i:e_i=a}\ker\pi_i .
+\]
+The kernels and maps are determined without choosing
+any nilpotent factorizations. Say that $i$ is active at
+$a$ if $s_i\le a\le e_i$.
+
+\begin{lemma}\label{l:schedule}
+Suppose $K_{L+1}=1$, every active projection
+$\pi_i(K_a)$ is normal in $D_i$, and
+\[
+                     \len(S)\le e_i-s_i+1
+\]
+for every simple nonabelian direct factor $S$ of $D_i$.
+Then $\len(G)\le L$.
+\end{lemma}
+
+\begin{proof}
+Write $P_a$ for the joint image of $K_a$ in the
+active tests. By the observations above it is a product
+of an abelian subgroup and diagonal simple groups, after
+dropping trivial projections. At the start of a time
+step, for each diagonal simple group $T$ we maintain
+a list of nilpotent subgroups of $T$ with length at
+most
+\[
+              \min_{i\text{ meeting }T}(e_i-a+1),
+\]
+where the minimum is over active tests containing
+a coordinate of $T$. An empty list is permitted.
+The product of a list will specify the permitted
+remaining values on $T$.
+
+Write $R_a$ for the elements of $K_a$ whose image
+has permitted remaining values on all diagonal groups,
+with no constraint on the abelian coordinates.
+Initialize at $a=1$ using a shortest full factorization
+on each diagonal group. Such a list meets the length
+bound by the duration assumption, and $R_1=G$.
+
+Form a nilpotent subgroup of $P_a$ from its entire
+abelian part and the first subgroup of each nonempty
+list, using the identity for empty lists.
+Lift it to a nilpotent subgroup $N_a$ of $K_a$ by
+Lemma~\ref{l:lift}. For any $g\in R_a$, choose the
+first factors of its allowed products and its abelian
+component simultaneously, then choose a preimage
+$n\in N_a$ with those values. The element $n^{-1}g$
+has trivial abelian component in $P_a$, and each
+simple value belongs to the product of the list with
+its first factor removed. In particular all tests
+finishing now are trivial on $n^{-1}g$, by the length
+bound. Thus $n^{-1}g\in K_{a+1}$.
+
+To define the next lists, keep first just the coordinates
+of the continuing tests. The image of $K_{a+1}$ there
+is obtained from $P_a$ by making finishing coordinates
+trivial and projecting. This removes precisely the
+diagonal groups with a coordinate in a finishing test,
+and leaves all other diagonal groups independent
+on their old coordinates. The abelian part can shrink.
+Adding newly active tests now gives a group projecting
+onto this continuing image. In its diagonal description
+each continuing diagonal group is the projection of
+exactly one new diagonal group, isomorphically. Two
+continuing groups cannot be joined since their joint
+projection remains a direct product. Nor can an old
+diagonal split into independent groups since the old
+coordinates remain identified.
+
+Transport the shortened list by that isomorphism.
+Any newly attached coordinate has a full duration
+at least the minimum number of factors for this simple
+group. The transported list is no longer than that
+minimum, since it started as a shortest list. Therefore
+the length bound holds also for those coordinates.
+On all completely new diagonal groups use shortest full
+lists. Allow all abelian coordinates again. This proves
+$R_a\subseteq N_a R_{a+1}$ with lists determined
+independently of $g$. At the end $R_{L+1}=\{1\}$.
+Iterating proves the assertion.
+\end{proof}
+
+\section{Bounds for one local action}
+
+\begin{lemma}\label{l:simple}
+Every nonabelian finite simple group other than
+alternating groups is a product of a bounded number
+of nilpotent subgroups. Also
+$\len(\Alt(n))\ll\log n$ for $n\ge5$.
+\end{lemma}
+\begin{proof}
+By classification it suffices outside the alternating
+groups and bounded exceptions to treat groups of Lie
+type. The theorem of Garonzi, Levy, Mar\'oti and
+Simion \cite{GLMS} gives $G=UU^-UU^-$ with $U,U^-$
+opposite unipotent Sylow subgroups. These are nilpotent.
+
+For the alternating groups we recall a permutation
+construction to deal with parity. First $\Sym(n)$
+is the product in a fixed order of at most
+$2\lceil\log_2 n\rceil$ elementary abelian two-groups.
+Use a fixed matching of all but possibly one letter.
+Divide the letters into halves of sizes
+$\lceil n/2\rceil,\lfloor n/2\rfloor$, taking one
+from each pair into each half and the singleton into
+the first. The product of the swap group of this
+matching, the permutations internal to the halves,
+and the same swap group covers $\Sym(n)$.
+Indeed for a given permutation draw the bipartite
+multigraph from the matched parts at input to those
+at output, with one edge for each letter sent.
+Every vertex has degree two except for the possible
+two singleton parts. Colour edges alternately in
+the cycles. The possible path joining the singletons
+has odd length, so its edges can be coloured
+alternately with the first colour at both ends.
+Independent swaps at the input and output align
+these colours with the two halves. Recurse on the
+halves simultaneously, padding shorter lists by
+identities, to get the stated bound.
+
+Fix a transposition $\tau$. For an even permutation
+written as a product $b_1\cdots b_h$ in these swap
+groups, let $\epsilon_i$ be the parity of the prefix
+through $i$, with $\epsilon_0=\epsilon_h=0$.
+The adjusted factors
+\[
+                  \tau^{\epsilon_{i-1}} b_i\tau^{\epsilon_i}
+\]
+are even and have the same total product.
+For the $i$th group $B$ let $B^+=B\cap\Alt(n)$.
+If it has an odd member $s$, every adjusted factor
+is in the fixed product
+\[
+        \langle s\tau\rangle\, B^+\,
+        \langle s\tau\rangle\,(\tau B^+\tau).
+\]
+Indeed an odd $b_i$ has the form $se=es$, $e\in B^+$,
+so the odd cases give $e(s\tau)$ or $(s\tau)^{-1}e$.
+The even cases use just $B^+$ or its conjugate. If
+$B$ has only even permutations, omit the cyclic
+groups. This proves the logarithmic bound.
+\end{proof}
+
+Call a series of a finite group admissible if all
+terms are normal in that group, it runs from the
+group down to the identity, and every layer lies
+in $\mathcal B$. Give each layer duration the maximum
+of one and the numbers $\len(S)$ for its nonabelian
+simple factors.
+
+\begin{lemma}\label{l:local}
+For a primitive permutation group on $a\ge2$ letters
+or a finite primitive irreducible complex linear group
+of degree $a\ge1$, there is an admissible series of
+total duration $O(\log(2a))$.
+\end{lemma}
+
+\begin{proof}
+We give the finite group inputs, using the two local
+lemmas of \cite[Section 4]{Cost}.
+First a finite group $B$ has a characteristic admissible
+series of length
+\[
+                   O\big(\log(2+\log|B|)\big)
+\]
+by \cite[Lemma 4.2]{Cost}. Namely, iterate the smallest
+normal subgroup giving quotient in $\mathcal B$.
+Its existence follows from subdirect closure. The cited
+length bound uses Newman's theorem on the derived
+length of soluble linear groups \cite{Newman} and the
+Schreier conjecture on outer automorphism groups of
+simple groups. We use the length bound on groups of
+log order $O((\log(2a))^4)$. For those groups each
+alternating factor has degree $O(1+(\log(2a))^4)$
+by its order. Thus by Lemma~\ref{l:simple} the total
+duration of this characteristic series is
+\[
+                       O((1+\log\log(3a))^2)
+                            = O(\log(2a)).
+\]
+
+Next, in the permutation case, or in the linear case
+after quotienting by scalars, \cite[Lemma 4.1]{Cost}
+gives a normal product of alternating groups of
+degrees at most $8a$, possibly empty, with quotient
+of log order $O((\log(2a))^4)$. We recall the input
+for this reduction. For permutation groups Mar\'oti's
+primitive group theorem \cite[Theorem 1.1]{Maroti}
+gives either bounded exceptions, log order
+$O((\log(2a))^2)$, or a group between $\Alt(l)^k$
+and $\Sym(l)\wr\Sym(k)$ on $\binom lj^k$ letters
+in product action. The quotient in this last case
+has order at most $2^k k!$ with $k=O(\log(2a))$.
+
+For primitive linear groups the generalized Fitting
+theorem gives, modulo scalars, a normal product of
+simple component images. Their projective representation
+degrees $b_i\ge2$ have product at most $a$ by the
+tensor product decomposition of one irreducible
+constituent on the components. Alternating component
+degrees are at most $8b_i$ and their outer actions
+cost a factor at most four each. For the other
+components, classification and the projective
+degree bounds of Landazuri--Seitz \cite{LS} give
+log orders $O((\log(2b_i))^2)$, thus log automorphism
+orders $O((\log(2b_i))^4)$ even by counting images
+of generators. Permuting $O(\log(2a))$ components
+and acting on the Fitting subgroup cost
+$O((\log(2a))^2)$ in log order. These are the estimates
+proved in \cite[Lemma 4.1]{Cost}.
+
+Use the characteristic series above on the quotient
+of small log order. The normal alternating product
+needs just one layer of duration $O(\log(2a))$ by
+Lemma~\ref{l:simple}, and the linear case has at most
+one additional layer for the scalars.
+\end{proof}
+
+\section{Combining the actions}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the forest of \cite[Section 4]{Cost} for the given
+faithful family. More explicitly, take as roots all
+irreducible summands of the given representations.
+In each choose a transitive system of linear blocks
+of smallest dimension. The stabilizer acts irreducibly
+and primitively on a block since a subspace or a finer
+system would propagate across the blocks. Use these
+blocks as leaves. A primitive summand is already a leaf.
+On a nontrivial block system take a maximal chain of
+permutation block systems from the whole to singletons.
+The nodes are the parts in these systems and represent
+the sums of their linear blocks. Every non-leaf node
+has $a\ge2$ equal-dimensional children and its stabilizer
+acts primitively on those children by maximality.
+
+The local action at a node is its stabilizer's permutation
+action on the children, or its linear action at a leaf.
+Use Lemma~\ref{l:local} for its image. Choose series
+equivariantly on conjugate nodes. This is possible because
+all terms are normal in the local group. At a node assign
+successive intervals to its successive layers, with the
+specified durations, immediately after the intervals
+of its ancestors. Roots begin at time one.
+Along any path, the product of all branching numbers
+and the final leaf dimension is the root dimension.
+Every branching costs $O(\log a)$ and the leaf of
+dimension $b$ costs $O(\log(2b))$, so the maximum
+finish time is $O(\log(2n))$.
+
+To apply Lemma~\ref{l:schedule}, at the start of each
+interval use as test the local homomorphism into
+the corresponding layer. These tests are defined
+on $K_a$ at the start time $a$, since all ancestors'
+tests are finished and the earlier local layers
+are trivial on $K_a$. In particular $K_a$ preserves
+the node individually. The kernels $K_a$ are normal
+in $G$ by induction, since all tests finishing at
+a given time have equivariant kernels as a family.
+Hence the projection of $K_a$ at any active node is
+normal in the local group by conjugation by its
+stabilizer. The induced image is normal in the active
+layer, as required. The final kernel is trivial by
+faithfulness and completion of the linear tests at
+the leaves. The scheduling lemma now proves the
+theorem.
+\end{proof}
+
+\section{Sampling binary conjugates}
+
+Let $G$ be any finite group of automorphisms of a
+number field, $x\ne0,1$ in that field, and $P$ a
+nonempty subset of $X=Gx$. Put
+\[
+   M=\log|X|,\quad E=\log(|X|/|P|),\quad
+                   U=\log\frac{\sqrt M}{1+E}.
+\]
+\begin{corollary}\label{c:samples}
+For sufficiently large $U$, with an absolute constant,
+\[
+       R=1+\rk\left\langle
+           (z/z',(1-z)/(1-z')):z,z'\in P\right\rangle
+                \gg \frac{MU}{(\log U)^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+We improve the last step of \cite[Section 7]{Spectral}.
+Use $t=R/U$ and assume $t\le cM$ there, for a sufficiently
+small fixed constant $c$, since otherwise the result
+follows. We recall the three estimates from that proof
+just before it uses the number of remaining layers.
+There is a finite group $\bar H$ acting on a rational
+space of dimension $n_0\le 2R$, with a vector $w$ on
+which
+\begin{enumerate}
+\item $\log|\bar H w|\ge M/2$,
+\item $\log|Nw|\ll t\log U$ for every nilpotent
+subgroup $N\le\bar H$,
+\item the kernel $K$ after processing all scales at
+least $U^{30}$ in the forest of its complexified
+representation has $\log[\bar H:K]\ll t$.
+\end{enumerate}
+The second estimate uses the full abelian orbit bound
+of \cite[Corollary 6.2]{Spectral} after removing the
+residual representation and the central weight argument
+of \cite[Lemma 2.1]{Cost}. The third uses displacement
+on odd-order elements and \cite[Section 4]{Sparse}.
+In the notation of that forest, $K$ acts by scalars
+on already processed leaves and preserves each maximal
+unprocessed block of dimension at most $2U^{30}$.
+Thus it has a faithful family of representations with
+this degree bound.
+
+Theorem~\ref{t:main} gives $\len(K)\ll\log U$.
+Every nilpotent subgroup of $K$ also has log orbit
+$O(t\log U)$ at all $K$-translates of $w$ by conjugation.
+The product bound gives
+\[
+            M/2\le\log|\bar H w|
+                  \le\log[\bar H:K]+\log|Kw|
+                  \ll t(\log U)^2 .
+\]
+This proves the corollary.
+\end{proof}
+
+\paragraph{Checks.}
+The script \path{nilpotent_products_check.py} checks
+four overlapping tests on $\Alt(5)\times\Alt(5)$,
+including identification through an outer automorphism,
+and the matching construction on $5{,}912$
+permutations, with its parity correction on $2{,}956$
+even permutations, in degrees two through seven.
+These are finite examples. The asymptotic bounds use
+the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GLMS} M. Garonzi, D. Levy, A. Mar\'oti and
+I. I. Simion,
+\href{https://doi.org/10.1515/jgth-2015-0051}
+{\emph{Minimal length factorizations of finite simple
+groups of Lie type by unipotent Sylow subgroups}},
+J. Group Theory \textbf{19} (2016), 337--346.
+\bibitem{Maroti} A. Mar\'oti,
+\emph{On the orders of primitive groups},
+J. Algebra \textbf{258} (2002), 631--640.
+\bibitem{LS} V. Landazuri and G. M. Seitz,
+\emph{On the minimal degrees of projective representations
+of the finite Chevalley groups},
+J. Algebra \textbf{32} (1974), 418--443.
+\bibitem{Newman} M. F. Newman,
+\emph{The soluble length of soluble linear groups},
+Math. Z. \textbf{126} (1972), 59--70.
+\bibitem{Cost} Jason Gray mathematics programme,
+\emph{Prime costs in the rank of a Galois orbit},
+companion \path{orbit-cost.tex}.
+\bibitem{Sparse} Jason Gray mathematics programme,
+\emph{Keeping a sparse sample of conjugates},
+companion \path{sparse-orbits.tex}.
+\bibitem{Spectral} Jason Gray mathematics programme,
+\emph{Sparse samples of finite linear orbits},
+companion \path{spectral-orbits.tex}.
+\end{thebibliography}
+\end{document}

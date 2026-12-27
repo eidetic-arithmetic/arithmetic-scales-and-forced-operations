@@ -1,0 +1,6 @@
+Prime interpolation: 9 register/degree pairs and 39 consecutive positions verified, including zero registers and degree zero
+Projective recurrences: t=2 reads four x-values and at most two full points; t=3 reads five full points
+Sixth full point: the forced t=3 projectivity has cross-product residual 3 in coordinate 0 modulo 11; t=4 reads all six
+Shift divisor: Abel exhaustion rules out 3t-1 for positive windows; the sharp t=2 determinant has zeros P,2P,3P,-8P and both double poles
+Seven x-values at t=3: six attained over Q; the seventh needs a cubic field, with three real embeddings
+The normalized elimination cubic reduces to c^3+67c^2+43c+52 modulo 79; all seven cubic-field denominators are nonzero

@@ -1,0 +1,242 @@
+\section{Arbitrary orders of multiples over a number field}\label{er:main}
+
+A new denominator prime imposes an order on the local sizes in
+a recurrence. This works even if the positions are unrelated to
+the order of the multiples on the curve.
+
+\begin{thm}[Reordered readings]\label{er:order}
+Fix an elliptic curve $E$ over a number field $K$ of degree $D_0$
+and $f\in K(E)$ with pole divisor $d[O]$, $d>0$. There is a
+computable $C=C(E,K,f)$ with the following property. For any
+point $P\in E(K)$ of infinite order and any distinct positive
+integers $n_1,\ldots,n_N$ in any order, suppose the values
+\[
+                       z_i=f(n_i P)
+\]
+are consecutive outputs of one linear form on a linear state of
+dimension $t$ with one fixed update, over $\C$. Then
+\begin{equation}\label{er:estimate}
+                    N\le (4D_0+3)t+C.
+\end{equation}
+With $r$ affine registers, one instruction and polynomial decoding
+of degree $b$, the sharp order is $\binom{r+b}{b}$ for reading
+$x$ alone or both coordinates, even with arbitrary gaps and
+complex machine data.
+\end{thm}
+
+Changing some signs of the indices is also allowed when their
+absolute values remain distinct. We give the positive-index proof.
+
+\subsection{Two estimates for a linear sequence}
+
+We use absolute logarithmic heights, writing $h$ on numbers and
+projective tuples. The affine height of a list is its height
+after adjoining $1$. It is at most the sum of individual heights.
+
+\begin{lem}[Reading a recurrence from the middle]\label{er:height}
+After discarding at most $t$ initial terms, any $2t$ consecutive
+values in a linear reading as in Theorem~\ref{er:order} determine
+a recurrence over $K$ valid throughout the remaining interval.
+If these $2t$ values have individual heights at most $H_0$, every
+remaining value within $l$ steps of this block has height at most
+\[
+            2t(H_0+1)+ l\big(2t^2(H_0+1)+\log(2t)\big).
+\]
+\end{lem}
+\begin{proof}
+Pass to the stable image of the update and extend that orbit in
+both directions using the inverse there. By Cayley--Hamilton the
+bi-infinite scalar sequence has a recurrence of order at most
+$t$ with nonzero end coefficients. The zero sequence is immediate.
+Take its minimal order $s\ge1$. At every start $i$ the square
+Hankel matrix $(z_{i+a+b})_{0\le a,b<s}$ is invertible. Otherwise
+a nontrivial combination of the first $s$ shifts vanishes for $s$
+consecutive positions. It obeys the same recurrence, hence vanishes
+identically, contradicting minimality. Thus $s$ can be read as
+the rank of the $t$-rowed square Hankel matrix in the block.
+
+Use the $s$ by $s+1$ consecutive Hankel rectangle. Its maximal
+minors give the recurrence coefficients $[c_0:\cdots:c_s]$ by
+alternating signs. They lie projectively in $K$ and have height
+at most
+\[
+                  s(2tH_0)+\log(s!)\le 2t^2(H_0+1).
+\]
+Indeed each determinant is a sum of at most $s!$ products of
+degree $s$ in the entries of the block. A forward or backward
+step on a window of $s$ entries increases its affine height by
+at most $h([c_0:\cdots:c_s])+\log(2t)$. Use the homogeneous
+matrix for the step, clearing by its nonzero end coefficient
+at every place. The bound follows by iteration.
+\end{proof}
+
+\begin{lem}[One-sided growth]\label{er:jump}
+Let a sequence in a nonarchimedean valued field obey a nonzero
+constant-coefficient recurrence of order at most $t$. Suppose
+$|z_i|$ is strictly larger than the preceding $t$ norms and
+that there are $t$ further positions. Among the next $t$ norms
+some norm is strictly larger than $|z_i|$. The first such
+position again strictly dominates its preceding $t$ norms.
+The same assertion holds with time reversed.
+\end{lem}
+\begin{proof}
+In $\sum_{a=0}^s c_a z_{j+a}=0$ take the rightmost coefficient
+of maximal norm, say $c_e$. Put $j=i-e$. If all following
+norms in the relation were at most $|z_i|$, the term $c_e z_i$
+would strictly dominate all others. At the first increase the
+preceding window consists of old smaller terms and terms of norm
+at most $|z_i|$.
+\end{proof}
+
+\subsection{The prime at the largest index}
+
+Choose a short Weierstrass model and exclude a finite set of
+finite places containing those where the coefficients are not
+integral, those dividing six or the discriminant, and those
+where $f$ fails to be regular off $O$ or its leading term
+at $O$ fails to be a unit times the prescribed pole.
+For example, write $f$ as a polynomial in $x,y$ of $y$-degree
+at most one, clear denominators and exclude also the primes
+of the leading coefficient in pole order.
+
+For every sufficiently large positive $n$ there is an unexcluded
+prime $\mathfrak p$ first dividing the denominator ideal of
+$x(nP)$ at $n$. This follows from \cite[Theorem~1.2]{Verz},
+uniformly in $P$. To see the uniformity when excluding places,
+at each excluded place take a sufficiently small open subgroup
+of $E(K_{\mathfrak p})$ on which every nonzero point has
+nonintegral $x$. Its index is finite by compactness, so a
+non-torsion point already has some multiple of at most that
+index with nonintegral $x$. The indices are effective by the
+reduction filtration on a local minimal model and the change of
+coordinates at the identity.
+
+At the chosen place the reduction of $P$ has exact order $n$.
+Consequently, with $p$ the rational prime below it,
+\begin{equation}\label{er:prime}
+       n\le\# E(\kappa(\mathfrak p))\le 2p^{D_0}+1\le3p^{D_0}.
+\end{equation}
+We also have
+\begin{align}
+ |f(mP)|_{\mathfrak p}>1 &\ \Longleftrightarrow\ n\mid m,\label{er:multiple}\\
+ |f(k nP)|_{\mathfrak p}>|f(k' nP)|_{\mathfrak p}
+      &\ \Longleftrightarrow\ v_p(k)>v_p(k').\label{er:strict}
+\end{align}
+For the second assertion take the parameter $u=-x/y$ at $O$.
+On a nonzero point in the kernel of reduction $|f|=|u|^{-d}$.
+The formal series for multiplication by an integer $a$ is
+$au+O(u^2)$ with integral coefficients. Hence a unit preserves
+the parameter norm and $p$ strictly decreases it, also in the
+ramified case. This proves both assertions without a logarithm
+radius assumption. See \cite[Chs.~IV, VII]{Sil} for the reduction
+filtration and the formal group.
+
+\begin{proof}[Proof of Theorem~\ref{er:order}]
+Write $h_*=\widehat h(P)>0$ for the canonical height. Uniformly
+in $m\ge1$,
+\begin{equation}\label{er:can}
+                  |h(f(mP))-d m^2 h_*|\le C_0
+\end{equation}
+with $C_0$ effective. Indeed $h(f)$ differs from $(d/2)h(x)$
+by a bounded amount. Locally, for large $|x|$ one has $|y|$
+comparable to $|x|^{3/2}$ and a single term of $f$ dominates
+by the distinct pole orders. For bounded $|x|$ both $|y|$ and
+$|f|$ are bounded. The constants are computable from coefficients,
+with exact equality of the positive logarithms after scaling
+by $d/2$ at all the unexcluded finite places. The comparison
+of $h(x)$ with twice canonical height uses the degree-four
+duplication map on the $x$ line. Bounds from its coefficients
+and resultant sum in a geometric series. The positive heights
+$h_*$ have an effective lower bound depending only on $E,K$.
+Enumerate all $K$-points with $x$-height below an effective
+bound containing all points of canonical height at most one.
+Detect torsion by reduction at two good places of distinct
+residue characteristics, then approximate positive heights
+until positive lower bounds are certified. See also
+\cite[Ch.~VIII]{Sil}.
+
+Discard at most $t$ initial positions as in
+Lemma~\ref{er:height}. Put $l=2D_0t$ and leave a margin of
+$l$ positions at both ends. Suppose the middle has at least
+$2t$ positions. Let $n$ be its largest index and $i$ the
+position where it occurs, so $n\ge2t$. Use the first and
+last $2t$ readings in the middle in Lemma~\ref{er:height}
+for extrapolation into the respective margins. By
+\eqref{er:can} every observed index $m$ in the retained
+interval satisfies
+\begin{equation}\label{er:max}
+                             m^2\le C_1 t^3 n^2
+\end{equation}
+with $C_1$ independent of $P,t,n$.
+
+For $n$ above the primitive divisor threshold take
+$\mathfrak p$ as in \eqref{er:prime}. In at least one direction
+from $i$ there are $t$ other positions in the middle. All their
+indices are smaller than $n$, so all are integral at
+$\mathfrak p$ by \eqref{er:multiple}. Put that direction in the
+past. The norm at $i$ exceeds one. Apply Lemma~\ref{er:jump}
+successively $2D_0$ times in the other direction, possible
+by the margins. At the last increase \eqref{er:strict} forces
+an index $m$ with
+\[
+                 m\ge n p^{2D_0}\ge n(n/3)^2 .
+\]
+In view of \eqref{er:max} this gives $n^4\le81 C_1 t^3$.
+Since $t\le n/2$, it bounds $n$ by a constant for the fixed
+data. Thus the middle has at most $2t+C$ positions in all
+cases. Restoring the margins and the initial positions
+proves \eqref{er:estimate}. Proposition~\ref{ew:prime-window}
+proves the matching order.
+\end{proof}
+
+The local argument uses a linear recurrence of the actual readings.
+An arbitrary denominator depending on the state need not preserve
+such a recurrence. For rational readouts of consecutive translates
+the determinant proof in \S\ref{ew:count} has no such restriction.
+
+
+\subsection{Short certificates on specified sets of multiples}
+
+Here is a complementary finite obstruction for a prescribed
+periodic spectrum, valid also on a selection of positions. Use
+the integral short model over $\Q$ and let $I$ be a set of $k$
+positive indices. In the denominator of $x(nP)$ in lowest terms
+retain just the prime powers with primes absent in the denominators
+at smaller indices of $I$. Call the resulting integer $D_n$.
+In any integer relation on these $x$ coordinates the coefficient
+of the largest index used must be divisible by $D_n$ at that
+index. This follows at each retained prime by integrality of
+all the previous terms. The calculation needs only gcd's.
+
+\begin{prop}\label{er:pack}
+Suppose $D_n\ge B\ge2$ throughout $I$. If the $k$ readings in any
+order at distinct positions $j$ are sums
+$\sum_{\lambda\in\Lambda} a_\lambda\lambda^j$ with fixed coefficients
+and a Galois-stable set $\Lambda$ of $s$ roots of unity, then
+\[
+                            B^k\le (1+k(B-1))^s .
+\]
+\end{prop}
+\begin{proof}
+In the real $s$-dimensional space of tuples indexed by $\Lambda$
+respecting complex conjugation, form all sums of the evaluation
+vectors $(\lambda^j)_\lambda$ with digits $0,\ldots,B-1$.
+They are distinct by the denominator condition after applying
+the coefficients. Their pairwise sup distances are at least one,
+since a nonzero difference in any coordinate is an algebraic
+integer and all its conjugates occur. Translate the digit sets
+to center them. The open sup balls of radius $1/2$ are disjoint
+and lie in the ball of radius $(1+k(B-1))/2$. Compare volumes.
+\end{proof}
+
+For $P=(3,5)$ on $y^2=x^3-2$, the test requires $s\ge15$
+on the fifteen indices $6,\ldots,20$. In a separate check take
+all primitive roots of orders $2,3,5$. Reduction modulo the
+product of the three cyclotomic polynomials gives a relation
+with coefficients in $\{-1,0,1\}$ in ten consecutive positions,
+and none in nine. The primitive denominator parts exclude that
+relation in every ordering of the indices $3,\ldots,12$.
+The scripts \texttt{elliptic\_divisors.py} and
+\texttt{check\_elliptic\_divisors.py} give the finite checks.
+They also illustrate \eqref{er:strict} at $5$ with indices
+$2,10,50,250$ and respective $x$ valuations $-2,-4,-6,-8$.

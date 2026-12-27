@@ -1,0 +1,8 @@
+Denominators: primitive parts certified by gcd at all 42 multiples; first eight (1, 10, 171, 383, 12660211, 13246967, 58809175344521, 113259286337279)
+Good reductions: seven ranks checked by exact denominator scans and point counts; omitting index 2 makes 5 available again at index 4
+Fourier supports: nine exact recurrence and ternary checks; orders (2,3), (2,3,5), (2,3,4,5) first admit ternary relations at 5, 10, 13
+Integral norms of 1-T on orders (1,2,3,5) are (0,2,3,5); a separate exact Hankel check retains the nilpotent zero root
+Reordered intervals: all permutations excluded for ternary lengths 5, 10, 13, and for weighted recurrence lengths 4, 8, 10
+Centered packing: intervals [2,10], [4,10], [6,20], [10,26], [20,42] require dimensions at least 7, 7, 15, 17, 23
+One-sided recurrence: rightmost unit at 1 forces record positions (3, 5, 7, 9, 11); position 4 is integral
+Actual elliptic jumps: n=(2, 10, 50, 250) gives v_5(x(nP))=(-2, -4, -6, -8)

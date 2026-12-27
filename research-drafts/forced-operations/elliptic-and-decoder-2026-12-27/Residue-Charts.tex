@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={How many decoders does a torus orbit need?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small How many decoders does a torus orbit need?}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}\newcommand{\T}{\mathbb T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/262de7a8afb020d02ff2a1f95458ae3df1184f5a/research/tensor-galois/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\orb}[2]{\href{https://github.com/Jason1649/Math/blob/8a874d4a244a168e6d6a37ed0eec07a512a9d1d5/research/tensor-galois/forced-operations/Orbit-Readings.tex\#L#1}{#2}}
+\newcommand{\prices}[2]{\href{https://github.com/Jason1649/Math/blob/6ec59a94f2aa0fcf832cc80906fc4cee527b6e06/research/tensor-galois/forced-operations/Decoder-Prices.tex\#L#1}{#2}}
+\newcommand{\torsors}[2]{\href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/tensor-forms/Tensor-Orbits.tex\#L#1}{#2}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\A}{\mathbb A}
+\title{How many decoders does a torus orbit need?\\[4pt]
+\large Reconstruction on every late record at the character rank}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A rational observation of a dense cyclic orbit can forget
+directions, have positive-dimensional fibres and have poles.
+Give an arbitrary code as many scalar registers as the rank
+of its observable lattice. We classify every late record of
+a finite affine descent. After a finite refinement each readout
+is the observation of a translated isogeny in affine coordinates.
+This gives an exact minimum number of bounded-degree decoders
+over a number field, and all extension degrees attaining any
+given budget. One fixed instruction gives a simpler answer.
+It can require strictly more decoders than two instructions.
+\end{abstract}
+
+\section{The experiment and the answer}\label{spec}
+
+Use a field $k\subseteq\C$, a torus with step $e$ having
+Zariski dense powers, an initial point $s_0$ and a nonconstant
+rational observation $x$. All are over $k$ and the two points
+are $k$-rational. In split coordinates write
+\[
+             [1:x]=[Q:P_1:\cdots:P_n]
+                       =\sum_{\alpha\in S} v_\alpha s^\alpha
+\]
+with no common nonunit Laurent factor. Work throughout on the
+\orb{45}{observable torus} $T$ with character lattice
+$L=\Z(S-S)$, translating $S$ to include zero. Put
+$d=\rank L$. The translation stabilizer of $x$ on $T$ is
+trivial, including its finite part. This follows by comparing
+primitive tuples under translation. The Galois action on $L$
+is defined because a second primitive presentation differs by
+a common Laurent unit. Set $s_j=s_0e^j$ and $x_j=x(s_j)$.
+The observations are defined and pairwise distinct on a tail
+by the \orb{674}{one-step lemma}.
+
+Store $y_j\in k^d$ at each sufficiently late index. No formula
+for the assignment is required. A fixed finite list of
+$k$-affine instructions supplies a step
+$y_j\mapsto y_{j'}$, $j'<j$ and $j'\to\infty$ with $j$.
+A fixed finite list of decoders on the $d$ registers supplies
+$x_j$ at $y_j$. Each is over $k$ with a common denominator
+and numerator vector of total degrees at most $b\ge1$, and
+the denominator is nonzero where used. Alternatively require
+polynomials. Choices at every index are free. Singular affine
+instructions are allowed. Fewer than $d$ registers are impossible
+by the \orb{102}{observable translation theorem}. We are
+asking about the rank boundary. Some budgets require more
+than $d$ registers altogether.
+
+\subsection*{A finite list of charts}
+List the full-rank maps
+\[
+       J:L\hookrightarrow\Z^d
+\]
+equivariant for a permutation action on the $d$ letters, up to
+reordering the letters. The action, if it exists, is determined
+by $J$. Keep a map for rational decoding if one integral
+translate of $JS$ lies in
+$\Delta_b=\{a\in\N^d:\sum a_i\le b\}$, where $0\in\N$.
+For polynomial decoding require $x$ Laurent and all the
+exponents of $x$ itself to map into $\Delta_b$, with no
+translation. These lists are finite: images of a basis of the
+rational span chosen in $S-S$ have entries between $-b$ and $b$.
+
+Write $R_J$ for the torus of the permutation lattice and
+$\phi_J:R_J\to T$ for the isogeny induced by $J$. In the
+permutation vector space, descended to $k$ and given any
+$k$-basis, $R_J$ is the open of nonvanishing split coordinates.
+Let $H$ be any common multiple of all the absolute determinants
+of the retained $J$ in lattice bases. If the list is empty
+the experiment is impossible. Form the charts
+\[
+    f_{J,t}(w)=x\big(s_t\phi_J(w)\big),\qquad 0\le t<H .
+    \tag{1}
+\]
+Two charts are equivalent when precomposition by a
+$k$-affine isomorphism of the vector spaces takes one rational
+map to the other. Each equivalence class covers the residues
+$t$ occurring among its members.
+
+\begin{thm}[Exact decoder count]\label{main}
+The least number of decoders is the least number of these
+classes covering all residues modulo $H$. One may use a
+common backward stride $H$ and invertible affine instructions.
+Over a number field this is a finite decision and construction.
+
+With just one affine instruction the least number is
+\[
+                \min_J a_J,\qquad
+   a_J=\operatorname{ord}\big(e\bmod \phi_J(R_J(k))\big)
+               \text{ in } T(k)/\phi_J(R_J(k)).                \tag{2}
+\]
+The same formula holds with any finite number of instructions
+when $k(x)=k(T)$.
+\end{thm}
+
+\begin{thm}[All degrees of successful fields]\label{degrees}
+Fix a number field $k$, data over $k$, a decoder count and
+degree bound, and either kind of decoding. The positive degrees
+of extensions admitting the rank experiment form an effectively
+computable finite union of positive parts of finitely generated
+additive submonoids of $\N$. This holds both for a finite menu of
+instructions of unrestricted size and for one instruction.
+\end{thm}
+
+The answer concerns all late records. In particular a decoder
+may occur on an arbitrarily sparse set. A translation extracted
+on a positive proportion of a path alone would leave that
+possibility open.
+
+\section{A torus value at every position}\label{windows}
+
+We first recover rational functions before looking for linear
+coordinates. The following facts from \emph{What an arbitrary
+reading of a multiplicative orbit forces} will be used.
+\begin{itemize}
+\item \orb{159}{Lemma 2.1} partitions solutions of finitely many
+Laurent equations in the $s_{j_i}$. On each class, replacing
+$s_{j_i}$ by $s_{j_i}u^{\delta_i}$ preserves the equations
+identically in $u\in T$ for any integral combination $\delta$
+of differences of rows. In particular every infinite set of
+distinct indices gives a dense subset of $T$.
+\item \orb{198}{Lemma 2.2} applies to a table of scalar
+observations represented by quotients of linear forms in a
+common row vector of length $D$. After a finite partition,
+there are at most $2D(D-1)$ kinds of columns, equality of
+kind meaning constant difference of indices on that class.
+For an infinite collection of rows we may assume only that
+every column index escapes, discarding finite classes. In the
+proof the only use of distinctness down columns is to avoid
+$\delta_i=0$ in the span of differences. Escape on every
+infinite class suffices.
+\item \orb{264}{Lemma 2.3} recovers the whole torus value from
+the observations at any sufficiently large number $u_0$ of
+distinct fixed offsets. A finite list of rational determinant
+formulas suffices at the points of definition. These formulas
+recover the characters in $S-S$ and hence every basis character.
+\end{itemize}
+
+\begin{lem}\label{recovery}
+One can refine the decoder labels into finitely many labels $i$
+so that, after discarding a finite prefix, each carries a
+dominant rational map $h_i:\A^d\dashrightarrow T$ over $k$
+satisfying
+\[
+             h_i(y_j)=s_j\quad\text{at every assigned point},
+             \qquad F_i=x\circ h_i
+             \quad\text{as rational maps},
+\]
+where $F_i$ is the original decoder. Every infinite subset with
+one refined label has Zariski dense records in $\A^d$.
+\end{lem}
+\begin{proof}
+Choose a successful instruction and decoder at each index and
+follow the chosen steps. Take
+$N>2D(D-1)(u_0-1)$ consecutive visits starting at each
+sufficiently late $j$, with $D=\binom{d+b}b$. All $N$
+indices escape with the starting index by induction. Partition
+by the fixed finite word and the list of decoder choices. A
+nonconstant scalar coordinate of $x$ is read at all visits by
+quotients of linear forms in the monomials through degree $b$
+of the starting record. Apply the table assertion. On each
+infinite class, $u_0$ columns have fixed offsets from the first
+of those columns, all distinct since indices decrease. The
+first of the selected columns need not be the starting column.
+
+By the determinant assertion and a further finite partition
+there is a fixed rational map $h$ of the starting record giving
+$s_l$, where $l$ is this selected index. All its denominators
+are nonzero on the retained rows. Since $l$ escapes, every
+infinite subset has records dense in $\A^d$: the closure of
+the records maps dominantly to the $d$-dimensional torus, so
+has dimension at least $d$. Here and below these arguments
+can first be made over the algebraic closure.
+
+Let $F$ be the decoder at the start. The image closure of
+$(h,F)$ has dimension $d$. Take equations for that closure
+and substitute $(s_l,x(s_j))$, clearing denominators.
+By the partition assertion, on a further infinite class the
+pairs $(l,j)$ lie on one integral affine line. Indeed two
+independent differences would fill $T\times T$ under the
+substitutions: one can use both substitutions successively
+since the ratios in each vanishing block are constant under
+both, as in the \orb{174}{proof of Lemma 2.1}. Equivalently
+a Laurent monomial ratio fixed by two independent differences
+has zero exponent in both variables. The resulting image would
+contain $T\times\overline{x(T)}$, of dimension greater than $d$.
+
+Use the primitive direction $(p,q)$ of the line, both entries
+positive by escape. With a fixed row supplying $c_1,c_2\in T(k)$,
+the relevant map is
+\[
+                  u\longmapsto(c_1u^p,\ x(c_2u^q)).
+                  \tag{3}
+\]
+It is birational onto its image. The only alternatives over a
+general first coordinate have the form $\zeta u$ for
+$\zeta\in T[p]$. An alternative agreeing generically in the
+second coordinate would put $\zeta^q$ in the translation
+stabilizer of $x$. Coprimality forces $\zeta=1$. This gives
+generic injectivity and the assertion in characteristic zero.
+The values $u$ in the class are distinct powers of $e$ up to
+repetitions of finite multiplicity. Thus the inverse succeeds
+off a finite set by the one-variable zero assertion. Applying
+that inverse to $(h,F)$ and then $u\mapsto c_2u^q$ recovers
+the starting value $s_j$. The composition is legitimate because
+both image closures have dimension $d$ and the actual pairs
+are dense in each.
+
+The resulting maps descend to $k$ by equality on the dense
+$k$-records with their $k$-values. This also proves $F_i=x\circ
+h_i$ as a rational identity. The partitions and all finite
+discards have been made only finitely many times.
+\end{proof}
+
+\section{An affine chart at every position}\label{charts}
+Form a finite directed graph on the infinitely used refined
+labels, retaining edges $i\xrightarrow{A} j$ used infinitely
+often, with $A$ the actual affine instruction. After dropping
+a finite prefix all input labels and edges lie here. Every vertex
+has an outgoing edge. An edge has invertible $A$, since its
+outputs are dense by escape and Lemma~\ref{recovery}.
+
+\begin{lem}\label{edges}
+For each edge there are positive integers $p\le q$ and a point
+$c\in T(k)$ with
+\[
+                     (h_j\circ A)^q=c\, h_i^p .                \tag{4}
+\]
+On a directed cycle every ratio $p/q$ is one and the
+composition $B$ around the cycle satisfies
+\[
+                     h_i\circ B=e^{-a} h_i
+                  \quad\text{for some integer }a>0 .
+                  \tag{5}
+\]
+\end{lem}
+\begin{proof}
+The closure of $(h_i,h_j\circ A)$ has dimension $d$. As in
+Lemma~\ref{recovery}, the successful pairs of indices on the
+edge are partitioned into finitely many affine lines and a
+finite set. Use an infinite line of primitive direction $(q,p)$
+in input-output order. Both entries are positive and $p\le q$
+by decrease. The equality on the line gives (4) by density.
+
+Fix a nonzero character $\alpha$ and measure the degree of
+$h_i^\alpha$ as the larger degree of its coprime numerator
+and denominator. It is positive. An affine isomorphism preserves
+this degree and powers multiply it. Thus on every cycle the
+product of the ratios is one. Each is at most one, so each
+is one. The primitive directions are $(1,1)$. Every corresponding
+constant in (4) is $e^{-a_i}$ with $a_i>0$ by actual decrease.
+Compose the rational identities along the graph cycle. No
+particular record has to run around that cycle.
+\end{proof}
+
+\begin{thm}[All late records]\label{all}
+At every vertex there are an equivariant full-rank $J$, an
+invertible affine change $U$ over $k$ into the permutation
+vector space, and $c\in T(k)$, such that
+\[
+                       h_i=c\,\phi_J\circ U.                    \tag{6}
+\]
+All records with this label are in the open $U^{-1}R_J$.
+\end{thm}
+\begin{proof}
+Start at a vertex on a cycle. Over a splitting field, each
+$h_i^\alpha$ is a quotient of coprime eigenpolynomials of $B$
+in (5). Indeed, the two coprime polynomials after substitution
+have the same quotient up to a scalar, so each has changed by
+a scalar. Eigenvalues on polynomials are products of eigenvalues
+of the linear part with repetitions, including the empty product,
+by the degree filtration and triangularization. Their group
+must therefore contain $e^{-aL}$, of rank $d$. There are only
+$d$ linear eigenvalues. They are multiplicatively independent,
+distinct and different from one.
+
+Translate the unique fixed point to zero. In linear eigenform
+coordinates the eigenpolynomials are monomials, since their
+eigenvalues are all distinct on distinct monomials. Normalize
+each eigenform to take value one on a common $k$-vector avoiding
+the finitely many kernels. Galois now permutes these forms
+without scalar factors. Uniqueness of Laurent monomials gives
+(6), with $J$ equivariant and $c$ rational over $k$. Dominance
+makes the exponent matrix full rank.
+
+Every other vertex has a directed path to a cycle. In (4)
+pull the target coordinates back by the invertible $A$. Each
+$p$-th power of a source character is a scalar times a
+Laurent monomial in these same affine coordinates. Unique
+factorization gives a Laurent monomial times a scalar for the
+source character itself. Its integer exponent matrix is
+$(q/p)J_j$ in this ordering. Equivariance and descent again
+follow by uniqueness. This propagates (6) back to all vertices.
+
+Finally if a split coordinate vanishes at an assigned point,
+some character of $h_i$ has nonzero order along that coordinate
+hyperplane, by full rank. The character or its inverse cannot
+be regular there. This contradicts the defined torus value
+from Lemma~\ref{recovery}.
+\end{proof}
+
+\section{Paying for a decoder}\label{count}
+\begin{lem}\label{degree}
+The degree tests in Section~\ref{spec} are exact for
+$x(c\phi_J(w))$, independently of $c\in T(k)$.
+\end{lem}
+\begin{proof}
+In the Laurent ring the substituted primitive tuple remains
+coprime. A common prime divisor would have codimension-one
+image under the finite isogeny and translation and would force
+a common prime divisor of the original tuple. Thus every
+polynomial presentation of the new map is a common Laurent
+multiple of the substituted tuple. The convex hull of its
+combined support is the Minkowski sum of the original image
+hull and the multiplier hull, by maximizing a generic linear
+functional. If the result lies in the degree simplex, so
+does a translate by any monomial of the multiplier. Conversely
+a permitted translate supplies a polynomial presentation.
+For a polynomial readout the denominator must already be a
+Laurent unit, by the same coprimeness, and one checks the
+actual exponents after division.
+
+The computation works in split coordinates. Invertible affine
+linear changes preserve the degree budget. In descended
+coordinates search for a numerator vector and common denominator
+satisfying the rational identity. These are linear coefficient
+equations over $k$ and one avoids the subspace of zero
+denominators. A solution over the splitting field gives one
+over $k$. For polynomials use denominator one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, unrestricted menu]
+By (6), each original decoder on a refined label is affinely
+equivalent to a translated isogeny readout of the indicated
+degree. If $j\equiv t\bmod H$ is used with that label, then
+$c$ and $s_t$ differ by a point of $\phi_J(R_J(k))$. Indeed
+$s_j$ differs from $c$ by such a point, and the multiplication
+map $[H]$ on $T$ factors through $\phi_J$ over $k$ by the
+integral equivariant map $H J^{-1}$. Multiplication by the
+lifting point on $R_J$ is an invertible $k$-linear map on its
+vector space. Thus (1) is equivalent to the decoder.
+Every residue occurs, so the classes of the original decoders
+must cover all residues.
+
+Conversely choose one chart for each residue within a cover,
+and one representative decoder for each selected class. For
+$j=t+Hq$ use the point $w_q$ obtained by applying the lift of
+$[H]$ to $e^q$. Then $\phi_J(w_q)=e^{Hq}$. Transport the
+record to the representative decoder's coordinates by the
+chosen affine isomorphism. On this residue, the step back
+by $H$ is multiplication by a fixed inverse point conjugated by
+that affine isomorphism. The $w_q$ are dense on every infinite
+subsequence by the isogeny and density property of $e$. Thus
+all chosen formulas have nonzero denominators on a tail.
+There are finitely many instructions, and only one decoder
+per class.
+\end{proof}
+
+\begin{proof}[Proof of (2)]
+Each refined label in (6) serves only one residue modulo
+$a_J$, because $s_j$ belongs to its fixed coset. Conversely
+with a fixed $J$ use a $k$-point lifting $e^{a_J}$, its powers
+as records in every residue, one inverse multiplication and
+$a_J$ decoders. The lift has dense powers since $\phi_J$ is
+finite and the image has dense powers.
+
+If $x$ is birational, $h_i=x^{-1}\circ F_i$ is unique for
+each original decoder. Choose one description (6) for it.
+All late records of that decoder therefore come from a single
+residue, even after refinement.
+
+Now assume only one instruction $A$. Take a cycle in the graph.
+A positive power of $A$ has independent eigenvalues as in
+Theorem~\ref{all}. Hence $A$ has independent eigenvalues and
+all its positive powers have the same eigenform lines and
+fixed point. Use the same normalized coordinates on the whole
+graph. They also work on the trees leading to cycles, since
+$A$ acts diagonally after the translation. Write the diagonal
+as $\lambda$. At a vertex on a cycle of length $l$,
+\[
+                  (\lambda^{J_i\alpha})^l=e^{-a\alpha}
+                        \qquad(\alpha\in L)
+\]
+by (5). Comparing powers and using independence shows that
+all the cycle matrices are positive rational multiples of
+one another. Equation (4) gives the same conclusion at every
+vertex.
+
+If two vertices use the same original decoder, its equality
+as a rational map in the common coordinates implies
+$J_i L=J_j L$, by taking translation stabilizers and their
+annihilators, including finite kernels. Positive proportionality
+then gives $J_i=J_j$. Surjectivity of the isogeny and the
+trivial translation stabilizer of $x$ give equal constants
+$c_i=c_j$. Thus also in this case each decoder uses at most
+one residue for its matrix. Adding the densities of their
+permitted arithmetic progressions gives the lower bound
+$\min_J a_J$. This proves (2).
+\end{proof}
+
+\section{Arithmetic of the choices}\label{arithmetic}
+\begin{proof}[Decision in Theorem~\ref{main} and proof of Theorem~\ref{degrees}]
+First take a fixed number field. Enumeration of $J$,
+recognition of the permutation action and construction of
+the charts are finite computations. Each $a_J$ divides
+$|\det J|$. To test a proposed multiple, check whether the
+finite fibre above the corresponding power of $e$ has a
+$k$-point. To compare charts $f,g$ write
+\[
+    \{U\in\Aff_d: f\circ U=g\}
+\]
+by clearing denominators and comparing polynomial coefficients,
+including an inverse determinant variable. Invertibility
+ensures that no denominator becomes the zero polynomial.
+First test geometric nonemptiness. If nonempty the transporter
+is a torsor under the affine algebraic stabilizer of $f$ acting
+by composition. One can take reduced equations in characteristic
+zero. The \torsors{53}{degree theorem for torsors} decides
+degree one, including for a disconnected stabilizer.
+The \torsors{166}{input construction} starts with exactly
+these equations and the action. Positive witnesses may be
+found by enumeration. Now solve the finite covering problem.
+
+For all extensions at once, first list the geometrically possible
+$J$, with no equivariance restriction. Take the common $H$
+over this list. Fix a splitting Galois extension $E/k$ of $T$.
+For each $J$ the group
+\[
+           \{g\in\Gal(E/k):JgJ^{-1}
+                       \text{ is a permutation matrix}\}
+\]
+specifies an intermediate field $k_J$. Inside a fixed algebraic
+closure, a field admits this numbered lattice chart exactly
+when it contains $k_J$. This follows by restricting the
+absolute Galois action. Reordering the letters leaves the test
+unchanged.
+
+Choose one $J_t$ for every residue and partition the residues
+into at most the allowed number of decoder classes. Work over
+the compositum $F$ of these $k_{J_t}$. In each part use the
+chart of one residue as representative and take the product
+of all required transporters to this representative. The product
+is empty geometrically or a torsor under a product of affine
+algebraic groups. A point on it means that \emph{all} the
+identifications hold over the very same field. In particular
+one must not merely intersect sets of possible extension degrees.
+Apply the \torsors{53}{degree theorem} over $F$ and multiply
+the resulting degrees by $[F:k]$. Every successful extension
+can be embedded in the fixed closure, and every extension of
+$F$ counted this way supplies a successful program by the cover
+construction. Take the finite union.
+
+For one instruction choose $J$ and test lifting $e^a$ for
+some $1\le a$ at most the decoder budget. Each such fibre is
+itself a torsor under the finite kernel, and the same degree
+calculation applies over $k_J$. This completes both algorithms.
+\end{proof}
+
+\section{When switching saves a decoder}\label{example}
+Take $k=\Q$, $E=\Q(\sqrt2)$ with conjugation denoted by a
+prime, and $T=\mathbb G_m\times R^1_{E/k}\mathbb G_m$.
+In split coordinates write
+\[
+             e=(3,u),\qquad u=(3+\sqrt2)/(3-\sqrt2),
+             \qquad s_0=1,
+\]
+and take the rational observation
+\[
+        x(s,t)=\left(s+3/s,\ \frac{t+u/t}{1+u}\right).
+\]
+The second entry is fixed under conjugation sending $t$ to
+$t^{-1}$ and $u$ to $u^{-1}$. Taking norms and then using
+$u>1$ proves multiplicative independence. The lattice is all
+of $\Z^2$, with the second sign reversed by conjugation.
+Use two registers and rational degree four.
+
+The permutation action must exchange the two letters.
+Every equivariant $J$ thus has first column $(a,a)$ and
+second column $(c,-c)$ with $ac\ne0$. The first coordinate
+of $\phi_J$ on rational points is $N_{E/k}(w)^a$.
+The prime three is inert, so its valuation there is even.
+No such chart lifts $e$. For $a=c=1$ we have
+$\phi(w)=(ww',w/w')$ and $\phi(3u)=e^2$. The chart
+$f=x\circ\phi$ has numerator vector and denominator
+\[
+            \left((ww')^2+3,\ \frac{w^2+u(w')^2}{1+u}\right),
+                  \qquad ww'.
+\]
+Hence one instruction requires exactly two decoders by (2).
+
+Nevertheless $x(s,t)=x(3/s,u/t)$. At $j=2q$ use $w=(3u)^q$.
+At $j=2q+1$ use $w=(3u)^{-q}$. The one decoder $f$ now works
+at both parities. The two backward instructions multiply by
+$(3u)^{-1}$ and $3u$ respectively. Thus the number of decoders
+really can fall when one allows switching.
+
+\section{One more degree or one denominator}\label{veronese}
+For $d,b\ge2$ take the \prices{667}{Veronese family}, with
+distinct odd primes $p_i$. Its answers are
+\[
+             \left(2^j\prod_i p_i^{j\alpha_i}\right)_{|\alpha|=b},
+                   \qquad\alpha\in\N^d .
+\]
+The observable lattice consists of integer vectors of coordinate
+sum divisible by $b$. Its step is rational, and the observation
+is birational on this torus. The powers are dense by prime
+valuations.
+
+\begin{cor}\label{ver}
+On $d$ registers with polynomial degree $b$ the minimum
+decoder count over a number field $K$ is the order of $2$ in
+$K^*/K^{*b}$. The minimum among fields of degree $n$ is
+$b/\gcd(b,n)$. Already over $\Q$ one polynomial decoder of
+degree $b+1$ suffices, as does one rational decoder of degree
+$b$. Each assertion allows just one instruction.
+\end{cor}
+\begin{proof}
+For the first assertion the \prices{679}{factorization proof}
+works over $K$. In brief, an infinitely used decoder has dense
+image in the Veronese cone and its image closure equals that
+cone by dimension. The ratios recover a point of projective
+space. Represent it by coprime polynomials $f_1,\ldots,f_d$.
+The output polynomials have the form $C f^\alpha$. The denominator
+of $C$ divides all the $f_i^b$, so $C$ is polynomial, then
+constant by the degree bound since some $f_i$ is nonconstant.
+The first pure power gives a fixed class of $2^j$ at every
+served record. Conversely if $2^a$ has a $b$-th root in $K$,
+use this root times each $p_i^a$ as step multiplier and one
+decoder per residue. Taking norms gives $b\mid an$. With
+$g=\gcd(b,n)$, adjoining a $g$-th root of $2$ uses degree $g$
+by Eisenstein. Extend further to degree $n$ to attain the bound.
+
+For the last assertions store $u=2^j p_1^{bj}$ and
+$v_i=(p_i/p_1)^j$ for $2\le i\le d$. Read
+$u\prod_{i\ge2} v_i^{\alpha_i}$ for polynomial degree $b+1$.
+For rational degree $b$ store $1/u$ instead of $u$ and use
+it as common denominator. All the steps are diagonal.
+\end{proof}
+
+The count at character rank does not settle the optimum with
+a restricted number of decoders in all larger dimensions.
+In those dimensions the recovered torus need not fill the record
+space.
+
+\paragraph{Finite replay.}
+The companion \texttt{rank\_charts.py} enumerates lattice
+charts, including permutation tests, and constructs the shortest
+single-instruction schedule over a split rational torus.
+For birational readings it therefore also computes the minimum
+with switching. The \texttt{check\_rank\_charts.py} examples
+include both choices of degree test and the nonsplit switching
+example above. General algebraic-group transporters use the
+algorithm in Section~\ref{arithmetic}.
+\end{document}

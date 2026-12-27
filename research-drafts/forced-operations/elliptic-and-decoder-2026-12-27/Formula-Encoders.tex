@@ -1,0 +1,560 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={The cost of an encoder formula}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small The cost of an encoder formula}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}\newcommand{\T}{\mathbb T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/262de7a8afb020d02ff2a1f95458ae3df1184f5a/research/tensor-galois/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\orb}[2]{\href{https://github.com/Jason1649/Math/blob/8a874d4a244a168e6d6a37ed0eec07a512a9d1d5/research/tensor-galois/forced-operations/Orbit-Readings.tex\#L#1}{#2}}
+\newcommand{\prices}[2]{\href{https://github.com/Jason1649/Math/blob/6ec59a94f2aa0fcf832cc80906fc4cee527b6e06/research/tensor-galois/forced-operations/Decoder-Prices.tex\#L#1}{#2}}
+\newcommand{\torsors}[2]{\href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/tensor-forms/Tensor-Orbits.tex\#L#1}{#2}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ch}{\chi}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\inter}{\operatorname{int}}
+\title{The cost of an encoder formula\\[4pt]
+\large A conductor test and a sharp one-register bound}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An observation of a dense cyclic torus orbit can be stored by
+polynomial formulas and read back with one common denominator
+of bounded degree precisely when a finite conductor test passes.
+In that case polynomial storage costs at most one more register
+than rational storage, and the extra register can be necessary.
+We compute the exact price with bounded input degrees, for
+rational storage of arbitrary degree, and for polynomial storage
+of arbitrary degree in several cases including pointed valuation
+cones and seminormal rings. The character monoid need not be
+finitely generated. In general, even asking if it meets a
+specified hyperplane can encode Hilbert's tenth problem.
+\end{abstract}
+
+\section{Two degree bounds}\label{tests}
+
+Work over a number field $k$ with algebraic closure $\kk$.
+Let $s_j=s_0 e^j$ on a torus with $s_0,e$ rational over $k$
+and the powers of $e$ Zariski dense. Observe a nonconstant
+rational tuple $x$ over $k$. Write a coprime presentation over $\kk$
+\[
+       [1:x]=[Q:P_1:\cdots:P_n]
+             =\sum_{\alpha\in S} v_\alpha\ch^\alpha
+\]
+in Laurent polynomials. Translate the exponents to include zero.
+Work on the \orb{45}{observable quotient} $T$ with character
+lattice $L=\Z(S-S)$ of rank $d$. Its translation stabilizer for
+$x$ is trivial. Indeed translation preserves coprimeness, the
+unit relating the two presentations must preserve the finite
+support, and comparison of coefficients gives this assertion
+even for finite stabilizers. Write $G$ for the finite Galois
+action on $L$, and put
+\[
+       A=\kk[x_1,\ldots,x_n]\subset K=\kk(x_1,\ldots,x_n)
+                          \subset\kk(L),\qquad
+       M_A=\{h\in L:\ch^h\in A\}.
+\]
+
+Use $r$ scalar registers over $k$. Store $x(s_j)$ by one
+formula from a finite list, each rational tuple in the
+observations. Take a step on the registers by one of finitely many
+affine maps, possibly singular. Read back $x(s_j)$ by one of
+finitely many rational formulas of degree at most $b\ge1$.
+All maps are over $k$, choices unrestricted. A rational tuple
+of degree at most $a$ uses a \emph{single} common denominator
+and a numerator vector, all of total degree at most $a$,
+with the denominator nonzero where used. We may separately
+require polynomial storage or polynomial readout.
+
+Use either the tail model, where every sufficiently late
+index has a record and steps decrease indices with outputs
+escaping to infinity, or the \orb{81}{finite path and forest
+experiments}. In the latter, a fixed positive proportion of
+positions store and recover pairwise distinct observations.
+On a path the next record is given by an instruction. In a
+forest of distinct records with boundedly many roots, the
+parent is given by an invertible instruction. No storage or
+readout condition at the other positions is needed. All list
+sizes and degree bounds are uniform. An unbounded degree
+means one may choose any finite bound for the whole family.
+
+For a finite $G$-stable $H\subset L\setminus\{0\}$ put
+\[
+ \begin{split}
+ U_b(H)&=\Span_{\kk}\{\ch^{\sum_{h\in H}m_h h}:
+                              m\ge0,\ |m|\le b\},\\
+ V_a&=\Span_{\kk}\{Q^{a-|m|}P_1^{m_1}\cdots P_n^{m_n}:
+                              m\ge0,\ |m|\le a\}.
+ \end{split}
+\]
+Multi-indices are integral and $|m|$ is the sum of the entries.
+
+\begin{thm}[Two simultaneous linear tests]\label{formula}
+The minimum register count on a tail, or for arbitrarily large
+finite experiments, is the least $|H|$ passing both tests below.
+An empty collection gives price infinity.
+\begin{enumerate}
+\item For readout, some $0\ne B\in U_b(H)$ satisfies
+$Bx_i\in U_b(H)$ for all $i$. For polynomial readout take $B=1$.
+\item For storage of degree at most $a$, some $0\ne D\in V_a$
+satisfies $D\ch^h\in V_a$ for every $h\in H$. For polynomial
+storage take $D=Q^a$. Without a degree bound, rational storage
+requires $K=\kk(L)$, and polynomial storage requires $H\subset M_A$.
+\end{enumerate}
+Every successful set generates $L$ over $\Z$. One storage
+formula, one invertible linear step of stride one and one
+readout suffice. For bounded $a$ or for rational storage the
+minimum and formulas are computable.
+\end{thm}
+
+\begin{proof}
+The tail gives arbitrarily long paths, with distinct answers by the
+\orb{674}{one-step lemma}. In a sufficiently large experiment fix
+one encoder and one readout on a positive proportion of the
+selected positions. Write $R(s)$ for the encoder evaluated at
+$x(s)$, and $F$ for the readout. Apply
+\orb{301}{repeated comparisons} with two positions to a nonconstant
+coordinate of $x$, using the corresponding component of $F$.
+We obtain a positive proportion of disjoint pairs with a single
+affine comparison $D_0$ and a common nonzero index difference $l$.
+We have on the whole torus
+\[
+        R(e^l s)=D_0 R(s),\qquad F(R(s))=x(s).
+\]
+Indeed after clearing denominators the numbers of Laurent terms are
+uniformly bounded, even if the formulas and $l$ change with the
+experiment. The \orb{159}{uniform zero bound} forces each
+identity from the distinct source indices. The denominators
+are nonzero at the actual positions.
+
+The span of $1$ and the entries of $R$ is stable under translation
+by $e^l$. Translation acts injectively on the function field, so
+it acts bijectively on this finite space. The union of polar
+divisors of a basis on $T$ is invariant, hence empty by density.
+All the functions are Laurent polynomials. Distinct characters
+have distinct eigenvalues, so Vandermonde inversion gives a
+basis of characters including $1$. Its other weights form a
+$G$-stable $H$ with $|H|\le r$ because the space descends to $k$.
+Affine combinations preserve both degree bounds, including the
+common denominator in the input test. Substitution in $F$ gives
+the output test. Any torus point trivial on $H$ fixes $x$, so
+$\Z H=L$ by triviality of the stabilizer. In particular
+$\kk(\ch^H)=\kk(L)$, giving the unbounded rational storage claim.
+
+Conversely take the character vector of $H$ in descended linear
+coordinates. It admits precisely the indicated formulas. To see
+descent, impose the identities after multiplication by the common
+denominator, in the spaces of polynomials in the input or output
+coordinates. They are linear conditions over $k$ after choosing
+a $k$-basis of the permutation space with semilinear action.
+The subspace giving identically zero denominator is proper.
+In the polynomial case take the affine system with denominator
+one. Solvability descends by linear algebra. Multiply each split
+coordinate by $\ch^h(e)^{-1}$ for the step. This too descends.
+Nonzero denominators exclude only finitely many indices, and
+the characters separate the orbit points. This gives both models.
+
+For bounded $a$ every possible weight belongs to the finite
+difference set of the combined support of $V_a$. Test all
+stable subsets by linear algebra. The unbounded rational algorithm
+is given next.
+\end{proof}
+
+\section{Integral collisions}\label{collisions}
+
+Birationality $K=\kk(L)$ is effective. At a generic $s\in T$
+compute the fibre of $x(t)=x(s)$ over the field of rational
+functions in $s$, inverting the $t_i$ and $Q(t)$. Test that
+$t_i-s_i$ vanish in its coordinate ring. In characteristic zero
+the generic fibre is geometrically reduced. Dimension zero and
+a single geometric point give field degree one. The test uses
+the lattice $L$ itself. Saturating $L$ in an ambient lattice
+would give the wrong answer already for $x=t^2$.
+
+For rational storage after this test, take the union of the
+Galois orbits of $S\setminus\{0\}$ as an upper bound on the
+number of registers. For polynomial readout require $x$ Laurent
+and use instead its actual nonconstant support. Fix a candidate
+count $r$, list a permutation for each generator of $G$, and
+impose equivariance on unknown integral weights $h_i$. As in the
+\orb{450}{numerical price test}, list the patterns of equalities
+among the expressions
+\begin{equation}\label{shifted}
+                 \sum_i m_i h_i+\alpha,\qquad
+          m\in\N^r,\quad |m|\le b,\quad\alpha\in S.
+\end{equation}
+They determine the readout test exactly by collecting coefficients
+in $Q N_j=P_j B$, $B\ne0$. For polynomial readout take $B=1$.
+Repetitions and zeros in a list of weights can be deleted.
+Each pattern has integral feasibility decided by Smith reduction
+of its equations followed by avoidance of finitely many proper
+affine subspaces. Indeed on the free integer parameters one can
+use $(t,t^2,\ldots)$ and avoid finitely many integer roots.
+After finding weights, increase the input degree until the second
+linear test succeeds.
+
+If the columns $v_\alpha$ are independent, rational readout
+has the simpler test that one translate of $S$ is contained in
+the exponent set of $U_b(H)$. By coprimeness the successful
+tuple is the original one times a common Laurent multiplier.
+Independence recovers each multiplied monomial, and any one term
+of the multiplier works. Without independence cancellations matter.
+For instance $(1-t^6)/(1-t)$ uses two characters and a linear
+rational readout although its Laurent support has six terms.
+
+If both formulas are polynomial with no bound on storage,
+write $I$ for the nonconstant Laurent support of $x$ and
+$M=\N I$. Necessarily
+\[
+       \kk[M]\subseteq\kk[\ch^H]\subseteq A\subseteq\kk[M].
+\]
+The first inclusion follows by expanding polynomial readout.
+Thus $A=\kk[M]$ is necessary and sufficient for some width.
+Membership of the support characters is decided by elimination
+in the graph of $x$, using inverse variables on the torus.
+When equality holds, $M_A=M$. Add the existential linear
+conditions $h_i\in M$ to the pattern test, then apply Presburger
+arithmetic. The same minimization works for rational readout
+whenever this ring equality holds. See also
+\prices{388}{the Laurent formula argument}.
+
+\paragraph{Why the two budgets interact.}
+For $x=(s^{-1},t^{-1})$, the characters $s,t$ can individually
+be stored rationally with $a=1$. They require $a=2$ together.
+Indeed a common denominator must be divisible by both independent
+input variables. For $x=(t^3,t^5,t^7)$ at $b=2$, rational storage
+and polynomial readout require three registers. Two integral
+weights can give at most two odd sums among their two singletons,
+two doubles and their sum. Rational readout requires only two
+registers, even with linear polynomial storage. Use $u=t^3$,
+$v=t^5$ and read $(u^2,uv,v^2)/u$. One register allows at
+most three independent degree-two monomials including $1$.
+
+\section{The conductor criterion}\label{conductor}
+
+We now allow rational readout of degree $b$ and polynomial
+storage of any finite degree. Assume $K=\kk(L)$ and let
+$\widetilde A$ denote the normalization of $A$ in this field.
+Its character monoid is $C\cap L$ for a rational polyhedral
+cone $C$ in $L_\R$. Indeed impose nonnegative valuations at
+the height-one primes of $\widetilde A$. Only the finitely many
+zeros and poles of a lattice basis of characters contribute.
+Set
+\[
+       B_0=A[\ch^h:h\in C\cap L],\qquad
+       J=\operatorname{Ann}_A(B_0/A)
+         =\{f\in B_0:fB_0\subset A\}.
+\]
+The algebra $B_0$ is finite over $A$ by normalization, or by
+Gordan's lemma and integrality. The conductor $J$ is an ideal
+of both rings.
+
+\begin{thm}[Existence and surcharge]\label{extra}
+The following are equivalent.
+\begin{enumerate}
+\item Polynomial storage is possible in finite dimension with
+rational readout of the prescribed degree $b\ge1$.
+\item $\Z M_A=L$.
+\item $C$ has full dimension and, for an integral interior
+point $w$ of $C$, one has $\ch^w\in\sqrt{J}$ in $B_0$.
+\end{enumerate}
+In the third condition one may use any integral interior point,
+including a $G$-fixed one. All conditions are decidable. When
+they hold, let $r_b$ be the minimum with rational storage and
+rational readout. Then the minimum with polynomial storage is
+either $r_b$ or $r_b+1$, with the same readout budget.
+\end{thm}
+
+\begin{proof}
+The first implies the second by Theorem~\ref{formula}. Assume
+the second. The cone is full. For any interior $w$ and
+$h\in C\cap L$, some $nw-h$ belongs to $C\cap L$. Hence at
+any prime $\mathfrak p$ of $B_0$ avoiding $\ch^w$, every such
+$\ch^h$ is a unit locally. In particular the characters of
+$M_A$ are units in $A_{\mathfrak q}$ at the contraction
+$\mathfrak q$. They generate all characters by taking products
+and inverses. Therefore $(B_0)_{\mathfrak q}=A_{\mathfrak q}$
+and $J$ avoids $\mathfrak p$ by finiteness. This proves the
+radical condition.
+
+Conversely choose $w$ invariant by summing its conjugates.
+The conductor condition persists under this sum. Some $N$ gives
+\begin{equation}\label{translate}
+                    Nw+(C\cap L)\ \subseteq\ M_A .
+\end{equation}
+Given the optimal integral weights $h_1,\ldots,h_{r_b}$ for
+rational storage, take $D$ sufficiently large that $Dw$ and
+all $Dw+h_i$ belong to this translate. Store their characters.
+If the first character is $z$, in the old formulas replace
+every monomial $y^m$ by $z^{b-|m|}y^m$ and evaluate on the
+shifted characters. All terms acquire the same nonzero factor
+$z^b$. This gives the required price and existence. If $C=L_\R$
+we can use $w=0$ and the condition is simply $B_0=A$.
+
+All rings here have finite presentations obtained by elimination.
+Normalization of affine domains in characteristic zero, computation
+of divisors of given functions on a normal variety and a Hilbert
+basis of a rational cone give $C$ and generators for $B_0$.
+Module relations of a finite list of $A$-generators including $1$
+give the annihilator. The last test is radical membership.
+One can find the power $N$ by multiplication.
+\end{proof}
+
+The bound is sharp. Take $x=(t^2,t^3)$ and $b\ge3$. One rational
+register $t$ works. A single polynomial character would have to
+be $t$ or $t^{-1}$ by integral generation, and neither belongs
+to $A$. The two observations themselves work. For
+$x=1/(1+t)$ rational storage costs one even at $b=1$, while
+no nonconstant character belongs to $A$. Its elements can have
+poles only at $-1$ on the projective line.
+
+\begin{cor}[Free readout degree on a split torus]\label{free}
+Under the conditions of Theorem~\ref{extra}, with trivial $G$ and
+no degree bound on rational readout, polynomial storage costs $d$
+if $d\ge2$. In rank one it costs one if either primitive generator
+belongs to $M_A$, and two otherwise.
+\end{cor}
+\begin{proof}
+Choose a primitive interior $v$ and complete to a basis
+$v,v_2,\ldots,v_d$. For large $a$ use
+\[
+        av+v_2,\quad (a+1)v+v_2,\quad av+v_i\quad(3\le i\le d).
+\]
+They are another basis and all belong to \eqref{translate}.
+The rank-one case follows from the theorem and integral generation.
+\end{proof}
+
+\section{Which side of the one-register bound?}\label{exact}
+
+Write $U=C\cap(-C)$ for the lineality space and
+$U_A=M_A\cap(-M_A)$ for the lattice of characters that are
+units in $A$. Continue to assume the existence conditions.
+
+\begin{thm}[Moving unbounded choices into the conductor]\label{pointed}
+If $U_A$ has finite index in $U\cap L$, the exact price with
+polynomial storage and rational readout is computable.
+In particular this holds for a pointed cone. The finite-index
+hypothesis is decidable.
+\end{thm}
+
+\begin{proof}
+Fix a permutation assignment and a pattern from \eqref{shifted}.
+Keep all its equalities, including equivariance, and impose
+$h_i\in C$. This gives a rational polyhedron $\mathcal P$.
+Leave all the required disequalities aside for the moment.
+Let $\mathcal D$ be its recession cone. Call an index mobile
+if some $D\in\mathcal D$ has $D_i\notin U$. The projections
+of $\mathcal P$ at all other indices are bounded modulo $U$,
+by the vertex and ray description of polyhedra. In case
+$\mathcal P$ is empty discard the pattern.
+
+At each nonmobile index only finitely many classes modulo
+$U_A$ can thus occur among integral choices. Compute them
+using the quotient lattice and the finite index. Membership
+in $M_A$ is constant on each class. Test a representative by
+eliminating the torus coordinates in the graph of the rational
+observation, inverting its denominator. A normal form for the
+character using a block order eliminating all source variables
+uses only target variables precisely in the membership case.
+Retain the good classes. Solve the resulting integral system,
+now including all disequalities, by Presburger arithmetic.
+For mobile indices require only $C$.
+
+Any true solution has passed. Given a point passing the test,
+sum appropriate integral recession vectors to obtain one $D$
+with $D_i\notin U$ at every mobile index. Take an invariant
+integral linear functional $\ell$ on $L$ nonnegative on $C$
+and positive off $U$ in $C$, by summing a defining list of
+inequalities over $G$. For the fixed interior $w$ of
+\eqref{translate}, replace the solution by
+\[
+                         h_i+t\,\ell(D_i)w .
+\]
+This preserves all equations. Indeed the homogeneous collision
+equations have scalar coefficients on the weights, and the
+linear map $v\mapsto\ell(v)w$ is equivariant. It fixes the
+nonmobile choices, and takes every mobile choice into
+\eqref{translate} for sufficiently large positive integers $t$.
+Each disequality can fail at most once since it holds at $t=0$.
+This constructs a genuine solution.
+
+It remains to test the hypothesis. For each basis element
+$u$ of $U\cap L$ let $f=\ch^u$, a unit in $B_0$. On each
+irreducible component of the reduced fibre product
+\[
+             \left(\Spec B_0\times_{\Spec A}\Spec B_0\right)_{\rm red}
+             \tag{*}
+\]
+compare the two pullbacks of $f$ by their ratio. If some positive
+power belongs to $A^\times$, all ratios are constant roots of unity.
+Check this condition and take the least common multiple $m$ of
+their orders. Then $f^m$ is constant on each geometric fibre.
+If a power $(f^m)^n$ is a unit in $A$, already $f^m\in A$.
+Indeed the finite intermediate algebra $A[f^m]$ is a quotient of
+the finite \'etale algebra defined by
+$X^n-(f^m)^n$. Its geometric fibres are reduced singletons by
+lying over and the ratio test. Hence the cokernel of $A\to A[f^m]$
+vanishes by Nakayama's lemma. Conversely if $f^m\in A$, its
+inverse is integral over $A$, so multiplying the integral relation
+by appropriate positive powers gives the inverse in $A$.
+Thus one membership test after the ratio computation suffices.
+The resulting multiples of the basis already supply a
+finite-index lattice for the algorithm.
+\end{proof}
+
+
+\begin{thm}[The reduced fibre test]\label{semi}
+The exact price is also computable when membership of elements
+of $B_0$ in $A$ is equivalent to equality of their values on
+all geometric fibres over $A$. This holds in particular if $A$
+is seminormal.
+\end{thm}
+\begin{proof}
+The hypothesis itself is effective. Take the kernel of the
+difference of the two $A$-linear maps from $B_0$ to the coordinate
+ring of $(*)$ and compare it with $A$. These are finite modules.
+For the stated special case, if $f\in B_0$ takes a single value
+on each geometric fibre, $A\subseteq A[f]$ is integral, bijective
+on spectra and induces isomorphisms on residue fields. Indeed
+geometric fibres have just one point by lying over, and the
+characteristic is zero. Seminormality excludes a proper such
+birational extension.
+
+For each face $\tau$ of $C$, choose
+$h_0\in\relint(\tau)\cap L$. At any point the vanishing of
+$\ch^h$ for $h\in\relint(\tau)\cap L$ is independent of $h$.
+Each of $h,h_0$ divides a positive multiple of the other in
+the additive monoid of the face. On each irreducible component
+of $(*)$ examine their two pullbacks at the generic point.
+If exactly one side vanishes, discard the face. If both vanish
+there is no condition. Otherwise use a basis of
+$L\cap\Span_\R(\tau)$, expressing each vector as a difference
+of two relative interior integral vectors by adding a large
+multiple of $h_0$. The ratios of the two pullbacks give a
+homomorphism from this lattice into the multiplicative group
+of the component's function field. We require $h$ to lie in
+its kernel. Agreement at all generic points suffices since
+$(*)$ is reduced.
+
+Compute such a kernel by taking orders of the finitely many
+rational functions on a normal projective model. The kernel
+of this finite divisor matrix gives exactly the constant products.
+For the resulting algebraic numbers, use the finite primes in
+their fractional ideals, the unit group of a common number field
+and its roots of unity to compute all multiplicative relations.
+We have described $M_A$ by finitely many lattice and relative
+interior conditions. These are Presburger conditions for the
+collision test.
+\end{proof}
+
+For example take $x=(z,zt,t+t^{-1})$. The ring is
+\[
+       A=\kk[t+t^{-1}]+z\,\kk[z,t,t^{-1}].
+\]
+Indeed starting with $z,zt$ the recurrence with coefficient
+$t+t^{-1}$ produces every $zt^n$, $n\in\Z$. Here
+$B_0=\kk[z,t,t^{-1}]$ and the only identifications of points
+are $t\sim t^{-1}$ on $z=0$. Their invariants there are precisely
+the polynomials in $t+t^{-1}$, so the fibre test applies.
+But $M_A$ consists of zero and all $(a,n)$ with $a>0$.
+The infinitely many elements of first coordinate one are
+indecomposable. This ring fails the finite-index hypothesis.
+
+\section{A limit of monoid algorithms}\label{limit}
+
+\begin{prop}\label{dioph}
+There is no algorithm for deciding, on all birational rational
+observations over $\Q$ satisfying the conductor test, whether
+$M_A$ contains a weight of first coordinate one. This holds both
+with a pointed cone and with a half-space as cone.
+\end{prop}
+\begin{proof}
+Take any integer polynomial $P$ in $l$ variables and
+$D\ge\max(1,\deg P)$. Work over $\Q$ in
+\[
+       R=\Q[z,t_1,\ldots,t_l],\qquad
+       I=(z^2,(t_1-1,\ldots,t_l-1)^{D+1}).
+\]
+Alternatively invert all the $t_i$. Write
+$E=\Q[u_1,\ldots,u_l]/(u_1,\ldots,u_l)^{D+1}$, with $u_i=t_i-1$.
+In either case $R/I=E\oplus zE$. A rational linear functional
+$\lambda$ on $E$ can realize
+\[
+        \lambda\left(\prod_i(1+u_i)^{n_i}\right)=P(n)
+\]
+by expanding $P$ in the products of binomial polynomials.
+This works for negative exponents as well. Let $A$ be the
+inverse image of $\Q\oplus z\ker\lambda$. It is an algebra
+since the second summand squares to zero.
+
+This construction gives effective finite observation coordinates.
+In the polynomial case $R$ is finite free over
+$\Q[z^2,(t_i-1)^{D+1}:1\le i\le l]$. In the Laurent case
+adjoin also all $(t_i^{-1}-1)^{D+1}$ to this smaller algebra.
+In both cases the smaller algebra lies in $A$, and bounded
+powers of the original generators span $R$ as a module by the
+displayed monic equations. Use generators of the smaller algebra,
+products of module generators with ideal generators of $I$,
+and lifts of a basis of $z\ker\lambda$. These generate $A$.
+The normalization is $R$ since it is finite and $z^2 R\subset A$.
+This last inclusion also gives birationality and the full
+observable lattice. All assertions persist over $\kk$.
+
+The cone is the nonnegative orthant or the half-space of
+nonnegative first coordinate. The conductor test passes since
+all its integral points of first coordinate at least two occur.
+But $zt^n\in A$ precisely when $P(n)=0$ for $n\in\N^l$ in
+the first case and $n\in\Z^l$ in the second. Hilbert's tenth
+problem proves the claim.
+\end{proof}
+
+The pointed case illustrates why Theorem~\ref{pointed} uses the
+particular shape of the collision equations. Even in that case
+we cannot first compute a general Presburger description of the
+monoid. The proposition concerns a prescribed slice. It leaves
+open the unrestricted price decision for nonseminormal rings
+whose normalization has extra independent character units.
+
+\section{Replaying the formulas}\label{implementation}
+
+The companion \texttt{formula\_price.py} takes a
+\texttt{PriceProblem} from \texttt{orbit\_price.py}, including
+an ambient character lattice, exact coefficients and Galois
+generators. As in that program the tuple is assumed defined
+over the ground field. Use
+\begin{verbatim}
+p = FormulaProblem(PriceProblem([{(2,): 1}, {(3,): 1}]))
+p.minimum(3)
+p.minimum(3, polynomial_encoder=True)
+p.minimum(3, encoder_degree=1, polynomial_decoder=True)
+\end{verbatim}
+The three counts are one, two and one. The program returns
+both formulas in split coordinates with the weights in the
+computed integral basis. It implements the two degree tests,
+unbounded rational storage, unbounded polynomial storage for
+monomial rings and the general test with two polynomial formulas.
+It uses exact arithmetic in SymPy and linear integer arithmetic
+in Z3. For a nonmonomial ring with rational readout, supply
+a degree bound for polynomial storage. The normalization,
+conductor and reduced fibre algorithms are given here as proofs.
+The independent replay in \texttt{check\_formula\_price.py}
+substitutes in the original ambient variables and compares
+bounded prices with exhaustive searches.
+
+\end{document}

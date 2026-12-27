@@ -114,3 +114,6 @@ Part of the `eidetic-arithmetic` release series.
 
 - [Closed-walk angle fields and sparse Galois-orbit rank](research-drafts/arithmetic-unit-equations-2026-12-26/README.md#27-december-2026-utc--cycle-fields-and-sparse-galois-orbits): new manuscripts and exact source checkers, with dependent arithmetic inputs stated.
 - [Rational observations and exact decoder prices](research-drafts/forced-operations/observable-algebra-2026-12-26/README.md#27-december-2026-utc--rational-observations-and-exact-decoder-prices): new manuscripts, exact finite solver and checker transcripts.
+
+- [Elliptic windows, residue charts and formula encoders (27 December 2026)](research-drafts/forced-operations/elliptic-and-decoder-2026-12-27/README.md): exact dated manuscripts and source tests, with polynomial readout and fixed-field bounds.
+- [Short walks and conjugate rank (27 December 2026)](research-drafts/arithmetic-unit-equations-2026-12-27/README.md): explicit polylogarithmic rank bounds, nilpotent group factorization and orbit rank gain.

@@ -1,0 +1,7 @@
+Smith divisibility and primitive kernel checks 432
+Generic fibres, poles, ambient lattices and removable factors passed
+Unbounded formulas, cusp gap, dependent columns and integral prices passed
+Shared denominators and non-finitely generated character monoid passed
+Integral Galois actions and algebraic coefficient arithmetic passed
+Exact brute-force comparisons of bounded prices 96
+All formula encoder checks passed.

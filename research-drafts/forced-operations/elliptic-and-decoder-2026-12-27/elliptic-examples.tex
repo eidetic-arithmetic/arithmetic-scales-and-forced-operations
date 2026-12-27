@@ -1,0 +1,191 @@
+\section{Exact elliptic windows}
+\label{ew:examples}
+
+On $y^2=x^3-2$ use $P=(3,5)$ and write $Q_i=(i+1)P=(x_i,y_i)$, starting at
+$i=0$. The double of $P$ is
+$(129/100,-383/1000)$, so the Nagell--Lutz theorem shows that $P$
+has infinite order. In particular the positive multiples have
+distinct $x$ coordinates, since a fiber of $x:E\to\mathbb P^1$
+consists of a point and its negative, counted with multiplicity.
+
+\subsection{Polynomial readings by prime powers}
+
+\begin{prop}\label{ew:prime-window}
+With $r$ rational registers and polynomial readout of total degree
+at most $b$, one diagonal affine instruction reads both coordinates
+of any prescribed list of $N=\binom{r+b}{b}$ rational points in the affine chart.
+\end{prop}
+\begin{proof}
+Take distinct rational primes $p_1,\ldots,p_r$, initialize the
+registers to one, and update $z_i\mapsto p_i z_i$. For every
+$\alpha\in\Z_{\ge 0}^r$ with $|\alpha|\le b$, put
+$\lambda_\alpha=\prod_i p_i^{\alpha_i}$. Unique factorization makes
+these $N$ numbers distinct. At step $n$ the monomial $z^\alpha$ has
+value $\lambda_\alpha^n$. Thus the coefficient matrix for the desired
+$N$ readings is the transpose of a Vandermonde evaluation matrix.
+Its determinant, in any fixed ordering of the monomials, is
+$\prod_{\alpha<\beta}(\lambda_\beta-\lambda_\alpha)$. More explicitly,
+if $s_0,\ldots,s_{N-1}$ are either of the two desired coordinate
+lists, the coefficient of $z^\alpha$ is
+\[
+ \sum_{n=0}^{N-1}s_n[T^n]
+  \prod_{\beta\ne\alpha}\frac{T-\lambda_\beta}{\lambda_\alpha-\lambda_\beta}.
+\]
+These coefficients are rational. Applying the formula to each
+coordinate uses the same registers and instruction.
+\end{proof}
+
+\subsection{Projective readings and small dimensions}
+
+Write $p_i=(1,x_i,y_i)^{\mathsf T}$ for both coordinates, or
+$p_i=(1,x_i)^{\mathsf T}$ for the $x$ reading. A length-$N$
+projective linear window of dimension $t$ exists over a field
+$K$ if and only if there are $d_i\in K^\times$ for which
+$u_i=d_i p_i$ satisfy one homogeneous recurrence of order at
+most $t$. Necessity follows from Cayley--Hamilton on the
+linear instruction and application of each linear output.
+Conversely, given a recurrence
+\[
+                 u_{i+t}=\sum_{j=0}^{t-1}c_j u_{i+j},
+\]
+use the linear map taking $e_j$ to $e_{j+1}$ for $j<t-1$ and
+taking $e_{t-1}$ to $\sum_j c_j e_j$. Start with $e_0$ and send
+$e_j$ to $u_j$ by the output matrix. This realizes the readings
+by induction. If the window ends before $t$ positions, any
+unused output columns can be filled by zero.
+
+For two consecutive windows of length $t+1$, suppose there are
+relations
+\[
+                \sum_{j=0}^t A_j p_j=0,
+      \qquad    \sum_{j=0}^t B_j p_{j+1}=0
+\]
+with no zero coefficients. Take $d_0=1$ and
+$d_{j+1}=d_j B_j/A_j$. Then the single relation with
+coefficients $A_j/d_j$ holds on the two lists of scaled columns.
+When the windows have one-dimensional relation spaces, the
+alternating maximal minors of their column matrices give all
+the $A_j,B_j$ explicitly.
+
+For $t=2$ this reads four $x$ coordinates. One can assign two full
+points to two basis states in the same dimension,
+and three positive consecutive multiples cannot fit in that
+dimension. Their projective columns are noncollinear because
+three collinear points on the cubic sum to zero, whereas the
+sum of three positive multiples of $P$ is nonzero. For $t=3$
+the two relations read five full points, since the same
+noncollinearity holds for any three positive multiples.
+
+The first six full points cannot be read in dimension three.
+Indeed, the first three columns and their three successors each
+span the plane, so the instruction induces a projectivity sending $p_i$
+to $p_{i+1}$ for $0\le i\le4$. The first four correspondences
+force the projectivity. To reproduce the check, put
+$M=(p_0,p_1,p_2)$ and $M'=(p_1,p_2,p_3)$, and put
+$\alpha=M^{-1}p_3$, $\beta=(M')^{-1}p_4$. A representative is
+\[
+               B=M'\operatorname{diag}(\beta_j/\alpha_j)M^{-1}.
+\]
+The first coordinate of $(Bp_4)\times p_5$ is $3$ modulo
+$11$, using the affine lifts $p_i$ just specified. The
+two-window construction in dimension four reads all six.
+
+There is a simple dimension-three construction for \emph{any}
+six distinct rational values $x_0,\ldots,x_5$. Put
+\[
+ \alpha=\frac{x_3-x_2}{x_0-x_3},\qquad
+ \beta=-(1+\alpha)\frac{x_3-x_4}{x_1-x_4},\qquad
+ c=-(1+\alpha+\beta)\frac{x_4-x_5}{x_2-x_5}.
+\]
+Use $u_{i+3}=u_{i+2}+c u_i$ and
+\[
+ (d_0,d_1,d_2,d_3,d_4,d_5)=
+ (\alpha/c,\,\beta/c,\,1,\,1+\alpha,\,1+\alpha+\beta,\,
+                         1+\alpha+\beta+c).
+\]
+The three definitions solve the three equations for the
+resulting $x$ readouts in order. The final three weights are
+nonzero because
+\[
+ \begin{aligned}
+ 1+\alpha&=\frac{x_0-x_2}{x_0-x_3},\qquad
+ 1+\alpha+\beta=(1+\alpha)\frac{x_1-x_3}{x_1-x_4},\\
+ 1+\alpha+\beta+c&=(1+\alpha+\beta)\frac{x_2-x_4}{x_2-x_5}.
+ \end{aligned}
+\]
+Distinctness also makes $\alpha,\beta,c$ nonzero.
+
+\subsection{The seventh scalar reading and its base field}
+
+\begin{prop}\label{ew:seven}
+For the first positive multiples of $P$, dimension three attains
+six scalar $x$ readings over $\Q$ and seven over a cubic number
+field with three real embeddings. It does not attain seven
+over $\Q$.
+\end{prop}
+\begin{proof}
+Write the recurrence as
+$u_{i+3}=a u_{i+2}+b u_{i+1}+c u_i$.
+If $c=0$, the last six of the proposed seven readings would
+have a recurrence of order at most two, contrary to
+Theorem~\ref{ew:bound}. For $c\ne0$, put
+\[
+ A=\begin{pmatrix}0&0&c\\1&0&b\\0&1&a\end{pmatrix},
+ \qquad
+ M_{ij}=(A^i e_0)_j(x_j-x_i)
+       \quad(3\le i\le6,\ 0\le j\le2).
+\]
+The initial weight vector must lie in the kernel of this
+$4\times3$ matrix. Let $\Delta_I$ be its minor on row set
+$I$, divided by $c$. This is a polynomial because the first
+column of $M$ has a factor $c$. For $a=0$ one may scale the
+recurrence to $c=1$ over an algebraic closure, by replacing
+$u_i$ with $\gamma^i u_i$. The four resulting polynomials
+$\Delta_I(0,b,1)$ have greatest common divisor one. For
+example, their minor on rows $3,4,6$ is a nonzero multiple of
+$b^2$, and the minor on rows $3,4,5$ is nonzero at $b=0$.
+
+If $a\ne0$, the same scaling normalizes $a=1$ over the
+original field. Over $\Q$, take the ideal generated by
+$\Delta_I(1,b,c)$ and $\eta c-1$. In the lexicographic order
+$\eta>b>c$ its reduced Gr\"obner basis has the form
+\[
+             \eta-U(c),\qquad b-B(c),\qquad g(c),
+\]
+where $U,B$ have degree two and $g$ is a monic cubic.
+Clearing denominators and taking the primitive part of $g$,
+its reduction modulo $79$, made monic, is
+\[
+                         c^3+67c^2+43c+52.
+\]
+This polynomial has no root in $\mathbb F_{79}$, so $g$ is
+irreducible over $\Q$. The listed generators are also a
+recipe for the calculation without storing the large rational
+coefficients. The exact check constructs $x_0,\ldots,x_6$ by
+curve addition and forms the four minors from the displayed
+$M$.
+
+In $\Q[c]/(g)$ take $a=1$ and $b=B(c)$. The cross product of
+the first two independent rows of $M$ gives a kernel vector
+$(d_0,d_1,d_2)$. Reduction modulo $g$ shows that these three
+entries and the four successive weights under the recurrence
+are nonzero. The four row equations then verify the stated
+$x$ readings. The polynomial $g$ has three distinct real
+roots, so each real embedding gives a seven-position model.
+The rational six-position construction is the formula above.
+\end{proof}
+
+The formal balanced start $(2-3t)/2$ from
+Theorem~\ref{ew:bound} is half-integral for odd $t$, and for even
+$t$ its window crosses the origin where the affine reading is
+undefined. In the dimension-two
+four-position example, the exact determinant has double
+poles at $0,-P$ and zeros at $P,2P,3P,-8P$. Hence the
+sharpened bound is attained in dimension two over $\Q$
+and in dimension three over the cubic field above.
+
+The accompanying \texttt{check\_elliptic\_windows.py} replays
+the Vandermonde constructions, the projective calculation,
+the divisor example and the normalized ideal over exact
+rationals, with the cubic-field check done by polynomial
+reduction.

@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{154D63}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small Elliptic windows}\fancyfoot[C]{\thepage}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\T}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{How long can an affine machine read an elliptic orbit?\\[4pt]
+\large Translated determinants for consecutive observations}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One repeated affine instruction on $r$ registers, with a rational
+readout of degree at most $b$, reads at most $3\binom{r+b}{b}-2$
+consecutive finite $x$ coordinates of integer multiples of a point
+of infinite order. Polynomial interpolation realizes both coordinates
+for $\binom{r+b}{b}$ positions over the original field. This determines
+the order of growth, including when the degree varies. For polynomial readout
+of multiples defined over a fixed number field we obtain the same order for
+\emph{arbitrarily reordered} distinct positive multiples by using
+a primitive denominator prime. The machine may have complex
+coefficients. Arbitrary
+switching admits bounds in terms of the number of local instruction
+words. A bounded menu of formulas with one instruction still has a
+polynomial bound for fixed degrees and menu size. The same arguments
+work for dense translations of higher dimensional abelian varieties,
+with intersection numbers in place of the polar degree.
+\end{abstract}
+
+\section{The consecutive problem}\label{ew:problem}
+
+Work in characteristic zero, extending scalars to $\C$ for the proofs.
+A finite experiment uses only finitely many scalars, so the extension
+can always be made on their field of definition. Let $E$ be an elliptic
+curve, $P$ a point of infinite order, $Q$ any starting point and
+$f\in\C(E)$ a nonconstant rational function of degree $d$. We ask for
+the observations
+\begin{equation}\label{ew:data}
+                 f(Q),f(Q+P),\ldots,f(Q+(N-1)P)
+\end{equation}
+in this order, all finite. A reading of other coordinates alongside
+$f$ is allowed. The encoding of the initial state is free.
+
+A linear state $v_i\in\C^t$ can be updated by one of $m$ fixed
+matrices, possibly singular. At each position take one of $c$ fixed
+pairs of linear forms $(a,b')$ and require
+\[
+          b'v_i\ne0,\qquad a v_i=f(Q+iP)b'v_i .
+\]
+There are no restrictions on either choice sequence. An affine
+machine with $r$ registers and rational readouts of degree at most
+$b$ in both numerator and denominator has such a representation with
+\begin{equation}\label{ew:dim}
+                       t=\binom{r+b}{b}.
+\end{equation}
+Use all monomials of degree at most $b$, including $1$. Affine
+substitution preserves their span.
+
+\begin{thm}[One instruction and one formula]\label{ew:bound}
+If $m=c=1$ then
+\[
+                         N\le(d+1)t-1.
+\]
+For the $x$ coordinate of a Weierstrass equation and $Q=sP$ with
+$s\in\Z$ the sharper bound is $N\le3t-2$. In particular for
+one affine instruction and one rational readout the longest such
+$x$ window, or window of both coordinates, has length between
+$\binom{r+b}{b}$ and $3\binom{r+b}{b}-2$ over any field of
+definition of the curve and point.
+\end{thm}
+
+This concerns the ordered problem in \cite[\S\S19--21]{FO}. There
+one can even allow an arbitrary order of the points. That freedom
+removes the common translate used below. Section~\ref{ew:examples}
+includes exact windows where the minimal field of an optimal linear
+state is a cubic extension of the data field.
+
+\paragraph{Where the bound comes from.}
+For one instruction $T$, write the constraints on a state starting
+at the variable point $z$ as rows
+\begin{equation}\label{ew:rows}
+             (a-f(z+jP)b')T^j,\qquad 0\le j<t .
+\end{equation}
+If their determinant is nonzero as a rational function, it has
+at most $dt$ zeros counted with multiplicity. It vanishes at
+every start of a length-$t$ window of \eqref{ew:data}. This gives
+the bound immediately. A zero determinant need not mean that the
+states could have been represented in fewer registers. For instance
+the common kernel might contain only states invisible to the
+readouts. We track the image of the constraints at the \emph{end}
+of each word to handle this case and all singular instructions.
+
+\section{Words on a translating variety}\label{ew:word}
+
+For this section let $A$ be any positive-dimensional abelian variety,
+with $\Z P$ Zariski dense. Let $f\in\C(A)$ be nonconstant and $D$
+its effective polar divisor. At observed points require $f$ to be
+regular. A word of length $h$ specifies $h$ readouts and the $h-1$
+instructions between them. Write $p(h)$ for any positive upper
+bound on the number of distinct length-$h$ words occurring in the
+experiment. One can always take $p(h)=c^h m^{h-1}$. Define
+\begin{equation}\label{ew:rec}
+   L_t=0,\qquad L_s=L_{s+1}+p(L_{s+1}+1)
+                       \quad(s=t-1,\ldots,1),\qquad h_*=L_1+1.
+\end{equation}
+
+\begin{lem}[No projective motion]\label{ew:projective}
+Suppose $U(z)$ is a rational family of subspaces of a fixed vector
+space $V$, of constant dimension on a dense open. If
+\[
+                     M U(z)=U(z+qP)
+\]
+holds generically for a fixed linear map $M$ and a nonzero integer
+$q$, then $U$ is constant.
+\end{lem}
+\begin{proof}
+Restrict to the span of the generic subspaces. It is the same
+on every dense open, hence $M$ is surjective on this span.
+In the Pl\"ucker embedding and the span of its image the relation
+becomes $\phi(z+qP)=B\phi(z)$ for a projectivity $B$. The locus
+where the rational map $\phi$ fails to extend is invariant under
+$qP$. Since $\Z qP$ is dense, this locus is empty.
+
+Choose points $z_i$ whose images form a projective frame in the
+span. Such a frame exists because the image is irreducible and
+nondegenerate. On an open neighborhood of $0$ in $A$ the images
+of $z_i+x$ still form a frame, defining a regular projectivity
+$B(x)$ from the original frame. For $x=nqP$ this projectivity
+is $B^n$. By density
+$\phi(z+x)=B(x)\phi(z)$ for all $z$ there. Translating the
+neighborhood by $nqP$ and multiplying by $B^n$ extends the
+projectivity regularly over $A$. The translates cover by density
+and the extensions agree by uniqueness on the frame. Every
+morphism from $A$ to the affine group $\operatorname{PGL}$
+is constant. Evaluation at $0$ gives the claim.
+\end{proof}
+
+A word is \emph{generically feasible} if over the function field
+$\C(A)$ some initial vector satisfies all its readings, including
+the nonzero denominators, with start at the generic point. For
+such a word $w$ let $U_w(z)$ be the space of possible final states
+for the linear equalities, ignoring the nonvanishing conditions
+and indexing the orbit by its last point $z$. It is a rational
+family, with dimension called the rank of the word. Thus with
+$H_\tau(z)=\ker(a_\tau-f(z)b'_\tau)$ we have
+\[
+ U_\tau(z)=H_\tau(z),\qquad
+ U_{wM\tau}(z)=M U_w(z-P)\cap H_\tau(z).
+\]
+Some vector in $U_w(z)$ has nonzero final denominator. This shows
+that $U_w$ cannot be constant, since on a constant subspace the
+last linear equality would force $f$ constant. The rank lies
+between $1$ and $t-1$. Every subword is generically feasible
+and has rank at least that of the original word, by restriction
+and the displayed recursion.
+
+\begin{lem}[Repeated windows]\label{ew:repeat}
+A generically feasible word occurring in the experiment and of
+rank at least $s$ has length at most $L_s$.
+\end{lem}
+\begin{proof}
+The assertion for $s=t$ is vacuous. Assume it for $s+1$ and put
+$h=L_{s+1}+1$. In a word of rank at least $s$, every window
+of length $h$ has rank exactly $s$. The prefix ending at each
+such window also has rank $s$. Its end space is contained in
+that of the window, hence coincides with it. Along the successive
+windows each instruction therefore maps one end space onto the
+next, since the intersection in the recursion can lose no
+dimension. If a window repeats $q>0$ positions later the intervening
+product takes $U_w(z)$ onto $U_w(z+qP)$, contradicting
+Lemma~\ref{ew:projective}. There are at most $p(h)$ windows,
+so the length is at most $h-1+p(h)$ as claimed.
+\end{proof}
+
+
+\begin{lem}[A minor for a failed word]\label{ew:minor}
+For a word that is not generically feasible there is a nonzero
+rational function with poles bounded by the sum of at most $t$
+translates of $D$, vanishing at every actual start of that word.
+\end{lem}
+\begin{proof}
+Use the rows of \eqref{ew:rows} with $T^j$ replaced by the
+corresponding prefix products and with the specified readouts.
+Let $k$ be their rank over $\C(A)$. Some denominator row belongs
+to the row span, since otherwise finitely many proper linear
+subspaces could not cover the kernel over this infinite field.
+If $k=0$, that denominator is identically zero and take the
+constant $1$. Otherwise choose a nonzero $k$-rowed minor.
+Where the rows are regular and this minor is nonzero, the same
+denominator row belongs to their span by vanishing of the
+augmented minors. At an actual start this is impossible.
+Each selected row uses just one translate of $f$, giving the
+pole bound.
+\end{proof}
+
+\section{Counting the exceptional starts}\label{ew:count}
+
+\begin{thm}[Word complexity bound]\label{ew:arbitrary}
+For elliptic curves put $h=h_*$ from \eqref{ew:rec}. Then
+\begin{equation}\label{ew:upper}
+                       N\le h-1+dt\,p(h).
+\end{equation}
+In particular an instruction and readout sequence periodic with
+period $K$ gives $N\le K((d+1)t-1)$. For $A$ of dimension $g$
+and $H$ any very ample divisor on $A$, the general bound is
+\begin{equation}\label{ew:high}
+      N\le h-1+\sum_{j=1}^g \big(t p(h)\big)^j
+                                      (D^j\cdot H^{g-j}).
+\end{equation}
+\end{thm}
+\begin{proof}
+No length-$h$ word occurring in the experiment is generically
+feasible, by Lemma~\ref{ew:repeat}. Use Lemma~\ref{ew:minor} on
+each one. On a curve, the $N-h+1$ starting points, if any,
+are distinct and lie among at most $dt p(h)$ zeros. Taking
+$p(h)=K$ at all lengths gives the periodic bound.
+
+In general the starting points lie on an effective divisor $Z$ of
+numerical class $uD$, $u\le t p(h)$. Indeed, to the principal
+divisor of each minor add its allowed polar divisor and sum.
+An empty support gives the assertion at once. Otherwise put
+\[
+             Z_i=\bigcap_{a=0}^{i-1}(\supp Z-aP),
+                       \qquad i\ge1.
+\]
+At a stage of dimension $g-j$, the number of components of
+that dimension is at most $u^j(D^j\cdot H^{g-j})$. To see
+this, begin with $A$ and cut each current component containing
+one of the target components properly by a translate in the
+intersection which does not contain it. Such a translate exists
+at every codimension less than $j$ by the dimension of $Z_i$.
+Keep all resulting components containing a target, with
+multiplicities. After $j$ cuts each target occurs. At codimension
+$a$ measure each retained component $W$ by
+\[
+                    (W\cdot (uD)^{j-a}\cdot H^{g-j}).
+\]
+Total measure does not increase. Indeed every translate has
+the same numerical class, and $D$ is nef since a translate
+of an effective divisor can avoid containing any given curve.
+At depth $j$ every retained component has measure at least one.
+
+If a plateau of this dimension lasts from $i$ through $i+l-1$,
+a top component of $Z_{i+l-1}$ and its first $l-1$ positive
+translates by $P$ are all components of $Z_i$. They are distinct
+by density of every nonzero multiple of $P$. Thus the length
+of the plateau has the same bound. A run of $N-h+1$ starts
+forces all the first $N-h+1$ intersections to be nonempty.
+Summing proves \eqref{ew:high}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ew:bound}]
+Take $p=1$ in Theorem~\ref{ew:arbitrary}, so $h=t$.
+For $f=x$, if $N=3t-1$ the minor has $2t$ distinct zeros,
+so it must use all $t$ rows and have the exact polar divisor
+$2\sum_{j=0}^{t-1}[-jP]$. Its zeros are precisely the points
+$(s+i)P$ for $0\le i<2t$. By the group law for principal
+divisors on $E$ this gives
+\[
+                        t(2s+3t-2)P=0.
+\]
+This cannot hold since $P$ has infinite order and the interval
+of observed integer multiples avoids $0$. The lower bound is
+Proposition~\ref{ew:prime-window}, whose interpolation works
+over every characteristic-zero field.
+\end{proof}
+
+\begin{cor}\label{ew:abel}
+For any fixed $A,P,f$ as above, one instruction and one formula
+give $N=O_{A,f}(t^{\nu})$, where $\nu$ is the largest $j$ with
+$D^j\cdot H^{g-j}>0$. The same bound holds for fixed period.
+\end{cor}
+\begin{proof}
+Use \eqref{ew:high} and $\nu\ge1$.
+\end{proof}
+
+\input{elliptic-examples}
+
+\section{A menu of rational formulas with one instruction}\label{ew:menu}
+
+The dependence on $c$ in \eqref{ew:rec} is large. If only
+the readout varies, the following bound involves dimensions
+of homogeneous polynomials of degrees at most $bc$. A difficulty
+is that on many states an unused formula can have both its
+numerator and denominator equal to zero.
+
+\begin{thm}\label{ew:poly}
+Use one affine instruction on $r$ registers, with $c$ rational
+formulas of degree at most $b\ge1$. Let $A,P,f,D,H,g$ be as
+in Theorem~\ref{ew:arbitrary} and put $t_c=\binom{r+bc}{bc}$.
+Then
+\[
+     N\le r+t_c-1+\sum_{j=1}^g (c t_c)^j (D^j\cdot H^{g-j}).
+\]
+For $g=1$ this is $N\le r+(1+cd)t_c-1$. With an invertible
+instruction the additive $r$ may be dropped.
+\end{thm}
+\begin{proof}
+Pass to the stable affine image by discarding at most $r$
+initial observations. This works because the nested images
+are affine subspaces and stabilize as soon as the dimension
+stops decreasing. The instruction is now invertible there.
+If nothing remains the bound holds.
+
+Write $(a_i,b_i)$ for the polynomial pairs of the formulas.
+At a state $v$ call a pair live if $(a_i(v),b_i(v))\ne(0,0)$.
+Let $\ell$ be the largest number live at one of the remaining
+states. It is positive. Use the polynomial
+\begin{equation}\label{ew:product}
+ F(v,X)=\sum_{|S|=\ell}\prod_{i\in S}(a_i(v)-X b_i(v)).
+\end{equation}
+It vanishes at every observed pair of state and reading.
+At a position with $\ell$ live pairs it is a nonzero polynomial
+in $X$. The choice of $\ell$ ensures this even if every
+individual formula has a base point somewhere in the experiment.
+
+Lift the stable affine space to all monomials of degree at most
+$b\ell$. Write $v'$ for the lifted state and $T$ for its
+invertible update in dimension $t'\le t_c$. Write
+$F(v,f(z))=R(z)v'$. On rational rows let
+$\mathcal S L(z)=L(z+P)T$. This operator is invertible and
+semilinear. Its successive rows $R,\mathcal S R,\ldots$ up to
+the first dependence form a basis of their entire forward span.
+Indeed the span then maps into itself and dimensions are preserved.
+Write $k$ for the dimension, $1\le k\le t'$. Its annihilator
+$U(z)$ satisfies $T U(z)=U(z+P)$, hence is constant by
+Lemma~\ref{ew:projective}. It is $T$-invariant.
+
+At a state with $\ell$ live pairs the lift lies outside $U$
+since $f$ is nonconstant. All retained lifts therefore lie
+outside $U$. At any start with $k$ consecutive observations,
+the first $k$ rows specialize to rows vanishing both on $U$
+and on the starting lift. Their rank drops below $k$.
+A nonzero $k$-rowed minor has polar divisor bounded by the sum
+of $k$ translates of $\ell D$. Count its consecutive zeros
+as in Theorem~\ref{ew:arbitrary}. This gives the assertion.
+\end{proof}
+
+A periodic instruction sequence of period $K$ with arbitrary
+readout choices has at most $K$ times the displayed bound.
+Indeed each residue uses one fixed composite instruction and
+translation by $KP$, still dense. The proof treats rational
+outputs directly. It imposes no bound on the heights of the
+instructions, the initial state or the decoder coefficients.
+
+\input{elliptic-reordering}
+
+\begin{thebibliography}{9}
+\bibitem{Verz} M.~Verzobio, \href{https://arxiv.org/pdf/2001.02987}{Some effectivity results for primitive divisors of elliptic divisibility sequences}, \emph{Pacific J. Math.} \textbf{325} (2023), Theorem~1.2 and \S8.
+\bibitem{Sil} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
+\bibitem{FO} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/8a874d4a2/research/tensor-galois/forced-operations/Forced-Operations.tex}{The Galois theory of forced operations},
+\S\S19--21 and 28.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+Exhaustive translated-simplex comparisons 30
+Signed lifts, genuine poles, removable factors, initial points and ambient lattices passed
+Nonsplit switching example 2 charts and 60 two-instruction steps
+Veronese schedules 57 with 16 exact backward steps and decodings each
+All rank-boundary checks passed.
