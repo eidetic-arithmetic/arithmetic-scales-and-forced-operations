@@ -122,3 +122,6 @@ Part of the `eidetic-arithmetic` release series.
 - [Short walks and conjugate rank (27 December 2026)](research-drafts/arithmetic-unit-equations-2026-12-27/README.md): explicit polylogarithmic rank bounds, nilpotent group factorization and orbit rank gain.
 
 - [Semiabelian observations and affine instruction charts (27 December 2026)](research-drafts/forced-operations/semiabelian-and-instructions-2026-12-27/README.md): observable quotient and memory classifications, finite chart systems and field-degree/readout examples, with arithmetic-input boundaries.
+
+
+- [Four eidetic bridge theorems — exact Lean source edition, 27 December 2026](research-drafts/eidetic-bridge-theorems-2026-12-27/README.md): 34 source-reported kernel-replayed declarations, finite covers, gauge identities, and Grassmannian costs. Exact imports, axiom-audit source, toolchain pin, and standalone instructions.
