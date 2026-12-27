@@ -1,0 +1,161 @@
+\section{Arbitrary invertible menus at every width}\label{fc:chapter}
+
+There is a second way to force switching charts. It works
+at every register count and needs no hypothesis on the
+fibres. We recover enough charts to cover the whole orbit,
+even when the original code has exceptional positions.
+
+Throughout this section take one representative of each
+individual pattern at speed one in \S\ref{oi:patterns},
+with its permutation action, and let $H$ clear their
+denominators. Use $H=1$ for an empty list. In
+\eqref{oi:switchchart} allow zero entries of $w$ and
+arbitrary repetitions or zeros in the equivariant tuple.
+Keep the requirement that $U$ be an affine isomorphism.
+A decoder covers a residue if it has such a chart at
+one index in the residue with one of the representative
+tuples. It then has a chart at every index in the residue,
+by translating $w$.
+
+\begin{thm}\label{fc:cover}
+For any $r,b,c$ and either kind of decoding, the following
+are equivalent over $k$.
+\begin{enumerate}
+\item A code on all late indices exists with at most $c$
+decoders and a finite menu of invertible affine instructions.
+\item Some list of at most $c$ decoders covers all residues
+modulo $H$.
+\item There are such records and readings on arbitrarily long
+initial intervals of the tail, with bounded menu sizes, and
+parent instructions at all but $o(N)$ positions of intervals
+of size $N$. Each parent is earlier in the interval, and
+all but $o(N)$ of the steps are invertible.
+\end{enumerate}
+In the last condition the formulas and instructions may
+change with the interval. No escape condition is needed
+there. The criterion in the second condition is a finite
+list of systems of coefficient equations and inequations
+over $k$. It gives a code with stride $H$ using at most
+$H$ invertible affine instructions.
+
+More precisely, in the last condition, for every sufficiently
+large interval its own decoder list covers all residues.
+For a fixed infinite code in the first condition, all but a
+set of natural density zero of the original records themselves
+have charts for their own decoder and index with $U(w)$ equal
+to the record.
+\end{thm}
+
+\begin{lem}\label{fc:select}
+Fix bounds on the instructions and decoders. In a finite
+forest with invertible steps, records in $k^r$ and distinct
+orbit readings, the number of positions admitting no chart
+with their original decoder, index and record is at most
+\[
+                     \varepsilon N+C_\varepsilon R,
+\]
+where $N$ is the size, $R$ the number of roots and
+$C_\varepsilon$ computable for any rational $\varepsilon>0$.
+The same estimate holds on disjoint paths with arbitrary
+affine steps, using the number of paths in place of $R$.
+\end{lem}
+
+\begin{proof}
+Treat one tree or path. A record can occur at most $c$
+times because its readings are distinct. In a tree there
+are therefore at most $c$ children per instruction at a
+vertex. The forest proof of \cite[Theorem~1.1]{Orbit}
+works as written with this degree bound in its counting
+argument \cite[Lemma~3.1]{Orbit}. With one decoder fixed
+the selected records are distinct. Equivalently, label
+each repeated record by its decoder and count the bounded
+number of choices when taking visits to one ancestor.
+All comparisons between records still use only the
+affine maps.
+
+If a proportion at least $\varepsilon$ has no such chart,
+use just these positions as the selected ones in that
+theorem. Above its computable threshold it supplies a
+comparison $C$ preserving a variety of records, invertible
+on its affine span, a nonzero integer $a$ and a selected
+source of index $t$, record $y_t$ and decoder $F$ with
+\[
+                     F(C^n y_t)=x(s_t e^{an})
+                                  \qquad(n\ge0)
+\]
+as cleared identities. Here we use the original decoder,
+as in \eqref{oi:identity}. The source belongs to the
+stable affine image of $C$ even on a path, since it
+belongs to that invariant span. The stable image is
+defined over $k$, and $C$ acts invertibly there.
+
+Apply \S\ref{oi:extract} on this image. Use an origin
+fixed by the semisimple part, and project the spectral
+weights equivariantly to $L_\Q$. Independence of
+exponential polynomials after removing torsion gives
+the monomial reading with the actual vector of the
+source. Divide the resulting weights by $a$, of either
+sign. Extend the affine coordinates to all $r$ registers
+over $k$ by adding a complementary space with zero
+weights and zero entries of $w$. This gives
+\eqref{oi:switchchart} with $U(w)=y_t$. Its denominator
+is nonzero at the identity. Passing to a representative
+pattern leaves the same point and decoder, by equality
+of the coefficient equations. This contradiction proves
+the bound for one large component. Charge the threshold
+itself for each smaller component and sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fc:cover}]
+The first assertion implies the third by discarding steps
+out of the interval. Only finitely many such steps occur
+by escape. In the third assertion erase the singular
+steps, leaving a forest with $o(N)$ roots. Apply
+Lemma~\ref{fc:select} with $\varepsilon<1/(2H)$. All
+sufficiently late readings are distinct, and one may start
+the tail there. Every residue occurs $N/H+O(1)$ times.
+Consequently each has a chart with one of these same
+decoders, proving the second assertion. For a fixed code
+let $\varepsilon$ decrease to zero to obtain the density
+statement.
+
+For the converse choose a chart in each residue and
+translate to its representative $t$. On this progression
+store $U((w_i e^{(j-t)\beta_i})_i)$. Conjugating the
+diagonal action of $e^{-H\beta_i}$ by $U$ gives one
+invertible instruction on this progression even with
+zero coordinates and repeated weights. Denominators
+work on a tail as in \S\ref{oi:patterns}. The same
+coefficient comparison, with the additional affine
+matrix and a nonzero determinant per chart, gives the
+finite systems.
+\end{proof}
+
+\begin{cor}\label{fc:branch}
+Allow arbitrary singular maps in the original experiment.
+If on arbitrarily long initial intervals the parent map
+has $N-o(N)$ distinct values inside the interval, the same
+chart criterion of Theorem~\ref{fc:cover} is necessary.
+This includes an eventually injective parent map with
+escape. If the chart criterion fails, then
+for each fixed menu bound there is an effective
+$\delta>0$ such that on every sufficiently long interval
+of a successful code both of the following are necessary:
+\begin{itemize}
+\item at least $\delta N$ steps are singular or leave
+the interval,
+\item at least $\delta N$ indices in the interval are
+missed by its steps.
+\end{itemize}
+\end{cor}
+\begin{proof}
+Choose one incoming edge at each parent reached in
+the interval. The chosen edges give a disjoint path
+cover with one path per missed index. Use the second
+estimate of Lemma~\ref{fc:select} for this cover and
+the first one for the forest obtained by deleting
+singular steps. Failure to cover a residue costs at
+least $N/H-1$ positions. Choosing
+$\varepsilon=1/(3H)$ in the estimates gives the
+claimed positive constant.
+\end{proof}

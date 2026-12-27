@@ -1,0 +1,252 @@
+\section{A decoder saving that requires singular steps}\label{oi:singular-separation}
+
+\begin{thm}\label{oi:singular-norm}
+For every prime $b\ge13$ there is a scalar Laurent
+observation on a split rational torus of rank $b$ with
+the following properties for polynomial decoders of
+degree at most $b$ over $\Q$.
+\begin{enumerate}
+\item The minimum register count is $b$. At that count the
+minimum decoder count is $b$ even with singular steps allowed.
+\item On $b+1$ registers an arbitrary finite menu of
+invertible affine instructions requires exactly $b$
+decoders.
+\item On $b+1$ registers one singular instruction of
+rank $b$ suffices with one decoder.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Put $d=b$. Choose a degree-$b$ number field $E$ in which
+$2$ is inert and unramified. A monic integral polynomial
+with irreducible reduction of degree $b$ modulo two
+gives such a field. Choose a rational basis
+$c_0,\ldots,c_{d-1}$ of $E$ for which
+\[
+                 P(X)=N_{E/\Q}\Bigl(\sum_i c_iX_i\Bigr)
+\]
+has every degree-$b$ coefficient positive. To do so use
+$c_0=1$ and $c_i=1+\epsilon\theta^i$ for a generator
+$\theta$ of $E$ and a sufficiently small nonzero rational
+$\epsilon$. At $\epsilon=0$ the limiting form is
+$(\sum_i X_i)^b$, and for $\epsilon\ne0$ these elements
+form a basis. For every nonzero rational vector $v$,
+\begin{equation}\label{oi:singular-norm-valuation}
+               P(v)\ne0,\qquad v_2(P(v))\in b\Z ,
+\end{equation}
+because the local field at two is unramified of degree $b$.
+
+Take a character basis $A,B_1,\ldots,B_{d-1}$, put
+$B_0=0$, and let $e^A=2$ and $e^{B_i}=q_i$ for
+distinct odd primes $q_i$. Put $q_0=1$ and use the
+initial torus point $1$. Set $\delta_i=A/b+B_i$
+and take the observation
+\[
+              x(z)=z^A P(1,z^{B_1},\ldots,z^{B_{d-1}}).
+\]
+Its support consists of all $\sum_i a_i\delta_i$ with
+$a_i\ge0$ and $\sum_i a_i=b$. These exponents generate
+the character lattice, and the step has dense powers.
+The readings are strictly increasing at the indicated
+positive rational step. The rank bound
+in Theorem~\ref{ts:main} gives a minimum of at least $d$.
+For $j=bn+t$, $0\le t<b$, store
+$(2^n q_i^j)_i$ and read $2^tP$. The single backward step
+of stride $b$ multiplies the coordinates by
+$2^{-1}q_i^{-b}$. This proves the minimum and the
+invertible upper bound.
+
+\medskip
+\noindent
+\textit{Pure weights in a chart.}
+Consider a switching chart for a fixed polynomial decoder
+$F$ at an index $t$ on $d+1$ registers. Absorb all
+nonzero chart scalars into the rational affine map,
+and group equal weights. Drop zero coordinates and absorb
+constant coordinates into its translation part. The chart
+now has the form $c+\sum_{j=1}^s v_j z^{\beta_j}$ with
+$v_j$ rational and independent, the $\beta_j$ distinct
+and nonzero, and $s=d$ or $d+1$ by rank. Let
+$\pi:\Q^s\to L_\Q$ send coordinate rows to the weights.
+Comparing Laurent coefficients gives a row $u_i$ of total
+degree at most $b$ for each vertex $b\delta_i$, with
+$\pi(u_i)=b\delta_i$. These $d$ nonnegative integer rows
+are independent. The exponents $(b-1)\delta_i+\delta_j$
+are also present, so every $\delta_j-\delta_i$ lies in
+$\pi(\Z^s)$.
+
+Call a vertex pure if its chosen row is $b$ times a unit
+row. If $s=d$, the map $\pi$ is injective, and all the
+$u_i$ are congruent modulo $b$. A nonzero residue has
+only one representative in the degree-$b$ simplex,
+so the common residue is zero and all vertices are pure.
+
+For $s=d+1$, let $h$ be a primitive integral generator
+of $\ker\pi$. The residues of the $u_i$ modulo $b$ lie
+on one affine line with direction $h$. Suppose they are
+all distinct. There are $b$ of them, so each coordinate
+where $h$ is nonzero modulo $b$ traverses all residues.
+If there are $k$ such coordinates, their total degree
+contribution is at least $kb(b-1)/2$, whereas the
+total degree of the $b$ rows is at most $b^2$. Thus
+$k\le2$. Away from these coordinates, the canonical
+residue columns are constant. At most one row has
+zero residue, and only that row can differ from
+its canonical residue vector. The row rank is at
+most $k+2\le4$, a contradiction. Hence two residues
+repeat. Their common residue must be zero, by the
+uniqueness of the simplex representative of a nonzero
+residue.
+
+One pure vertex puts some $\delta_i$ in $\pi(\Z^s)$.
+The differences just obtained put all $\delta_i$ there.
+Consequently each $u_i$ is congruent modulo $b$ to a
+multiple of $h$. If $m>0$ vertices are impure, their
+residues are distinct nonzero multiples of $h$.
+Their rows are supported on the $k$ coordinates where
+$h$ is nonzero modulo $b$, and independence gives
+$m\le k$. Since $b$ is prime, each such coordinate
+takes $m$ distinct positive residues across those rows.
+Their total degree is at least $km(m+1)/2$, and at
+most $mb$. In particular
+\begin{equation}\label{oi:singular-impure}
+                            m(m+1)\le2b .
+\end{equation}
+
+\medskip
+\noindent
+\textit{A rational subspace for the leading form.}
+From the pure axes choose a subset $J$ as follows.
+For $s=d$ use all of them. For $s=d+1$ append
+$\beta_*=0$ to the $d+1$ weights and consider the unique
+affine relation on the resulting $d+2$ points. Its
+support cannot lie in the pure axes because the
+$\delta_i$ are independent. If one sign of the
+relation is confined to pure axes, drop one axis
+of that sign. Now each sign has an axis outside $J$,
+counting the appended point $*$ among those outside.
+Assign value zero on $J$ and strictly positive rational
+values on the other points, choosing them to satisfy
+the affine relation. This is possible since both signs
+occur outside $J$. The values are evaluations of a
+rational affine function on $L_\Q$, since the points
+have exactly that one affine relation. Scale the value
+at $*$ to one and write the function as $1-\ell$.
+For $s=d$ the independent weights allow
+$\ell(\beta_j)=1$ on all of them directly.
+
+We can arrange $\ell(\delta_i)\ne1$ for every $\delta_i$
+whose pure axis is outside $J$ or absent. Indeed the
+strict inequalities on the other chart weights are
+open in the affine space of $\ell$ with prescribed
+value one at the selected $\delta_i$. The remaining
+$\delta_i$ are independent of these, so each excluded
+equality is a proper hyperplane.
+
+Write $F_b$ for the degree-$b$ homogeneous part of $F$.
+In the chart identity replace $z^\eta$ by
+$\tau^{-\ell(\eta)}z^\eta$ and multiply by $\tau^b$,
+clearing fractional orders by a common positive
+multiple. On the decoder side all orders are
+nonnegative. A monomial row $u$ has order
+$b-|u|+\sum_j u_j(1-\ell(\beta_j))$. Order zero
+comes precisely from the degree-$b$ terms supported
+on $J$. On the observation side the exponents of
+$z$ are distinct, and the pure powers imply
+$\ell(\delta_i)\le1$ for all $i$. The order-zero terms
+therefore come exactly from the selected $\delta_i$.
+Comparing order zero, and using independence of the
+selected weights, gives a polynomial identity on
+\[
+                   W_t=\Span_\Q\{v_j:j\in J\}.
+\]
+On this subspace $F_b$ is $2^tP$ evaluated in the
+selected coordinates, with their individual factors
+$q_i^t$ and with zeros in the other slots. The affine
+translation has disappeared. In particular
+\eqref{oi:singular-norm-valuation} gives
+\[
+         v_2(F_b(v))\equiv t\pmod b
+                      \qquad (0\ne v\in W_t(\Q)).
+\]
+
+\medskip
+\noindent
+\textit{Incompatible residues.}
+The subspace $W_t$ has dimension at least $b-m-1$.
+Inequality~\eqref{oi:singular-impure} gives $b>2m+3$.
+For $m\le4$ use $b\ge13$, and for $m\ge5$ use
+$b\ge m(m+1)/2$. Thus any two such subspaces from
+charts of the same decoder meet nontrivially in
+$\Q^{b+1}$. Applying the valuation congruence to a
+nonzero rational vector in the intersection forces
+their indices to agree modulo $b$. By
+Theorem~\ref{fc:cover}, in a code with invertible steps
+all but a density-zero set of positions have charts
+for their own decoder and index. Every residue modulo
+$b$ has positive density, so at least $b$ decoders are
+necessary. At width $b$, Theorem~\ref{ts:main} forces
+every infinitely used instruction to be invertible. After
+discarding finitely many steps the same lower bound applies,
+by padding the register space with one inert coordinate.
+
+\medskip
+\noindent
+\textit{Singular reset.}
+At a multiple $k$ of $b$ write
+$y_k=(2^{k/b}q_i^k)_i$. For every $j$ take
+$k=b\lceil j/b\rceil$ and store
+$(y_k,x(e^j)-P(y_k))$. The one decoder $(y,z)\mapsto
+P(y)+z$ has degree $b$. The one instruction multiplies
+the $i$-th coordinate of $y$ by $2^{-1}q_i^{-b}$ and
+sets $z$ to zero. Its rank is $b$ and it takes every
+record to the record at $k-b$. These parent indices
+are strictly earlier than $j$ and escape.
+\end{proof}
+
+\subsection{The general cost of a reset}\label{oi:cost-reset}
+
+For a vector observation let $a$ be the dimension over
+$k$ of the affine span of the values on a tail. This is
+independent of the tail, by density. It equals the
+dimension of the span of $1,x_1,\ldots,x_n$ minus one.
+\begin{thm}\label{oi:reset}
+Suppose $r_0<\infty$. A single affine instruction of rank
+$r_0$ and a single decoder of the given kind and degree
+suffice at $r_0+a$ registers. The step length can be
+bounded. In particular for \emph{every scalar observation}
+with either kind of decoding the minimum register count
+with one arbitrary affine instruction and at most $c\ge1$
+decoders is $r_0$ if the finite systems of
+Theorem~\ref{oi:criterion} succeed there, and $r_0+1$
+otherwise.
+\end{thm}
+\begin{proof}
+Use affine coordinates on the output span and restore
+the original output by an affine map at the end. This
+preserves both kinds of degree bound and $r_0$. Choose
+a chart on one arithmetic progression $t+H\Z$, in
+$r_0$ coordinates with a fixed decoder $P/Q$,
+where $Q=1$ in the polynomial case. Such a chart and
+records $u_l$ exist by Theorem~\ref{oi:criterion}.
+Use its invertible stride-$H$ instruction $C$ with
+$Cu_l=u_{l-H}$. At every late index $j$, let $l$ be
+the least member of that progression at least $j$.
+Store
+\[
+                   (u_l,\, Q(u_l)x_j-P(u_l)).
+\]
+Use $(u,v)\mapsto (P(u)+v)/Q(u)$ to read and
+$(u,v)\mapsto(Cu,0)$ to update. The denominator is
+nonzero on the chosen progression on a tail. The
+target index $l-H$ lies between $j-H$ and $j-1$ and
+its correction is zero. The claimed scalar formula
+now follows from the minimum-width part of
+Theorem~\ref{oi:criterion}.
+\end{proof}
+
+For the family in Theorem~\ref{oi:singular-norm} this
+one extra coordinate is necessary with fewer than $b$
+decoders even allowing arbitrary switching. Moreover at
+that larger width an invertible menu still requires all
+$b$ decoders.

@@ -1,0 +1,6 @@
+All nine cubic coefficient identities hold over Q(t).
+The nine equations define exactly the punctured line.
+Projection to rank one preserves every degree-three collision.
+Five weights cover the other eight exponents when A+2B is removed.
+The exact replay checks 2000 anchor triples and 43 planar kernel lines.
+All 211 fourth-anchor extensions fail. The geometric minimum is six.

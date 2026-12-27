@@ -1,0 +1,214 @@
+\section{The extra registers needed for an update}\label{ug:section}
+
+Even quadratic decoding admits arbitrarily large gaps.
+The dynamic width in the next family is exact. In particular
+it includes a saving from letting one register serve two
+different coordinates.
+
+Write $e_1,\ldots,e_n$ for the standard basis of $\Z^n$,
+$e_0=0$, $E=\{e_0,\ldots,e_n\}$. Mark $D$ of the axes and put
+\begin{equation}\label{ug:support}
+        A=(E+E)\ \cup\ \{-e_i,3e_i:1\le i\le D\}.
+\end{equation}
+
+\begin{thm}\label{ug:gap}
+Suppose $D\ge1$ and $N=n+1\ge100(D+1)$. On a split
+torus of rank $n$ with dense cyclic orbit, take any of
+the following observations at degree two.
+\begin{enumerate}
+\item With polynomial decoders take one Laurent polynomial
+of support $A$, or the list of all the $z^\alpha$,
+$\alpha\in A$.
+\item With rational decoders take the list of the
+$z^\alpha/Q(z)$, $\alpha\in A$, where $Q$ is any nonzero
+Laurent polynomial supported in $A$.
+\end{enumerate}
+The static minimum is at most $n+D$. The dynamic minimum,
+even with arbitrary switching and any finite number of
+decoders, is
+\[
+                       n+D+\lceil D/2\rceil .
+\]
+One diagonal instruction stepping back by one and one
+decoder attain the minimum over the original field.
+\end{thm}
+
+For the static bound keep the $n$ coordinates, with one
+extra $z_i^{-1}+z_i^2$ per marked coordinate. Use the
+identities at the end of \S\ref{ts:chapter} and multiply
+each monomial by its translation factor. For the dynamic
+upper bound store the $n$ coordinates and all the marked
+$z_i^2$. Pair off the marked coordinates. For each pair
+store $(z_i z_j)^{-1}$, and for an unpaired coordinate
+store $z_i^{-1}$. Products with the original coordinates
+supply all the required monomials.
+
+For the lower bound, \cite[Theorem~4.1]{Orbit} requires
+a set $B$ in $\Q^n$ with at most one more element than
+the register count and
+\[
+                             A\subset B+B.
+\]
+Indeed take the weights together with zero. For rational
+decoders the Laurent tuple on a common cover has components
+$H Q$ and $H z^\alpha$ with $H$ Laurent, by the component
+$\alpha=0$. Its support contains a translate of $A$. Move
+$B$ by half the opposite translation. Thus the lower bound
+must allow $B$ to miss zero and use arbitrary rational
+weights, including weights outside the lattice.
+
+\begin{lem}\label{ug:simplex}
+If $E+E\subset B+B$ and $|B|\le N+2D$ under the numerical
+hypothesis of Theorem~\ref{ug:gap}, then $E\subset B$.
+\end{lem}
+\begin{proof}
+Lift $x\mapsto (1-\sum x_i,x)$, so $E$ becomes the $N$
+unit vectors $v_i$ and equalities between pair sums are
+preserved. Write $|B|=N+t=M$, where $t\ge0$ by counting.
+Choose one unordered pair, allowing a loop, for each of
+the $\binom{N+1}{2}$ sums of two unit vectors. Call a
+vertex good if it misses at most $M/4$ of its $M$ possible
+partners in these chosen pairs. At most $8t$ vertices are
+bad, since at most $tM$ pairs were left out.
+
+Two distinct good vertices have at least $M/2$ common
+partners. Their difference has as many distinct expressions
+as the difference of two sums of two unit vectors. Such
+an expression is unique if there is no cancellation of a
+unit vector, by taking positive and negative parts. Hence
+every such difference is a root $v_i-v_j$. It follows
+that the good vertices lie in $h+\epsilon E$ in the
+lifted coordinates for one sign $\epsilon$. Indeed from
+one good vertex the roots to the others must share their
+positive index or share their negative index, as pairwise
+differences are roots. Once two share just one of these
+indices, all must share it.
+
+For $\epsilon=1$ we have $\sum h_i=0$. At each coordinate
+there is a chosen good-good pair avoiding that index,
+by the estimates above. Its sum shows $2h_i\ge0$ there,
+so $h=0$. For $\epsilon=-1$ the vector $2h$ is nonnegative
+with sum four, yet each good vertex has a chosen good
+partner, requiring $2h_i\ge1$ on more than four indices.
+This is impossible.
+
+There are now at most $8t$ elements outside $E$. If $v_i$
+is missing, each of the $N$ sums $v_i+v_j$ must use one
+of them. In a mixed pair a fixed outside element accounts
+for at most one $j$, since $v_j-v_l$ determines $j$ when
+nonzero. Sums from two outside elements lie in a space of
+dimension at most $8t$, and the $N$ target vectors are
+linearly independent. This gives $N\le16t$, a contradiction.
+\end{proof}
+
+\begin{lem}\label{ug:charge}
+For any $n\ge D\ge1$, if $E\subset B$ and $A\subset B+B$,
+then $|B\setminus E|\ge D+\lceil D/2\rceil$.
+\end{lem}
+\begin{proof}
+Return to the original $n$ coordinates. Use the $t$
+elements outside $E$ as vertices, with weights $x_v$.
+Choose representations of every $3e_i$ and $-e_i$ in
+\eqref{ug:support}. These are equations in one or two
+vertices. In calculations we may assume all vertex
+weights belong to $\Z[1/2]^n$. Indeed in a connected
+component of the graph of all two-vertex equations, each
+weight is the root weight up to sign and integral
+translation. A singleton or odd cycle fixes the root in
+$\Z[1/2]^n$. Otherwise choose zero at the root.
+Consistency is given, and we no longer need distinctness.
+
+\paragraph{Positive equations.}
+Draw an edge with label $i$ for each
+$x_u+x_v=3e_i$, allowing a loop. Mark a vertex by an
+anchor with label $i$ for each $x_v=3e_i-e_l$,
+$l\in\{0,\ldots,n\}$. The $D$ rows of this incidence
+system are independent. Multiplication by the weights
+restricted to the first $D$ coordinates gives $3I$ minus
+a zero-one matrix with at most one entry one per row.
+This matrix difference is invertible by strict diagonal
+dominance. Hence each connected component is one of
+\begin{enumerate}
+\item a tree with one anchor,
+\item a connected graph with one cycle, odd, and no anchor,
+\item a tree with no anchor, called free.
+\end{enumerate}
+Indeed edge and anchor counts together cannot exceed the
+vertex count, and an even cycle has dependent rows.
+There are $k=t-D$ free trees, including isolated vertices.
+
+On a free tree $f$ write each vertex as
+$\pm w_f+3Z$ with $w_f$ the root weight and $Z$ integral
+supported on the edge labels of $f$. On an anchored tree
+with anchor $j$ use the same formula with root
+$3e_j-e_l$ at the anchor. On an odd cycle component all
+weights belong to $3\Z[1/2]^n$. Every nonfree vertex has
+nonnegative coordinate sum. On an anchored tree sums
+alternate between $a$ and $3-a$, $a=2$ or $3$, and on
+an odd cycle component they equal $3/2$. Thus each
+negative equation must use at least one free vertex.
+
+
+\paragraph{Negative equations.}
+Let $I_2$ consist of the indices $i$ whose equation for
+$-e_i$ uses two free vertices, $I_1$ the rest. On the $k$
+free trees as new vertices draw the $I_2$ edges
+\[
+           \pm w_f\pm w_g=-e_i+3Z_i .
+\]
+Here and below the $Z_i$ in these edges are supported on
+positive labels of free trees. These rows are independent
+by reducing the right sides modulo three. The graph
+therefore has $k-|I_2|$ trees, and any other component
+has just one cycle and invertible incidence matrix modulo
+three. Indeed independence holds over $\mathbb F_3$ and
+a component with as many rows as columns has full rank
+there, hence also in characteristic zero.
+
+Project the weights $w_f$ to the marked coordinates
+outside $I_2$ and reduce modulo three. Along each tree
+the projected vectors agree up to sign. On each one-cycle
+component they vanish. For $i\in I_1$ the resulting
+equation has the form
+\[
+                     \pm\bar w_f=-e_i+\delta ,
+\]
+where $\delta$ is zero or one signed unit vector. It
+comes from a member of $E$, a nonfree vertex on an odd
+cycle component, or a vertex on an anchored tree.
+Whenever the projection is nonzero its support contains
+$i$ and has size at most two. Thus each tree of nonzero
+projection accounts for at most two such indices.
+
+\paragraph{When the projected vector is zero.}
+In this case the correction must be $+e_i$. This requires
+an anchored tree with root $3e_j-e_i$ and a vertex of
+positive root sign. Different $i$ require different
+anchored trees and hence different anchor labels $j$.
+Charge those with $j\in I_2$ to the corresponding
+indices in $I_2$.
+
+For the rest, project the $w_f$ in characteristic zero
+onto all anchor labels outside $I_2$. The right sides of
+the $I_2$ equations again vanish on this projection.
+Thus the vectors agree up to sign on each tree and vanish
+on each one-cycle component. The negative equation with
+the anchored root $3e_j-e_i$ cancels the $-e_i$ exactly.
+What survives on these anchor labels is just $\pm3e_j$,
+since the other terms are supported on positive edge
+labels. These vectors for different remaining $i$ are
+distinct even up to sign. There is therefore at most
+one such $i$ per tree with zero first projection and
+none on a one-cycle component. Altogether
+\[
+            |I_1|\le 2(k-|I_2|)+|I_2|,
+            \qquad D\le 2k .
+\]
+This proves the lemma.
+\end{proof}
+
+If $|B|>N+2D$ there is nothing to prove. Otherwise
+Lemmas~\ref{ug:simplex} and~\ref{ug:charge} give
+Theorem~\ref{ug:gap}. In particular the difference
+between the two minima grows at least linearly with
+the rank along $N=100(D+1)$.

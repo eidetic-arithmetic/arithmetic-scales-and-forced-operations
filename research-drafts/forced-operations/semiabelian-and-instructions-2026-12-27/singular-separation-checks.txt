@@ -1,0 +1,4 @@
+The displayed polynomial is irreducible modulo two. Sample norm valuations are (-182, -182, -325).
+One singular instruction reaches the stated parent at each of 26 consecutive positions.
+An affine chart confirms the top-form restriction after dropping one pure axis.
+An independent vertex configuration exercises three nonzero residues on a kernel line.

@@ -26,7 +26,7 @@
 \newcommand{\Mult}{\mathcal M}
 \title{One instruction above the character rank\\[5pt]
 \large A finite set of monomial charts for arbitrary numerical records}
-\author{Jason Gray and Nick Etz\\[3pt]\small Eidetic Arithmetic research programme (Tensor Galois research notes)}
+\author{Tensor Galois research notes}
 \date{27 December 2026}
 \begin{document}
 \maketitle
@@ -40,11 +40,12 @@ assumed for the records or the choice of the earlier index.
 We give an exact finite system of coefficient equations for
 this task with an invertible instruction in every dimension,
 and with an arbitrary instruction at the minimum register
-count. The equations retain the field of definition and
+count. For arbitrary invertible menus a second criterion
+works at every width. Both retain the field of definition and
 the decoder budget. They replace an unbounded schedule by
-translated monomial charts sharing the same weights up to
-positive rational dilation. All charts can be run by one
-semisimple instruction. In minimum dimension even the
+translated monomial charts. For a single instruction
+these share the same weights up to positive rational
+dilation and run with one semisimple update. In minimum dimension even the
 original instruction must be semisimple. With a finite
 menu of affine instructions we recover charts at every late
 record under a finite fibre test. The test always passes
@@ -52,6 +53,9 @@ one register above character rank when that count is also
 geometrically minimal. Uniqueness of the decoder as a
 rational map extending a given chart yields a decision over
 number fields and a description of all successful degrees.
+We give an effective lower bound on the rank of every
+recurrent word of instructions using a single presentation
+of all translates. For scalar observations one extra register always suffices for one decoder and one singular instruction. The saving in decoders compared with arbitrary invertible menus at that same width can be arbitrarily large.
 \end{abstract}
 
 \section{The coefficient criterion}\label{oi:main}
@@ -444,6 +448,14 @@ Use \eqref{oi:seeds}, splitting the depths modulo $N$.
 \input{instruction-descent}
 
 \input{moving-chart-examples}
+\input{forest-charts}
+\input{translation-span}
+
+\input{update-gap}
+
+\input{minimum-moving-fibre}
+
+\input{singular-separation}
 
 \begin{thebibliography}{9}
 \bibitem{Orbit} Tensor Galois,
