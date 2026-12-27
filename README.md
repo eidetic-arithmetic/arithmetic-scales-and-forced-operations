@@ -1,5 +1,8 @@
 # Making Scale an Arithmetic Coordinate: Moving Lattices, Radical Savings, and Forced Operations
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.** The 27 December 2026 UTC research-draft collections carry a credit-only publication edition; see each collection’s `ATTRIBUTION-EDITION.tsv` and archived original provenance.
+
+
 This release packages the monograph *Making Scale an Arithmetic Coordinate: Moving Lattices, Radical Savings, and Forced Operations*, its reproducible Python witness suite (`scripts/check_scales.py`), and its standalone Lean 4.36.0 + Mathlib v4.36.0 formalization (`ArithmeticScales`, 45 audited declarations, zero `sorry`, and zero custom axioms).
 
 ## Overview and Headline Results

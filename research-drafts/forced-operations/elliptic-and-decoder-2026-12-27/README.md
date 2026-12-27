@@ -1,5 +1,10 @@
 # Elliptic affine readouts and exact decoder prices — research drafts, 27 December 2026 UTC
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+27 December 2026 UTC — attribution-only edition: the current PDF first pages and corresponding TeX author lines visibly carry both names, preserving earlier acknowledgments and the mathematical content. The PDFs add a publication credit line and metadata to the original rendered pages (not a fresh LaTeX build). [ATTRIBUTION-EDITION.tsv](ATTRIBUTION-EDITION.tsv) records the archived and new blob IDs; [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) continues to document the exact original provenance. The unchanged original edition is at [public commit `3cb8e1e78`](https://github.com/eidetic-arithmetic/arithmetic-scales-and-forced-operations/tree/3cb8e1e78da5efc51b31efae067db6171662b935/research-drafts/forced-operations/elliptic-and-decoder-2026-12-27). The current checksums cover the credit-only edition.
+
+
 This continues [observable algebras and rational decoder prices](../observable-algebra-2026-12-26/README.md), retaining the earlier release.
 
 - [Elliptic windows](Elliptic-Windows.pdf): one repeated affine instruction on r scalar registers, rational readout of degree at most b, at most 3 binomial(r+b,b)−2 consecutive finite x-coordinate readings; interpolation of polynomial readouts realizes both coordinates for binomial(r+b,b) positions. Arbitrarily reordered distinct positive multiples over a fixed number field have the same order of growth for **polynomial** readout, using a primitive denominator prime. This is not an unrestricted switching theorem.
