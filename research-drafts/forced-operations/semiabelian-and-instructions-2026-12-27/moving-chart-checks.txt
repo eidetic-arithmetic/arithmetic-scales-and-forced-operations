@@ -1,0 +1,14 @@
+M=10, gamma=(-21, -41, 39)/2, seed=(-12, -18, 19), support=(-83, -73, -53, -42, -3, 8, 77)
+geometric width 3, 17 minimum tuples, orders [2]
+one decoder with 11 nonzero monomials, exact replay at j=2 through 7
+-83 (((0, 5, 1), -71), ((4, 2, 0), -84))
+-73 (((1, 4, 1), -65), ((5, 1, 0), -78))
+-53 (((3, 2, 1), -53),)
+-42 (((0, 3, 1), -35), ((4, 0, 0), -48))
+-3 (((0, 3, 3), 3), ((4, 0, 2), -10))
+8 (((1, 1, 2), 8),)
+77 (((0, 1, 5), 77),)
+rank-two moving curve: no common monomial zero order, but true degree-three width is three
+  support ((-1, 2), (0, 1), (1, 0), (1, 1), (2, -1))
+degree 2: 6 normalized weight tuples, 14 optimistic supports, 0 survive
+degree 3: all 306 minimal candidate supports excluded by collision rank or valuation lines

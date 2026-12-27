@@ -117,3 +117,5 @@ Part of the `eidetic-arithmetic` release series.
 
 - [Elliptic windows, residue charts and formula encoders (27 December 2026)](research-drafts/forced-operations/elliptic-and-decoder-2026-12-27/README.md): exact dated manuscripts and source tests, with polynomial readout and fixed-field bounds.
 - [Short walks and conjugate rank (27 December 2026)](research-drafts/arithmetic-unit-equations-2026-12-27/README.md): explicit polylogarithmic rank bounds, nilpotent group factorization and orbit rank gain.
+
+- [Semiabelian observations and affine instruction charts (27 December 2026)](research-drafts/forced-operations/semiabelian-and-instructions-2026-12-27/README.md): observable quotient and memory classifications, finite chart systems and field-degree/readout examples, with arithmetic-input boundaries.

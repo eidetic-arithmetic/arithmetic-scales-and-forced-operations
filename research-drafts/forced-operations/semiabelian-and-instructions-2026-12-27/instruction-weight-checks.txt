@@ -1,0 +1,8 @@
+70 rank-one supports and four rank-two cases match an independent basis-assignment oracle
+the arithmetic-progression family has width two and decoder costs 1 through 8
+b=2, M=1000003: unique weights 1/2 and 2000007/2; decoder cost 2
+at b=6, base 8/27 has two decoders instead of six
+I={1,2,5}: minimum-width tuples have orders 2, 1, 1, so one decoder suffices
+I={-1,0,1}: both injective and colliding tuples occur at minimum width
+rank two: exact multivariate records and agreement with the Smith test
+at character rank: two registers need five decoders and three need three

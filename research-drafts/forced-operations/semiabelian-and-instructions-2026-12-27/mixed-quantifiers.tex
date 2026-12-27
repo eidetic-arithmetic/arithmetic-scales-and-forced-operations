@@ -1,0 +1,181 @@
+\section{One formula for infinitely many tests}\label{mq:section}
+
+Proposition~\ref{oc:finite} first quantified the machine and
+then tested the indices. For synthesis the order often has to
+be reversed. A single machine must work on an entire infinite
+set. We now allow arbitrary interleaving of quantifiers.
+
+\begin{thm}[Eliminating field variables]\label{mq:abstract}
+Use two sorts, an index structure $\mathcal I$ and an
+algebraically closed field $\Omega$ of characteristic zero.
+Besides the two languages allow any fixed maps from finite
+powers of the index sort into the field. Suppose the images of
+any finite list of maps, together with any finite list of named
+field constants, belong to a finitely generated field, or have
+uniformly bounded degree over one. Use the ring language on
+the field.
+
+Every formula is effectively equivalent to one using only
+index quantifiers, with polynomial tests on the field terms.
+In particular, if the traces of polynomial equalities on the
+named maps can be translated effectively into the index language,
+the same is true of every formula with only index variables
+free. The input formula may contain arbitrary alternations
+between the two sorts.
+\end{thm}
+
+Here a trace means the set of index tuples satisfying the
+equality, allowing all the fixed field constants of the formula.
+For the bounded-degree hypothesis it suffices to have the bound
+for each individual value. Any bounded number of such values
+generates an extension of bounded degree.
+
+\begin{proof}
+Eliminate one innermost field quantifier at a time, using
+negation to leave only an existential quantifier $\exists y$.
+There may be arbitrary index quantifiers \emph{inside} it.
+Hold the other free variables fixed for the argument. Rename
+bound index variables to avoid capture and list the atomic
+polynomial tests involving $y$. For each test write the left
+side after subtraction as
+\[
+                 P_i(y,z)=\sum_{a=0}^d A_{ia}(z)y^a
+\]
+with a common degree bound $d\ge1$. Here $z$ ranges over
+the relevant index tuples. The coefficients may involve
+all the remaining free variables. A test without index
+arguments uses one empty tuple.
+
+Guess for every $i$ a list $z_{i1},\ldots,z_{ir_i}$ of
+at most $d+1$ tuples, by a finite disjunction and fresh
+existential index quantifiers \emph{outside} the index formula
+under consideration. Replace the atom $P_i(y,z)=0$ throughout
+by
+\begin{equation}\label{mq:rank}
+        (A_{ia}(z))_{a=0}^d\in
+        \Span_\Omega\{(A_{ia}(z_{ij}))_{a=0}^d:1\le j\le r_i\}.
+\end{equation}
+This is a finite Boolean combination of minor tests independent
+of $y$. We must also require that the guessed truth tables are
+realizable by the \emph{same} $y$.
+
+Let $S$ be the common zero set of all selected polynomials
+$P_i(Y,z_{ij})$. Call a polynomial $P_i(Y,z)$ forbidden whenever
+\eqref{mq:rank} fails. Impose the following test, also outside
+the replaced formula. For every list of at most $d$ forbidden
+polynomials, including the empty list, some $Y\in S$ avoids
+their zeros. Each such test uses at most $d$ new tuples of
+index variables and a finite choice of atom names. Its one
+field quantifier now has \emph{no} index quantifier inside it.
+Eliminate it by ordinary algebraically closed field elimination,
+treating all index values as parameters.
+
+The test suffices. If one selected polynomial is nonzero,
+$|S|\le d$, so failure to find a simultaneous witness would
+already be detected by one forbidden polynomial per point.
+If all selected polynomials vanish identically, $S=\Omega$.
+The test excludes an identically zero forbidden polynomial.
+Choose a finitely generated field containing the remaining
+field parameters and over which all these polynomials have
+coefficients of uniformly bounded joint degree per polynomial.
+Every root then has bounded degree over that field.
+The algebraically closed field contains elements of arbitrarily
+large degree over the finitely generated field. For instance
+its algebraic constants over $\Q$ in the latter field form a
+number field, so primitive roots of unity of increasing prime
+orders suffice. Thus we can avoid \emph{all} forbidden zeros.
+
+A simultaneous witness makes every replacement correct. Conversely
+for an actual witness take a basis of the coefficient rows of
+all equations vanishing at it, separately for each atom. This
+gives valid guesses, including for atoms originally under
+negations or universal quantifiers. Consequently the new formula
+is equivalent to the old one and has one fewer field quantifier.
+Iterate, then translate the remaining traces if required.
+\end{proof}
+
+\begin{thm}[Effective arithmetic of comparisons]\label{mq:pres}
+Use Presburger arithmetic on $\Z$, and $\C$ or $\CC$ with algebraic
+constants on the field sort. Include any algebraically presented
+semiabelian varieties and the maps
+\[
+                 n\longmapsto P_0+\sum_{i=1}^h n_iP_i
+\]
+in their charts, for \emph{fixed} algebraic points, with no
+independence assumption. The full two-sorted first-order theory
+is decidable. Every definable set of integer tuples has an
+effectively computable Presburger formula. The answers coincide
+for $\C$ and $\CC$. This conclusion still holds upon adding to
+the index sort the rational-lift predicates of
+\cite[\S5]{Branches} for fixed quasi-finite maps over number fields.
+\end{thm}
+\begin{proof}
+Use a finite set of charts with specified domains and extend
+coordinate functions by zero off their domains. The data and
+all map values in a formula belong to a single number field.
+The traces are effective by Proposition~\ref{oc:finite}.
+Theorem~\ref{mq:abstract} therefore eliminates all field
+quantifiers, and the additional index predicates have effective
+Presburger definitions by the cited result. The elimination
+uses the same formulas over either field.
+\end{proof}
+
+For a true sentence beginning with existential parameters,
+one can produce a choice of the initial tuple over $\CC$ and
+$\Z$ by enumeration and the decision algorithm. After fixing
+free \emph{complex} parameters with no presentation, the trace
+on the integers is still Presburger definable, without this
+effectivity assertion. Indeed after field elimination, expand
+the finitely many complex coefficients of each test in a basis
+of their span over $\CC$. Each scalar test is then a finite
+conjunction of algebraic tests.
+
+\begin{cor}[Simultaneous synthesis]\label{mq:machines}
+For any fixed finite list of rational or polynomial formula
+slots with degree bounds, the following data admit an effective
+description.
+\begin{enumerate}
+\item All simultaneous success relations between specified
+tuples of observed orbits and the outputs of the slots. These
+include compositions of fixed finite lengths, equality across
+slots and simultaneous failures. There is a finite list of
+Presburger formulas with integer parameters and a Presburger
+condition on those parameters whose instances are exactly the
+attainable lists of relations.
+\item Existence of a single choice of the slots satisfying any
+first-order specification in those relations and the index
+language, including a requirement to serve every late input,
+with different slots or integer witnesses at different inputs.
+If possible one can compute such a list over $\CC$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For the first assertion use coefficients as free field variables.
+Eliminate any field witnesses inside the success relations.
+For each resulting atom take a basis of its rows of successful
+index tuples as in \eqref{mq:rank}, this time treating every
+monomial in the free coefficients as one coordinate. Guess the
+basis indices simultaneously. Span membership now uses only the
+fixed algebraic data on the index sort. Test realizability of
+the entire code by asking for one tuple of coefficients such
+that every original atom agrees on every index tuple with the
+coded predicate. This is a formula of Theorem~\ref{mq:pres}.
+It gives exactly the stated parameter conditions. For the second
+assertion apply the same theorem directly.
+\end{proof}
+
+For example one can ask for the minimum number, up to a supplied
+bound, of degree-$b$ formulas carrying every sufficiently late
+reading on one orbit to an earlier reading on another, with
+linear constraints on the two indices, and without identifying
+any two inputs in a specified congruence class. The quantifier
+order retains the same coefficients across all these tests.
+Requiring successes at infinitely many inputs also stays in
+this language.
+
+The maps from indices are fixed. In particular this language
+does not include $a^j$ with a \emph{field variable} $a$, or
+the field scalar $j\cdot 1$ for an index $j$. The latter
+operation would permit integer multiplication. Arbitrary
+products of two integer variables are also outside the scope
+of the result.

@@ -1,0 +1,155 @@
+\section{Families with arbitrarily many decoders}\label{oi:examples}
+
+\begin{cor}\label{oi:arith-example}
+Let $b\ge1$ and $M>b^2$, and take
+\[
+       x(s)=\sum_{j=0}^{b}s^{1+jM},\qquad e=2 .
+\]
+The minimum width is two, and at this width one affine
+instruction over $\Q$ requires exactly $b$ polynomial
+decoders of degree at most $b$.
+\end{cor}
+
+\begin{proof}
+One register supplies at most $b$ nonzero exponents.
+Two suffice with weights $1/b$ and $M+1/b$, using rows
+$(b-j,j)$. For any feasible pair choose representing rows
+$u_j\in\Mult$ for $1+jM$. Their matrix has rank two since
+a rank-one choice would give one register by column elimination.
+Every $3\times3$ minor of the matrix of rows $(u_j,1+jM)$
+vanishes. Expand the last column into its constant part and
+its multiple of $M$. The constant minor is bounded in
+absolute value by $b^2$, since it is twice the area of a
+triangle in the degree simplex. The other minor is divisible
+by $M$, so both vanish. Thus $(1)_j$ and $(j)_j$ are
+in the column span of the matrix of rows $u_j$. Their
+representing linear functionals are independent, so
+$u_j=u_0+jh$ for a nonzero integral vector $h$.
+
+The changes in each coordinate and in the sum of the
+coordinates along this segment are at most $b$ in absolute
+value. Thus $h_1,h_2,h_1+h_2\in\{-1,0,1\}$, which gives
+the three edge directions up to sign. A horizontal or
+vertical segment of this length contains the origin and
+would represent a zero exponent. The remaining segment has
+endpoints $(b,0)$ and $(0,b)$. Hence the displayed pair is
+the unique feasible pair up to permutation.
+
+For this pair the exponent is $(u_1+u_2)/b+Mu_2$.
+Since $M>1$, equality of exponents forces the same $u_2$
+and then the same $u_1$. Both weights have denominator $b$,
+so the prime-two calculation in \ref{oi:order} gives the
+required count.
+\end{proof}
+
+For $b=2$ and $M=1000003$ the weights are
+$(1/2,2000007/2)$ and two decoders are required. In the same
+family $e=2^s$ with $s\ne0$ gives the count $b/\gcd(b,s)$.
+The observation has rank one throughout, while the number of
+decoders is unbounded.
+
+\begin{cor}\label{oi:rank-example}
+Let $d\ge2$. Use the split rank-$d$ torus with base $e$ whose
+coordinates are distinct primes, and the scalar reading with
+coefficient one on the support
+\[
+            I=\{(1,v): v\in\Z_{\ge0}^{d-1},\ |v|\le b\}.
+\]
+The minimum width is $d$. At this width the unique tuple up
+to permutation is $(1/b,0)$ together with $(1/b,f_i)$ for
+the standard basis vectors $f_i$ of $\Z^{d-1}$.
+The exact decoder count over $\Q$ with one instruction is $b$.
+\end{cor}
+
+\begin{proof}
+The stated weights realize the support on the degree-$b$
+face of the simplex. The support generates $\Z^d$, so no
+smaller width is possible. For any feasible tuple of width
+$d$, the linear map $u\mapsto u\beta$ is invertible.
+Write $u_0,u_1,\ldots,u_{d-1}$ for the monomial rows
+representing the support vertices $(1,0),(1,bf_1),\ldots,
+(1,bf_{d-1})$. By taking the preimage of $(1,f_i)$ and
+subtracting $u_0$, one sees that $u_i-u_0$ is divisible by
+$b$ in $\Z^d$. The $d$ rows are distinct and congruent
+modulo $b$. If a coordinate had a nonzero residue, no
+coordinate of any row could equal $b$, since its total
+degree is at most $b$. All rows would then coincide.
+Thus the rows have zero residues in every coordinate.
+None is zero, so they are precisely the $d$ nonzero
+vertices of the simplex. This forces the stated tuple.
+
+Invertibility gives injectivity on the degree simplex.
+The first prime contributes $1/b$ on each weight in the
+valuation formula, and the other primes contribute integers.
+The formula in \ref{oi:order} therefore gives $b$.
+\end{proof}
+
+\begin{thm}\label{oi:scalar}
+For every $b\ge2$ and $M>b^2$ there is a scalar rank-one
+reading over $\Q$ of minimum polynomial width two at degree
+$b$ with the following property. Among number fields of degree
+$n$ the least number of decoders, even allowing arbitrary
+switching, is
+\[
+                             b/\gcd(b,n).
+\]
+One instruction suffices at that price. A third register, a
+degree increase by one, or permission for a common denominator
+each gives a single decoder over $\Q$.
+
+Specifically take $s_0=1$, $e=p$ and $x(s)=sP(1,s^M)$ with
+\[
+ \begin{array}{lll}
+ b\ge3 & p\text{ any prime greater than }b &
+                     P(X,Y)=\prod_{a=1}^b(Y-aX),\\[2pt]
+ b=2   & p=2 &       P(X,Y)=X^2+XY+Y^2 .
+ \end{array}
+\]
+\end{thm}
+\begin{proof}
+Every coefficient is nonzero, so the support computation in
+Corollary~\ref{oi:arith-example} applies over every field.
+The unique tuple up to order is injective on $\Mult$.
+Theorems~\ref{oi:switchthm} and \ref{oi:oneabove} thus give
+a switching chart at every late use of a decoder. For a
+decoder reading index $t$, absorb its two nonzero coordinates
+into the affine map. By injectivity, the polynomial in the
+two resulting variables must be
+\[
+                              p^t P(X,p^{Mt}Y).
+\]
+Consequently if the same decoder also reads $t'$, comparing
+top homogeneous parts gives
+$P\circ A=p^{t'-t}P$ for some $A\in\operatorname{GL}_2(K)$,
+where $K$ is the field of the code.
+
+Suppose first $b\ge3$. The matrix permutes $b$ rational points
+of the projective line, so $A=\lambda B$ for some
+$\lambda\in K^*$ and $B\in\operatorname{GL}_2(\Q)$. We can
+take $B$ invertible over $\Z_{(p)}$. Indeed each ordered
+triple of these points has primitive columns with pairwise
+unit determinants there. Use the first two as a basis and
+rescale by units to take the third to $(1,1)$. The unique
+projectivity between two ordered triples therefore has such
+a representative. It follows that $P\circ B=uP$ for a rational
+$p$-unit $u$, by reducing the nonzero form modulo $p$.
+Taking the norm of $p^{t'-t}=\lambda^b u$ to $\Q$ and
+then the $p$-valuation gives $b\mid n(t'-t)$.
+
+For $b=2$, evaluation at $(1,0)$ writes $2^{t'-t}$ as a
+norm from the quadratic \'etale algebra
+$K\otimes_\Q\Q(\sqrt{-3})$. By transitivity $2^{n(t'-t)}$
+is a norm to $\Q$ from $\Q(\sqrt{-3})$. The prime two is
+inert, giving the same divisibility. Thus each decoder
+covers at most one class modulo $b/\gcd(b,n)$.
+
+Put $g=\gcd(b,n)$. Take a degree-$n$ field containing
+$p^{1/g}$, possible by Eisenstein and a further extension
+of degree $n/g$. The inverse diagonal factors for stride
+$b/g$ are defined there, giving the matching construction
+of Theorem~\ref{oi:order}. Finally over $\Q$ store $s,s^M$
+and, if needed, $s^{1+bM}$ to cover the last term. With
+two registers and rational decoding store $s^{-1},s^M$
+and read $P(1,Y)/X$. In all these cases the update is
+diagonal with stride one.
+\end{proof}

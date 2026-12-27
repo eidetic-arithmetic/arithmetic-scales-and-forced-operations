@@ -1,0 +1,116 @@
+\section{Deciding the common decoder over number fields}\label{oi:decide}
+
+Suppose $r$ is the geometric minimum. Call a tuple $\beta$
+\emph{admissible} if it passes the geometric character test,
+with no equivariance requirement. We first eliminate a possible
+continuous choice.
+
+\begin{lem}\label{oi:finiteweights}
+All admissible tuples at geometric minimum form a finite
+computable list for algebraic input, also for rational decoders.
+\end{lem}
+\begin{proof}
+Use the patterns of \S\ref{oi:patterns} at speed one, recording
+all equalities of $u\beta+\alpha$. If these equalities do not
+determine $\beta$ uniquely, take $0\ne\nu\in\Q^r$ annihilated
+by all rows $u-v$ of their homogeneous system. In a successful
+decoder keep the terms of any one value $m=u\nu$. They satisfy
+the cleared identities separately since no collision joins
+different values. Choose a value with nonzero substituted
+denominator, necessarily zero for $m$ in the polynomial case.
+Replace $\beta_j$ by $\beta_j-\nu_j\beta_i/\nu_i$ for one
+$\nu_i\ne0$. Every surviving exponent changes by the same
+translation. Eliminate register $i$ as in Theorem~\ref{oi:oneabove},
+a contradiction.
+\end{proof}
+
+For any admissible tuple and $s\in T(\C)$ consider all decoders
+$D$ of the given kind and degree satisfying
+\begin{equation}\label{oi:extension}
+                       D((z^{\beta_i})_i)=x(sz).
+\end{equation}
+Say the extension is unique if all such $D$ are the same
+rational map on the entire register space. This need only be
+checked at $s=1$, since one may translate by a point on a
+common cover. Solve the linear coefficient system, exclude
+zero substituted denominators, and compare two general solutions
+by cross multiplication in the original variables. This tests
+uniqueness without any assumption on the common factors in the
+presentations. For polynomials it suffices that $u\mapsto u\beta$
+be injective on $\Mult$.
+
+\begin{thm}\label{oi:torsor}
+Assume every admissible tuple at geometric minimum has unique
+extension. Over a number field both decoder counts, for one
+instruction and for switching, are computable, including
+impossibility at this register count. For any positive decoder
+budget the degrees of successful number fields over the given
+one are effectively
+\begin{enumerate}
+\item a finite union of sets of positive multiples for one
+instruction,
+\item a finite union of positive parts of finitely generated
+additive submonoids for switching.
+\end{enumerate}
+The algorithm also works with several observations required
+to meet their respective budgets over the very same extension.
+\end{thm}
+\begin{proof}
+Write $D_{\beta,t}$ for the unique map at $s=s_t$. The tuple
+has distinct nonzero weights by minimality. Over a field where
+its unordered set is stable, use its permutation vector space.
+Then $D_{\beta,t}$ is defined over that field. Indeed the
+coefficient equations in vector coordinates are stable under
+Galois, and a solution with nonvanishing substituted denominator
+can be chosen over the field, by linear descent and infinitude.
+
+The stabilizer of $D_{\beta,t}$ under diagonal scaling is
+finite. Otherwise it contains a nonconstant one-parameter
+subgroup with integral exponents $\nu_i$. Write the map as a
+primitive tuple of ordinary polynomials by cancelling any
+common factor. Its denominator still restricts nontrivially.
+Diagonal scaling by the subgroup preserves the tuple up to
+a common scalar by coprimeness. Thus every occurring exponent
+has the same $u\nu$, zero for a polynomial with denominator one.
+The elimination in Lemma~\ref{oi:finiteweights} is again a
+contradiction. In particular the finite fibre condition of
+\S\ref{oi:switch} holds. Indeed all scalings of any fixed
+decoder giving \eqref{oi:extension} give the same rational map,
+so they form an empty set or lie in a coset of this stabilizer.
+
+Take $H$ clearing all the listed tuples. For switching, choose
+an available tuple per residue and partition the residues
+into at most the decoder budget many classes. Each class
+requires precisely that its $D_{\beta,t}$ be equivalent by
+affine changes of variables over the field. Necessity follows
+from Theorem~\ref{oi:switchthm}, absorbing the nonzero vector
+into the affine change and applying uniqueness. Conversely
+choose any one representative decoder in each class and apply
+the construction there. Use the primitive polynomial
+presentation in the original variables. Cancelling a common
+factor preserves nonvanishing of the substituted denominator
+on every successful chart, and affine isomorphisms preserve
+coprimeness. For one instruction require all the
+ordered tuples to be positive rational multiples of one
+another, and replace affine equivalence by diagonal equivalence
+within each class. Indeed the common coordinates in
+Theorem~\ref{oi:criterion} allow just those scalings, and
+conversely these tuples have a common $\gamma$ with suitable
+speeds. Their permutation actions agree by proportionality.
+
+For either test let $K$ be the compositum of the fields of
+definition of the chosen unordered sets in a finite Galois
+splitting field. Use all choices including their conjugates.
+Over $K$ test equivalence with one representative per class.
+The transporters have equations obtained by clearing the
+rational maps and requiring invertible changes. If nonempty
+geometrically, each is a torsor under the corresponding
+stabilizer. Take the product of all required transporters,
+which also handles several tasks. In the diagonal case this
+is finite \'etale, so use the residue fields as in
+Corollary~\ref{oi:degreeorders}. In the affine case use the
+\torsors{53}{degree theorem for torsors} over $K$ and multiply
+degrees by $[K:k]$. This gives the stated finite unions.
+For the ground field take degree one and test budgets up to
+$H$, since any available tuple works with $H$ decoders.
+\end{proof}

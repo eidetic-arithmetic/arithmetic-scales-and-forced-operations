@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{154D63}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small Semiabelian readings}\fancyfoot[C]{\thepage}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\T}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GG}{\overline G}
+\newcommand{\CC}{\overline{\mathbb Q}}
+\title{What arithmetic survives an arbitrary reading?\\[5pt]
+\large Semiabelian orbits, comparisons and the cost of memory}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Read any nonconstant rational function of a dense cyclic orbit
+in a semiabelian variety. The resulting points need not determine
+their parameters. An affine machine of bounded size can read
+arbitrarily many distinct answers, even in a freely chosen order,
+exactly when the quotient by the translations invisible to the
+observation is a torus. Its character lattice gives the exact
+register price at each degree. Over algebraic data one can
+compute the maximum finite length for complex machines whenever
+it is finite. We also classify comparisons between two observed
+orbits, determine all exceptional pairs effectively and compute
+the least memory needed to turn a reading into a rational or
+polynomial update. An elimination theorem allows arbitrary alternations
+of field and index quantifiers when asking for one method
+to meet infinitely many requirements. The proof eliminates
+the varying machine coefficients before invoking Mordell--Lang.
+\end{abstract}
+
+\section{The observable group}\label{sa:start}
+
+Write a complex semiabelian variety $G$ additively. Thus $G$
+is an extension of an abelian variety by a torus. Fix $s_0,P\in G$
+with $\Z P$ Zariski dense and let
+\[
+               s_j=s_0+jP,\qquad x_j=x(s_j),\qquad j\in\Z
+\]
+for a nonconstant rational map $x:G\dashrightarrow\A^n$.
+Use the indices at which the reading is defined. An application
+to a tail uses $j\ge0$. Take
+\begin{equation}\label{sa:quot}
+ H=\Stab(x)=\{u\in G:x(z+u)=x(z)\text{ in }\C(G)^n\},
+                          \qquad \GG=G/H .
+\end{equation}
+The subgroup includes all finite symmetries by translation.
+It is closed, since equality is constructible in $u$ and a
+constructible subgroup is closed. The quotient is semiabelian,
+and the map descends rationally to $\GG$ by constancy on the
+fibers. We may replace $G$ by $\GG$ and project the points,
+arriving at a \emph{faithful} observation, one with trivial
+translation stabilizer. Faithfulness does not assert that the
+observation is injective or even generically finite.
+
+We use two versions of Mordell--Lang. For any fixed closed
+subvariety of a complex semiabelian variety, its intersection
+with a finitely generated group is a finite union of cosets of
+subgroups of that group \cite[Theorem~3.4.2.1]{BGT}. Thus the
+corresponding indices in any choice of generators form a finite
+union of affine lattices. For data over a number field these
+lattices are computable by \cite[Theorem~1.1]{Branches}, applied
+to the closed immersion. The latter uses OpenAI's effective
+truncated height theorem \cite[Theorem~A]{Vojta}. This use
+requires only the specified points, with no generators for the
+whole Mordell--Weil group.
+
+In particular a proper closed set in $G$ contains only finitely
+many $s_j$. An infinite arithmetic progression would be dense
+since multiplication by every nonzero integer is surjective.
+This justifies changing dense open charts at a finite cost, and
+gives the same assertion on every nontrivial quotient. For a
+constructible set one takes Boolean combinations of affine
+lattices. We give a uniform version for equations whose
+coefficients can change with the experiment.
+
+\paragraph{Experiments and fields.}
+Fix $r\ge0$ registers, positive integers $b,m,c,R$ and a
+proportion $0<\eta\le1$. There are $N$ records in $\C^r$,
+at most $m$ affine instructions and at most $c$ formulas for the
+observed vector. Each formula has a numerator vector and one
+nonzero common denominator, all of degrees at most $b$. For
+polynomial readout take denominator one. At $\eta N$ or more
+positions the chosen formulas are defined and give pairwise
+distinct $x_j$. The indices, initial states, choices and even
+the order of the readings are free. The data of the machine
+may change with $N$. Use either experiment of
+\cite[\S1]{Orbit}.
+\begin{itemize}
+\item On a path a record goes to the next by one instruction,
+possibly singular.
+\item In a forest of distinct records with at most $R$ roots
+a nonroot goes to its parent by an invertible instruction.
+\end{itemize}
+A comparison inside a path is a forward segment. In a forest
+go to a common ancestor and use inverse instructions to reach
+the other source.
+
+Over $k\subseteq\C$ assume the group, observation and points are
+over $k$ and charge for instructions and formulas over $k$. Even
+the necessary conditions allow arbitrary complex records. The
+sufficient constructions use records over $k$. The complex case
+takes $k=\C$. Effectivity statements about the data assume
+algebraic presentations over number fields. In particular, the
+complex machine parameters in an effective assertion need not
+be algebraic.
+
+\begin{thm}[Arithmetic of an affine implementation]\label{sa:main}
+Fix either experiment and either readout language.
+Arbitrarily large experiments at the given parameters exist
+if and only if both of the following tests pass.
+\begin{enumerate}
+\item The group $\GG$ is a torus.
+\item In its geometric character lattice $L$ there is a
+Galois-stable multiset $\gamma_1,\ldots,\gamma_r\in L\otimes\Q$
+satisfying the following condition. In a common fractional
+lattice form the monomial space
+\[
+             U_b=\Span_{\C}\{z^{\sum a_i\gamma_i}:
+                              a_i\in\N,\ \sum a_i\le b\}
+                                  \quad(0\in\N).
+\]
+In its ambient group algebra and fraction field require
+\begin{equation}\label{sa:price}
+             B\ne0,\qquad B,Bx_1,\ldots,Bx_n\in U_b,
+\end{equation}
+for some $B$, using $x_i$ here for the coordinate functions on
+$\GG$. For polynomial readout require $B=1$.
+\end{enumerate}
+If the tests pass, one reversible linear instruction and one
+formula read a whole arithmetic progression of indices on a
+late tail, with all answers distinct. In particular one may take
+$\eta=1$ and every $N$. If the first test fails, a finite bound
+on $N$ holds for every fixed choice of parameters, even with
+complex formulas and arbitrary coding.
+
+For data over a number field both tests and the failing-case
+bound are effective for $k$ that number field or $\C$ and for
+positive rational $\eta$. For complex machines one can compute
+the \emph{exact maximum} in the finite case, taking zero if no
+experiment exists, and the full set of feasible tuples of
+indices at each finite length as Presburger sets.
+\end{thm}
+
+In this theorem the freedom to choose any indices matters. To
+read \emph{every} late index, the torsion denominators in
+$\gamma$ may require several formulas, as in \cite[\S4]{Orbit}.
+We give the orbit comparison theorem first in
+\S\ref{oc:comparisons} after proving the uniform lemmas. It
+ensures that on one progression we can insist on distinct
+answers everywhere.
+
+\input{observation-tables}
+\input{operation-comparisons}
+\input{mixed-quantifiers}
+\input{orbit-memory}
+
+\begin{thebibliography}{9}
+\bibitem{BGT} J.~P. Bell, D.~Ghioca and T.~J. Tucker,
+\href{https://personal.math.ubc.ca/~dghioca/papers/book.pdf\#page=71}{The Dynamical Mordell--Lang Conjecture},
+Mathematical Surveys and Monographs 210, AMS, 2016,
+Theorem~3.4.2.1 (Vojta).
+\bibitem{Vojta} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang},
+11 December 2026, Theorem~A.
+\bibitem{Branches}
+\href{https://github.com/Jason1649/Math/blob/eac94e8bd/research/exponential-orbits/semiabelian-fibers.tex}{All rational branches above a finitely generated group},
+14 December 2026, Theorem~1.1, Corollary~1.2 and \S\S3,5.
+\bibitem{Forced} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/eac94e8bd/research/tensor-galois/forced-operations/Forced-Operations.tex}{The Galois Theory of Forced Operations},
+\S\S19--20 and 24.
+\bibitem{Orbit} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/eac94e8bd/research/tensor-galois/forced-operations/Orbit-Readings.tex}{What an arbitrary reading of a multiplicative orbit forces},
+27 December 2026, \S\S1--5.
+\end{thebibliography}
+\end{document}

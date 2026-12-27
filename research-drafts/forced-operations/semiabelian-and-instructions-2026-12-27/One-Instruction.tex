@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={One instruction above the character rank}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small One instruction above the character rank}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}\newcommand{\T}{\mathbb T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/262de7a8afb020d02ff2a1f95458ae3df1184f5a/research/tensor-galois/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\orb}[2]{\href{https://github.com/Jason1649/Math/blob/8a874d4a244a168e6d6a37ed0eec07a512a9d1d5/research/tensor-galois/forced-operations/Orbit-Readings.tex\#L#1}{#2}}
+\newcommand{\prices}[2]{\href{https://github.com/Jason1649/Math/blob/6ec59a94f2aa0fcf832cc80906fc4cee527b6e06/research/tensor-galois/forced-operations/Decoder-Prices.tex\#L#1}{#2}}
+\newcommand{\torsors}[2]{\href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/tensor-forms/Tensor-Orbits.tex\#L#1}{#2}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Mult}{\mathcal M}
+\title{One instruction above the character rank\\[5pt]
+\large A finite set of monomial charts for arbitrary numerical records}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A rational reading of a dense cyclic torus orbit is stored in
+a fixed number of scalar registers and decoded by a bounded
+list of low degree formulas. One affine instruction must
+return each late record to some earlier one, with no formula
+assumed for the records or the choice of the earlier index.
+We give an exact finite system of coefficient equations for
+this task with an invertible instruction in every dimension,
+and with an arbitrary instruction at the minimum register
+count. The equations retain the field of definition and
+the decoder budget. They replace an unbounded schedule by
+translated monomial charts sharing the same weights up to
+positive rational dilation. All charts can be run by one
+semisimple instruction. In minimum dimension even the
+original instruction must be semisimple. With a finite
+menu of affine instructions we recover charts at every late
+record under a finite fibre test. The test always passes
+one register above character rank when that count is also
+geometrically minimal. Uniqueness of the decoder as a
+rational map extending a given chart yields a decision over
+number fields and a description of all successful degrees.
+\end{abstract}
+
+\section{The coefficient criterion}\label{oi:main}
+
+Use a field $k\subseteq\C$ and the notation of
+\cite[\S1]{Charts}. In detail, on a $k$-torus with a point
+$e$ generating a dense cyclic subgroup, read
+$x_j=x(s_0 e^j)$ for $s_0\in T(k)$ and a nonconstant
+$k$-rational map $x$ to affine space. In split coordinates
+write the primitive tuple
+\[
+              [1:x]=[Q:P_1:\cdots:P_n]
+                         =\sum_{\alpha\in S}v_\alpha z^\alpha
+\]
+with no common Laurent factor other than units. Pass to the
+observable torus $T$ with character lattice $L=\Z(S-S)$,
+using a common monomial translate to put $0\in S$. Retain
+the notation $s_0,e$, and write $s_t=s_0e^t$. In this
+description $x$ has trivial translation stabilizer, including
+its finite part. Indeed a translation preserves coprimeness
+and support, so only a constant common factor is possible.
+The values $x_j$ are defined and distinct on a tail
+\cite[Lemma~2.1 and \S5]{Orbit}. Write $G$ for the finite
+Galois image on $L$ and $d=\rank L$.
+
+At each sufficiently large integer $j$ store an arbitrary
+$y_j\in k^r$. A single $k$-affine instruction $A$ must give
+\[
+                   A y_j=y_{j'},\qquad j'<j,\qquad
+                              j'\longrightarrow\infty .
+\]
+A list of at most $c$ decoders over $k$ supplies $x_j$ at
+$y_j$. The selected denominator must be nonzero. Bound by
+$b\ge1$ the total degrees of the numerator vector and one
+common denominator of each decoder. Alternatively require
+polynomial decoders of degree at most $b$. Both choices
+$j'$ and the decoder may depend arbitrarily on $j$.
+Write $r_0$ for the minimum dimension with a finite list
+of decoders of the indicated kind and degree, computable by
+\cite[Theorem~4.1]{Orbit}. That minimum even allows finite
+menus of instructions, and is attained with one invertible
+instruction whenever finite.
+
+\subsection*{A chart and its speed}
+
+Choose a permutation action of $G$ on $r$ coordinates and an
+equivariant tuple $\gamma=(\gamma_1,\ldots,\gamma_r)$ in
+$L_\Q=L\otimes\Q$. Use split vector coordinates permuted by
+$G$. This space descends to $k^r$ after a choice of basis,
+with one copy of the corresponding fixed field per orbit.
+Repetitions of weights, weight zero and zero coordinates
+of the vector $w$ below are all allowed.
+
+Use a finite nonempty list of positive rational numbers $a$,
+called speeds. A decoder $F$ covers index $t$ at speed $a$
+if for some $k$-vector $w$ in these coordinates,
+\begin{equation}\label{oi:chart}
+       F\big((w_i z^{\gamma_i/a})_{i=1}^r\big)=x(s_t z)
+\end{equation}
+as a rational identity, with its substituted denominator
+nonzero as a Laurent polynomial. All fractional characters
+are read in the group algebra of a common overlattice of $L$.
+Choose any $H>0$ with $H\gamma_i/a\in L$ for every $i,a$.
+A decoder covering $t$ then covers its entire residue
+class modulo $H$ by translating $w$.
+
+\begin{thm}\label{oi:criterion}
+For fixed $r,b$ and choice of decoder kind there is a finite
+list of choices of the action, $\gamma$, speeds and $H$ with
+the following property. A code with one invertible instruction
+and at most $c$ decoders exists exactly when for one choice on
+the list there are $c$ decoders such that each $0\le t<H$ is
+covered by one of these decoders at one of the listed speeds.
+The same holds with singular instructions allowed if $r=r_0$.
+
+The list of choices is given by rational linear tests using
+only $S,G,r,b$. For each choice and assignment of decoders
+and speeds to residues, coverage is a finite system of polynomial
+equations and inequations over $k$ in the coefficients and the
+vectors $w$. Every solution gives a code with one invertible
+semisimple linear instruction and steps depending only on the
+residue.
+\end{thm}
+
+This is a reduction to rational points over the given field.
+We make no assumption of a general algorithm for such points
+over number fields. At $r=d$ the special form of the chart
+gives the numerical order formula of \cite[Theorem~1.1]{Charts}.
+Above rank the same decoder may have genuinely different
+restrictions to proper subvarieties of its domain.
+
+
+\section{Only finitely many collisions matter}\label{oi:patterns}
+
+Put $\Mult=\{u\in\N^r:\sum_i u_i\le b\}$ with $0\in\N$,
+and write $u\gamma=\sum_i u_i\gamma_i$. For a single speed
+$a\ne0$ the \emph{pattern} records equality among
+\[
+                 u\gamma+a\alpha\qquad (u\in\Mult,\ \alpha\in S).
+\]
+This includes the equality pattern on $\Mult$ itself by
+using $\alpha=0$. With $\gamma$ fixed, only
+$|\Mult|^2|S|^2$ different speeds can ever work. Indeed
+each must have a collision
+\begin{equation}\label{oi:essential}
+        (u-v)\gamma=a(\alpha'-\alpha),\qquad\alpha\ne\alpha'.
+\end{equation}
+Otherwise, on clearing \eqref{oi:chart}, contributions for
+distinct $\alpha$ do not interact. Each nonzero $v_\alpha$
+would have to be proportional to the substituted tuple of
+the decoder. This is impossible since $x$ is nonconstant.
+The argument works for either sign of the speed.
+
+Enumerate the permutation actions, then lists of at most the
+indicated length of distinct patterns with such a collision.
+For all the patterns together impose the prescribed equalities
+and inequalities and equivariance, with one common $\gamma$
+and one positive variable $a$ per pattern. These are rational
+linear conditions, with a vector inequation expressible by
+finitely many sign choices. Scaling permits the first speed
+to be one. Choose one rational solution of each feasible
+system, and then one common denominator $H$ as in
+\S\ref{oi:main} for this solution. This is the promised
+finite list. In particular one may use a single integer $H_*$
+divisible by all the listed $H$, with $H_*=1$ for an empty list.
+
+Changing to a representative of the same simultaneous
+patterns preserves every identity \eqref{oi:chart} with
+its $t,w,F$ unchanged. Indeed the coefficient equations
+for the cleared identity involve just the indicated
+equalities among exponents. The nonzero denominator
+condition uses only equality on $\Mult$. Coefficient
+comparison gives polynomial equations in $w$ and the
+decoder coefficients, over the splitting field in split
+coordinates. Take $k$-coordinates for the vector and the
+decoder, and a $k$-basis of the splitting field to impose
+the equations over $k$. For a nonzero polynomial require
+at least one nonzero coefficient, a finite disjunction.
+
+\begin{proof}[Sufficiency in Theorem~\ref{oi:criterion}]
+Take a common positive integer $N$ such that $N\gamma_i\in L$
+for every $i$ and $Na$ is an integral multiple of $H$ for
+every speed. Use as instruction the diagonal map
+\[
+                        A=\operatorname{diag}(e^{-N\gamma_i}).
+\]
+It descends by equivariance. For residue $t$, speed $a$ and
+its chosen vector $w$ take
+\[
+              y_j=(w_i e^{(j-t)\gamma_i/a})_i,\qquad j\equiv t\bmod H .
+\]
+By construction $A y_j=y_{j-Na}$, using this very same
+residue. Thus different speeds need no extra instructions.
+On $j=t+Hl$ the identity \eqref{oi:chart} gives the required
+readout. Its denominator fails at most finitely often, since
+after multiplying exponents by $H$ it is a nonzero Laurent
+polynomial evaluated at $e^l$. Apply \cite[Lemma~2.1]{Orbit}.
+\end{proof}
+
+
+\section{Extracting charts on each progression}\label{oi:extract}
+
+Assume first that $A$ is invertible. Put $B=A^{-1}$. Following
+the backward steps, every late record is
+\begin{equation}\label{oi:seeds}
+                        y_j=B^{l_j}u_j,\qquad 0\le l_j\le j+O(1),
+\end{equation}
+where $u_j$ belongs to a fixed finite list. In fact take the
+first record reached in the finite initial segment where a
+further step need not be available. The length bound follows
+from strict decrease. This argument makes no assumption about
+the frequency of any decoder or any individual step length
+on the indices.
+
+\subsection{One choice of coordinates}
+
+Homogenize $B$ and take its commuting semisimple and unipotent
+parts $B_s,B_u$ over $k$. Both preserve the homogenizing
+coordinate, since the corresponding covector is an eigenvector
+with eigenvalue one. The projection onto the one-eigenspace
+of $B_s$ preserves this coordinate as well. Thus $B_s$ fixes
+a $k$-point in the affine space. Use it as origin. Write
+$\lambda_1,\ldots,\lambda_r$ for the eigenvalues of its linear
+part, repeated according to dimension.
+
+In the rational vector space of the multiplicative group
+generated by the $\lambda_i$ and the $e^\alpha$, $\alpha\in L$,
+tensored with $\Q$, write $[u]$ for the additive class of $u$.
+Choose a Galois equivariant rational linear map $p$ into $L_\Q$
+such that
+\[
+             p([e^\alpha])=\alpha,\qquad
+                      \gamma_i=p([\lambda_i]).
+\]
+Indeed the indicated classes give an equivariant copy of
+$L_\Q$ by density, and one can average a projection under the
+finite Galois action. Group all eigenspaces with equal
+$\gamma_i$. They are permuted by Galois. In each group choose
+a basis over the field fixed by the stabilizer of its weight,
+and transport the bases. This is possible by ordinary linear
+descent, or row reduction of equations for the subspace.
+We now have vector coordinates permuted through $G$ by
+numbering copies equally along each weight orbit. These
+coordinates need only respect the grouped spaces and can mix
+the original eigenlines within one group. Make the same fixed
+change of variables in every decoder.
+
+\begin{lem}\label{oi:many}
+For any arithmetic progression of positive indices, one of the
+original decoders in these coordinates satisfies
+\eqref{oi:chart} for infinitely many $t$ on that progression,
+with positive speed. Here $\gamma$ is the single tuple just
+chosen and $w$ may depend on $t$.
+\end{lem}
+\begin{proof}
+On increasing finite initial intervals choose the indices in
+the progression beyond the finite prefix. On a fixed positive
+proportion use the same seed $u$ and the same decoder $F$,
+passing to a subsequence of intervals. The selected indices
+have distinct answers and thus distinct $l_j$ by
+\eqref{oi:seeds}. They occupy a positive proportion of the
+path
+\[
+                          u,\ Bu,\ \ldots,\ B^M u
+\]
+where $M$ is the upper endpoint of the interval plus a fixed
+constant. Apply \cite[Theorem~1.1]{Orbit} to this path, selecting
+only the indicated positions. The order of their attached
+indices along the path is immaterial.
+
+On a positive proportion of those positions the comparison
+word is $B^h$ for a bounded positive integer $h$. For one
+integer $a'\ne0$ supplied by that comparison, at each such
+source of index $t$ we have
+\begin{equation}\label{oi:identity}
+                   F(B^{hn}y_t)=x(s_t e^{a'n})
+                           \qquad(n\ge0)
+\end{equation}
+as a cleared identity. Indeed the comparison preserves a
+variety there and multiplies its recovered torus map by
+$e^{a'}$. Iterating as rational maps and clearing denominators
+before evaluating at the source gives \eqref{oi:identity},
+as in \cite[\S4]{Orbit}. It is essential that $F$ here is the
+chosen decoder.
+
+Restrict $n$ to multiples of the torsion order of the finitely
+generated multiplicative group above. In a cleared identity of
+exponential polynomials all coefficient polynomials at distinct
+bases modulo torsion must then vanish separately, by applying
+powers of shift minus each unwanted base. Thus we may replace
+each $v^n$ by $z^{p([v])}$ and set the polynomial variable $n$
+equal to zero, respecting products. This discards the unipotent
+factor $B_u^{hn}$ and makes $B_s^{hn}$ act on each grouped
+space by $z^{h\gamma_i}$. In our fixed coordinates this gives
+\[
+           F\big(((y_t)_i z^{h\gamma_i})_i\big)=x(s_t z^{a'}).
+\]
+Both substituted denominators are nonzero at $z=1$. This is
+\eqref{oi:chart} with $a=a'/h$ and $w=y_t$ after rescaling
+exponents, so far with either sign.
+
+By \eqref{oi:essential} there are only finitely many possible
+ratios. Since $h$ is bounded, we may fix $h,a'$ and $l_t$
+modulo $h$ on infinitely many such sources. The depths are
+unbounded and distinct. For any two with $l_{t'}=l_t+hu$,
+$u>0$, compare \eqref{oi:identity} at the second and at the
+first shifted by $u$. The decoder denominators are nonzero
+infinitely often: they agree on these two sequences and are
+nonzero at the second source, and a nonzero exponential
+polynomial with nonzero bases cannot vanish eventually by
+its invertible linear recurrence. The orbit denominators on
+the right fail only finitely often. The resulting equality
+on an infinite set of powers of $e^{a'}$ gives
+\[
+                             t'=t+a'u
+\]
+by density and triviality of the translation stabilizer.
+Since the indices are bounded below and the depths unbounded,
+$a'>0$. This proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Completion of necessity]
+Apply Lemma~\ref{oi:many} to each residue modulo $H_*$. Keep
+one chart obtained in each. These charts use the very same
+tuple $\gamma$ and original decoder list. Pass to the finite
+representative of all their distinct simultaneous patterns,
+which changes none of their coefficient tests. Its denominator
+$H$ divides $H_*$. Moving each covered index by multiples of
+$H$ adjusts only its vector $w$ as in \S\ref{oi:main}.
+Consequently all residues modulo $H$ are covered.
+
+For singular $A$ the stable image $W=A^r(\A^r)$ is a proper
+affine space over $k$ and is invariant under $A$. Arbitrarily
+long paths of late records exist by escape of each successive
+index. After $r$ steps their remaining records lie in $W$.
+Thus \cite[Theorem~4.1]{Orbit} gives $r_0\le\dim W<r$.
+This rules out singular $A$ at $r_0$ and finishes the proof
+of Theorem~\ref{oi:criterion}.
+\end{proof}
+
+\begin{cor}\label{oi:rigid}
+At $r=r_0$ the original instruction fixes a $k$-point and has
+semisimple linear part with distinct eigenvalues, none a root
+of unity. In any chart extracted above, all weights are
+nonzero and pairwise distinct, and all coordinates of the
+vector $w$ are nonzero. In particular the original late
+records lie in a finite union of orbits of one diagonal map
+in split affine coordinates.
+\end{cor}
+\begin{proof}
+One chart gives the character test of \cite[Theorem~4.1]{Orbit}
+on its weights $\gamma_i/a$, by substituting the monomials
+and translating out $s_t$ over the algebraic closure. Zero
+weights can be dropped and repetitions used only once, retaining
+an equivariant set. Weights at zero coordinates of $w$ can
+also be omitted because $w$ is a $k$-point. Any such decrease
+contradicts minimality. Thus the linear eigenvalues are distinct
+even under projection, none maps to zero, and the homogenized
+matrix has $r+1$ distinct eigenvalues including one. Use
+\eqref{oi:seeds}.
+\end{proof}
+
+\section{Sparse uses and the original spectrum}\label{oi:rays}
+
+\begin{thm}\label{oi:every}
+At the minimum $r_0$ every late record satisfies a chart
+\eqref{oi:chart} with $t=j$, $w=y_j$ in the common affine
+coordinates of \S\ref{oi:extract}, a positive speed and
+\emph{its own} decoder. For each seed and decoder, the late
+pairs $(l_j,j)$ using them lie on finitely many rational lines
+of positive slope. Each such line carries a whole arithmetic
+progression of valid readings, with at most finitely many
+exceptions, whether or not the code chooses them there.
+
+If $r_0$ is also the geometric minimum, some positive power of
+$B$ in these coordinates is
+$\operatorname{diag}(e^{N\gamma_i})$ with $N\gamma_i\in L$.
+All late records then lie in a finite union of translates of
+one $d$-dimensional subtorus in the split coordinate torus.
+\end{thm}
+
+\begin{proof}
+Fix $u$ and $F$ in \eqref{oi:seeds}. By
+Corollary~\ref{oi:rigid}, $B$ is diagonal in the chosen
+coordinates. Clear the denominators of
+$F(B^l u)=x(s_j)$. These are sums of constants times
+multiplicative characters of $\Z^2$. The block argument of
+\cite[Lemma~2.1]{Orbit} partitions the successful pairs into
+finitely many classes on each of which all ratios of characters
+in each minimal vanishing block are fixed. In particular the
+cleared equations hold on the whole coset of the lattice
+generated by differences within a class. Pass first to residue
+classes of both coordinates modulo the torsion order used in
+Lemma~\ref{oi:many}.
+
+An infinite class of actual pairs has distinct $j$ and $l$.
+Its difference lattice has rank one, since otherwise it contains
+a nonzero vertical vector. Varying $j$ alone with the decoder
+defined forces $x$ constant by density. The rank-one generator
+$(h,a')$ with $h>0$ has $a'>0$, as both coordinates in the
+class are nonnegative. On the lattice line through any of the
+pairs the denominators are nonzero except finitely often.
+Indeed the bases generate a torsion-free group by our residue
+restriction and at one point both denominators are nonzero.
+Use the same one-variable zero test. At every actual pair
+we thus have \eqref{oi:identity}. Projecting characters as
+in Lemma~\ref{oi:many} gives the assertion including the
+original decoder and record.
+
+For the last assertion consider any one of these identities.
+Projecting by \emph{any} rational linear left inverse $p$ to
+$\alpha\mapsto [e^\alpha]$ gives a successful tuple over
+$\C$, with no equivariance required. If $[\lambda_i]$ is
+outside that subspace, choose $p$ killing it. The resulting
+chart uses at most $r_0-1$ coordinates, a contradiction.
+Thus $[\lambda_i]=[e^{\gamma_i}]$ in rational notation.
+Clearing fractions and killing torsion gives one common $N$.
+The weights span $L_\Q$, since the translation kernel of the
+observation on a common cover is finite. The chart assertion
+and minimality give nonzero coordinates at every late record.
+Use \eqref{oi:seeds}, splitting the depths modulo $N$.
+\end{proof}
+
+\input{switching-charts}
+
+\input{instruction-orders}
+\input{instruction-examples}
+
+\input{instruction-descent}
+
+\input{moving-chart-examples}
+
+\begin{thebibliography}{9}
+\bibitem{Orbit} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/8a874d4a2/research/tensor-galois/forced-operations/Orbit-Readings.tex}{What an arbitrary reading of a multiplicative orbit forces},
+Theorems 1.1 and 4.1.
+\bibitem{Charts} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/2b4509e5f/research/tensor-galois/forced-operations/Residue-Charts.tex}{How many decoders does a torus orbit need?},
+\S\S1--4.
+\end{thebibliography}
+\end{document}

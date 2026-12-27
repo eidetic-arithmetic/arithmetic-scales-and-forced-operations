@@ -1,0 +1,684 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ab}{\overline{\mathbb Q}}
+\newcommand{\G}{\mathbb G}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OK}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\kk}{\overline{\kappa}}
+\title{All rational branches above a finitely generated group\\
+\large Finite covers, exponential equations and Galois groups on the indices}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a finite morphism to a semiabelian variety over a number
+field, we compute all rational lifts of every point of an input
+finitely generated group. The answer consists of finitely many
+affine sublattices of the indices and morphisms on semiabelian
+subgroups. In the split torus case each rational branch of an
+affine finite cover is given by Laurent polynomials on such
+a lattice. For arbitrary quasi-finite morphisms one may have to
+delete finitely many affine sublattices from each domain.
+We deduce a decision theorem with quantifier alternation,
+and compute all loci of Galois groups, joint splitting fields
+up to permutation action, and field coincidences for
+polynomials with simple recurrence coefficients.
+The proof combines the Kawamata structure theorem and
+OpenAI's effective truncated Vojta inequality. It uses
+bounded-degree points on a lower dimensional variety to
+exclude dense families of lifts, even when the cover itself
+is far from log general type.
+\end{abstract}
+
+\section{A description by morphisms}
+
+Let $K$ be a number field. Write a semiabelian variety $G/K$
+additively, so $G$ is an extension of an abelian variety by a
+torus. The torus need not be split. Fix
+\[
+                 \gamma(n)=P_0+\sum_{i=1}^s n_i P_i,
+             \qquad n\in\Z^s,\quad P_0,\ldots,P_s\in G(K).
+\]
+The $P_i$ need not be independent. Write $\gamma_0(n)$ for
+the sum without $P_0$. All varieties and morphisms have
+finite algebraic presentations. We work with separated schemes
+of finite type and may pass to the reduction when considering
+points. A lattice in $\Z^s$ means any subgroup, including
+zero. A coset of a lattice is an affine lattice.
+
+\begin{theorem}\label{main}
+Let $\pi:W\to G$ be finite over $K$. There is an algorithm
+that returns finitely many data sets
+\[
+       r\in\Z^s,\quad L\subseteq\Z^s,\quad e\ge1,\qquad
+       H\subseteq G,\quad \sigma:H\longrightarrow W
+\]
+with $L$ a lattice, $H$ a connected semiabelian subgroup
+defined over $K$, $\gamma_0(L)\subseteq H(K)$, and $\sigma$
+a $K$-morphism with
+\[
+                 \pi\sigma(t)=\gamma(r)+[e]t\qquad(t\in H).
+\]
+Then the complete solution set
+\[
+       \{(n,w)\in\Z^s\times W(K):\pi(w)=\gamma(n)\}
+\]
+is the union, over these data, of
+\begin{equation}\label{formula}
+        \{(r+e\ell,\sigma(\gamma_0(\ell))):\ell\in L\}.
+\end{equation}
+In particular the set of indices admitting a rational lift is
+a computable finite union of affine lattices.
+\end{theorem}
+
+An empty list is allowed. A datum for an isolated point can
+use $H=0$. The formula also allows two different data to
+produce the same lift. For example it handles singularities
+at which algebraic branches meet. This distinction matters
+if one wants to count or label the lifts.
+
+\begin{corollary}\label{qf}
+If $\pi$ is quasi-finite, one has the same conclusion with
+two modifications. In a finite completion $W\hookrightarrow
+\overline W\to G$ the morphism $\sigma$ has target $\overline W$.
+From each $L$ in \eqref{formula} finitely many explicitly
+computed affine sublattices may have to be deleted.
+\end{corollary}
+
+\begin{proof}
+Use Zariski's Main Theorem. One may find a completion by
+enumerating the finite algebraic data with the required
+properties, including an isomorphism onto an open subscheme.
+Apply Theorem~\ref{main} to $\overline W$. The forbidden set
+in $H$ for a datum is the closed set
+$\sigma^{-1}(\overline W\setminus W)$. Apply the finite
+theorem to its closed immersion into $H$ and the points
+$\gamma_0(\ell)$, parametrizing $L$ in an integral basis.
+\end{proof}
+
+The projection conclusion for closed immersions includes
+effective Mordell--Lang for the given group. No algorithm to
+generate $G(K)$ is needed. Even when the image of $\pi$ is
+all of $G$, the question which fibers contain rational points
+can distinguish infinitely many indices. Theorem~\ref{main}
+recovers the lifts themselves.
+
+\section{An effective degeneration argument}
+
+We use two inputs. We state them precisely because the
+choice of compactification and the degree of the points
+matter for the algorithm.
+
+\subsection*{Arithmetic input}
+
+Use OpenAI \cite[Theorem A, p.~2]{V}, in its effective
+form for points of bounded degree. On a smooth integral
+projective variety $X$ over a number field $k$, take a
+reduced divisor $D$ with geometric normal crossings, a big
+line bundle $A$, a finite excluded set of places containing
+the archimedean places, and a proper model with the contact
+test for $D$. Give the heights by differences of projective
+heights from generating sections. For rational $\epsilon>0$
+and degree bound $b\ge1$, one can compute a proper closed
+subset containing $D$ outside which
+\begin{equation}\label{vojta}
+         h_{K_X+D}(x)\le d(k(x))+
+             N^{(1)}(D,x)+\epsilon h_A(x)+C,
+                  \qquad [k(x):k]\le b.
+\end{equation}
+Here $d(E)=\log|\Disc E|/[E:\Q]$ and $N^{(1)}$ counts
+reduction onto the divisor outside the exclusions, each
+prime once with weight $\log\#\kappa(v)/[k(x):\Q]$.
+In positive dimension one may prescribe \emph{any integer}
+$C$, changing the exceptional subset. We use this option
+to absorb the bounded discriminants and height comparisons.
+
+\subsection*{Geometric input}
+
+For an integral quasi-projective variety $Y$ in characteristic
+zero, $\kk(Y)$ denotes the logarithmic Kodaira dimension.
+On a resolution proper over $Y$, take a smooth projective
+compactification $X$ with reduced simple normal crossings
+boundary $D$. Use $\kappa(K_X+D)$.
+In particular the exceptional divisors over singularities
+\emph{inside} $Y$ are not part of $D$. See
+\cite[p.~271]{Kaw} and \cite[Definition 2.1]{Fuj}.
+
+For a normal irreducible complex variety $W$ finite over
+a semiabelian variety $G$, the following alternatives suffice.
+\begin{enumerate}
+\item The image is a translate of a connected semiabelian
+subgroup and the map onto that translate is finite
+\'etale.
+\item There exist an integral finite \'etale cover
+$p:W'\to W$ and a dominant morphism $f:W'\to Y$ to a
+normal quasi-projective variety with
+$\dim Y>0$ and $\kk(Y)=\dim Y$.
+\end{enumerate}
+Indeed $\kk(W)\ge0$ by Kawamata's structure theorem
+\cite[Theorem 27]{Kaw}. When it is positive, the base
+of the bundle in that theorem gives the second alternative.
+For the algebraicity of the projection, see
+\cite[Lemma 10.4, Step 2]{Fuj}, where the covered space
+is obtained as a fiber product over a quotient of a
+semiabelian variety. When $\kk(W)=0$, the image
+has logarithmic Kodaira dimension zero by generically
+finite pullback and the nonnegativity theorem. It is a
+translate, and the finite surjection to the translate
+is \'etale, by \cite[Theorems 4.4 and 9.3]{Fuj}.
+The nonnegativity theorem here applies also to the
+normalization of the image, which is finite over $G$.
+Logarithmic dimension is unchanged in passing to the
+normalization by its definition on a proper resolution.
+
+\subsection*{Finding the data}
+
+Only existence is required of the geometric input.
+For a geometrically integral $W$ over a number field, run
+searches for the two alternatives in parallel. The first
+is tested by taking the reduced image, translating by a
+geometric point and checking the connected subgroup and
+\'etale conditions. If the test succeeds, the subgroup
+is defined over the original field, since translating the
+image by minus any one of its points gives the same group.
+For the second alternative allow arbitrary finite extensions
+of the original field and search for $p,f,Y$ and the
+following certificates. Use geometrically integral varieties
+throughout this search.
+\begin{itemize}
+\item Specify a smooth projective $X$ with a proper birational
+morphism to a projective closure of $Y$. The reduced inverse
+image of its complement is a simple normal crossings divisor
+$D$. Give the opens over which the map is an isomorphism.
+\item With $A$ the very ample bundle of the embedding of $X$,
+give $m\ge1$ and a nonzero section
+\[
+           s_0\in H^0(X,m(K_X+D)-A).
+\]
+\end{itemize}
+Such a section exists by bigness in the second alternative.
+One can use resolution of a projective closure and its
+boundary in characteristic zero. All these properties
+admit finite algebraic checks. For instance give finite
+algebras in charts with gluing and inverse charts for the
+open isomorphisms. Finite \'etaleness is checked by finite
+locally free algebras and vanishing of relative differentials.
+Normal crossings can be checked in smooth charts by
+independence of the defining differentials. A section may
+be given by regular functions on a trivializing cover
+with the gluing identities. Dominance, dimensions and
+geometric integrality are standard elimination and ideal
+computations.
+
+If the second alternative exists over $\C$, fix the
+finite formats of its witnesses and checks there.
+All the finitely many equations and inequations for
+these choices, including ideal certificates and the
+quantified algebraic tests, have solutions over $\Ab$
+by algebraic closed field transfer. Thus enumeration
+over number fields suffices. No decision for the
+logarithmic Kodaira dimension of general varieties is
+being assumed.
+
+
+\begin{lemma}\label{nondense}
+Suppose $W/K$ is normal and geometrically integral, finite
+over $G$, and the second set of certificates is given. One
+can compute a proper closed subset $E\subset W$, defined
+over $K$, containing every $w\in W(K)$ with
+$\pi(w)\in\gamma(\Z^s)$.
+\end{lemma}
+
+\begin{proof}
+Work first over a number field $k\supseteq K$ supporting
+all the data. Enlarge a finite set $S$ of places of $k$
+so that $G$ has a group model, all $P_i$ including $P_0$
+are integral there, $\pi$ is finite, $p$ finite \'etale,
+and $f$ a morphism on the chosen models. Also spread out
+the projective closure, compactification morphism and
+boundary, with the latter supported over the complement
+of the model of $Y$. This is effective by clearing
+denominators in the finite presentations and certificates.
+One can always enlarge $S$ further. Every $\gamma(n)$
+is integral away from $S$ by the group law. Every $w$
+under consideration is integral there by properness of
+the finite map $\pi$.
+
+Choose one point $w'$ above $w$. Its field $E'=k(w')$
+has degree at most $b=\deg p$ over $k$ and is unramified
+away from $S$. Indeed pulling the finite \'etale cover
+back to the section $w$ gives a finite \'etale algebra
+over $\OK_{k,S}$. Thus $y=f(w')$ is integral away
+from $S$ over $E'$. Its field $k(y)$ has relative
+degree at most $b$ and $d(k(y))$ has an effective
+upper bound $D_0$. For example, its absolute degree
+is at most $N=b[k:\Q]$. Ramifying rational primes
+are among those below $S$ or dividing $\Disc k$.
+At each such prime $p_0$, a field of degree at most $N$
+has discriminant exponent at most
+$N(1+\log_2 N)$, by the local different bound
+$e-1+e\,\operatorname{ord}_{p_0}(e)$ for ramification
+index $e$. The latter follows by passing to the maximal
+unramified subextension and differentiating an Eisenstein
+polynomial of a uniformizer. The leading derivative term
+has the displayed valuation and the nonzero derivative
+terms have distinct valuations modulo $e$.
+
+Let $U\subset Y$ be an open over which the resolution is
+an isomorphism. If $y\notin U$, put it into the exceptional
+set. Otherwise let $x\in X$ be its unique lift. Then
+$k(x)=k(y)$ and
+\[
+                        N^{(1)}(D,x)=0.
+\]
+In fact the image in the projective closure reduces into
+the model of $Y$ at all the relevant places, as is seen
+even after extension to $E'$. No reduction onto the
+support of $D$ is possible. This argument would fail
+if $D$ included the divisors over the interior singularities.
+
+Here are height presentations with an explicit lower bound.
+Write $B=K_X+D$ and let $h_A$ be the projective height in
+the chosen embedding. Choose $a$ large so that
+$V=aA-B$ is globally generated, with generators $v_j$.
+Use
+\[
+                       h_B=a h_A-h_V,
+\]
+where $aA$ is generated by degree $a$ monomials.
+For all sufficiently large $a$, the sections
+\[
+              s_0\,u_i\,v_{j_1}\cdots v_{j_m}\in
+                            H^0(X,maA)
+\]
+extend to homogeneous forms of degree $ma$ in the
+ambient projective coordinates $u_i$, by Serre vanishing
+for the ideal sheaf. The generators and extensions can
+also be found by search. Off $(s_0=0)$ the projective
+height of the full displayed list is $h_A+m h_V$.
+The elementary upper height bound for evaluation of
+the forms gives
+\[
+            h_A+m h_V\le ma h_A+C_0,\qquad
+            h_B\ge (h_A-C_0)/m
+\]
+with computable $C_0$, using the coefficient heights
+and numbers of monomials.
+
+Apply \eqref{vojta} using $A$, $\epsilon=1/(2m)$,
+the stated degree bound, and an integer
+$C<-D_0-C_0/m$. Outside its proper exceptional set
+and $(s_0=0)$, the inequalities would imply
+$h_A/(2m)<0$, impossible. Thus $y$ lies in a computable
+proper closed subset of $Y$, taking closures of exceptional
+sets on $U$ and including $Y\setminus U$.
+The inverse image under $f$ is proper by dominance.
+Its image under $p$ is closed and proper by finiteness
+and dimension. Taking the union of all conjugates over
+$K$ preserves properness by geometric integrality of $W$.
+This gives $E$.
+\end{proof}
+
+\section{Relations and the \'etale case}
+
+\begin{lemma}\label{relations}
+For finitely many algebraic points $Q_1,\ldots,Q_j$ in
+a semiabelian variety, their full lattice of integral
+relations is computable. In particular membership of
+$\gamma(n)$ in any given geometric translate of a
+connected algebraic subgroup of $G$ is an effective
+affine lattice condition or is empty.
+\end{lemma}
+
+\begin{proof}
+We recall details to separate this computation from
+any algorithm for finding generators of a Mordell--Weil
+group. First take an abelian variety. For a symmetric
+very ample line bundle one can approximate the
+N\'eron--Tate height to arbitrary precision. Indeed,
+after taking a sufficiently large tensor power one may
+use a projective embedding in which duplication is given
+by quartics without common zero on the variety. This
+follows from the theorem of the square and normal
+generation for sufficiently high powers, or by starting
+with a projective embedding, symmetrizing and taking
+high powers. Search for the embedding and the quartics.
+Specify the symmetrization directly.
+Polynomial evaluation and the
+homogeneous Nullstellensatz give
+\[
+                       |h(2Q)-4h(Q)|\le C
+\]
+for an effective $C$. For the lower bound express fixed
+powers of each coordinate as sums of multiples of the
+quartics modulo the homogeneous ideal and use the
+product formula. Thus $4^{-i}h(2^iQ)$ has an effective
+geometric tail. The N\'eron--Tate pairing, obtained by
+polarization, is positive definite modulo torsion on
+the finite rank subgroup tensored with $\R$.
+
+Run two searches. Enumerate actual relations by the
+group law and certify nonzero Gram determinants of
+subsets by approximation. When the number of independent
+relations found plus the size of a subset of certified
+positive determinant reaches $j$, the rational span of
+the relations is known. Include the empty determinant.
+Saturate the relation lattice in that span. The images
+of its basis elements have finite order, found by direct
+multiplication. Testing the finitely many residues modulo
+a common multiple of these orders recovers the exact
+lattice by integral linear algebra.
+
+For a split torus the same two searches use the vectors
+of logarithms of absolute values of the coordinates over
+a common number field at all archimedean and relevant
+finite places. The kernel is torsion by the height-zero
+criterion. The group of such vectors for the generated
+subgroup is discrete, since bounded logarithms bound
+all heights and Northcott's theorem gives only finitely
+many points. Hence the dimension of the real span
+equals the rank modulo torsion. Approximation of the
+Gram determinants again suffices.
+
+For the general case project to the abelian quotient
+and then compute relations among the lifts of a basis
+of that lattice in the kernel torus, split over a
+finite extension. For a geometric translate $a+H$,
+use the quotient $G/H$ and impose the relation with
+points $P_i$ and constant $P_0-a$ there. The integer
+coefficient of the last point is fixed to be $1$.
+The quotient and the presentations of the extensions
+by tori are effective even by enumeration. One searches
+over algebraic numbers for connected smooth group
+varieties with the displayed commutative group laws,
+the required split tori and projective abelian quotients,
+and surjective homomorphisms with prescribed kernels.
+The tests are finite algebraic checks. Existence is the
+standard quotient theorem for semiabelian varieties.
+\end{proof}
+
+\begin{lemma}\label{etale}
+Suppose the image is a translate of $H$ and the map
+onto the translate is finite \'etale of degree $d$.
+Theorem~\ref{main} holds, with $e=d!$ sufficient.
+\end{lemma}
+
+\begin{proof}
+Compute the affine lattice $n_0+L$ of possible indices
+by Lemma~\ref{relations}, returning an empty list if
+necessary. In the nonempty case the translate has a
+$K$-point and the connected subgroup $H$ is over $K$.
+For each representative $r$ of $n_0+L$ modulo $eL$
+pull the cover back by
+\[
+                    H\to\gamma(r)+H,\qquad
+                    t\mapsto\gamma(r)+[e]t.
+\]
+Geometrically this is a trivial finite \'etale cover.
+Indeed after embedding into $\C$, translation identifies
+the base with the complex Lie group $H(\C)$. Multiplication
+by $e$ acts on its fundamental group by multiplication
+by $e$. This kills every monodromy permutation on $d$
+sheets. The complex covering is trivial, and in algebraic
+terms its geometric connected components are finite
+\'etale covers of degree one, hence isomorphisms.
+
+The components are labelled by the geometric fiber
+over $0$. Galois acts on the labels just as on this
+fiber. A $K$-point of any fiber over a $K$-point of
+$H$ therefore corresponds to a component defined over
+$K$. Each such component gives the required morphism
+$\sigma$. Compute them by decomposing the pullback and
+inverting the degree-one maps, or by enumerating sections
+for the computed rational points of the initial fiber.
+Now substitute $t=\gamma_0(\ell)$. All lifts and only
+lifts are obtained, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Induct on dimension, the finite set case being immediate
+from Lemma~\ref{relations}. Pass to the reduction and
+separate irreducible components over $K$. Normalize each,
+including separately the original closed subset where
+normalization fails to be an isomorphism. This subset
+is lower dimensional and finite over $G$. Composing
+answers for the normalizations with their finite maps
+introduces no spurious point. In particular no rational
+lifting assertion for the singularities is required.
+
+A normal integral variety over a number field has disjoint
+geometric irreducible components, permuted transitively
+by Galois. If there is more than one there are no rational
+points. For the remaining normal geometrically integral
+sources use the two searches above. The first case is
+Lemma~\ref{etale}. In the second case all the points
+sought belong to the effective proper closed set in
+Lemma~\ref{nondense}. Apply the induction hypothesis to
+this set, finite over $G$, and compose its solution maps
+with the inclusion. All recursive calls decrease dimension
+after the finite normalization step. This proves the theorem.
+\end{proof}
+
+
+\section{A version without generators}\label{nogens}
+
+There is a useful geometric answer even if the group
+of integral points is given without generators.
+Fix a finite set $S$ containing the archimedean places
+and an algebraic model $\mathcal G$ of $G$ over
+$\OK_{K,S}$. On an abelian variety one can choose a
+proper model, so the integral points include all of
+$G(K)$.
+
+\begin{theorem}\label{geom}
+Given $\pi:W\to G$ finite, one can compute finitely
+many diagrams over $K$
+\[
+     Z_i\longrightarrow W,\qquad
+     Z_i\xrightarrow{p_i} C_i\hookrightarrow G,
+\]
+commuting over $G$, with $C_i$ a geometric translate
+of a connected semiabelian subgroup and $p_i$ finite
+\'etale surjective. Every $w\in W(K)$ projecting
+into $\mathcal G(\OK_{K,S})$ is the image of some
+$z\in Z_i(K)$.
+\end{theorem}
+
+\begin{proof}
+In Lemma~\ref{nondense} replace the chosen lattice
+by the specified set of integral points. Enlarge
+the exclusions for compatibility of the fixed
+model with all maps as before. The entire argument
+used only integrality of the image, so the proper
+exceptional set contains all the required rational
+lifts at once. Repeat the induction in
+Theorem~\ref{main}, returning each surviving finite
+\'etale map to a translate together with its composite
+to $W$. In dimension zero keep the rational points.
+The translates are defined over $K$ as images, though
+no $K$-point on each translate is required as part
+of the answer.
+\end{proof}
+
+This conclusion gives a finite set of candidates even
+when the integral points on a translate have not been
+computed. For a $K$-simple abelian variety, for example,
+an infinite family of rational lifts forces a component
+of the solution to cover the whole base by a finite
+\'etale morphism.
+
+\section{Finite algebraic observations}
+
+\begin{corollary}\label{FO}
+Expand Presburger arithmetic by all predicates of the
+following form. At an integral tuple $n$ ask whether a
+given quasi-finite morphism $\pi:W\to G$ has a $K$-rational
+lift above $\gamma(n)$. All the finite algebraic data,
+including the number field, may vary with the predicate.
+Every formula of this language has an effectively
+equivalent Presburger formula. In particular its full
+first-order theory is decidable.
+\end{corollary}
+
+\begin{proof}
+Replace the atoms by the affine lattice tests of
+Corollary~\ref{qf}. These are integer linear equations
+and congruences by Smith normal form. Apply ordinary
+Presburger elimination.
+\end{proof}
+
+Finite algebraic observations can include a system of
+equations and inequations in many auxiliary variables,
+as long as their joint geometric fibers are finite.
+For instance the existence of a designated number of
+distinct lifts is such a test, by fiber products and
+removing diagonals. One may also stratify the parameter
+space by locally closed subsets and allow a separate
+quasi-finite test over each. The composites with the
+immersions into $G$ are again quasi-finite.
+
+\subsection*{Exponential equations}
+
+A simple exponential polynomial over $K$ is a function
+\[
+         F(n)=\sum_{i=1}^u c_i\prod_{j=1}^s a_{ij}^{n_j},
+           \qquad c_i\in K,\quad a_{ij}\in K^*.
+\]
+It is the restriction of a Laurent polynomial to a
+finitely generated subgroup of a split torus. A finite list
+of such functions can use one common torus and $\gamma$.
+
+\begin{corollary}\label{roots}
+Let
+\[
+       P_n(T)=T^d+F_1(n)T^{d-1}+\cdots+F_d(n)
+\]
+with simple exponential polynomial coefficients. One
+can compute finitely many injective affine maps
+$\lambda_i:\Z^{s_i}\to\Z^s$ and simple exponential
+polynomials $R_i$ over $K$ on $\Z^{s_i}$ such that
+\[
+  \{(n,z)\in\Z^s\times K:P_n(z)=0\}
+       =\bigcup_i\{(\lambda_i(v),R_i(v)):v\in\Z^{s_i}\}.
+\]
+This includes $s_i=0$. The same holds for all coordinates
+of any affine system finite over the parameter torus.
+\end{corollary}
+
+\begin{proof}
+The monic equation is finite over the torus. Apply
+Theorem~\ref{main} and parametrize $L$ by a basis.
+Each $H$ in the answer is a connected subgroup of a
+split torus, hence a split torus. The restriction of
+each affine coordinate along $\sigma$ is regular
+on $H$, hence a Laurent polynomial in characters of
+$H$. The characters evaluated at $\gamma_0(\ell)$
+are products of powers of elements of $K^*$.
+\end{proof}
+
+For coefficients given over a finite extension $K'/K$
+but taking values in $K$, one may take the Weil
+restriction of the torus and apply the normalized
+trace to its regular coefficient functions. This is
+a $K$-semiabelian presentation with exactly the prescribed
+values. In particular the index predicates remain
+effective for simple $K$-linear recurrence sequences,
+even with complex roots. For a zero characteristic
+root, treat the initial exceptional indices separately.
+Branches over this torus have exponential presentations
+after splitting over a finite extension, and take values
+in $K$ on their stated domains.
+
+\subsection*{Galois groups and coincidences of fields}
+
+Let $P_n$ be as in Corollary~\ref{roots}. Group the
+distinct geometric roots according to multiplicity.
+Each multiplicity pattern is a constructible test on
+the parameter torus by elimination. On a fixed pattern
+let $\Delta$ be the finite permutation group of the
+slots preserving their multiplicities. Then the
+Galois action on the slots defines a subgroup of
+$\Delta$ up to conjugacy in $\Delta$.
+
+\begin{theorem}\label{galois}
+For every conjugacy class of subgroups of $\Delta$,
+the set of indices with that permutation action is
+a computable Boolean combination of affine lattices.
+One can do this jointly for any finite list of such
+polynomials in independent or shared indices.
+In particular the coincidence and linear disjointness
+loci of their splitting fields over $K$ are effective
+Boolean combinations of affine lattices.
+\end{theorem}
+
+\begin{proof}
+On the multiplicity stratum take the scheme of ordered
+distinct roots realizing the polynomial with these
+multiplicities. Over a geometric point its underlying
+set is a $\Delta$-torsor. It is quasi-finite, and for
+each subgroup $B\le\Delta$ the quotient by $B$ is a
+quasi-finite algebraic test. To construct it one can
+work on affine strata, adjoining the inverse of the
+squared Vandermonde determinant of the distinct roots
+and taking invariants of the finite group. A rational
+point on this quotient is exactly a Galois-invariant
+$B$-orbit of labellings, or equivalently containment
+of the image in a conjugate of $B$. Apply
+Corollary~\ref{qf} and subtract the tests for all
+proper subgroups of $B$.
+
+For a list take the product of the torsors and the
+product of the permutation groups, retaining separate
+labels even if roots of two polynomials coincide.
+The joint image is the Galois group of the compositum
+with its projection actions. The kernels of projection
+fix the individual splitting fields. Coincidence is
+equality of the corresponding kernels. Linear
+disjointness of the list means that the order of
+the joint image is the product of the orders of
+the individual images.
+\end{proof}
+
+A leading coefficient need not be a unit for the
+permutation-action test. Stratify by the degree and
+divide on each nonzero stratum. An identically zero
+specialization must be treated separately. The joint
+test can compare a varying field to a fixed field
+by including a constant defining polynomial. No
+uniform bound on discriminants of these splitting
+fields has been imposed. The bounded discriminants
+in Lemma~\ref{nondense} arise at a different step,
+from a fixed \'etale cover of the variety of
+\emph{rational solutions}.
+
+\begin{thebibliography}{9}
+\bibitem{V} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+11 December 2026, Theorem A.
+\bibitem{Kaw} Y. Kawamata,
+\href{https://www.numdam.org/item/CM_1981__43_2_253_0/}
+{\emph{Characterization of abelian varieties}},
+Compositio Math. \textbf{43} (1981), 253--276.
+\bibitem{Fuj} O. Fujino,
+\href{https://arxiv.org/abs/2402.04595}
+{\emph{On quasi-Albanese maps}}, arXiv:2402.04595,
+especially Definition 2.1 and Lemma 10.4.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,159 @@
+\section{The least memory that forces the operation}\label{om:memory}
+
+Take one faithful observation of $G$. Supply a window of $h$
+successive readings
+\[
+       W_h(z)=\big(x(z),x(z+P),\ldots,x(z+(h-1)P)\big).
+\]
+The memory cost here counts these readings, including the current
+one. No auxiliary code is supplied. An instruction on this window
+is a rational or polynomial map in its displayed coordinates.
+A decreasing comparison takes a window starting at $i$ to one
+starting at $j$ with $0\le j<i$. Require successes for infinitely
+many $i$, with $j$ unbounded along the successes. This prevents
+returning a fixed old answer.
+
+\begin{thm}[An operation from scattered successes]\label{om:step}
+If a finite menu of rational instructions supplies these
+comparisons, some member gives the identity
+\begin{equation}\label{om:shift}
+                F(W_h(z))=W_h(z-aP)
+\end{equation}
+for an integer $a\ge1$. In the rational language the following
+are equivalent.
+\begin{enumerate}
+\item There is such a menu.
+\item $\C(W_h)=\C(G)$.
+\item One rational formula computes the preceding reading
+$x(z-P)$ from the window at all sufficiently late indices.
+\end{enumerate}
+In the polynomial language the analogous equivalence uses the
+following condition in place of the second one. The group is a
+torus, $x$ is Laurent polynomial, and
+\begin{equation}\label{om:ring}
+              \C[W_h]=\C[z^\alpha:\alpha\in I],
+\end{equation}
+where $I$ is the union of the nonconstant supports of the
+coordinates of $x$. Both converses give a unit step on the
+whole late tail. If the data are over $k\subset\C$ the formulas
+can be taken over $k$.
+\end{thm}
+\begin{proof}
+Some member has successes with unbounded target indices. The
+map composed with $W_h$ is nonconstant by
+Corollary~\ref{oc:distinct}. The window has trivial stabilizer
+since its first term does. Use Theorem~\ref{oc:compare} with
+the window as source and target. For its ray of step $(b,c)$
+the homomorphism satisfies $[b]u=[c]$ by density.
+Thus $G[b]\subseteq G[c]$, giving $b\mid c$. The decreasing
+pairs force $c\le b$, hence $b=c$ and $u$ is the identity.
+The translate is $-aP$ as claimed.
+
+In the rational case iterate the identity. Substitution is
+valid in the function field because translation is dominant.
+All $x(z-laP)$ for $l\ge0$ then belong to $\C(W_h)$, so
+Theorem~\ref{ot:recover} gives the field equality. Conversely
+this equality supplies the previous reading, hence the whole
+previous window by retaining the initial $h-1$ readings.
+The exceptional denominators exclude only finitely many
+indices.
+
+In the polynomial case all those translates belong to
+$\C[W_h]$. Every pole must lie on the fixed finite union of
+the pole divisors of the window coordinates. An irreducible
+pole component of $x$ would have infinitely many distinct
+translates since no proper divisor is preserved by any
+nonzero multiple of $P$. Thus $x$ is regular by smoothness.
+
+We give the regular-function argument for a possibly nonsplit
+extension $G$ of an abelian variety $A$ by a geometric torus
+$T$. Each regular function on $G$ is a finite sum of $T$-weight
+functions by the coaction, using
+$\Gamma(T\times G,\mathcal O)=\C[T]\otimes\Gamma(G,\mathcal O)$.
+A weight function is a section of the associated line bundle
+on $A$, so each nonzero weight space is finite dimensional.
+The translations of $G$ act algebraically on it, as is seen
+by evaluating at finitely many points separating a basis.
+The projective action factors through $A$, as $T$ acts by
+scalars. It is constant by properness and affineness of the
+projective linear group. Thus each weight function is an
+eigenfunction of all translations. A nonzero one is a constant
+times a character, by evaluation at the identity. Consequently
+the finitely many characters in $x$ have trivial common kernel
+by faithfulness. The resulting injection into a torus makes
+$G$ a torus.
+
+Now the numbers $\alpha(-aP)$ for distinct characters are
+distinct by density. Vandermonde interpolation of the translates
+in each coordinate puts each occurring character in the window
+ring, proving \eqref{om:ring}. Conversely this ring contains
+every translate of $x$ and gives a polynomial unit step.
+In either language the coefficients descend by solving linear
+equations over $k$ for the coefficients up to an available degree,
+including nonvanishing of the substituted denominator in the
+rational case.
+\end{proof}
+
+\begin{cor}[An effective stopping rule]\label{om:stop}
+Let $g=\dim G$. Put $K_h=\C(W_h)$ and $K_0=\C$. Let $j$
+be the first index for which $W_j$ is generically finite onto
+its image and $e=[\C(G):K_j]$. Then
+\begin{equation}\label{om:bound}
+     j\le g,\qquad
+     j\le h_{\rm rat}\le j+\lfloor\log_2 e\rfloor .
+\end{equation}
+Here $h_{\rm rat}$ is the minimum rational memory. For $h\ge j$
+the generic number of possible previous readings is
+$[K_{h+1}:K_h]$. These integers are nonincreasing and their
+product is $e$. The first one equal to one gives the minimum.
+
+Polynomial memory exists just for a Laurent observation on
+a torus. When it exists it is at most the largest number of
+nonconstant terms in one coordinate. The exact minima and, for
+each feasible window, the least degree of a unit step are
+computable from algebraic data.
+\end{cor}
+\begin{proof}
+Let $\tau$ denote translation of functions by $P$. Then
+$K_{h+1}=K_h\,\tau K_h$ for $h\ge1$. If $K_{h+1}$ is algebraic
+over $K_h$, all subsequent extensions are algebraic by translating
+and taking composita. Theorem~\ref{ot:recover} then shows that
+$K_h$ has full transcendence degree. Before that, transcendence
+degree increases strictly, giving $j\le g$. Likewise the finite
+successive degrees cannot increase under translation followed
+by extension of scalars. Their product telescopes to $e$ since
+the final field is $\C(G)$. The previous reading adjoined to
+$K_h$ gives $\tau^{-1}K_{h+1}$, of degree $[K_{h+1}:K_h]$
+over $K_h$ by reversal of the window indices in the following
+sense. Translation carries this degree to
+$[K_{h+1}:\tau K_h]$, which equals $[K_{h+1}:K_h]$ by
+$[\C(G):\tau K_h]=[\C(G):K_h]$. Separability identifies this
+degree with the generic number of distinct previous values.
+Equality $K_{h+1}=K_h$ forces stabilization. This proves
+\eqref{om:bound}.
+
+For polynomial memory subtract the constant in each coordinate
+and interpolate its individual monomials by the indicated number
+of successive readings. Theorems~\ref{om:step} and
+\ref{ot:recover} justify the finite searches. Compute dimensions
+and generic degrees by elimination on the graph, and test
+\eqref{om:ring} by subalgebra membership as in
+\cite[\S24]{Forced}. Search by degree for a unit step using
+the linear coefficient equations.
+\end{proof}
+
+\paragraph{A scalar that forgets a sign.}
+On $E:y^2=x^3-2$ with $P=(3,5)$, the scalar $x$ is faithful
+by its pole but $[\C(E):\C(x)]=2$. At one reading the two
+possible previous values are distinct generically. Two
+consecutive readings suffice. Indeed the addition law gives
+\[
+   x(z-P)+x(z+P)
+       =\frac{2(y(z)^2+25)}{(x(z)-3)^2}-2x(z)-6 .
+\]
+Thus subtraction of $P$ is forced on a rational two-reading
+window. No finite polynomial window implements it.
+Corollary~\ref{ot:no} also prohibits every bounded affine
+machine with rational output on arbitrarily large experiments
+of these distinct scalar readings in any order. These are
+different prices for keeping the same observation.

@@ -1,0 +1,7 @@
+Cluster bounds: primitive coefficient counts verified, exact D=2 maxima 2B+1 for B=1,...,8, and large-ratio adversaries checked
+Orbit valuation replay: joint cancellations reveal orders 0,1,3,7 and all 12 nonzero differences; the two asymptotic subtractions agree
+Fixed torus minors: six nonzero independent-variable minors yield two column clusters; unsaturated differences and a two-cell branch checked
+Quadratic toy: 20 fixed minors over Q(sqrt(2)) induce bounded relations on every triple and recover four column clusters (B=1)
+Rank-two torus: exponent-coordinate constraints preserve the equations under independent formal cocharacters
+Uniform evaluation step: fixed rank-locus minors freeze to b=2a²; exact lattice fibers retain parity and reject rational-only slices
+Varying ranks: a minor from the first record can fail later; a maximal-rank record gives one nonzero multi-affine relation for all records

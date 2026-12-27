@@ -1,0 +1,285 @@
+\section{Tables with unknown coefficients}\label{ot:tables}
+
+\subsection{A finite list of possible directions}
+
+Choose a dense affine chart of $G$. For a tuple $\mathbf j$ of
+$q$ indices write $s_{\mathbf j}=(s_{j_1},\ldots,s_{j_q})$.
+Use only points where the chosen functions are defined.
+
+\begin{lem}[Uniform directions]\label{ot:uniform}
+Let $V$ be a fixed finite-dimensional space of rational functions
+on $G^q$, supplied by a basis regular on a common dense open
+$U$. There are a bound $M$ and a finite list of \emph{proper}
+rational subspaces of $\Q^q$, depending only on these data and
+$s_0,P$, with the following property. The indices with
+$s_{\mathbf j}\in U$ at which any given nonzero $F\in V$ vanishes
+are covered by at most $M$ translates of subspaces in this list.
+One may take the same bound for simultaneous zeros if one
+equation is nonzero. The bound and list are computable for
+algebraic data defining the basis and orbit, even when the
+coefficients of $F$ are arbitrary complex numbers.
+\end{lem}
+\begin{proof}
+Let $v(\mathbf j)$ be the row of the $l$ basis values.
+Among the rows in question choose a basis of size $a<l$
+and freeze the corresponding index tuples $\mathbf i_1,\ldots,
+\mathbf i_a$. Together with any one further row they have rank
+at most $a$. Before freezing, the vanishing of the minors
+defines a fixed closed locus on $U^{a+1}$. Take its closure
+in $(G^q)^{a+1}$. Its restriction to the open set is exactly
+the rank condition.
+
+Use Mordell--Lang on this closure at all $(a+1)q$ indices,
+using the translate by copies of $s_0$ and the independent
+copies of $P$. For each resulting affine lattice fix the first
+$a$ tuples. The remaining indices, when nonempty, form an affine
+lattice whose direction subgroup is obtained by setting the
+first $a$ blocks in the original direction subgroup to zero
+and retaining the last block. This depends only on the original
+lattice. It cannot have rank $q$. Otherwise a finite-index
+sublattice would give a Zariski dense set of last points for
+the frozen first points. The minors would vanish on all of
+$U$ at those points, placing every evaluation row in the span
+of the first $a$ rows, contrary to independence of the functions.
+For $a=0$ the same argument uses all entries as minors.
+
+Take the rational spans of the proper directions so obtained
+and the maximum number of lattices over $0\le a<l$, allowing
+also a bound of one. This proves the assertion. The effective
+version uses closed immersions into the displayed products.
+No machine coefficient occurs in any of them.
+\end{proof}
+
+For $q=1$ the lemma bounds the number of zeros itself.
+We will use it on algebraic families of proper closed sets.
+On any fixed affine chart equations polynomial in the point
+variables with bounded degree belong to a fixed space of
+regular functions, independent of all coefficient parameters.
+On each proper fiber at least one defining equation is nonzero.
+One may also use a constructible family whose fibers are
+nondense. Indeed write it as a finite union of conjunctions
+of equations and inequations on the chart. In a given fiber
+every nonempty such piece must have a nonzero equality, or
+it would be dense. Sum the bounds and include the fixed
+complement of the chart. All these operations are effective
+by elimination for algebraic data.
+
+\begin{cor}\label{ot:zeros}
+In any fixed constructible family of nondense subsets of $G$
+the number of indices in an individual fiber is uniformly
+bounded. The same holds in a quotient with dense cyclic image.
+In particular the number of occurrences of any single value
+of a nonconstant rational observation is bounded.
+\end{cor}
+
+\subsection{Many readings from a single linear state}
+
+Let $f$ be a fixed nonconstant scalar rational function on $G$.
+Suppose a table has $q$ columns, one vector $w_z\in\C^D$
+per row $z$, and two fixed linear forms per column, with
+\begin{equation}\label{ot:table}
+           f(s_{j_{zi}})=\frac{a_i w_z}{b_i w_z},
+          \qquad b_i w_z\ne0,\qquad 1\le i\le q .
+\end{equation}
+The linear forms may vary with the entire table. Two index
+columns are equivalent on a set of rows if their difference
+is constant there.
+
+\begin{lem}[Few distinct columns modulo translations]\label{ot:few}
+For $q\ge D$ there is a partition of the rows into at most
+$M^{\binom qD}$ parts with at most $C_D$ equivalence classes of
+columns in any one part. Here $M,C_D$ are independent of $q$,
+of the number of rows and of the forms. They are computable
+for algebraic $G,s_0,P,f$.
+\end{lem}
+\begin{proof}
+On any $D$ columns the ratios satisfy a nonzero multi-affine
+polynomial relation. Indeed form the matrix with rows $a_i-X_i b_i$.
+At a reading the matrix has the common kernel vector $w_z$.
+Choose a reading of maximal row rank $a<D$ among the given
+readings. Retain $a$ independent rows and one further row.
+The corresponding denominator row of the latter is independent
+of the retained rows at this reading, by evaluation on $w_z$.
+Some $(a+1)$-rowed minor therefore vanishes at every reading
+but has nonzero derivative in the further variable at the
+chosen reading. This includes rank zero. Use all squarefree
+monomials in the $D$ variables.
+On $G^D$ these monomials in the functions $f$ in the separate
+arguments are independent by dominance onto $(\A^1)^D$.
+Thus the relation gives a nonzero function in a \emph{fixed}
+space. Apply Lemma~\ref{ot:uniform} with $q$ there equal to $D$.
+For each possible direction take one nonzero integral normal
+vector and choose $B\ge1$ bounding all absolute entries.
+
+Partition simultaneously by the chosen affine subspace for
+each $D$-subset, assigning overlaps arbitrarily. On each part,
+view the index columns modulo constants as vectors over $\Q$.
+Every $D$ of them have a nontrivial integral relation with
+coefficients of size at most $B$. Take a maximal sublist
+without such a relation. Its length $h$ is at most $D-1$.
+Each remaining column has an expression
+\[
+                     -\frac1a\sum_{i=1}^h a_i v_i ,
+                 \qquad 0<|a|\le B,\quad |a_i|\le B,
+\]
+in the sublist $v_i$, since the joining relation must use the
+new column. Normalize $a>0$. The same list of expressions
+includes the anchors $v_i$ themselves, so one may take
+\[
+                         C_D=B(2B+1)^{D-1}.
+\]
+For $D=1$ take $C_1=1$.
+\end{proof}
+
+This proof controls the coefficients of the integer relations.
+A bound on rational rank alone would permit arbitrarily many
+distinct slopes even at rank one. The program
+\texttt{observation\_tables.py} computes the column certificates,
+maximal-rank minors and exact affine slices of given lattices.
+The replay includes a slice whose parity would be lost on
+saturation. These finite operations take the lattices as input.
+
+\begin{prop}[Repeated offsets]\label{ot:offsets}
+For any prescribed $u\ge2$, in every sufficiently large experiment
+there are a positive proportion of disjoint groups of $u$ selected
+positions. They use one readout formula throughout. Within every
+group the records are obtained from the first by the same list
+of bounded comparison words $T_1,\ldots,T_u$ starting with the
+identity. Their indices are $j+d_1,\ldots,j+d_u$ where $j$
+varies by group and the $d_i$ are fixed distinct integers,
+$d_1=0$. For algebraic data the threshold, reciprocal proportion
+and word lengths have effective bounds independent of the machine
+coefficients. No bound on the offsets is needed.
+\end{prop}
+\begin{proof}
+Select one readout used at least $\rho N$ times, $\rho=\eta/c$,
+and take a nonconstant coordinate $f$ of $x$. Use
+$D=\binom{r+b}{b}$ and
+$q=\max(D,C_D(u-1)+1)$. First obtain groups of $q$ positions
+without the index condition. We recall the counts from
+\cite[Lemma~3.1]{Orbit}. Put $l=\lceil4q/\rho\rceil$ and
+$E_0=(m+1)^l$. In successive path intervals of length $l$
+with a possible shorter last interval, intervals with fewer
+than $q$ selected positions account for at most
+$q\lceil N/l\rceil\le \rho N/2$ for $N\ge l$. The remaining
+intervals give at least $\rho N/(2l)$ groups.
+
+In a forest each vertex has at most $m$ children. At most
+$R E_0$ positions have depth below $l$. If $\rho N\ge2R E_0$,
+follow each of the remaining selected positions for $l$ visits
+toward the root, counting the start. There are at least $2qN$
+visits and at most $E_0$ at any vertex. At least $N/E_0$ vertices
+receive visits from at least $q$ sources. Pick $q$ such sources
+at each meeting. Each source occurs in at most $l$ meetings,
+so greedy selection gives at least $N/(E_0ql)$ disjoint groups.
+
+Retain a most frequent list of words within groups, recording
+the strings to the meeting in a forest and the actual forward
+strings from the first position on a path. This costs at most
+$E_0^{2q}$ choices. The monomials of degree at most $b$ at the
+first source give $w_z$ in \eqref{ot:table}, since the words are
+affine. Take a largest part from Lemma~\ref{ot:few}. Some $u$
+columns are equivalent there. Retain them and rebase at the first
+of them, in path order on a path. The recorded strings give
+the required comparisons. The offsets are distinct since the
+indices at selected observations are distinct.
+\end{proof}
+
+\section{Recovering the parameter}\label{ot:recovery}
+
+Work on the faithful quotient and continue to call the group
+$G$. The following uniformity in the actual offsets is essential.
+
+\begin{thm}[Any sufficiently many translates]\label{ot:recover}
+There exists $u_0$ such that for every $u\ge u_0$ and every
+choice of distinct integers $d_1,\ldots,d_u$, the map
+\begin{equation}\label{ot:map}
+          z\longmapsto\Phi_{\mathbf d}(z)
+                       =\big(x(z+d_iP)\big)_{1\le i\le u}
+\end{equation}
+is injective wherever all indicated readings are defined and
+is birational onto its image closure. For each fixed $u$ and
+rational map $h:G\dashrightarrow\A^k$ the identity
+\[
+                     h=F_{\mathbf d}\circ\Phi_{\mathbf d}
+\]
+holds with a common-denominator rational formula of bounded
+degree independent of the $d_i$. At all but a bounded number
+of indices $j$ the formula is defined and correct on
+$\Phi_{\mathbf d}(s_j)$. All bounds are computable for
+algebraic data.
+\end{thm}
+\begin{proof}
+For $z\ne z'$ consider the $a\in G$ such that
+$x(z+a)=x(z'+a)$ and both values are defined. Each fiber in
+this fixed family is nondense by faithfulness. Apply
+Corollary~\ref{ot:zeros} on the orbit $a=dP$. Choose $u_0$
+larger than this bound. Then equality in \eqref{ot:map} forces
+$z=z'$. Birationality follows in characteristic zero.
+
+For the degree statement allow arbitrary parameters
+$(a_1,\ldots,a_u)\in G^u$ in place of $(d_iP)_i$. Nonempty
+common domain and injectivity there are constructible conditions
+on the parameters by elimination. On any irreducible locally
+closed part of this locus the map on the generic fiber is
+geometrically injective on its domain. The induced extension
+of function fields has degree one, so the functions $h$ have
+rational representatives in the observations over that generic
+field of parameters. Clear the denominators, keeping the new
+common denominator nonzero on the generic image. These formulas
+work on a dense open part of the parameter locus, since the
+identities and the condition that a denominator is not identically
+zero are constructible. Induct on the remaining closed subsets.
+Equivalently, search for a degree at which the assertion for
+all parameters in the constructible locus holds, by quantifier
+elimination in algebraically closed fields. The argument just
+given proves termination.
+
+Include the chosen coefficients as additional parameters.
+Restrict to the constructible set where the rational identity
+holds and the composite denominator is not identically zero.
+For each such parameter the set of failures, including undefined
+expressions, is nondense in $G$. Corollary~\ref{ot:zeros} bounds
+the number of excluded $j$ uniformly.
+\end{proof}
+
+\begin{cor}[The abelian obstruction]\label{ot:no}
+If $\GG$ is not a torus, the parameters of
+Theorem~\ref{sa:main} bound $N$ for the fixed data. The bound
+is computable when the data are algebraic.
+\end{cor}
+\begin{proof}
+Project $\GG$ onto its positive-dimensional abelian quotient
+$A$. Choose a nonempty affine open of $A$, with a closed affine
+embedding. Its coordinates give $h$ in Theorem~\ref{ot:recover}.
+Use Proposition~\ref{ot:offsets} for
+$u=\max(2,u_0)$. At the first records $y$ of the disjoint groups
+there is a single rational formula
+\[
+            F_{\mathbf d}\big(\pi(T_1 y),\ldots,\pi(T_u y)\big)
+\]
+reading the abelian projection in the affine chart, apart from
+the bounded exceptional indices. Here $\pi$ is the common
+readout. The degree is bounded since there are $u$ denominators
+of bounded degree and the outer formula has bounded degree.
+The first indices are distinct and the projected points are
+distinct by density in positive dimension. Thus for sufficiently
+large $N$ a positive proportion of records have distinct readings
+in this fixed affine variety.
+
+No nonconstant rational curve can lie there. It would give a
+morphism from the projective line to $A$ by properness, and
+pullback of invariant one-forms rules out a nonconstant such
+morphism. Apply \cite[Theorem~20.1]{Forced} with rational
+readout to this new selection on the original path or forest.
+This gives the claimed bound.
+\end{proof}
+
+The projection is intrinsic. For instance on $E\times\Gm$ a
+reading of the $\Gm$ coordinate alone admits one linear
+register. The single scalar $x_E(z)$ on the elliptic factor
+already forces a finite bound, though its range is an affine
+line. The same is true of $t\,x_E(z)$ with $t\in\Gm$. Indeed
+a translation preserving it must preserve the polar divisor
+over $O$ and then the multiplicative coordinate. This last
+example has a positive-dimensional generic fiber.
