@@ -125,3 +125,6 @@ Part of the `eidetic-arithmetic` release series.
 
 
 - [Four eidetic bridge theorems — exact Lean source edition, 27 December 2026](research-drafts/eidetic-bridge-theorems-2026-12-27/README.md): 34 source-reported kernel-replayed declarations, finite covers, gauge identities, and Grassmannian costs. Exact imports, axiom-audit source, toolchain pin, and standalone instructions.
+
+
+- [Wave 2: Eidetic bridge theorems A–E and Wave-1 algebraic cores](research-drafts/eidetic-bridge-theorems-2026-12-27/wave-2/README.md): complete exact module closure with 65 source-reported axiom-audit statements, including clear scope for cubic polarization, Langlands coinvariants, determinant and finite matrix identities.

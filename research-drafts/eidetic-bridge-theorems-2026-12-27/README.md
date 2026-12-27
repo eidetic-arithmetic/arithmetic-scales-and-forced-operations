@@ -35,3 +35,8 @@ Math main snapshot `b71a940e35119edcd0ad578a45dc7c83e4923d1b`; original formaliz
 | BridgeC.lean | `97a03965f84d639e0f57189571baba5064359178` |
 | BridgeD.lean | `5aacba5984b130f7a5636568c7a57facb2c5e125` |
 | BridgeTheorems.lean | `7f0f3120fdca43af64e6b20c6bc362b0cb74e4b2` |
+
+
+## Wave 2 update (27 December 2026)
+
+[Complete A–E + algebraic-core edition](wave-2/README.md): 65 source-reported axiom-audited declarations. Original edition above is unchanged; see precise hypothesis/verification boundaries in the second edition.
