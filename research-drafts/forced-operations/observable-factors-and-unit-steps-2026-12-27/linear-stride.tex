@@ -1,0 +1,111 @@
+\section{A single step of length one in degree one}\label{ls:section}
+
+A rational decoder of degree one is allowed a common
+affine denominator. Fractional characters can occur
+in a minimum chart. Choosing actual roots of the step
+for them would introduce an unnecessary descent problem.
+
+\begin{thm}\label{ls:main}
+In degree one, whenever $r_0$ is finite, one decoder
+and one invertible semisimple linear instruction
+taking $j$ to $j-1$ attain $r_0$ over $k$. This
+holds for both kinds of decoding, also on a nonsplit
+torus. The records may be taken on one orbit of the
+inverse instruction. Over number fields the minimum
+width and all successful extension degrees for a
+given width are computable by the character test,
+even with these requirements.
+\end{thm}
+
+\begin{proof}
+For polynomial decoding the observation must be
+Laurent. Store its nonconstant characters. They
+are Galois stable, suffice by linearity, and are
+necessary in the degree-one character test.
+
+For rational decoding use a chart at $s_0$ of
+minimum width with vector of affine forms giving
+a nonzero Laurent tuple proportional to
+$[1:x(s_0 z)]$. Such a chart over $k$ follows from
+\cite[Theorem~4.1]{Orbit}, or directly by linear
+descent on the coefficient equations. Combining
+equal weights and absorbing zero weights, write
+the tuple as
+\[
+                  \sum_{\gamma\in B} c_\gamma z^\gamma ,
+                    \qquad c_\gamma\ne0,\quad
+                     B\subseteq L_\Q.
+\]
+The vectors and exponents are permuted compatibly
+by Galois. The nonzero exponents cost at most
+$r_0$ registers. At width $r_0$ the point $0$ may
+still be absent from $B$.
+
+Partition $B$ by the cosets of $L$. Each part gives
+a tuple separately proportional to $[1:x(s_0 z)]$,
+since the cleared equations involve multiplication
+only by integral characters. Each has a nonzero
+denominator polynomial, since otherwise every entry
+of that part would vanish. If the zero coset occurs,
+keep just that coset. It gives the required code by
+the usual integral character values and diagonal
+multiplication by $e^{-\gamma}$. In particular we
+can now suppose there is no constant term.
+
+Choose nonzero conjugate-compatible scalars
+$d_\gamma$ in the splitting field, with
+\begin{equation}\label{ls:ratios}
+       d_{\gamma'}/d_\gamma=e^{\gamma'-\gamma}
+                       \qquad(\gamma'-\gamma\in L).
+\end{equation}
+We can moreover require that no ratio at distinct
+indices be a root of unity. Indeed the corresponding
+linear equations have one free scalar per coset
+over the splitting field. They descend as a vector
+space. In a descended basis the coordinates in two
+different cosets are nonproportional linear forms.
+Take rational linear combinations of this basis.
+All the values will lie in a single finitely generated
+field over $\Q$, containing only finitely many roots
+of unity. These forbidden ratios and the zero conditions
+exclude only finitely many proper linear subspaces
+of the rational coefficient space. Ratios within a
+coset already work by density.
+
+Store $(d_\gamma^j)_{\gamma\in B}$ in permutation
+coordinates, and use the single tuple of linear
+forms with columns $c_\gamma$. Each coset contributes
+a scalar multiple of the desired tuple at $s_j$,
+by \eqref{ls:ratios} after factoring off one power
+per coset. The sum of the denominators is nonzero
+on a tail. It is a nontrivial exponential sum with
+no root-of-unity ratios, so the proof of
+\cite[Lemma~2.1]{Orbit} by minimal vanishing blocks
+applies. Multiplication by the $d_\gamma^{-1}$ is
+the required instruction. Both it and the records
+descend to $k$.
+
+For the arithmetic conclusion take the finite
+splitting group of $L$ and apply the character test
+at every subgroup. As in \cite[\S5]{Orbit}, each
+successful subgroup contributes all positive
+multiples of its index. Indeed one can take arbitrary
+extensions of its fixed field, and for necessity the
+intersection of the given field with the splitting
+field is exactly the fixed field of the induced
+subgroup. This finishes the proof.
+\end{proof}
+
+For example the norm-one torus of $\Q(\sqrt2)$ with
+the Cayley reading in \S\ref{tb:examples} has geometric
+minimum one and rational minimum two. There is no
+single nonzero weight fixed by the involution. Split
+coordinates $z,z^{-1}$ give two registers and the
+constant term is free. Alternatively the conjugate
+weights $1/2,-1/2$ have difference one.
+For the step $3+2\sqrt2$ the scalars $2+\sqrt2$ and
+$2-\sqrt2$ have the required ratio, though the step
+has no square root in the rational points of the
+torus. The inverse diagonal update in those scalars
+and denominator proportional to the sum of the two
+registers work at every nonnegative index.

@@ -1,0 +1,120 @@
+\section{A moving cubic fibre at minimum width}\label{oi:minimum-moving}
+
+\begin{prop}\label{oi:minimum-moving-example}
+There is a Laurent polynomial observation of character rank four
+whose geometric minimum at degree three is six and whose
+polynomial chart fibre at that width is isomorphic over $\Q$ to
+$\A^1\setminus\{0,1\}$. The same holds at character rank one.
+\end{prop}
+
+\begin{proof}
+Use a lattice with basis $A,B,C,D$. Let $x$ be the sum, with
+coefficients one, of the nine Laurent monomials in the
+following table. Take weights $(A,2B,B,D,C,2D)$. In the
+polynomial decoder, use the entry in the right column for
+the indicated exponent.
+\[
+\begin{array}{c|l}
+\text{exponent}&\text{part of the decoder}\\\hline
+D&Y_4\\
+C+2D&Y_5(Y_6+Y_4^2)\\
+2B+D&Y_3^2Y_4\\
+2B+2D&Y_2Y_4^2-Y_3^2Y_6\\
+2B+C&Y_2Y_5\\
+2B+C+D&Y_2Y_4Y_5\\
+3B+C&Y_2Y_3Y_5\\
+A+3D&Y_1Y_4Y_6\\
+A+2B&Y_1(Y_2-Y_3^2)
+\end{array}
+\]
+The exponents generate the lattice. The chart equations set
+the entries in the right column equal to one at $Y=w$.
+The first, fifth, seventh, eighth and second equations
+give, successively,
+\[
+ w_4=1,\qquad w_2w_5=1,\qquad w_3=1,\qquad
+ w_1w_6=1,\qquad w_5(w_6+1)=1.
+\]
+These imply the other four equations. In particular the fibre
+is precisely
+\[
+  w=\bigl((1-t)/t,\ (1-t)^{-1},\ 1,\ 1,\ 1-t,\ t/(1-t)\bigr),
+  \qquad t\ne0,1,
+\]
+with regular inverse $t=1-w_5$.
+
+Here is a finite certificate of minimality. It suffices to
+exclude five weights, since a shorter tuple can be padded.
+Let $M$ be the nonzero degree-three simplex in five
+coordinates. Suppose a rational linear map $\pi$ from
+$\Q^5$ sends rows in $M$ to all nine exponents. The rows
+$u,v,p,q$ chosen for $D,C+2D,2B+D,A+3D$ are independent,
+and $\ker\pi$ is a line. For any rational row $a$ put
+\[
+  L(a)=\{\Q(m-a):m\in M\}
+\]
+when $a\notin M$, and take $L(a)$ to impose no condition
+when $a\in M$. Thus $\pi(a)$ has a representing row
+exactly when the kernel line belongs to $L(a)$.
+
+Enumerate all independent triples $(u,v,p)$ from $M$, ordering
+their columns lexicographically to quotient by simultaneous
+permutation. Intersect the four line conditions
+\[
+ L(p+u),\quad L(p+v-3u),\quad L(p+v-2u),\quad
+ L\bigl((3p+2v-7u)/2\bigr).
+\]
+At least one is a finite set. Indeed if all four rows are
+in $M$, the first gives $|p|+|u|\le3$, where $|\cdot|$
+denotes the sum of the entries. If $|u|=2$, then
+$p+v-3u$ has negative sum. Otherwise $u$ is a unit row,
+and integrality of $(3p+2v-7u)/2$ gives $p=u$ by parity
+and $|p|\le2$. This contradicts independence.
+
+Discard the lines in the span of $(u,v,p)$. For each
+remaining triple enumerate $q\in M$ with $(u,v,p,q)$
+independent, ordering $q$ within columns still tied.
+Keep only lines outside the span of these four rows in
+$L(q+p-4u)$. These are the conditions for the five
+remaining exponents. The calculation gives
+\[
+\begin{array}{l|r}
+\text{independent triples, modulo column order}&2000\\
+\text{pairs of a triple and a line after the first four tests}&43\\
+\text{fourth rows inspected among triples with surviving lines}&211\\
+\text{surviving full choices}&0
+\end{array}
+\]
+The arithmetic uses only integer row rank and primitive
+integer vectors for the lines. For instance the last line
+test compares the primitive directions of
+$m-q-p+4u$ for $m\in M$, and accepts any direction
+if one difference vanishes. These steps are replayed by
+\texttt{check\_minimum\_moving\_fibre.py}.
+This proves that the geometric minimum is six. Removing
+$A+2B$ allows five weights
+$(A-3B-C+3D,3B+C,2B,C,D)$.
+
+For the rank-one example, send $(A,B,C,D)$ to
+$(1,H,H^2,H^3)$ with $H=10000$. This preserves the collision
+pattern in the degree-three simplex on the displayed six
+weights. It also preserves the five-weight obstruction.
+To see this, let $X$ be the nine-by-four matrix of the
+original support, and let $V$ be any nine-by-five matrix
+of representing rows of total degree at most three.
+The width-five exclusion says that some column of $X$
+lies outside the column space of $V$. If $s=\rank V$,
+choose an invertible $s$-row and $s$-column minor of $V$.
+Compatibility of the column outside the column space
+fails on that minor's rows together with some extra row.
+The signed minors on these $s+1$ rows give an integral
+row $c$ with $cV=0$ and $cX\ne0$. Each entry of $c$ has
+absolute value at most $3^s$ by the row norm bound. Thus
+the entries of $cX$ are bounded by
+$3(s+1)3^s\le4374$. Evaluating a nonzero vector of these
+four coefficients at $(1,H,H^2,H^3)$ gives a nonzero
+integer by the bound on the lower powers. This excludes
+representation by $V$ after projection for every $V$.
+The projected support generates $\Z$ and the same
+coefficient equations give the same fibre.
+\end{proof}

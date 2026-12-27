@@ -1,0 +1,7 @@
+the simultaneous Smith phase test handles mixed sizes, zero totals in ratios and incompatible rows
+the solvable fixed-field test distinguishes the two quadratic saturations of base two and checks a rational denominator
+x^5-x-1 has discriminant 2869=19*151 and factor degrees (2,3) mod 2 and (5) mod 3
+all six Petersen matchings have product Delta. All 15 pairings give -Delta^3 and the complement gives -D
+the size-15 orbit cannot be replaced by all roots of its adjusted norm at monomial degree 10
+at the split prime 1973, eta=p_0+1308 has valuation one and its other 14 conjugates are units
+the two twisted weights each require orbit size at least 15, yet 10 uses of each cannot match the sign after norm replacement

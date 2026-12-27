@@ -1,0 +1,320 @@
+\section{One register above the static width}\label{rr:chapter}
+
+We now remove the finite list of terminal programs from
+the hypotheses in a range where a singular instruction
+can make an arbitrarily large saving in the number of
+decoders. Throughout this section let
+\begin{equation}\label{rr:range}
+                     r=\sigma+1,\qquad \rho\ge2 .
+\end{equation}
+In particular Theorem~\ref{sl:main} applies. All codes
+in this section can use arbitrary finite menus, and all
+statements about their records allow entirely arbitrary
+initial choices over $k$.
+
+\begin{thm}\label{rr:cover}
+From any code in \eqref{rr:range} one obtains a finite
+list of anchor programs and elementary bridges with the
+\emph{same decoders}, covering all indices outside a
+set of density zero. Here one may use slopes from
+Theorem~\ref{sl:main}. The list may depend on the code.
+
+Over a number field or a split real torus the same
+decoder list admits a code having finitely many anchor
+programs on the whole tail.
+\end{thm}
+
+We prove the density assertion here. The passage from
+density one to the whole tail is in \S\ref{tb:chapter}.
+The issue is that a long string of invertible steps before
+a singular step could give infinitely many different
+transfers. We will only need one transfer into a fixed
+monomial program on each of finitely many algebraic
+sets. First we find the programs at the outputs of
+singular steps.
+
+\subsection{Records of minimum affine span}
+
+Work over $\C$ for closures. At any fixed affine space
+$P$ of dimension at most $\sigma$, partition the late
+indices of its records into finitely many classes with
+fixed decoder and fixed recovery formula $D$ from
+Theorem~\ref{sl:main}, so $D(y_j)=s_j$. Up to a
+finite set, refine the classes so that within each one
+the records have irreducible closure $W$ and every
+infinite subset is dense in $W$. Indeed take the
+irreducible components of the closure. Each component
+carrying infinitely many records dense in it has
+dimension at most $d$, by applying
+Theorem~\ref{ts:main} and Corollary~\ref{ts:dimension}
+to the records on that component. Its dimension is
+at least $d$ by recovery and density of every infinite
+set of powers. This proves the claim, since no proper
+closed subset could contain infinitely many records of
+the class. Moreover their affine span is $P$ and
+$\dim P=\sigma$. This partition is used for fixed
+spaces only, without any claim of a uniform bound on
+its complexity.
+
+\begin{lem}\label{rr:low}
+For each fixed affine space $P$ of dimension at most
+$\sigma$, all its records outside a set of indices
+of density zero belong, at their own index, to a finite
+list of anchor programs in $P$ with their own decoders.
+\end{lem}
+
+\begin{proof}
+Fix one such class with positive upper density.
+Use all word images of $P$ and partition the records
+on each image as above. This gives countably many
+classes, each tagged by its space. Include any finite
+exceptions as singleton classes. Along a sequence of
+initial intervals on which the starting class has
+frequency at least $\delta>0$, pass to a common
+subsequence on which the frequencies of all initial
+finite unions of the listed classes converge.
+
+Repeat the load argument \eqref{dr:load}. Choose a
+finite initial list with limiting frequency within
+$\delta/(4C)$ of the supremum of those limits.
+For each sufficiently large fixed $l$, all but
+$O_l(1)$ starts of the class give paths of $l$ visits
+whose positions lie in a larger finite list, since
+there are finitely many words of length below $l$.
+At most $(\delta/4+o(1))lN$ of the visits can lie
+outside the chosen initial list. Hence at least a
+positive fraction of starts have at least half
+their visits in that list. Take $l$ so large that
+among these visits some two must have both the same
+listed class and the same slope from the start.
+We used here the bound on the number of slopes
+independent of depth.
+
+Fix the two depths, class, lines and words on an
+infinite set of starts. Write $B$ for the word
+from the start to the first visit, $C_1$ for the
+word between visits, $W'$ for the repeated closure,
+$P'$ for its span and $D'$ for its recovery. The
+two indices $i,i'$ satisfy
+\[
+               i=(p/q)j+c,\qquad i'=i+h
+                         \quad (p,q>0,\ h<0)
+\]
+with $p,q$ integers. The repeated class cannot be
+finite by escape. All three sets of records are
+dense in their respective closures. Thus $B:P\to P'$
+and $C_1:P'\to P'$ are onto, hence invertible there
+since both spaces have dimension $\sigma$. Their
+images of the closures are closed, giving
+\[
+              B W=W',\qquad C_1 W'=W',\qquad
+                     D'(C_1 y)=e^h D'(y)
+                      \quad\text{on }W'.
+\]
+The spaces are defined over $k$ since they are spanned
+by actual $k$-points.
+
+On $W$ we have $D'(B y)^q=c_0 D(y)^p$ for
+a constant torus point $c_0$, by the first line.
+For $J=B^{-1}C_1 B$ this implies
+\[
+            (D(Jy)/D(y))^p=e^{qh},\qquad
+                           D(J^p y)=e^{qh}D(y).
+\]
+Indeed the first quotient is constant on the irreducible
+variety. Consequently the graph closure of
+$y\mapsto D(y)$ in $P\times T$ is preserved by
+$(J^p,e^{qh}\cdot)$ and carries the cleared reading
+identity for the initial decoder.
+
+Choose one actual record of index $j_*$ on this graph.
+The spectral argument of \S\ref{oi:extract} gives a
+monomial chart through it, and the whole graph of
+the chart stays in the original graph closure. For
+the latter assertion apply the argument to every
+polynomial in the record and Laurent polynomial in
+the torus coordinates vanishing on the graph. It
+vanishes on the joint forward orbit by invariance.
+After restriction to multiples killing torsion,
+independence of exponential polynomials permits
+setting the polynomial time variable to zero and
+applying the same equivariant projection to all
+bases. Divide the projected weights by $qh\ne0$.
+This gives the claimed vanishing on the chart.
+The denominator of the decoder works at its chosen
+point. Writing $h_0$ for a stride clearing the chart,
+the joint image is
+\[
+      \big\{(U((w_i z^{h_0\beta_i})_i),s_{j_*}z^{h_0})
+                                      :z\in T(\C)\big\}.
+\]
+It is closed and finite over $T$, since its graph
+before forgetting $z$ is closed and $[h_0]$ is finite.
+Its dimension $d$ gives equality with the original
+irreducible graph closure.
+
+One stride, acting on the affine coordinates and on
+$T$ by $e^{-h_0}$, is defined over $k$ and preserves
+this graph bijectively. Move each actual record back
+to its residue modulo $h_0$. There are only finitely
+many resulting $k$-points by the finite fibres.
+Each gives a program with this same decoder and
+weights by using its affine coordinates for the new
+seed. Indeed each such point has a geometric lift
+$z$ in the display, and translating the chart by $z$
+gives the new identity with substituted denominator
+still nonzero. This proves the lemma.
+\end{proof}
+
+\subsection{What can precede a long invertible string}
+
+Say an index $j$ is \emph{directly covered} by the list
+of decoders if any of them admits a switching chart at
+$j$ as in \S\ref{fc:chapter}. The encoder and the actual
+record are free in this definition. The set of these
+indices is a union of residues modulo the common
+denominator of that section.
+
+\begin{lem}\label{rr:long}
+There is a fixed length $l_0$ such that, off a finite
+set, all records at indices without direct coverage
+whose first $l_0$ instructions are invertible belong
+to finitely many classes of the following form.
+Each has a fixed decoder and recovery formula, and
+the closure of its records is irreducible of dimension
+$d$. Every infinite subset is dense in that closure.
+\end{lem}
+
+\begin{proof}
+Take $l_0$ at least as large as the depth of every
+bounded visit of Lemma~\ref{sl:ancestor}. Use one
+class of that lemma with starting decoder $G_0$ and
+recovery fixed. The transfer $A$ to the comparison
+visit is now invertible. By Theorem~\ref{sl:main}
+we can write within this class, after finite refinement,
+\[
+                   j=u+q n,\qquad t=v+p n
+\]
+with positive integers $p,q$. In the stable affine
+image of the comparison $C$ times $T$, form the closed
+set of $(Y,z)$ satisfying
+\begin{equation}\label{rr:all}
+                     F(C^i Y)=x(s_v z^p e^{hi})
+                                      \qquad (i\ge0)
+\end{equation}
+as cleared identities, using \eqref{sl:compare}.
+It contains our pairs $(A y_j,e^n)$. It is preserved
+by $(Y,z)\mapsto(C^pY,e^h z)$, which acts bijectively
+on the ambient space. The forward inclusion is equality
+by stabilization of the descending chain of closed
+images. In particular the components are permuted.
+
+On each component carrying infinitely many such pairs,
+the projection to $T$ is dominant. The denominator
+on the left at $i=0$ is generically nonzero, and
+therefore likewise at all multiples of $p$ times
+the component period. Thus in its function field
+we have a static presentation for $s_v z^p$ using the
+coordinates of $Y$, by the rank argument of
+Theorem~\ref{ts:main} applied to these distinct shifts.
+The point $s_v z^p$ is rational in $Y$, hence $z$
+is algebraic over the record field. By
+Corollary~\ref{ts:dimension} the component has dimension
+at most $d+r-\sigma=d+1$.
+
+Impose also the cleared equation
+\[
+                         G_0(A^{-1}Y)=x(s_u z^q).
+\]
+If this holds identically on the component, take
+$M$ a positive multiple of the component period.
+On any of our actual pairs there, iteration gives
+\[
+         G_0\big((A^{-1} C^{pM} A)^i y_j\big)
+                               = x(s_j e^{hqMi})\quad (i\ge0)
+\]
+as cleared identities. The conjugate acts invertibly
+on the inverse image under $A$ of the stable space of
+$C$. Spectral extraction gives a direct chart at $j$,
+which was excluded. Thus on all remaining components
+the last equation cuts the dimension down to at most
+$d$. Project to the starting records, take closures
+and apply recovery as for the spaces $P$ above.
+This gives the asserted finite partition.
+\end{proof}
+
+\subsection{Keeping one transfer on each dense set}
+
+\begin{proof}[Proof of the density assertion of Theorem~\ref{rr:cover}]
+Take each affine image of a singular instruction in
+the menu. Its dimension is at most $\sigma$, so
+Lemma~\ref{rr:low} gives a finite collection of
+programs covering the corresponding records except
+on a set of density zero. For any fixed length $l$,
+the preimage of that exceptional set at any depth
+through $l$ has density zero by \eqref{dr:load}.
+Use also one direct program per directly covered
+residue, with the negative change of origin of
+\S\ref{apg:section}. Choose a common modulus $H_0$
+respecting the direct residues and such that
+$aH_0$ is a multiple of every program stride for
+all slopes $a$ under consideration, including one.
+
+A positive upper density set of starts without direct
+coverage must have a positive upper density subset
+hitting a singular step within a fixed depth. To see
+this, on an initial interval cut all singular steps
+and steps leaving the tail. In the resulting forest
+the trees of height at least $l$ have together at
+most $N/l$ roots. By Lemma~\ref{fc:select} they
+contain at most $\varepsilon N+C_\varepsilon N/l$
+positions without direct coverage. Every path
+running $l$ invertible steps inside the interval
+belongs to such a tree. For fixed $l$, escape excludes
+only a bounded initial segment. First choose
+$\varepsilon$ small and then $l$ large compared with
+$C_\varepsilon$ to prove the assertion.
+
+For starts reaching a singular step within $l_0$
+steps there are only finitely many paths up to and
+including the first such step. Use the programs just
+obtained at their ends and the finitely many lines
+to those visits. This gives finitely many bridges
+on the residues modulo $H_0$, off a set of density
+zero, exactly as in \S\ref{apg:section}. Each
+transfer used infinitely often has rank at least
+$\sigma$ by Theorem~\ref{ts:main}, so these bridges
+are elementary.
+
+For the remaining starts without direct coverage take
+the finitely many classes of Lemma~\ref{rr:long}.
+On each residue $j=u+H_0 n$ refine by components
+of the closure of
+\[
+                             (e^n,y_j).
+\]
+These have dimension $d$ on infinite classes, since
+$s_j$ is rational in $y_j$ and $s_j=s_u(e^n)^{H_0}$.
+Every infinite subset is still dense on its
+component. Discard the classes of density zero.
+
+On each of the retained classes the forest estimate
+above now supplies a positive upper density subset
+with one fixed word $A$ ending in a singular step.
+By the load bound we can retain infinitely many
+of these reaching one fixed program. Pass to one
+line for the reached index, of the form
+$t=v'+aH_0n$. Change the base to its negative
+representative $v$ and adjust the transfer by a fixed
+stride power. We have \eqref{apg:bridge} with $z=e^n$
+on an infinite subset of our component, with the fixed
+starting decoder. Its cleared identities therefore hold
+on the entire component. At the other actual starting
+points the reading denominators still work by their
+choice of decoder. The anchor is defined on a tail.
+Hence this one bridge works for the whole class, with
+no need for the same word to occur on its other paths.
+It too is elementary by the rank bound. There were
+only finitely many classes. This finishes the density
+argument.
+\end{proof}

@@ -1,0 +1,7 @@
+Two finite covers, exact paired shift tables 21 nullity through degree two 6
+One slice rejected despite 200 distinct inputs
+Slope charts, shared generic output forced to the origin
+Paired reciprocal readings recovered with 24 samples
+Strict transcendence degree drops in both orientations 24682
+Stable polynomial ring, independent classes modulo the square through degree 12
+All finite sampling checks passed

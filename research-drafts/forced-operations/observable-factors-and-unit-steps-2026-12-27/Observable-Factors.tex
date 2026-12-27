@@ -1,0 +1,754 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,
+pdftitle={Observable factors of a transition table},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small Observable factors of a transition table}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\src}[3]{\href{https://github.com/Jason1649/Math/blob/212d4121dd2afbf1affde30586740297544ea2ee/research/tensor-galois/forced-operations/#1.tex\#L#2}{#3}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cl}{\operatorname{acl}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Alg}{\operatorname{Alg}}
+
+\title{Observable factors of a transition table\\[4pt]
+\large The largest reversible field, continuous choices and finite branches}
+\author{Jason Gray and Nick Etz\\[3pt]\small Assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two experiments can report the same incoming value and different outgoing
+values. We construct the largest field of rational readings on which
+a labelled step acts reversibly and independently of the experiment.
+For arbitrary dominant algebraic transition relations we reduce the
+question, in at most the sum of the observed dimensions many strict
+reductions, to finite correspondences. Geometrically irreducible
+generic fibres in each direction and a connected graph of shared
+transitions give a complete algorithm. A second algorithm works with
+arbitrary fibres and no shared transitions when the tables have a
+common connected group of lifts. It is enough to know that such a
+presentation exists over the algebraic numbers. In both cases the
+answer can be forced by finite tables of actual observed pairs.
+\end{abstract}
+
+\section{The information in a pair}
+
+A comparison in
+\src{Forced-Operations}{859}{Forced Operations, Theorem 19.1}
+can act invertibly on records and lose information on observations.
+\src{observable-core}{216}{Theorem 25.1} tests a specified function
+in the largest stable field on one chart.
+\src{observable-core}{276}{Proposition 26.1} glues maps already
+defined on observations. We want generators of the whole common
+field starting with observed pairs. A comparison can have a
+continuum of possible outputs even at a general input. The points
+used for the different comparisons can be disjoint.
+
+Take an algebraically closed field $k$ of characteristic zero. Use
+finite type varieties, and affine models whenever convenient.
+A finite directed graph has a nonempty irreducible observation
+variety $X_i$ at each vertex. Write $K_i=k(X_i)$. For each arrow
+$s:i\to j$ we have one or more irreducible closed relations
+\[
+                       P\subset X_i\times X_j
+\]
+dominant on both sides. Include the opposite arrow with the
+transposed relations. We call the relations for a fixed arrow
+its charts. They may represent different encoders, different
+generations of one experiment or different branches of a reading.
+An arrow may be a loop. Reversal is a mathematical requirement
+on the factor. No reverse instruction need have been performed.
+
+A \emph{reversible factor} consists of subfields $k\subset E_i
+\subset K_i$ and, for each arrow, an isomorphism $u_s:E_j\to E_i$
+such that for every one of its charts with projections $a,b$,
+\begin{equation}\label{eq:field}
+               b^*h=a^*(u_sh)\quad\text{in } k(P)
+                        \qquad(h\in E_j).
+\end{equation}
+An arrow has at most one such map on specified fields. For an
+opposite arrow it must be the inverse. Componentwise compositum
+gives the largest factor. Indeed every identity on generators
+extends to field expressions by dominance. All the fields here
+are finitely generated over $k$, as subfields of finitely generated
+fields. To recall the last point, take a transcendence basis of a
+subfield and extend it to one of the ambient field. Adjoining the
+extra independent elements does not change degrees of algebraic
+extensions inside the subfield. They are bounded by the finite
+degree over the full transcendence basis.
+
+For a dominant map $P\to X$ put
+\[
+                 c(P/X)=[\cl_{k(P)} k(X):k(X)],
+\]
+using the relative algebraic closure. This is the number of
+geometric components of its generic fibre. For charts of $s$ join
+$P,Q$ when $P\cap Q$ has a subvariety dominant on both sides.
+This is a test on pairs in the same observed coordinates. No
+identification of hidden points occurs in the definition.
+
+\begin{thm}[From several charts to finite choices]\label{thm:factor}
+There is an effective simultaneous construction of fields
+$F_i\subset K_i$ with the following properties.
+\begin{enumerate}
+\item Each $F_i$ is relatively algebraically closed in $K_i$.
+The system is the largest system of subfields for which the two
+images on every chart are algebraic over one another in their
+compositum. Every reversible factor is contained in it.
+\item On affine models $Y_i$ of the $F_i$ each chart induces a
+generically finite correspondence $B\subset Y_i\times Y_j$
+in both directions. Its degree over $Y_i$ divides $c(P/X_i)$
+and its degree over $Y_j$ divides $c(P/X_j)$. Passing to these
+correspondences preserves exactly all reversible factors.
+\item The construction takes at most $\sum_i\dim X_i$ strict field
+reductions. In particular if all $c$ are one and for each arrow
+the graph of its charts is connected, it gives the largest
+reversible factor itself, with formulas for the updates and
+their inverses. It suffices to have connectivity in one
+orientation of each arrow pair.
+\end{enumerate}
+\end{thm}
+
+The overlap test can also be applied after reduction. In general
+one can just compare all the resulting graphs for each letter.
+The algorithm in Section~\ref{sec:conn} handles even nontrivial
+finite choices under a different hypothesis. Section~\ref{sec:data}
+specifies finite data that determine these answers, and extracts
+such data in the path and forest experiments.
+
+Here and below effective constructions use exact elimination,
+function fields and absolute decomposition, for example over
+$\overline{\Q}$. The bounds on field reductions count operations
+on varieties. They make no assertion of polynomial running time.
+
+\section{Closing a relation through the diagonal}\label{sec:diag}
+
+We give the elementary step used in both constructions. Let $X$
+be irreducible of dimension $n$. Suppose a finite list of
+irreducible closed subsets $A\subset X\times X$ each contains
+the diagonal. Add all their transposes. Put
+\[
+        I=\{h\in k(X):h(x)=h(y)\text{ in } k(A)
+                                  \text{ for every } A\}.
+\]
+Each identity of rational functions holds at every pair where
+both expressions are regular. Vertical components introduced
+by closing rational maps at exceptional points must be treated
+separately.
+
+\begin{lem}[One component at a time]\label{lem:close}
+One can compute generators of $I$ and a single irreducible
+relation $T\supset\Delta_X$ whose equalizer is $I$. Its generic
+fibre is the full generic class of the map given by these
+generators. In particular $I$ is relatively algebraically closed
+in $k(X)$. At most $n$ strict increases of a relation are needed.
+\end{lem}
+
+\begin{proof}
+For two such relations $T,A$, form their fibre product on the
+middle point. Keep components dominating the middle $X$ and
+close the images on the two ends. Each resulting relation
+contains both $T$ and $A$.
+
+To see this, work over the generic middle point with field
+$K=k(X)$. Both fibres are integral over $K$ and have the
+$K$-rational middle point. In each fibre all the geometric
+irreducible components contain that point. Indeed they are
+conjugate and the point is fixed. Over an algebraic closure
+the product components are products of components. Each
+contains either factor times the distinguished point in the
+other factor. Projecting a component to either variety over
+$K$ is dominant, by conjugacy or flatness over the field.
+Taking closures proves the assertion, and shows that the
+retained components dominate both original relations. This
+argument allows a geometric fibre to be reducible or singular.
+
+Start with $T=\Delta_X$. If some resulting relation is strictly
+larger than $T$, use that one as the new $T$. Stop when none
+is larger. Dimension proves the bound. Each generic pair of
+the current $T$ is joined by a chain of the given relations
+with every vertex generic over $k$. This follows inductively
+by taking a generic lift to the retained component, enlarging
+the field of the points as needed. Thus all elements of $I$
+agree on $T$.
+
+At stopping, if $(x,y)\in T$ and $(y,z)\in A$ with $y$
+generic over $k$, then $(x,z)\in T$. Every component through
+the triple dominates the middle. This holds over any extension.
+Taking chains shows that $T$ contains every generator, and
+reversing a chain for a generic pair shows symmetry.
+
+Write $T_x$ for the fibre at a generic $x$. For a generic pair
+$(x,y)$ of $T$ one has
+\[
+                              T_x=T_y
+\]
+as reduced subvarieties over an algebraically closed overfield.
+Indeed, over the field of the pair take a generic point $z$
+on each geometric component of $T_y$. The pair $(y,z)$ is
+generic on $T$ over $k$, by dominance of each such component
+over the original generic fibre. Append its chain to $(x,y)$.
+This gives $T_y\subset T_x$, and symmetry gives the reverse
+inclusion. Characteristic zero ensures geometric reducedness
+of these generic fibres.
+
+Take an affine model. Compute the reduced Gr\"obner basis of
+the ideal of $T_x$ in the second variables over $k(X)$, in
+a fixed order. Its coefficients generate a subfield $J$ of
+$I$ by the equality just proved and uniqueness after extension
+of scalars. In $K\otimes_J K$ the two generic points satisfy
+the equations of $T$. Indeed the displayed basis has coefficients
+in $J$ and vanishes on the diagonal. Its equations in the
+second copy therefore hold with coefficients from the first.
+Every $h$ agreeing on $T$ has $h\otimes1=1\otimes h$ there.
+One may clear denominators in the ideal of the generic fibre,
+since all nonzero denominators from either copy are units.
+The equalizer for an extension of fields is its base field,
+as is seen by extending $1$ to a vector space basis. Hence
+$J=I$.
+
+For precision, let $B$ be the coordinate ring of $T$ with
+all nonzero functions from each side inverted. The two copies
+of $K$ in $B$ agree on $I$, giving $K\otimes_I K\to B$.
+In the opposite direction, the Gr\"obner basis calculation
+above kills the whole ideal of $T$ in $K\otimes_J K$ and
+inverts the same denominators, giving $B\to K\otimes_I K$
+since $J=I$. The composites fix both copies of $K$, which
+generate on both sides. Thus $K\otimes_I K$ is a domain. A nontrivial finite separable
+extension of $I$ in $K$ would introduce zero divisors in
+this tensor product. This proves relative algebraic closure.
+Over the generic point of the model of $I$, the fibre of
+$X$ is geometrically integral. Localizing it in the two
+factors loses no generic component, so the asserted description
+of the class follows on taking closure.
+\end{proof}
+
+The diagonal hypothesis has force. For $x\mapsto -x$ on
+$\mathbb A^1$, equality along the graph leaves the proper
+finite subfield $k(x^2)$. Products of two graphs of involutions
+can even generate translations of infinite order, while all
+individual word graphs have dimension one.
+
+\section{Remove every continuous choice}\label{sec:remove}
+
+\begin{lem}[One strict field reduction]\label{lem:reduce}
+Let $F\subset K_j$, $H\subset K_i$ be finitely generated
+subfields over $k$. On a chart $P$ of an arrow $i\to j$ one
+can compute
+\[
+                  F'=\{h\in F:b^*h
+                                    \text{ is algebraic over }a^*H\}.
+\]
+It is relatively algebraically closed in $F$. A proper change
+lowers transcendence degree.
+\end{lem}
+
+\begin{proof}
+Take affine models $Y,Z$ of $F,H$ and restrict $P$ to an
+open set on which its induced maps to both are regular.
+Form $P\times_Z P$. There is a unique component over the
+generic point of $Z$ through the diagonal of $P$. Indeed for
+$L=k(P)$ and $C=\cl_L(a^*H)$ the corresponding prime of
+$L\otimes_{a^*H}L$ has quotient
+\[
+                            L\otimes_C L .
+\]
+To check this, $C/a^*H$ is finite separable, so equality of
+the two copies of $C$ cuts out an open and closed factor
+of the tensor product. Regularity of $L/C$ makes that factor
+a domain. The multiplication map to $L$ lies on it. This also
+explains uniqueness when there are several branches elsewhere.
+
+Close the image of this component in $Y\times Y$. It is
+irreducible and contains the diagonal by dominance. Equality
+there means exactly $b^*h\in C$ by the same field equalizer.
+Apply Lemma~\ref{lem:close}. Algebraicity is transitive, giving
+the last two assertions directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:factor}]
+Begin with $F_i=K_i$ at every vertex. If $b^*F_j$ is not
+algebraic over $a^*F_i$ on some chart, use Lemma~\ref{lem:reduce}
+to replace $F_j$ by the indicated $F'$ with $H=F_i$. Use
+the pre-change values also for a loop. The test is the
+dimension of the closure of the joint image compared with
+the input dimension. A system having the required algebraicity
+in both directions and contained in the current fields is
+still contained after the change. Each new field is relatively
+algebraically closed in its original field, and the sum of
+transcendence degrees drops. At stopping, using the opposite
+arrows as well proves maximality. The induced $B$ has
+function field the compositum $a^*F_i\,b^*F_j$ in $k(P)$.
+Dominance of $P\to B$ as a rational map shows that
+\eqref{eq:field} is unchanged for subfields of the $F_i$.
+
+Put $M=k(B)$ inside $k(P)$. It is finite over $a^*F_i$ and
+linearly disjoint from $a^*K_i$ over this base since
+$K_i/F_i$ is regular. Thus
+\[
+ [M:a^*F_i]=[M\,a^*K_i:a^*K_i]
+                \ \mid\ [\cl_{k(P)}(a^*K_i):a^*K_i].
+\]
+The other side is the same argument. If both degrees are one
+the correspondence is the graph closure of a birational map.
+The formulas can be obtained by expressing field generators
+in one another.
+
+If two charts share a subvariety dominant on both sides,
+evaluate \eqref{eq:field} for generators of $F_j$ at its
+generic point. Both output and input readings are defined by
+dominance. The two expressions on the input must agree in
+$F_i$. Following a spanning tree of overlaps gives a single
+update for the arrow and hence also for the inverse.
+\end{proof}
+
+For this last argument it suffices that the shared subvariety
+be dominant on the input and meet the regularity domain of
+a generating tuple on the output. Input dominance alone is
+dangerous. On $\mathbb A^2$ with coordinates $(x,y)$ use
+the two relations to $(z,w)$
+\[
+                         xw=c\,yz,\qquad c=1,2 .
+\]
+All generic fibres in both directions are lines. The first
+chart alone forces every surviving rational reading to depend
+only on $y/x$, since the output can vary freely along that
+line through the origin. This field passes the algebraicity
+test for both charts, with updates $t$ and $2t$. Their only
+common reversible factor is the constants, by invariance
+under infinitely many dilations. The common output $(0,0)$
+above every input is precisely where the slope reading fails.
+
+\subsection*{Sharpness of the number of field reductions}
+
+On $\mathbb A^n$ use a single arrow with
+\[
+             (x_1,\ldots,x_n)\longmapsto
+                            (x_2,\ldots,x_n,t)
+\]
+and $t$ arbitrary. After one reduction the field is generated
+by a consecutive interval of $n-1$ variables. On any nonempty
+interval a forward reduction deletes the last variable and
+a reverse reduction deletes the first. This follows by
+algebraic independence of the input variables and $t$.
+Thus every choice of order takes exactly $n$ strict reductions.
+The table can come from the cyclic permutation of $n+1$
+hidden coordinates.
+
+\subsection*{The remaining finite question}
+
+After reduction two deterministic charts for a single arrow
+can still differ by arbitrary birational maps. For example
+use the identity and $S$ on one irreducible variety. Then
+the answer is exactly the fixed field of $S$. In dimension
+one the pair $x$ and $\zeta x$ for $\zeta$ of order $m$
+leaves $k(x^m)$. Every nonconstant rational member has degree
+at least $m$ by the tower formula. Even at chart degree one
+there is no bound on generator degrees in terms of dimensions,
+numbers and degrees of charts alone.
+
+\section{When the lifts move in a connected group}\label{sec:conn}
+
+Return to a single observation variety $X$. Suppose the tables
+have the following presentation. There are irreducible varieties
+$V_l$, dominant rational observations $f_l:V_l\dashrightarrow X$
+and an algebraic group $G$ acting regularly on all the $V_l$.
+The same elements $g_s\in G$ for the letters generate a
+Zariski dense subgroup $\Gamma$. For each $s$ its list of
+charts is exactly the list of closures
+\begin{equation}\label{eq:presentation}
+      \overline{\{(f_l(v),f_l(g_s v)):v\in V_l\}}
+                            \qquad\text{over all }l,
+\end{equation}
+on the domains of the formulas. Duplicates may be removed.
+We require the complete list for each letter. Specific hidden
+records realizing two different letters need not coincide.
+
+\begin{thm}[Connected lifts]\label{thm:conn}
+If $G$ is connected, one application of Lemma~\ref{lem:close}
+to a computable list of relations gives the largest reversible
+factor of the tables. There are no degree, fibre connectivity
+or overlap conditions on the $f_l$ or on the charts.
+The field is relatively algebraically closed in $k(X)$.
+
+Over $\overline{\Q}$ with affine varieties and affine
+automorphisms on each hidden space, it suffices to be promised
+a presentation with connected joint Zariski closure. The
+tables alone then give a terminating algorithm, without
+any supplied bound on the hidden dimensions. With a given
+presentation one can also compute the largest common field
+for the subgroup in the identity component, whether or not
+the joint closure is connected.
+\end{thm}
+
+\begin{proof}
+For every ordered pair $l,m$, including $l=m$, match
+$f_l(v)=f_m(w)$ at the generic observation. In other words
+take the components of the fibre product dominating $X$,
+on domains of definition. Each dominates both hidden spaces,
+by taking products over the generic point as in
+Lemma~\ref{lem:close}. For each such component $C$ take the
+closed image
+\begin{equation}\label{eq:conj}
+             G\times C\dashrightarrow X\times X,\qquad
+             (g,v,w)\longmapsto(f_l(gv),f_m(gw)).
+\end{equation}
+It is irreducible since $G$ is connected. It contains the
+diagonal by setting $g=1$. This is where connectedness enters.
+It does not require a general observation to have even
+one preferred lift.
+
+Write $D$ for the equalizer of all these relations. Exact
+equality for a reading $h$ means that for every $g\in G(k)$
+there is a \emph{single} $h_g\in k(X)$ satisfying
+\begin{equation}\label{eq:hg}
+                h(f_l(gv))=h_g(f_l(v))\quad\text{for every }l.
+\end{equation}
+Indeed for each fixed $g$ the expressions on $C$ are defined
+generically by dominance. The equality on $G\times C$ can
+therefore be specialized there. For $l=m$ it gives equality
+in $k(V_l)\otimes_{k(X)}k(V_l)$, by using all components and
+reducedness in characteristic zero. The field equalizer
+gives a reading on $X$. The other pairs give its independence
+of the chart. The converse follows by density.
+
+It suffices to test \eqref{eq:hg} on $\Gamma$. For the
+resulting equalities on $G\times C$, the union of the
+slices over a dense set is dense, as are their domains of
+definition. Conversely every reversible factor satisfies
+\eqref{eq:hg} on $\Gamma$ by composing its updates. Finally
+each $h_g$ belongs to $D$, because applying $t$ on the hidden
+input in \eqref{eq:hg} gives the reading $h_{gt}$.
+Thus $D$ is itself a reversible factor, with maps and inverses
+obtained by the field identities on the tables. This proves
+maximality. Lemma~\ref{lem:close} gives generators. Updates
+can be expressed by elimination or searching polynomial
+relations linear in the requested value with nonzero leading
+coefficient.
+
+For clarity we detail the effective group step in the affine
+case. Use homogeneous matrices and assemble all the $l$-blocks
+for a letter in \emph{one} matrix. Let $G$ now be the actual
+joint closure. Enlarge a number field to contain the entries.
+Choose an odd rational prime unramified there, at a place
+where the matrices and their inverses are integral. Reduction
+gives the finite image of $\Gamma$. Obtain generators for
+its kernel $\Gamma_1$ by taking a word representative for
+each residue and comparing every representative followed
+by a letter with the representative of the new residue.
+These comparisons generate by telescoping along words.
+
+Every element $T$ of $\Gamma_1$ has connected cyclic closure.
+Here is the argument of
+\src{rational-observers}{141}{Forced Operations, Lemma 28.3}.
+The eigenvalues are in $1+p\mathcal O$ in an algebraic
+extension at this place, since $T=1+pA$ with $A$ integral.
+Products of integer powers remain in this group, which has
+no nonidentity torsion by the binomial expansion at an odd
+prime. Hence the lattice of multiplicative relations is
+saturated. In a Jordan basis the semisimple powers are dense
+in the connected torus cut out by these relations. With a
+nonzero nilpotent logarithm $N$ of the unipotent part take
+also $\exp(tN)$ for $t\in\mathbb A^1$. The powers are dense
+in the product, since a polynomial on it along the powers
+is a sum of polynomials in the exponent times distinct
+exponentials. Independence follows by taking shift differences.
+The relation lattice is computable using prime ideal valuations
+then the unit group of a number field containing the eigenvalues.
+
+Starting at the identity, close products on the right by
+the cyclic closures of these kernel generators. Whenever a
+product increases the current irreducible set use it as the
+next set. At stopping the set contains every kernel word
+and is contained in the closure of the kernel. It is connected,
+and finite index now gives
+$\overline{\Gamma_1}=G^\circ$. The coset representatives
+compute $G$ and test connectedness. All products and closures
+here are inside the general linear group. In the disconnected
+case use $G^\circ$ and its dense subgroup
+$\Gamma\cap G^\circ$ in \eqref{eq:conj} for the last assertion.
+
+Finally enumerate finite presentations by affine equations,
+rational functions and matrices over $\overline{\Q}$. Check
+irreducibility, dominance, preservation, all the equalities
+of chart lists in \eqref{eq:presentation}, and connectedness
+by the preceding procedure. Under the promise some presentation
+passes. The answer depends only on \eqref{eq:field}, so
+any passing presentation suffices.
+\end{proof}
+
+\subsection*{Two finite covers with no common pair at a general input}
+
+Take the two hidden planes with observations
+$f_l(z,t)=(z^2,t)$ and steps
+\[
+         (z,t)\longmapsto(z+l,t+1),\qquad l=1,2 .
+\]
+In observed coordinates $(x,t)$ to $(y,u)$ the tables have
+\[
+                 u=t+1,\qquad (y-x-l^2)^2=4l^2x .
+\]
+Both projections have degree two on each chart. The two
+possible output sets are disjoint for general $x$. The joint
+closure is the additive line. Even the first chart requires
+$h((z+1)^2,t+1)=h((1-z)^2,t+1)$ for a surviving $h$.
+Thus $h(z^2,t)$ is invariant under two reflections giving
+a nonzero translation in $z$. It is independent of $z$.
+The full answer is $k(t)$ with the step $t\mapsto t+1$.
+Appending any number of unused hidden coordinates to the
+two charts gives positive dimensional observation fibres.
+
+\subsection*{Why the joint group matters}
+
+On the line take identity observations and steps $x\mapsto2x$
+and $x\mapsto-2x$ on two charts for one letter. Each cyclic
+closure separately is a connected torus. The simultaneous
+closure has two components. The largest common field is
+$k(x^2)$, with the step $x^2\mapsto4x^2$. Restricting to
+the identity component gives all of $k(x)$. One cannot
+replace joint connectedness by connectedness on every chart.
+
+\section{Which finite tables suffice?}\label{sec:data}
+
+For a finite table $S$ of pairs let $Z_L(S)$ be the common
+zero set of all polynomials of total degree at most $L$
+vanishing on it. This takes a nullspace computation followed
+by elimination. Say that $S\subset P$ \emph{determines through
+degree $L$} if every such polynomial vanishes on $P$.
+If $P$ is irreducible of degree at most $L$, then $Z_L(S)=P$,
+by the set-theoretic degree bound in
+\src{Forced-Operations}{881}{Forced Operations, \S19}.
+In particular all the constructions can start with finite
+tables under this sampling hypothesis.
+
+There is also a direct certificate when only an upper bound
+$e$ for $\dim P$ is supplied, in addition to the degree
+bound. If $\dim Z_L(S)=e$, then necessarily $Z_L(S)=P$.
+Indeed it is contained in $P$, and a proper closed subset of
+an irreducible variety has smaller dimension. Distinct samples
+alone would be insufficient, as arbitrarily many points of a
+line in three-space can lie in distinct planes.
+
+\begin{thm}[Repeated starts determine the comparisons]\label{thm:sample}
+Use the path or forest experiment of
+\src{Forced-Operations}{833}{Forced Operations, \S19}.
+There are $N$ records in $\mathbb C^r$, at most $m$ affine
+instructions and at least $\delta N$ selected positions with
+distinct observations. These are given by at most $c$ rational
+formulas of degree at most $b$ with common denominator in each
+formula, in an affine set cut out in degrees at most $d$.
+Take $b,d,m\ge1$. A path can have singular instructions.
+A forest has at most $R$ roots, distinct records and invertible
+instructions toward the parent. Put $R=1$ for a path.
+
+Fix positive computable integer functions $Q(D),L(D)$ with
+$L(D)\ge D(2b)^r$. For all sufficiently large $N$ one gets
+the following data with effective bounds depending only on
+these parameters and functions.
+\begin{enumerate}
+\item An irreducible variety $V$ of bounded degree $D$,
+a common formula $\pi$ and a list $T_0=1,T_1,\ldots,T_{Q(D)}$
+of bounded comparison words preserving $V$ and acting by
+automorphisms of its affine span.
+\item At least $\epsilon N$ distinct selected starts $v\in V$
+for a bounded-below $\epsilon>0$. For each start the same
+list gives selected records $T_i v$ using $\pi$.
+On a path the list consists of prefixes in increasing
+time from that start. In a forest the records reach
+one meeting within bounded time.
+\item For \emph{every} pair of slots $i,j$, the actual table
+\[
+           S_{ij}=\{(\pi(T_i v),\pi(T_j v)):v
+                                  \text{ a retained start}\}
+\]
+determines through degree $L(D)$ the closure $P_{ij}$
+of the same formula on $V$. In particular $Z_{L(D)}(S_{ij})=
+P_{ij}$, and the observation variety is recovered from either
+projection by taking closure. Every $P_{ij}$ is dominant
+on both sides over this single observation variety.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+We refine the dimension drop in
+\src{Forced-Operations}{910}{Theorem 19.1}. Initially keep
+a single formula and an irreducible component $V$ of the
+equations after substitution and clearing denominators.
+The degree bound is $(bd)^r$ and the retained proportion
+$\eta$ is at least $\delta/(c(bd)^r)$, using the sum of
+component degrees. Always retain positions where the
+denominator is nonzero.
+
+At a stage set
+\[
+      q=Q(D),\qquad s=\lceil4q/\eta\rceil,\qquad
+      E=(m+1)^s,\qquad H=2bL(D).
+\]
+Require $N\ge s$ and $\eta N\ge2RE$. On a path divide into
+consecutive blocks of length $s$ with a possible final
+short block. Blocks with at most $q$ retained positions
+account for at most $q\lceil N/s\rceil\le\eta N/2$ of them.
+At least $\eta N/(2s)$ blocks thus give $q+1$ positions
+in order. In a forest at most $RE$ positions have depth
+less than $s$. From each remaining retained position count
+its first $s$ visits including itself. There are at least
+$2qN$ visits and at most $E$ to any vertex, by invertibility
+and distinctness of records. At least $N/E$ vertices receive
+more than $q$ visits. Choose $q+1$ sources at each. A
+position occurs in at most $s$ such groups.
+
+Each comparison from the first slot to another has at most
+$E^2$ choices, recording both paths to the meeting in a
+forest. Keep a single ordered list occurring most often.
+The number of distinct positions in each fixed slot, including
+the start, is at least $\theta N$, where we can take
+\[
+                         \theta=\frac{\eta}{2sE^{2q+1}}.
+\]
+We use the same groups in all slots.
+
+If some word takes $V$ outside itself, cut the sources by
+pulling back a separating equation of degree at most $D$.
+If the image closure is properly contained in $V$, pass
+to that closure using its slot. Its degree is at most $D$
+by linear projection. Either step lowers dimension. Otherwise
+all the words act invertibly on the affine span and preserve
+$V$. Test the starts for determination on $V$ through
+degree $H$. A failed test gives a nonidentical polynomial
+cut of degree at most $H$ containing all the starts.
+After any of these dimension drops one can retain a component
+of degree at most $D\max(D,H)$ with proportion at least
+$\theta/(D\max(D,H))$, by B\'ezout. Start the argument again
+using the positions retained on it. A point cannot support
+two of the distinct selected values. With the lower bounds
+rounded down as indicated, the finite recursion on integer
+degrees through at most $r$ drops gives all asserted bounds.
+
+At success use the distinct starts of the retained groups.
+A polynomial of degree at most $L(D)$ in the pair pulls
+back after clearing denominators to degree at most $2bL(D)$
+on $V$, since the pair has a common denominator of degree
+at most $2b$. This proves determination. The image closure
+has degree at most $D(2b)^r$. Indeed slice the image by
+as many general hyperplanes as its dimension. Each image point requires a distinct component of the
+inverse slice meeting the domain, since the part of an
+irreducible component in that domain is irreducible and
+maps into a finite set. The sum of degrees is
+bounded by successive cuts of degree at most $2b$.
+Finally each $T_i$ maps $V$ onto itself, giving dominance.
+\end{proof}
+
+The theorem asserts existence of the groups of positions.
+If the hidden experiment is known one can implement the
+cuts. With only observed data one can enumerate slot selections
+and the finitely many degree bounds and obtain a list including
+a correct entry. It is a different assertion to identify the
+correct entry without any sampling or dimension information.
+For a supplied determining table the result is intrinsic to
+the pairs. The reconstructed equations do not authorize
+execution of words at new positions.
+
+\begin{cor}[Actual comparisons with a connected group]\label{cor:actual}
+For a fixed invertible affine menu over a number field, in
+either experiment one can require any fixed number of comparison
+slots in Theorem~\ref{thm:sample} with connected joint matrix
+group closure. The size threshold may now depend on the menu.
+The largest reversible field for all these comparisons on
+their common observation variety is given by
+Theorem~\ref{thm:conn}, regardless of observation fibres and
+whether any decoded comparison itself is single valued.
+\end{cor}
+
+\begin{proof}
+Reduce the full homogeneous instruction matrices at a good
+prime as in Theorem~\ref{thm:conn}. Let $a$ be the size of
+the finite group image. For $q$ desired comparisons take
+$Q=aq$. Among $aq+1$ slots some $q+1$ have equal reductions.
+Take the first of these as the new start and the others
+as targets. Each new word has matrix $T_jT_i^{-1}$
+congruent to the identity. In a path this is the intervening
+forward segment. In a forest let $U_j$ take slot $j$ to the meeting.
+Writing maps on the left, $T_j=U_j^{-1}U_0$, so
+$T_jT_i^{-1}=U_j^{-1}U_i$ is the actual comparison
+through that meeting. All its pairs have already passed
+the determining test.
+
+Each comparison has connected cyclic closure. Products
+of these connected sets through the identity generate a
+connected closure. It acts on $V$ by preservation, a closed
+condition inside the affine group. Use the presentation
+with the single hidden chart $V$ and observation $\pi$.
+Theorem~\ref{thm:conn} applies. For algebraic input data
+the construction is effective, including the good prime.
+\end{proof}
+
+The answer may be just $k$. For example the hidden translation
+$z\mapsto z+1$ read by $z^2$ already has this property, by
+the two reflections argument. Conversely if two distinct
+decoded observations are separated by a surviving reading,
+regular at both, the induced operation for their comparison
+is nonidentity. A rational identity pulls back at all table
+entries where the two expressions are defined. In particular
+the identity would give equal readings at the two positions.
+This is a test for a forced nontrivial operation on a
+proper part of an observation, with no need to recover
+the hidden point.
+
+\section{A stable algebra with no finite generating list}\label{sec:ring}
+
+A common field and a common ring need not have the same
+finiteness properties. Even with one connected cyclic
+closure, a bijective finite observation and a single
+translation, the analogous largest stable algebra of
+polynomial readings need not be finitely generated.
+
+\begin{prop}\label{prop:infinite}
+For hidden coordinates $(x,y)$, read
+\[
+             (x,xy,y^2,y^3),\qquad T(x,y)=(x,y+1).
+\]
+The largest reversible field is $k(x,y)$. For the polynomial
+observation ring $A=k[x,xy,y^2,y^3]$ its largest subalgebra
+stable under $T^*$ and $(T^{-1})^*$ is
+\[
+                           k+xk[x,y].
+\]
+It has no finite set of algebra generators, even though
+its fraction field is the whole reversible field.
+\end{prop}
+
+\begin{proof}
+The observation is finite since $y$ is integral and bijective
+onto its image since $y^2,y^3$ determine $y$. It is birational.
+A polynomial $h$ belongs to $A$ exactly when $h(0,y)$ has
+no linear term in $y$. Indeed every monomial divisible by
+$x$ belongs to $A$. For all translates to pass this test
+requires $\partial_y h(0,n)=0$ at every integer $n$, hence
+$h(0,y)$ is constant. The displayed algebra is stable, and
+contains $x,xy$. Its ideal of elements with zero constant
+has quotient by its square equal to $xk[y]$ as a vector
+space, of infinite dimension. Finitely many algebra
+generators would span this quotient after subtracting
+their constant terms.
+\end{proof}
+
+The construction uses the derivative test from
+\src{observable-core}{422}{the translated cusp} on just
+one divisor. The surviving multiples of its equation
+give arbitrarily many independent first-order classes.
+In particular a finite basis of field readings does not
+provide a finite generating list for all regular answers
+even when they recover the same generic point.
+
+\end{document}

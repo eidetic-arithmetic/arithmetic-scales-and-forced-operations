@@ -1,0 +1,6 @@
+diagonal equations retain the sign, reject an inconsistent dependent row and reduce large prime powers exactly
+at width two the signed support over base -4 needs Q(i), and over base 2 needs Q(sqrt(2))
+the two tasks simultaneously need Q(zeta_8), whose relative factors over Q(i) both have degree two
+the rational menu finds both the primitive support and its three-term alternative from multiplication by 1-z
+the cubic field tensors with itself into relative degrees one and two, but remains cubic over Q(i)
+the two packed diagonal branches give Q(sqrt(2)) and Q(cuberoot(2)); their index is one

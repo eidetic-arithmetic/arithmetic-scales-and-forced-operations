@@ -1,0 +1,5 @@
+30 full-row-rank equality systems agree with independent Smith bases
+the signed scalar support requires even degrees at width two, and base four absorbs its denominator
+two independent copies on split coordinate axes first work at width four and require degrees divisible by four
+five rational searches agree with an unpruned scalar arrangement oracle
+a split rank-two rational numerator and denominator replay at width two over the ground field

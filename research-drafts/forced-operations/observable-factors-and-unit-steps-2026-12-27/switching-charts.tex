@@ -1,0 +1,307 @@
+\section{Switching between instructions}\label{oi:switch}
+
+Return to the full model of \cite{Charts}, now with $r$
+registers. A finite menu of affine instructions is allowed.
+There is no bound on its size, and any one of them can be
+singular. The same list of at most $c$ decoders is used at
+all indices. The following condition concerns just the
+observation and the budgets.
+
+\subsection*{A finite fibre condition}
+
+For an equivariant tuple $\beta$ in $L_\Q$ and a decoder $D$
+in the corresponding split vector coordinates, put
+\[
+ \mathcal W(D,\beta)=
+ \left\{w\in(\C^*)^r:
+    D\big((w_i z^{\beta_i})_i\big)=x(z)\right\}.
+\]
+As always the substituted denominator must be nonzero.
+Require this set to be finite for every tuple and every
+decoder of the given kind and degree over $\C$. It suffices
+to check one representative for each pattern in
+\S\ref{oi:patterns} at speed one, including the chosen
+permutation action. The coefficient tests are identical.
+For each such representative the condition is decidable on
+algebraic data by elimination over algebraically closed fields.
+For instance a uniform bound on the size of a finite fibre is
+given by the product of the degrees of the nonconstant
+coefficient equations, or one for an empty list. Use the
+affine B\'ezout bound on isolated points, since all remaining
+conditions are open. Test whether a larger set of distinct
+solutions is possible for some coefficients.
+
+A \emph{switching chart} for a decoder $F$ at index $t$ is
+an equivariant tuple $\beta$, a $k$-affine isomorphism $U$
+from its permutation vector space to the register space
+and a $k$-point $w$ with all split entries nonzero such that
+\begin{equation}\label{oi:switchchart}
+                F\big(U((w_i z^{\beta_i})_i)\big)=x(s_t z).
+\end{equation}
+Here both $U$ and the weights can depend on the chart, even
+when $F$ stays the same. One could absorb $w$ into $U$.
+
+\begin{thm}\label{oi:switchthm}
+Suppose $r=r_0$ and the finite fibre condition holds. Take
+one representative of each single pattern at speed one and
+a common denominator $H$ of all their weights. A code with
+switching exists exactly when $c$ decoders over $k$ suffice
+to cover all $0\le t<H$ by switching charts on these
+representatives. This is a finite list of systems of
+polynomial equations and inequations over $k$. A successful
+list can use stride $H$ and at most $H$ invertible affine
+instructions.
+
+Moreover, in any successful code, every sufficiently late
+record has a switching chart at its own index with its own
+decoder, taking $U(w)$ equal to the record. Only finitely
+many $U$ and tuples are needed before absorbing $w$. Every
+instruction used infinitely often is invertible.
+\end{thm}
+
+We prove below that the condition always holds at geometric
+minimum $r=d$ or $d+1$. In particular this extends the
+classification by charts to the first dimension above
+character rank. The rational point problem for overlapping
+decoder restrictions may still be difficult.
+
+\begin{proof}[Sufficiency]
+A chart at $t$ gives the records
+$U((w_i e^{(j-t)\beta_i})_i)$ on its residue. Conjugate the
+diagonal step of stride $H$ by $U$. Denominators are nonzero
+on a tail by the one-variable test. The finite reduction is
+as in \S\ref{oi:patterns}, with extra affine coefficients
+and a nonzero determinant.
+\end{proof}
+
+\subsection*{One comparison for a whole set of initial records}
+
+Write $M=|\Mult|$. Choose a long but fixed length $q$, as
+specified in the proof below. Choose actual instructions and
+decoders and follow $q$ successive visits starting at every
+late index $j$. All $q$ indices escape by induction. Partition
+the rows by the word and the decoders. Use the monomials
+through degree $b$ in the initial record $y_j$ as a row of
+length $M$. Each column reads a nonconstant scalar component
+of the observation by a quotient of two linear forms in this
+row. By \cite[Lemma~2.2]{Orbit}, after a further finite
+partition each infinite class has at most $2M(M-1)$ kinds
+of columns, where equal kind means that the difference of
+indices is constant down the rows. As in \cite[\S2]{Charts}
+escape suffices in place of distinctness down each column.
+Indeed in the proof using differences of rows on an infinite
+class, no column is constant, so the vector avoiding the
+finitely many hyperplanes still exists.
+
+Fix an infinite class. Write $P_i$ for the affine word up to
+visit $i$ starting with $P_1=1$, and $F_i$ for its decoder.
+There is a set $I'$ of at least $q/(2M(M-1))$ visits with
+indices
+\[
+                            l_j+a_i\qquad (i\in I'),
+\]
+where $l_j$ is the index at a chosen one of them. All $a_i$
+are distinct. No relation between $l_j$ and the initial $j$
+is being assumed.
+
+
+\begin{lem}\label{oi:shared}
+If $q$ is large enough, on each such class there are one
+$i\in I'$, an affine comparison word $C$ in the instructions
+and an integer $h\ne0$ such that for \emph{every} row
+\begin{equation}\label{oi:sharing}
+             F_i(C^n P_i y_j)=x(s_{l_j}e^{a_i+hn})
+                         \qquad (n\ge0)
+\end{equation}
+after clearing denominators. At $r=r_0$, in one affine
+coordinate system $V$ over $k$ from the registers to a
+permutation space, there is an equivariant tuple $\beta$
+of distinct nonzero weights with
+\begin{equation}\label{oi:future}
+ F_i\big(V^{-1}(((V P_i y_j)_m z^{\beta_m})_m)\big)
+                      =x(s_{l_j+a_i}z)
+\end{equation}
+on every row. All the entries of $V P_i y_j$ are nonzero.
+\end{lem}
+\begin{proof}
+Select actual rows $j_1,\ldots,j_m$ whose vectors
+\begin{equation}\label{oi:span}
+       \left(y_j^u s_{l_j}^\alpha\right)_{u\in\Mult,\ \alpha\in S}
+\end{equation}
+span the vectors from the class over $\C$. Thus $m\le M|S|$.
+Run the fixed word on these $m$ starting records in parallel,
+as a single path in $mr$ registers. Select just the visits in
+$I'$, using each decoder on all copies. After taking the
+product denominator their degrees are at most $mb$. The joint
+observation on this path is
+\[
+                \widetilde x(z)=
+                  \big(x(s_{l_{j_\nu}}z)\big)_{\nu=1}^m
+                \qquad\text{at } z=e^{a_i}.
+\]
+Its translation stabilizer is trivial by the first component.
+Its primitive support, up to translation, belongs to a fixed
+finite list. Before cancellation the exponents are in $mS$.
+After cancellation use the Newton polytope of a product,
+translating by any exponent of the removed factor to stay
+inside the original polytope. Thus the bounds of
+\cite[Theorem~1.1]{Orbit} for this joint observation are
+uniform in the choice of rows and offsets. The answers are
+distinct by the first component. Take $q$ above the thresholds
+for these finitely many possibilities, using selected
+proportion $1/(2M(M-1))$ and the given menu sizes.
+
+The comparison in that theorem acts as the same word $C$
+on all copies. At an actual source $i$ it gives the cleared
+identities \eqref{oi:sharing} on the chosen rows, by iteration
+on the recovered variety. Clear the rational identity for
+each copy individually before evaluating at that source.
+For each fixed $n$, after clearing with the original tuple
+of $x$, these equations are linear forms in
+\eqref{oi:span}. They therefore hold on every row. This last
+step avoids any need for density of the original records in
+the register space.
+
+On the chosen rows $P_i y_j$ belongs to the stable affine
+image of $C$, since the comparison acts invertibly on the
+affine span in the parallel space. Apply the spectral argument
+of \S\ref{oi:extract} to just one of these rows, first on
+this stable image. Its dimension is at least $r_0$ by the
+character test, so $C$ is invertible when $r=r_0$. Now use
+the same origin, projection and coordinate system $V$ for
+every row, dividing the projected weights by $h$. This gives
+\eqref{oi:future}. The denominators at the source are nonzero,
+and the minimality argument of Corollary~\ref{oi:rigid}
+applies to every row.
+\end{proof}
+
+
+\begin{proof}[Necessity in Theorem~\ref{oi:switchthm}]
+Use the classes and notation of Lemma~\ref{oi:shared}. Fix
+$B>0$ clearing $\beta$, and refine by $l_j$ modulo $B$.
+On one infinite class write $l_j=l_*+B n_j$. The vectors
+\[
+              \big((V P_i y_j)_m e^{-B n_j\beta_m}\big)_m
+\]
+belong to a finite set. Indeed \eqref{oi:future} shows that
+their charts read $x(s_{l_*+a_i}z)$ with the same decoder
+$F_i\circ V^{-1}$. To apply the hypothesis just translate
+$z$ by the inverse of a lift of $s_{l_*+a_i}$ to the
+cover carrying the fractional characters. Partition once
+more, so these vectors equal a single vector $v$ over $k$.
+On every infinite class the $V P_i y_j$ now span the whole
+affine space. An affine relation would be a Laurent equation
+among the distinct characters $0,B\beta_m$ on infinitely
+many $e^{n_j}$, with all $v_m\ne0$. Hence $P_i$ is invertible.
+Put $U=P_i^{-1}V^{-1}$. In particular the original records
+span the whole affine space on every infinite subset of
+this class. There are only finitely many classes, so every
+infinitely used instruction has full affine image, by escape
+and this same property applied to its outputs.
+
+The decoder at the \emph{initial} visit satisfies
+\[
+         F_1\big(U((v_m e^{B n_j\beta_m})_m)\big)=x(s_j).
+\]
+Apply \cite[Lemma~2.1]{Orbit} to the cleared equations on
+$(n_j,j)$. On each infinite subclass choose a difference
+$(p,q')$ of rows with both coordinates positive, possible by
+escape. Formal substitution at every actual row gives
+\[
+     F_1\big(U(((V P_i y_j)_m z^{B p\beta_m})_m)\big)
+                              =x(s_j z^{q'}).
+\]
+Divide the exponents by $q'$. This is \eqref{oi:switchchart}
+at $t=j$ with $U(w)=y_j$. The partitions were finite. Pass to
+the representative of each pattern and translate within a
+residue as in Theorem~\ref{oi:criterion} to finish.
+\end{proof}
+
+
+\section{When the fibres have to be finite}\label{oi:finite}
+
+\begin{thm}\label{oi:oneabove}
+Suppose $r$ is the geometric minimum for the chosen observation,
+degree and kind of decoder. For any $\beta,D$ with
+$\mathcal W(D,\beta)\ne\varnothing$ the weights span $L_\Q$.
+The fibre is finite if $r=d$, and otherwise
+\[
+                      \dim\mathcal W(D,\beta)\le r-d-1.
+\]
+In particular Theorem~\ref{oi:switchthm} applies at $r_0=d+1$
+whenever extension of scalars to $\C$ does not lower the
+register count.
+\end{thm}
+\begin{proof}
+Use a common cover of $T$ carrying the weights. The map
+$z\mapsto(z^{\beta_i})_i$ has finite kernel, by triviality of
+the translation stabilizer on $T$ and finiteness of the cover.
+Let $R$ be its image in $(\C^*)^r$. Projection of the fibre to
+$(\C^*)^r/R$ has finite fibres. Indeed if $w$ and
+$(w_i z_0^{\beta_i})_i$ give the same reading then $z_0$ maps
+to the translation stabilizer. This proves the assertion at
+$r=d$ and the weak bound $r-d$ in general.
+
+Suppose now $r>d$ and equality in that weak bound. On an
+irreducible component projecting dominantly, use the function
+field $K$ and its generic vector $w$. Write
+\[
+                 J=\{u\in\Z^r:u\beta=0\}.
+\]
+The functions $w^u$ for a basis of $J$ are algebraically
+independent and $K$ is finite over the rational function
+field they generate. Assign integral orders to these
+indeterminates, avoiding zero on each of the finitely many
+nonzero differences $u-v\in J$ from $\Mult$, and taking
+at least one nonzero order. Taking least order of monomials
+gives a valuation of the rational field, which extends to
+$K$. Write $\nu_i$ for the order of $w_i$, clearing fractions
+by a common positive integer. Thus $\nu\ne0$, and equal
+weights $u\beta=v\beta$ with $u\ne v$ in $\Mult$ have
+different orders $u\nu\ne v\nu$.
+
+Write the decoder tuple, including its denominator, as
+$\sum_{u\in\Mult}c_u Y^u$. After substitution of $w_i z^{\beta_i}$
+its least order is
+\[
+                  m=\min_{c_u\ne0}u\nu .
+\]
+There is no cancellation at a given exponent among terms of
+least order. Divide by one monomial of order $m$ in the
+$w_i$ alone and reduce in the residue field. The resulting
+nonzero tuple is proportional to $[1:x]$, since all the
+cross products still vanish. Its denominator component is
+therefore nonzero. In the polynomial case $m=0$ and one can
+leave the denominator equal to one.
+
+All surviving $u$ satisfy $u\nu=m$. Choose $i$ with
+$\nu_i\ne0$, and replace each $\beta_j$ by
+\[
+                     \beta_j-\nu_j\beta_i/\nu_i.
+\]
+Every exponent changes by the same translation, zero in the
+polynomial case. The $i$-th weight is now zero. Omitting
+that coordinate leaves a successful test on $r-1$ weights
+of the same degree. The coefficients obtained over the
+residue field suffice over $\C$, by linear algebra for the
+cleared equations with nonzero denominator. This contradicts
+geometric minimality.
+\end{proof}
+
+The proof also gives a useful obstruction in larger codimension.
+At every nontrivial valuation on the coordinates of a moving
+fibre, two distinct decoder monomials of equal weight must
+have equal order. Otherwise the same elimination applies,
+whether or not the fibre dominates the quotient.
+
+\begin{cor}\label{oi:simplex}
+At geometric minimum the finite fibre condition holds if every
+tuple passing the character test is injective on $\Mult$,
+meaning that $u\mapsto u\beta$ is injective there. It suffices
+to check the tuples equivariant for the given Galois action.
+\end{cor}
+\begin{proof}
+On any positive-dimensional component some coordinate is
+nonconstant. Extend it to a transcendence basis and take a
+valuation as above with nonzero order at this coordinate.
+\end{proof}

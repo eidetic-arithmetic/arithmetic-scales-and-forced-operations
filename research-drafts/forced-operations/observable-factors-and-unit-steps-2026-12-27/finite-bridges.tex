@@ -1,0 +1,319 @@
+\section{Arithmetic of finite covers at a reset}\label{fb:section}
+
+We give a finite coefficient test over number fields.
+There are two unbounded quantities here. The powers of
+the step can require different lifts to a cover, and the
+actual exponents in the terminal chart have no a priori
+height bound. We deal with the first by Hilbert
+irreducibility on a torus and the second by the theorem
+on roots of polynomials with few terms.
+
+In this section an anchor program uses the ordinary
+integral stride convention of \S\ref{apg:section}.
+Call a bridge \emph{elementary} if over the geometric
+generic point of $T$ its fibre in \eqref{apg:bridge}
+is finite, possibly empty, or contains a nonempty open
+subset of the whole affine fibre of the equation for
+$A$. The open conditions in the reading are part of
+the test. We continue to allow any finite menu size.
+
+\begin{thm}\label{fb:main}
+Let $k$ be a number field. Suppose
+\[
+                         r<r_0+\rho
+\]
+and $r_0$ is finite. The following tests reduce effectively
+to finitely many systems of polynomial equations and
+inequations over $k$, with at most $c$ common decoders.
+\begin{enumerate}
+\item At $r\le r_0+1$, existence of a code having finitely
+many anchor programs, with no further condition.
+\item At any $r$ in the stated range, existence of a cover
+as in Theorem~\ref{apg:cover} by elementary bridges.
+Here allow arbitrary rational slopes in $(0,1]$.
+\end{enumerate}
+Both tests also work with the finite-seed requirement of
+\S\ref{apg:section}. From a solution one can construct a
+code. There is a computable common modulus $H$ such that
+one bridge per source residue and at most $H$ anchors
+suffice, with at most $H^2+H$ instructions. The starting
+record of each bridge is a rational function over $k$
+of $e^n$ on $j=u+Hn$.
+
+For given finitely many elementary bridges with fixed
+coefficients, the covering test itself is decidable.
+The result about unknown coefficients is a reduction
+to rational points, without assuming a decision for
+general systems over $k$.
+\end{thm}
+
+\subsection{The cost of reaching a chart}
+
+The reduction of Theorem~\ref{apg:cover} still applies
+at $r<r_0+\rho$ with arbitrary rational slopes.
+To see this, fix one class of starts reaching an anchor
+at index $t=v+h l$, with affine transfer $A$ and starting
+decoder $G_0$. On an infinite class $\operatorname{im} A$
+contains the full affine span of
+\[
+                         Y(z)=U((w_i z^{h\beta_i})_i)
+\]
+by density of every infinite set of powers. This span has
+dimension at least $r_0$. In fact combine equal weights,
+drop zero seed entries and absorb constants. The remaining
+coefficient vectors are independent since $U$ is an
+embedding and their supports before applying its linear
+part are disjoint. Their number is the span dimension,
+by independence of characters. The retained weights
+are Galois stable and give a successful chart, so the
+character test of \cite[Theorem~4.1]{Orbit} applies.
+
+The pairs $(z,G_0(y))$ subject to $Ay=Y(z)$ therefore
+have dimension at most $d+r-r_0<d+\rho$. The incidence
+in $(z,w')\in T^2$ obtained by imposing $G_0(y)=x(s_0w')$
+cannot be dense. Apply the minimal vanishing block
+argument of \S\ref{sl:uniform} at $(e^l,e^j)$.
+The result is finitely many lines of positive rational
+slopes from $j$ to $t$, at most one in value by decrease.
+No uniform bound on these slopes is being used.
+This proves the reduction by the same change of origin
+as in \S\ref{apg:section}. When $r\le r_0+1$ every
+transfer retained this way has kernel of dimension at
+most one. A constructible subset of an affine line is
+finite or contains a nonempty open subset. Hence the
+first test in Theorem~\ref{fb:main} follows from the
+second.
+
+\subsection{A torus covering lemma}
+
+\begin{lem}\label{fb:cover}
+Let $k$ be finitely generated over $\Q$, and take a
+finite list of affine $k$-varieties mapping to $T$,
+with geometric generic fibres finite of sizes at most
+$D\ge1$ separately for each map. Put
+$E=\operatorname{lcm}(1,\ldots,D)$. The union of the
+images of their $k$-points contains all sufficiently
+late powers of $e$ if and only if for each
+$0\le t<E$ one of the maps $\pi$ admits a rational lift
+over $k$,
+\begin{equation}\label{fb:lift}
+           \pi\theta(z)=e^t z^E,\qquad
+                               \theta:T\dashrightarrow V .
+\end{equation}
+Under the covering condition this holds for \emph{every}
+integer $t$, with the same $E$.
+\end{lem}
+\begin{proof}
+A lift works at all but finitely many powers by
+\cite[Lemma~2.1]{Orbit}. Conversely discard nondominant
+components. Their images miss all but finitely many
+powers by the same lemma. Every remaining component
+has dimension $d$. For a given integer $t$ compose the
+maps with multiplication by $e^{-t}$. Their disjoint
+union covers the Zariski dense semigroup of all
+sufficiently late powers on rational points.
+By \cite[Proposition~5.1]{Corvaja} there is a rational
+lift along a $k$-isogeny $p:T'\to T$. This version
+requires only dominance and equality of dimensions
+component by component. We use the connected source
+of the isogeny, which is a torus. Indeed its unipotent
+radical and connected derived group are killed by $p$.
+
+The lift lands in one dominant component and dominates
+it by dimension. Over $\overline{k}$ the function field
+of that component is intermediate in the Galois cover
+$p$, whose group consists of translations by the finite
+kernel. The component is geometrically integral by
+dominance from $T'$. The subgroup fixing its field is
+Galois stable since the lift is defined over $k$. Thus
+the component is birational over $k$ to the corresponding
+quotient torus, compatibly with the translated map to
+$T$. The remaining isogeny to $T$ has degree at most
+$D$. Its kernel is killed by $E$, so multiplication
+by $E$ on that quotient descends to a map back from
+$T$ lifting $[E]$. This proves \eqref{fb:lift}.
+\end{proof}
+
+For a fixed bridge use an inverse variable for the
+product of the required nonvanishing denominators,
+giving an affine variety with the same geometric
+points above the torus. Generic dimensions and
+finite cardinalities are effective by elimination.
+In the open alternative the affine equation has a
+particular solution over $k(T)$ by linear algebra.
+Add a constant $k$-vector in the kernel avoiding
+the excluded closed set, possible since $k$ is
+infinite. This already gives a rational lift.
+In the finite alternative use Lemma~\ref{fb:cover}.
+Testing each pullback for a point over $k(T)$ is a
+zero-dimensional calculation over a finitely generated
+field of characteristic zero. For example take the
+reduced coordinate algebra, a separating linear
+combination and the linear factors of its polynomial
+over $k(T)$. This proves the decision assertion.
+
+\subsection{Uniform sparsity with varying characters}
+
+Let $K/k$ be the splitting field of $T$ for the finite
+action on $L$. For fractional characters, rational
+expressions are taken in the fraction field of
+$K[L_\Q]$ and all calculations use finitely many
+characters at a time.
+
+\begin{lem}\label{fb:sparse}
+For a bridge with finite generic fibre, in each
+rational lift \eqref{fb:lift} every register in a fixed
+$k$-basis is a quotient of two Laurent polynomials
+over $K$, each with a bounded number of terms.
+The bound is effective in the original dimensions,
+supports and degrees. It is independent of the
+coefficients, weights, slope, strides, $E$ and translate.
+In the open alternative such a lift can be chosen.
+\end{lem}
+
+\begin{proof}
+In the open case the above linear solution is a sum
+of at most $r$ target terms and a constant in each
+coordinate. For the finite case eliminate all but
+one register over algebraically closed fields, keeping
+the source and target monomials as independent variables.
+The formula has bounded size, since occurrences of
+$z^{H\alpha}$ for $\alpha\in S$ and of
+$z^{aH\beta_i}$ will be replaced only at the end. Work
+after any specified translation and pullback, at the
+geometric generic point. The one coordinate belongs
+to a finite constructible subset of the line. In a
+satisfied clause in disjunctive normal form at least
+one equality is a nonzero polynomial in that coordinate,
+or the clause would give a cofinite subset. Consequently
+our rational coordinate $f\in K(T)$ satisfies
+\[
+                  c_m f^m+\cdots+c_0=0,\qquad
+                   m>0,\quad c_m\ne0,
+\]
+where $m$ and the numbers of Laurent terms in the
+$c_i$ are bounded uniformly by the elimination.
+Specialization can cancel terms, which only decreases
+the counts.
+
+Then $g=c_m f$ satisfies a monic equation, with
+coefficient $c_i c_m^{m-1-i}$ at degree $i<m$. It is
+Laurent by normality. The number of terms of $g$ is
+bounded by \cite[Theorem~1.2]{FMZ}, as follows.
+Restrict to $z_i=X^{N_i}$ in split coordinates,
+choosing the integers $N_i$ to separate the finite
+support of $g$. Multiply $g$ by $X^q$ with $q$ so
+large that it becomes a polynomial and all exponents
+in the new lower coefficients are positive, using
+the shift $(m-i)q$ at degree $i$. Replace each of the
+boundedly many resulting coefficient terms by a scalar
+times a separate formal variable. The equation is
+monic of bounded degree in each variable, specialized
+at positive integral powers of $X$. The cited effective
+bound on terms of the polynomial root now bounds
+the original support. The denominator $c_m$ already
+has bounded support. In particular no bound on the
+support of a quotient in reduced form is needed.
+\end{proof}
+
+\subsection{Moving the origin before changing the weights}
+
+\begin{proof}[Completion of Theorem~\ref{fb:main}]
+Suppose first an elementary cover exists with common
+modulus $H_0$. Fix \emph{any} integer $j_0$ and write
+$j_0=u+H_0t$ for its old residue $u$. Apply
+Lemma~\ref{fb:cover} to the finite alternatives on
+this residue, unless an open alternative already gives
+a lift. Use the chosen translate $t$ even when negative.
+For one anchor and bridge put
+\[
+              v_0=v+aH_0t,\qquad
+              w'_i=w_i e^{aH_0t\beta_i},\qquad
+              \lambda_i=a\beta_i .
+\]
+These formulas respect descent since $aH_0$ is a
+multiple of the old anchor stride. Renaming
+$z^{H_0 E}$ as $Z$ in the identities of the lift,
+we obtain a vector $R(Z)$ of rational functions in
+fractional characters, fixed under the joint Galois
+action on coefficients and exponents, with
+\begin{equation}\label{fb:pattern}
+ \begin{split}
+                    G_0(R(Z))&=x(s_{j_0}Z),\\
+                         A R(Z)&=U((w'_i Z^{\lambda_i})_i),\\
+            F(U((w'_i Z^{\lambda_i})_i))&=x(s_{v_0}Z^a).
+ \end{split}
+\end{equation}
+All denominators are nonzero as functions. The third
+line is the anchor identity precomposed with $[a]$
+in rational characters. The number of terms per
+numerator and denominator of $R$ is bounded by
+Lemma~\ref{fb:sparse}.
+
+Record equality among the exponents in the cleared
+identities, the tested denominators, and the cross
+products expressing Galois invariance of each register.
+Also record the collisions needed for the elementary
+condition. In detail, use elimination over algebraically
+closed fields with formal source and target monomials
+as above. Finiteness is a constructible test by the
+uniform bound for isolated points. For the open
+alternative require a point, and that the cleared
+reading equalities hold identically on the affine
+fibre. A Boolean test over the geometric generic
+point after substitution depends just on equality
+among exponents within each resulting Laurent
+polynomial and the coefficients. The additional
+finite-seed convention uses the same anchor pattern
+with variable seeds, so is also preserved.
+
+All recorded exponents are rational affine expressions
+in the exponents of $R$, the $\lambda_i$ and $a$.
+In particular a target exponent on the right of the
+third line is $a\alpha$, and no product of two
+unknowns occurs. For each permutation action and each
+pattern, take one rational solution preserving ties
+and nonties, equivariance and $0<a\le1$, if feasible.
+This is effective as in \S\ref{oi:patterns}. For the
+new weights use $\beta_i=\lambda_i/a$. Replacing by
+the representative preserves \eqref{fb:pattern} for
+the old coefficients and the old integers $j_0,v_0$.
+The replacement involves no evaluation of a new
+fractional power of $e$.
+
+For each representative let $h$ clear the new $\beta_i$.
+Take one positive $H$ clearing all register exponents
+and divisible enough that $aH$ is an integral multiple
+of $h$ for every representative. Now use the argument
+at $j_0=0,\ldots,H-1$ separately, keeping the same
+list of decoders. Move each $v_0$ into $[-h,-1]$ by
+a multiple of $h$. Multiply the seed by the matching
+integral powers and postcompose $A$ by the corresponding
+invertible affine stride transformation, using its inverse
+if necessary. This changes neither the bridge fibres
+nor the seed-fibre dimensions. We have reduced even
+the two indexing integers to finite lists.
+
+Conversely, impose precisely the identities and nonzero
+conditions just obtained, including the elementary
+condition. This gives finitely many coefficient systems
+over $k$ by using a $k$-basis of $K$. The coefficients
+of the fractions need not themselves be fixed, since
+we have tested invariance of the fractions. On the new
+residue $j=j_0+Hn$ use $R(e^{Hn})$. All exponents now
+evaluate in the splitting field, and descent gives a
+$k$-record. The identities are defined for all sufficiently
+large $n$ by the one-variable bound. Reserve one
+progression per anchor as in Theorem~\ref{apg:cover}.
+For the instruction bound let $h_*$ be a common multiple
+of the at most $H$ selected strides. First enlarge each
+anchor stride from $h$ to $h_*$, choosing its current base
+as residue. If necessary enlarge $H$ from the outset
+so that $aH$ is a multiple of the least common multiple
+of \emph{all} candidate strides for every candidate
+slope. Then every bridge still hits its chosen residue.
+For $N\le H$ selected anchors refine to modulus $Nh_*$.
+There are at most $N$ adjustments per bridge and at most
+$N$ anchor steps. This proves the bound and completes
+the construction.
+\end{proof}

@@ -1,0 +1,261 @@
+\section{One lattice for all denominators}\label{ss:section}
+
+The finite spectrum theorem used minimality to bound
+the eigenvalues. At greater widths there can be
+families of eigenvalues. We now compute the successful
+degrees at \emph{every} width for a split torus with
+a step admitting the lifts specified below. This covers the
+scalar problem at base two. Both rational and
+polynomial decoding are included.
+
+\subsection{Saturation across an extension}\label{ss:index}
+
+Write $\mu(K)$ for the group of roots of unity of
+a number field $K$ and $\mathcal U_K=K^*/\mu(K)$.
+The latter group is free abelian. Indeed the image
+of the ideal map is a subgroup of a free abelian
+group and its kernel here is free by the unit
+theorem. For a subgroup $U$ of a free abelian
+group its saturation is the intersection of its
+rational span with that group. We call $U$
+primitive if it equals its saturation.
+
+\begin{thm}\label{ss:divides}
+For any number fields $K/k$, the index of
+$\mathcal U_k$ in its saturation in $\mathcal U_K$ divides
+$[K:k]$. In particular, for any primitive subgroup
+$U\le\mathcal U_k$, the index of $U$ in its saturation
+in $\mathcal U_K$ divides $[K:k]$.
+\end{thm}
+\begin{proof}
+Choose a finite Galois closure $F/k$, with group
+$G$ and subgroup $H$ fixing $K$. Set $M=\mu(F)$.
+If $a\in K^*$ represents an element of the saturation,
+some positive power of $a$ lies in $k^*$. Hence
+$\sigma\mapsto\sigma(a)/a$ defines a cocycle
+in $M$ trivial on $H$. Its class is zero exactly
+when $a\in k^*\mu(K)$, since a coboundary here
+comes from a root of unity whose quotient with
+$a$ is fixed by $G$. Thus the quotient embeds in
+\[
+            \ker\big(H^1(G,M)\longrightarrow H^1(H,M)\big).
+\]
+For a prime $\ell$ take a Sylow $\ell$-subgroup
+$P$ of $G$ containing a Sylow $\ell$-subgroup $D$
+of $H$. Restriction to $P$ is injective on the
+$\ell$-primary part by restriction and corestriction,
+whose composite multiplies by $[G:P]$.
+Use a chain from $D$ to $P$ of successive indices
+$\ell$. At each step $B\le A$ the smaller group
+is normal in the larger and the kernel of
+restriction on $H^1$ is $H^1(A/B,M^B)$ by
+inflation and restriction. This group has order
+dividing $\ell$: a cocycle on the cyclic group
+is determined by its value on a generator, so
+the cohomology group is a subquotient of the
+cyclic group $M^B$, and it is killed by $\ell$.
+Multiplying the kernel bounds shows that the
+$\ell$-part of the original order divides
+$[P:D]$, the $\ell$-part of $[K:k]$.
+This proves the first assertion. For the second,
+primitivity gives an injection into the quotient
+in the first assertion.
+\end{proof}
+
+In the rest of this section the observable torus
+is split over $k$. The map
+\[
+                 L\longrightarrow\mathcal U_k,
+                          \qquad \alpha\longmapsto [e^\alpha]
+\]
+is injective by density. For an extension $K/k$
+identify the saturation of this image in
+$\mathcal U_K$ with $\Gamma_K\subset L_\Q$.
+Assume the actual values $e^\alpha$ extend to
+a homomorphism $\Gamma_k\to k^*$. This holds
+for primitive image, when $\Gamma_k=L$, and
+whenever all the step character values are positive
+at some real embedding, by using positive representatives.
+Theorem~\ref{ss:divides} gives
+$[\Gamma_K:\Gamma_k]\mid[K:k]$.
+These lattices can be computed in the unit groups
+with the primes supporting the values of a basis
+inverted: no other valuation occurs in the saturation.
+Extension on $\Gamma_k$ is a finite root test in adapted bases.
+
+\begin{cor}\label{ss:realize}
+For every lattice $\Gamma_k\le\Gamma\le L_\Q$ of finite
+index over $\Gamma_k$ there is an extension of degree
+$[\Gamma:\Gamma_k]$ with $\Gamma_K=\Gamma$ and a
+homomorphism $\Gamma\to K^*$ extending the actual
+character values at $e$.
+\end{cor}
+\begin{proof}
+In adapted bases write $\Gamma_k=\bigoplus_i\Z m_i a_i$,
+$\Gamma=\bigoplus_i\Z a_i$. Adjoin one $m_i$th
+root of the chosen value at $m_i a_i$ for each $i$. This supplies
+the map and gives degree at most $\prod_i m_i$.
+Now $\Gamma\subseteq\Gamma_K$, so
+Theorem~\ref{ss:divides} forces equality in both
+bounds.
+\end{proof}
+
+
+\subsection{Register costs and field degrees}\label{ss:weights}
+
+For a finite list $\gamma_i\in L_\Q$ put
+\[
+       U(\gamma)=\left\{\sum_i u_i\gamma_i:
+                       u_i\in\N,\ \sum_i u_i\le b\right\}.
+\]
+Call the list a cover in the polynomial case
+if $x$ is Laurent and its support is contained
+in $U(\gamma)$. In the rational case require
+that a translate of $U(\gamma)$ contain the
+support of a nonzero Laurent tuple on $L$
+proportional to $[1:x(s_0z)]$. Thus one coset
+modulo $L$ suffices. Use the cost
+\[
+             c_\Gamma(\gamma)=
+             \sum_i \min\{t\ge1:t\gamma_i\in\Gamma\}.
+\]
+A repeated weight need only be listed once, and
+zero can be omitted.
+
+\begin{thm}\label{ss:degrees}
+Under the above extension hypothesis on the split step the degrees allowing
+a unit-step program of width at most $r$ with
+one decoder are exactly
+\[
+     \bigcup_{\substack{\Gamma\supseteq\Gamma_k,\ \gamma\ \mathrm{a\ cover}\\
+                        c_\Gamma(\gamma)\le r}}
+                        [\Gamma:\Gamma_k]\,\Z_{>0}.
+\]
+This union is computable as a finite union.
+For an individual field $K$, cost at most $r$
+at $\Gamma_K$ is necessary. It is also sufficient
+when the character values extend to a homomorphism
+$\Gamma_K\to K^*$. This includes $K=k$ and any
+$K$ with a real embedding in which all the step
+character values are positive.
+\end{thm}
+\begin{proof}
+Take a passing spectrum over $K$ from
+Theorem~\ref{us:criterion} and a finite Galois
+extension $E/K$ containing it. Retract
+$\mathcal U_K$ onto $\Gamma_K$ in our identification,
+by a homomorphism $\rho$. This exists because
+a finite-rank saturated subgroup is a direct
+summand: use a finite part of a basis containing
+the supports of its generators and Smith form.
+For each eigenvalue set
+\[
+              \gamma(\lambda)=
+              \frac{\rho([N_{E/K}(\lambda)])}{[E:K]}.
+\]
+This is a homomorphism from $E^*$ to $L_\Q$
+and sends $e^\alpha$ to $\alpha$. All eigenvalues
+in an orbit over $K$ have the same weight, and
+its denominator relative to $\Gamma_K$ divides
+the orbit size $t$. In fact $t\gamma(\lambda)$
+is the projected norm from $K(\lambda)$.
+Take one weight per orbit. Every represented
+character is still represented. In a rational
+packet the ratios $e^\alpha$ become differences
+$\alpha$, preserving in particular all distinctions
+inside the packet. Thus we have a cover of cost
+at most the original width. The index divides
+$[K:k]$ by Theorem~\ref{ss:divides}.
+
+Conversely suppose $e$ extends on $\Gamma$ over
+$K$. Extend this homomorphism further, over the
+algebraic closure, to the lattice generated by
+$\Gamma$ and the weights. This just requires
+taking roots in adapted bases. Use its values
+on the weights as eigenvalues and include all
+their conjugates over $K$. A weight of cost $t$
+has value with $t$th power in $K$, so costs at
+most $t$ eigenvalues. The spectrum passes the
+test, since the required exponents in the polynomial
+case or ratios in the rational case are preserved
+exactly. This proves sufficiency for an individual
+field in the indicated case. In a real embedding
+one can lift $\Gamma_K$ by taking the positive
+representative of each class. Finally use
+Corollary~\ref{ss:realize} and arbitrary further
+extensions for the sufficiency of all degrees
+in the union.
+
+
+For finiteness choose positive integers $t_i$
+with sum at most $r$ and use unknowns
+$\eta_i=t_i\gamma_i$ in the prospective lattice.
+The cover test is a finite union of systems of
+rational linear equalities and disequalities on
+these vectors, with constants in $L_\Q$. For
+polynomial decoding choose a monomial for each
+support point. For rational decoding group all
+\[
+              \sum_i (u_i/t_i)\eta_i+\alpha,
+                  \qquad |u|\le b,\qquad\alpha\in S
+\]
+by equality. Test, by linear algebra, whether the
+cleared proportionality equations have a solution
+with nonzero substituted denominator. Equality
+of the monomial weights themselves is included
+by using a common $\alpha$. A passing tuple splits
+by cosets modulo $L$ with some nonzero denominator,
+so this is exactly the required test.
+
+Clear denominators in one system and take Smith
+form of the equality matrix, operating on the
+list of unknown vectors by unimodular transformations.
+Test consistency. The transformed variables are
+now a fixed list of rational vectors together
+with unrestricted ones. Form $\Gamma_0$ by
+adjoining the fixed vectors to $\Gamma_k$. Every lattice
+solving this system contains $\Gamma_0$. Discard
+the system if a disequality fails identically.
+Otherwise choose the free vectors in $\Gamma_0$
+avoiding the finitely many proper affine subspaces,
+possible by Zariski density. This realizes the
+system over $\Gamma_0$ itself, so its contribution
+is just $[\Gamma_0:\Gamma_k]\Z_{>0}$. For a fixed lattice
+one need only test whether it contains $\Gamma_0$.
+\end{proof}
+
+\paragraph{Two distinctions.}
+The index is joint across registers. For example
+taking square roots of two independent primitive
+directions costs degree four, even though each
+denominator is two. Also the individual-field
+extension condition cannot in general be dropped.
+For base two take $K=\Q(\sqrt{-2})$. Its lattice
+contains $1/2$, and therefore equals
+$\frac12\Z$ by Theorem~\ref{ss:divides}. Yet for
+Proposition~\ref{us:small} the two registers must
+be individually defined over $K$. The end
+monomials force one eigenvalue to square to $1/2$,
+impossible in this field.
+
+\begin{cor}\label{ss:scalar}
+At base two over $\Q$, for any degree bound $b$
+and either decoder kind the minimum width attainable
+in some extension of degree $n$ is
+\[
+              \min_{\gamma\ \mathrm{a\ cover}}
+                 \sum_i\frac{q_i}{\gcd(q_i,n)},
+            \qquad q_i=\operatorname{den}(\gamma_i),
+\]
+with empty minimum infinite. It is attained, if
+finite, in $\Q(2^{1/n})$ simultaneously for all
+the decoding problems at that degree.
+\end{cor}
+\begin{proof}
+Every lattice of index dividing $n$ is contained
+in $\frac1n\Z$, which this field realizes. Use
+Theorem~\ref{ss:degrees}. For an absolute search
+bound use the number of support points of the
+Laurent reading or the primitive projective tuple
+respectively, storing the corresponding characters.
+\end{proof}

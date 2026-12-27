@@ -1,0 +1,100 @@
+\section{A numerical price for polynomial decoders}\label{oi:orders}
+
+Let $x$ be Laurent polynomial with support $I$ in $L$,
+including zero only when the constant coefficient is nonzero.
+Thus $I$ generates $L$. Call $\beta$ feasible if it is
+equivariant and $I\subseteq\Mult\beta$. Use width $r=r_0$.
+Assume that for every feasible tuple each $\alpha\in I$
+has a unique representative $u_\alpha\in\Mult$ with
+$u_\alpha\beta=\alpha$. There may be collisions away from
+$I$. For the permutation torus $R_\beta$ on the slots and
+the permutation torus $R_I$ on $I$, define
+\[
+   \rho_\beta:R_\beta\longrightarrow R_I,\qquad
+   w\longmapsto(w^{u_\alpha})_{\alpha\in I},\qquad
+   E=(e^\alpha)_{\alpha\in I}.
+\]
+These data descend to $k$ by uniqueness.
+
+\begin{thm}\label{oi:order}
+The minimum decoder count with one affine instruction is
+\begin{equation}\label{oi:count}
+     \min_\beta
+       \operatorname{ord}\left(E\bmod \rho_\beta(R_\beta(k))\right)
+                       \quad\text{in } R_I(k)/\rho_\beta(R_\beta(k)).
+\end{equation}
+Only the finite list of patterns at speed one is needed.
+Over a number field each order is computable. For a split
+torus over $\Q$ with positive rational step in a lattice basis,
+the order for $\beta$ is
+\[
+      \operatorname{lcm}_{p,i}
+         \operatorname{den}\big(\langle\beta_i,v_p(e)\rangle\big)
+\]
+where $v_p(e)$ is the vector of prime valuations and
+$\operatorname{den}$ denotes the positive reduced denominator.
+\end{thm}
+\begin{proof}
+Each order divides any $H$ clearing $\beta$, using
+$w_i=e^{H\beta_i}$. Given order $m$, take a lift $w$ of
+$E^m$. Use the inverse diagonal factors $w_i^{-1}$ to step
+back by $m$ on the records $(w_i^l)_i$ at $j=t+ml$,
+$0\le t<m$. For residue $t$, replace each character of the
+Laurent observation by the monomial $Y^{u_\alpha}$ times
+$s_t^\alpha$. This polynomial is defined over $k$.
+
+Conversely take a solution of Theorem~\ref{oi:criterion}.
+Every chart has nonzero entries by minimality. One decoder
+can work at only one speed. Indeed if it works at $a>a'>0$,
+take $\alpha\in I$ of largest norm, necessarily nonzero.
+For $\beta=\gamma/a$ its representative must occur in the
+decoder with nonzero coefficient. This monomial cannot
+cancel at the second speed, since equality of monomial
+weights is independent of speed. It would give the exponent
+$(a/a')\alpha$ outside $I$. For the one speed, comparing
+coefficients at $t$ and $t'$ gives
+\[
+                 \rho_\beta(w'/w)=E^{t'-t}.
+\]
+Thus each decoder covers a fraction at most the reciprocal
+of its order among the residues, proving the lower bound.
+Over a number field the fibre over each power of $E$ is
+geometrically nonempty by extracting roots, and is a torsor
+under the kernel. Use \torsors{53}{the affine torsor theorem}
+in degree one.
+
+In the split case every choice of rows representing the
+support has rank $r$ over $\Q$. Otherwise take a nonzero
+column relation $\nu$ and replace the weights by
+$\beta_j-\nu_j\beta_i/\nu_i$ for some $\nu_i\ne0$, eliminating
+one register. This also gives direct finite enumeration by
+solving all full-rank row assignments. In a lift of $E^m$,
+prime valuations are uniquely forced to be
+$m\langle\beta_i,v_p(e)\rangle$. Conversely integral such
+orders give the lift by taking positive products of prime
+powers, since the step is positive. This proves the formula.
+\end{proof}
+
+\begin{cor}\label{oi:degreeorders}
+Over a number field assume the uniqueness condition for
+\emph{all} geometrically feasible tuples at geometric minimum.
+For this register count and any positive decoder budget with
+one instruction, the degrees of successful finite extensions
+form an effectively computable finite union of sets of positive
+multiples of integers.
+\end{cor}
+\begin{proof}
+Enumerate all geometric tuples by the full-rank argument in
+the proof of Theorem~\ref{oi:order}. Each has distinct weights,
+so its permutation action is forced wherever it is stable.
+Let $K/k$ be the field of definition of the unordered tuple
+inside a finite Galois splitting field. The tuple is available
+over extensions containing $K$, keeping all conjugate choices.
+For each $m$ up to the budget test a lift of $E^m$ under
+$\rho_\beta$ over $K$. The kernel is finite by full rank,
+so this is a finite \'etale scheme. Take all residue degrees
+over $k$ of its points and their positive multiples. Every
+multiple occurs by extending a residue field, and the preceding
+theorem proves necessity. An extension where the tuple list
+is empty cannot realize the budget at this register count.
+\end{proof}

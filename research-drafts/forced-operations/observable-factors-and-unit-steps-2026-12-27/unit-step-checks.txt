@@ -1,0 +1,7 @@
+S={-1,1,3}, b=2: unique weights (-1/2,3/2), successful field degrees exactly even, Q width three
+checked all 35 primitive supports of size at most three in radius three. Only the two reflections fail over Q
+three-term samples and full progressions force successful degrees to be exactly multiples of b for b=(2, 3, 4, 5, 7, 11)
+the degree-six collision example has 17 optimum triples, all excluding rational unit steps
+S={0,1,2,5} retains both denominator 1 and 2 covers, with every extension degree successful
+packed support with M=100001: (300007, 600010, 10000400004, 30001000009, 40001100012, 40001200013)
+six packed exponents at b=12: 25 possible columns give two optimum triples, successful degrees 2N ∪ 3N, Q width four

@@ -1,0 +1,268 @@
+\section{Finite anchor programs and arithmetic bridge tests}\label{apg:section}
+
+Retain $\sigma=\sigma_b(x)$ and
+$\rho=\dim\overline{x(T)}$, and suppose
+$r<\sigma+\rho$. We give an arithmetic criterion for
+codes whose comparison charts can be taken from finitely
+many programs. The criterion includes bridge fibres of
+arbitrary dimension.
+
+An \emph{anchor program} consists of one decoder $F$
+from the code's list and one affine monomial chart
+\begin{equation}\label{apg:chart}
+           F\bigl(U((w_i z^{\beta_i})_i)\bigr)=x(s_v z).
+\end{equation}
+Here $U$ is an affine embedding over $k$ of the
+appropriate permutation space in the registers, and
+the seed $w$ is a $k$-point. Repetitions, weight zero and
+zero seed coordinates are allowed. For $h>0$ clearing
+the weights, the program stores
+\[
+           Y(j)=U((w_i e^{(j-v)\beta_i})_i)
+                         \qquad (j\equiv v\bmod h).
+\]
+On this progression, the step $j\mapsto j-h$ is one
+invertible affine map, extended from the image of $U$.
+The substituted decoder denominator is required to be
+nonzero as a Laurent polynomial, so it is nonzero on
+the progression on a tail. The chart identity can be
+based at an integer $v$ before that tail. For the
+split real test below we also use even strides with
+positive-root evaluation of the rational weights.
+
+Say a code \emph{has finitely many anchor programs}
+if, for every sufficiently late record, a bounded
+number of parent steps reaches a record of one of a
+fixed finite list of these programs, at its own index.
+The bound and list can depend on the code. The
+program may already be used by the starting record.
+
+Finite seed fibres in Lemma~\ref{sl:ancestor} suffice.
+In its proof, before grouping repeated weights, the
+affine coordinate system and weight tuple are fixed
+on each class. For each template and residue $v$,
+suppose the seed equations in \eqref{apg:chart}
+have finitely many solutions over the algebraic closure
+in each zero-coordinate stratum used. Translate each
+actual seed at index $t$ to that residue by multiplying
+by $(e^{(v-t)\beta_i})_i$. The resulting seeds belong
+to those finite sets. This gives the finite list of
+programs. We will also use the stricter convention
+in which the programs themselves are required to have
+finite geometric seed fibres in their specified strata.
+
+\subsection{Bridges to a reserved progression}
+
+Let $\Lambda\subset(0,1]\cap\Q$ be the finite slope
+set in Theorem~\ref{sl:main}, enlarged to contain
+one. Use finitely many anchor programs with strides $h$,
+and take a common $H$ such that $aH\in h\Z$ for each
+pair of slope $a\in\Lambda$ and anchor stride.
+On a residue $j=u+Hn$, $0\le u<H$, a \emph{bridge}
+chooses an affine map $A$, a decoder $G$ from the
+same list, a slope $a\in\Lambda$ and an anchor based at
+$v$ with $-h\le v<0$. The bridge fibre at $z\in T$
+is the system in a register vector $y$
+\begin{equation}\label{apg:bridge}
+ \begin{split}
+           A y&=U((w_i z^{aH\beta_i})_i),\\
+           G(y)&=x(s_u z^H).
+ \end{split}
+\end{equation}
+All reading denominators must be nonzero. At $z=e^n$
+the target index is $v+aHn$. Its difference from the
+source index is eventually strictly negative and it
+escapes. The anchor can be based at the indicated
+representative by moving its seed along the progression.
+
+\begin{thm}\label{apg:cover}
+With a budget of at most $c$ decoders, a code having
+finitely many anchor programs exists precisely when
+there are at most $c$ decoders and a finite collection
+of bridges such that on each residue $u$, every
+sufficiently large $n$ has a $k$-point in some bridge
+fibre at $z=e^n$. This equivalence also holds with the
+stricter finite-seed convention.
+\end{thm}
+
+\begin{proof}
+In a code, take the finitely many words of bounded
+length leading to its programs. For each word, on
+the class where it is used, Theorem~\ref{sl:main}
+gives finitely many affine index lines of slopes in
+$\Lambda$. A visit of depth zero gives the identity
+line. Enlarge $H$ to clear all slope denominators
+and the indicated strides. On each residue and
+line the target has the form $v'+aHn$.
+Move $v'$ by a multiple of the anchor stride to
+its representative $v$ in $[-h,-1]$. Compose the
+word with the matching power, possibly negative,
+of the anchor stride map. This gives
+\eqref{apg:bridge} at all records of the retained
+class. The negative representative also serves for
+the depth-zero line.
+
+For sufficiency, choose one finer arithmetic
+progression for each anchor, all pairwise disjoint.
+They can have a common modulus $H'$ divisible by
+every $h$. Indeed inside each anchor's residue take
+one residue modulo the least common multiple of
+the strides, and refine each of those residues into
+at least as many subclasses as there are programs.
+On a reserved progression use its program, with
+stride $H'$.
+
+At any other late index choose any solution of any
+available bridge. The prescribed target may not be
+on the reserved progression for its anchor. Apply
+a further $q$ anchor strides to that target, where
+$0\le q<H'/h$ is selected to reach the reserved
+progression. Include each such composite with $A$
+as a single affine instruction in the menu. Its
+endpoint is exactly the reserved record and is
+still earlier, with escape. Thus at each unreserved
+index the starting record can be chosen independently.
+This uses only the same decoder list and leaves
+the specified anchor programs intact.
+\end{proof}
+
+The algebraic systems in this theorem are over the
+given field. In particular they separate availability
+of a rational point in a bridge fibre from consistency
+of the choices at different indices.
+
+\subsection{A finite test over the split real torus}
+
+\begin{thm}\label{apg:real}
+Suppose the torus is split over $\R$ and the input
+$x,s_0,e$ is algebraic in split coordinates. Under
+$r<\sigma+\rho$, the existence of a real code with at
+most $c$ decoders and finitely many anchor programs is
+decidable by finitely many real polynomial systems.
+The stricter finite-seed convention is also decidable.
+There is a uniform menu bound
+\[
+                     H^2+H,qquad
+           H=2\operatorname{lcm}_{a\in\Lambda}\operatorname{den}(a).
+\]
+Only $H$ bridge types and $H$ anchor programs are needed.
+Every successful case admits a code over the real
+algebraic numbers.
+\end{thm}
+
+\begin{proof}
+Over $\R$ each chart can use stride two. On one
+parity interpret the rational weights by positive
+powers of the positive split coordinates of
+$e^{j-v}$. This evaluates the common character
+cover coherently. The diagonal factors
+$(e^2)^{-\beta_i}$ belong to $\R$ and yield the
+required affine update, regardless of the
+denominators of the weights. An existing program
+can be split into the two subclasses modulo twice its
+stride. Relative to a base in one subclass the
+original stride factors are raised to even powers
+and agree with the positive-root convention. Extend
+each subclass to its parity by moving its base seed
+to $v=-2$ or $v=-1$.
+The same observation normalizes the seeds of the
+fixed templates in Lemma~\ref{sl:ancestor}.
+For the bridge test, $aH$ is an even integer, so the
+specified $H$ works for all charts. We use positive
+rational powers to interpret $z^{aH\beta_i}$ along
+$z=e^n$ throughout this proof. Equivalently the
+target monomial is $((e^H)^{a\beta_i})^n$ with
+the inner power taken positively.
+
+Fix a source residue, anchor parity, slope, choice
+of decoder slots and chart dimension. Regard the
+decoder coefficients, $A,U,w$ as real parameters.
+First eliminate $y$ in the bridge test, using
+formal variables for the source monomials
+$z^{H\alpha}$, $\alpha\in S$, and for the target
+monomials $z^{aH\beta_i}$. Keep these formal
+variables independent during elimination. Source
+coefficients include the known $s_u^\alpha$.
+Write nonzero denominator conditions as polynomial
+inequalities. Real quantifier elimination gives a
+Boolean combination of signs of polynomials in
+these formal monomial variables and the real
+parameters.
+
+After substitution at $z=e^n$, each such polynomial
+is a finite sum of positive bases to the $n$th
+power, with real parameter coefficients. Its eventual
+sign is the sign of the coefficient of the largest
+base with nonzero coefficient, or zero if all vanish.
+Collect equal bases first. Thus the eventual bridge
+test is semialgebraic in the parameters for each
+ordering and equality pattern of its exponents.
+On each source residue an existing finite collection
+of bridges that covers the tail must have at least
+one bridge succeeding eventually. Keep just one
+such bridge per residue.
+
+For completeness the exponent patterns themselves
+give an effective finite catalogue. Include both
+the exponents occurring in the bridge elimination
+and the comparisons for the chart identity
+\eqref{apg:chart}, including its substituted
+denominator. These are finite lists of affine
+rational expressions in the weights, valued in
+$L_\Q$. On the split torus let
+\[
+                  \ell_e(\alpha)=\log|e^\alpha|.
+\]
+It is injective on $L_\Q$: a rational exponent of
+absolute value one would give a nonzero integral
+character trivial on a positive power of $e$.
+Equality of bases is therefore vector equality of
+exponents, and their order is comparison by
+$\ell_e$. Enumerate the candidate ties and strict
+orders. The ties are rational linear equations in
+the weight rows. After solving them, their free
+variables are independently chosen vectors of
+$L_\Q$. The strict orders impose rational linear
+inequalities on their images under $\ell_e$.
+The set $\ell_e(L_\Q)$ is dense in $\R$, so feasibility
+of the strict inequalities over real free variables
+is equivalent to feasibility by rational weight
+rows. Fourier--Motzkin elimination reduces this
+test to signs of rational linear combinations of
+the logarithms of the absolute step coordinates.
+Clear the rational denominators and compare products
+of positive algebraic numbers to decide those signs.
+For each feasible pattern one may enumerate rational
+weight rows until a representative is found.
+
+For a retained weight pattern, impose the chart
+coefficient identities and the eventual bridge
+sign conditions just obtained. They are real
+polynomial equations and inequalities with
+algebraic coefficients, with the decoder parameters
+shared across all residues. A finite geometric
+seed fibre can be imposed as an additional
+condition. Its equations depend only on the chart
+collision pattern, and fibre dimension at most zero
+is an effective constructible test over the
+algebraic closure. For real parameters express its
+complex quantifiers with real and imaginary
+coordinates. Thus the stricter convention is
+covered by the same decision. This finishes the
+finite enumeration of simultaneous systems.
+
+A nonempty real coefficient system with algebraic
+input has a real algebraic solution. At each late
+algebraic orbit point, a nonempty real bridge fibre
+with those parameters likewise has a real algebraic
+point, which can be selected by real algebraic
+sampling. The initial tail can be bounded by
+comparing the finitely many exponential sums with
+their largest nonzero terms.
+
+There is one retained bridge per residue and hence
+at most $H$ anchors. With stride two, $N$ such anchors
+can be reserved disjointly in modulus $2N$. Each
+bridge uses at most $N$ adjustments and each anchor
+uses one stride map, giving the stated bound.
+\end{proof}

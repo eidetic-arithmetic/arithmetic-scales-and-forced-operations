@@ -1,0 +1,385 @@
+\section{The sharp extra width for vector resets}\label{vr:section}
+
+\begin{thm}\label{vr:sharp}
+For every $m\ge2$ there is a vector Laurent observation over
+$\Q$ with output affine span of dimension $m$ and the following
+widths for polynomial decoding of degree at most two.
+With a finite decoder list its minimum width is $d=10m^2$.
+With one decoder and one arbitrary affine instruction the minimum
+width is exactly $d+m$. A single instruction of rank $d$ attains
+this width. At width $d+m$ a single decoder is impossible with
+any finite menu of invertible affine instructions.
+\end{thm}
+
+The excess $m$ attains the full output-span bound of
+Theorem~\ref{oi:reset}. The degree is fixed throughout.
+
+\subsection{The observation and its leading forms}
+
+Put $n=10m$ and use $m$ independent character blocks with bases
+$A_l,B_{l1},\ldots,B_{l,n-1}$, $1\le l\le m$. Put $B_{l0}=0$
+and $\delta_{li}=A_l/2+B_{li}$. The $d$ vectors $\delta_{li}$
+are independent. Take the step and observations
+\[
+ e^{A_l}=-p_l,\qquad e^{B_{li}}=q_{li},\qquad
+ x_l(z)=z^{A_l}P(1,z^{B_{l1}},\ldots,z^{B_{l,n-1}}),
+ \qquad P(X)=\sum_i X_i^2+\Bigl(\sum_i X_i\Bigr)^2 ,
+\]
+where all the primes $p_l,q_{li}$ for $i>0$ are distinct
+and $q_{l0}=1$. The initial point is $1$. Absolute prime
+valuations give density for the powers of every nonzero
+power of $e$. Each block has all the exponents
+$\delta_{li}+\delta_{lj}$. These generate the character
+lattice and the map $x$ has dense image in $\A^m$,
+since each component is nonconstant in an independent
+set of variables. In particular its output affine
+span has dimension $m$. The absolute values of the
+observations strictly increase along the orbit.
+
+The rank lower bound is $d$ by Theorem~\ref{ts:main}.
+At index $j=2u+t$, $t=0,1$, store
+$y_{li}=p_l^u q_{li}^j$. The two decoders have components
+$(-p_l)^tP(y_{l0},\ldots,y_{l,n-1})$. The step of stride
+two multiplies coordinate $(l,i)$ by $p_l^{-1}q_{li}^{-2}$.
+For the one-decoder upper bound use the record at the
+least even index $k\ge j$ in these $d$ coordinates,
+and add the $m$ differences
+$x_l(e^j)-P(y_{l0},\ldots,y_{l,n-1})$.
+Add the differences in the readout. The instruction
+applies the stride-two multipliers and zeros the
+differences, reaching $k-2<j$.
+
+\begin{lem}\label{vr:leading}
+Suppose a quadratic vector decoder $G$ on $d+s$
+coordinates has a rational affine monomial chart for
+$x(e^t z)$ with $0\le s\le m$. Write its nonconstant
+part as $\sum_{j=1}^h v_j z^{\beta_j}$, with distinct
+nonzero weights and rational independent vectors $v_j$.
+A weight equal to $\delta_{li}$ will be called a pure
+axis of its block. Even after excluding any $s$ pure
+axes, there is a rational linear subspace $W$ spanned
+by a selection of pure axes, with at least $n-4s$
+selected axes per block and
+\[
+                         \dim W\ge d-2ms-2s .
+\]
+In the coordinates $u_{li}$ along the selected vectors,
+the quadratic part of $G_l$ on $W$ is
+$(-p_l)^t P((q_{li}^t u_{li})_i)$, with zeros in the
+unselected positions. If a quadratic polynomial $D_{li}$
+has chart value $(e^tz)^{2\delta_{li}}$, its quadratic
+part on $W$ is $e^{2t\delta_{li}}u_{li}^2$ for that
+selected axis, and zero if it is unselected.
+\end{lem}
+
+\begin{proof}
+Compare coefficients and send the coordinate unit rows
+in $\Q^h$ to the $\beta_j$. This linear map has rank
+$d$ and its integral kernel $K$ has rank $h-d\le s$.
+Choose a row $u_i$ of total degree at most two representing
+each $2\delta_{li}$ in one block. These $n$ rows are
+independent. The exponent $\delta_{li}+\delta_{lj}$
+shows that $\delta_{li}-\delta_{lj}$ lies in the integral
+image, so the residues of the $u_i$ modulo two belong
+to one affine coset of the reduction of $K$.
+
+A nonzero residue has only one representative of degree
+at most two, and zero residue gives twice a unit row.
+If all residues were nonzero, they would lie in a binary
+linear space of dimension at most $s+1$. Choose a basis
+among these residues. Their supports, each of size at
+most two, would contain the support of every $u_i$.
+This contradicts independence, since $n>2(s+1)$.
+The coset therefore contains zero. Apply the same support
+bound inside the reduction of $K$ to see that at most
+$2s$ of the independent rows are impure. Thus each block
+has at least $n-2s$ pure axes.
+
+Keep the pure axes left after the indicated exclusions
+as candidates, and append the point $0$ to all the
+weights. Their space of affine relations has dimension
+$h-d\le s$. An assignment of values to these points is
+affine precisely when it satisfies these relations.
+Set the values off the candidates to one. Assign
+nonnegative values to the candidates satisfying the
+relations. The constant assignment is feasible, and
+a feasible assignment with smallest positive support
+on the candidates has at most $s$ positive entries.
+Indeed dependence of the corresponding columns in the
+relation matrix allows a move to zero at another entry
+without leaving the nonnegative orthant. The affine
+function obtained is $1-\ell$, since its value at
+$0$ is one. Its zero set on the weights selects the
+axes for $W$. The other weights have strictly positive
+values. Perturb $\ell$ preserving these conditions so
+that $\ell(\delta_{li})\ne1$ for any unselected
+$\delta_{li}$. Independence of all the $\delta_{li}$
+makes each forbidden equality proper.
+
+In the chart identity replace $z^\eta$ by
+$\tau^{-\ell(\eta)}z^\eta$ and multiply by $\tau^2$,
+using a common positive multiplier on the orders
+if necessary. On the decoder side the orders are
+nonnegative, with order zero given by the quadratic
+part on the selected axes. The pure powers on the
+observation side have distinct characters and
+nonzero coefficients. They force
+$\ell(\delta_{li})\le1$ for every $l,i$, strictly
+for unselected axes. Comparing order zero proves the
+claim for $G$ and for each $D_{li}$. The dimension
+bounds count the exclusions and the at most $s$
+additional deleted axes.
+\end{proof}
+
+Two charts for one quadratic decoder on $d+s$ coordinates,
+$s\le m$, must have the same index parity. Apply
+Lemma~\ref{vr:leading} to each. Their spaces have a
+nonzero rational intersection because
+$d>4ms+5s$. On a nonzero vector in the intersection
+at least one block is nonzero. Positive definiteness
+in that component forces the corresponding signs of
+the two readouts to agree. This proves the assertion
+about invertible menus in Theorem~\ref{vr:sharp} by
+Theorem~\ref{fc:cover}, since both parities have positive
+density.
+
+\subsection{Sparse depths for a single instruction}
+
+We record the extraction needed for records that
+reach the stable space through singular steps. For an
+invertible affine map $B$, write $B_s,B_u$ for its affine
+semisimple and unipotent parts as in \S\ref{oi:extract}.
+Put $\epsilon_B=0$ if $B_u=1$, and $\epsilon_B=1$
+otherwise.
+
+\begin{lem}\label{vr:align}
+Let $x$ be the observation above. Suppose on an infinite
+set of indices $j,n_j\to\infty$ there are identities
+\[
+                   R(B^{n_j}w,z_j)=x(e^j),
+                     \qquad z_j\in\Q^k ,
+\]
+where $w$ and the polynomial vector $R$ are fixed over
+$\Q$. If $k+\epsilon_B<m$, an infinite subset lies on
+a rational line of positive slope in $(n_j,j)$.
+\end{lem}
+
+\begin{proof}
+Let $\lambda$ list the eigenvalues of the linear part
+of $B$. Pass to a residue of $n_j$ so that $\lambda^{n_j}$
+lies in a translate of the connected torus closure of
+powers of a fixed power of $\lambda$. Write its
+dimension as $D$. If the pairs $(\lambda^{n_j},e^j)$
+are dense in the product with the observable torus,
+the pairs $(\lambda^{n_j},x(e^j))$ have closure of
+dimension $D+m$. The formula for $B^{n_j}w$
+uses only the eigenvalue powers and, when $B_u\ne1$,
+one additive variable $n_j$. The displayed readouts
+then bound this dimension by $D+k+\epsilon_B$,
+a contradiction.
+
+Thus a nonzero Laurent equation on the connected
+product vanishes on the pairs. Apply the minimal
+vanishing block argument of \cite[Lemma~2.1]{Orbit}
+to the two integer variables. It works with the two
+different bases here. Each term is a constant times
+a multiplicative character of $\Z^2$. In each block
+there are finitely many possible ratio values, and
+a class with fixed ratios lies in a lattice coset
+on which the equation holds. A rank-two coset would
+be dense in the product, since the two power variables
+vary independently and the torus is connected. Thus
+the infinite class lies on a line. Escape of both
+indices gives positive slope.
+\end{proof}
+
+We also use the following consequence of a line.
+Suppose that for infinitely many $q$,
+\begin{equation}\label{vr:line}
+ Y(q)=B^{n_0+Hq}w,\qquad
+           G(Y(q))=x(e^{t+a'q}),\qquad H,a'>0 ,
+\end{equation}
+with $G$ quadratic and all displayed data rational.
+After taking a subprogression, every identity in
+polynomial functions of $Y(q)$ and the orbit characters
+that holds for infinitely many $q$ persists as an
+exponential polynomial identity. Indeed kill torsion
+in the group of bases and use the zero theorem for
+nondegenerate exponential polynomials. In this
+algebraic setting the latter follows by choosing an
+odd unramified prime of the number field at which
+all bases are units. After a further progression
+they lie in $1+p\mathcal O$ and their powers are
+$p$-adic analytic in the progression parameter.
+Infinitely many integer zeros have an accumulation
+point, so the analytic function vanishes identically.
+Independence of polynomial multiples of distinct
+exponentials on that progression gives the assertion.
+
+As in \S\ref{oi:extract}, project the rational span of
+the multiplicative group of bases onto $L_\Q$, sending
+$[e^\alpha]$ to $\alpha$, using Galois averaging. Set the
+additive parameter to zero and send each exponential
+base to the corresponding monomial with exponents
+divided by $a'$. The result is a rational affine chart
+$Y(z)$ for $G$ at index $t$, with weights
+$H\operatorname{proj}([\lambda_i])/a'$. Rationality of
+the chart vectors follows by grouping all spectral
+spaces with the same projected weight. Since the
+observable torus is split, each such group is defined
+over $\Q$. The chart belongs to the Zariski closure
+of the projected records in \eqref{vr:line}, by
+applying the same exponential identity argument to
+polynomials vanishing on those records. It suffices
+to use rational coefficients since the records are
+rational. Its
+dimension is $d$, since its active weights must span
+$L_\Q$ by the support.
+
+If the space of $Y$ has dimension $d+s$, at most
+$s$ active weight groups have dimension greater than
+one, since there are at least $d$ active groups.
+Exclude their pure axes in Lemma~\ref{vr:leading}.
+The resulting $W$ is invariant under the linear part
+of $B$, which scales each selected axis by a nonzero
+rational eigenvalue. In particular at $s=0$ the
+existence of one such chart forces $B_u=1$. All $d$
+linear eigenvalues must be distinct and nontorsion
+since their projected weights are independent.
+Together with the homogenizing coordinate they give
+$d+1$ distinct eigenvalues.
+
+Finally, for every pure vertex there is a quadratic
+$D_{li}(Y)$ whose value on \eqref{vr:line} is
+$e^{(t+a'q)2\delta_{li}}$. Use the values
+$G_l(B^{Hh}Y(q))$ for $0\le h<|\supp x_l|$.
+The shifts multiply each support term by successive
+powers of the distinct rational numbers
+$e^{a'\alpha}$. Invert the resulting Vandermonde
+matrix to extract the vertex, including its nonzero
+coefficient. This constructs $D_{li}$ over $\Q$
+and gives its chart value in Lemma~\ref{vr:leading}.
+
+\subsection{The lower bound with singular steps}
+
+\begin{proof}[Proof of the remaining assertion of Theorem~\ref{vr:sharp}]
+Suppose one quadratic decoder $F$ and one affine
+instruction suffice on $r<d+m$ coordinates. The case of an
+invertible instruction was already proved. Decompose
+the register space rationally into the stable affine
+image and its nilpotent complement. In the resulting
+coordinates the instruction is $(Y,Z)\mapsto(A_sY,NZ)$,
+where $A_s$ is invertible affine and $N$ nilpotent.
+Write $B=A_s^{-1}$. The stable dimension is $d+s$
+with $s\ge0$ by Theorem~\ref{ts:main}, since infinitely
+many parent records lie there. The nilpotent dimension
+is $k$, so $s+k<m$.
+
+Follow the instruction backward in the index until the
+first record in the finite prefix. The stable projection
+of each record is $B^{n_j}w$ for a seed $w$ in a finite
+list, and $n_j\to\infty$ by escape. Apply
+Lemma~\ref{vr:align} on any infinite family of stable
+records, with no $Z$ variable and $R(Y)=F(Y,0)$.
+It gives a chart for this decoder at an index of that
+family's parity after retaining a parity class.
+Both parities cannot occur infinitely often on the
+stable space by Lemma~\ref{vr:leading} and the
+intersection argument following it. Thus every
+sufficiently late stable record has one fixed parity.
+The same extraction shows $\epsilon_B=0$ if $s=0$.
+
+Choose infinitely many opposite-parity indices $j$.
+Take a fixed number $h_0$ of parent steps killing the
+nilpotent part. Their ancestor indices $j'$ escape and
+have the stable parity. Put
+$G(Y)=F(A_s^{h_0}Y,0)$. After fixing a seed, apply
+Lemma~\ref{vr:align} to $G(Y)=x(e^{j'})$, and then
+to $F(Y,Z)=x(e^j)$. The second use is valid since
+$k+\epsilon_B<m$: if $s=0$ then $\epsilon_B=0$,
+and otherwise $k\le m-2$. After passing to one common
+line parameter we have \eqref{vr:line} and
+$j=j_0+a q$, $a>0$, with $j'=t+a'q$.
+Let $\overline V\subset\mathbf P^r$ be the projective
+closure of these opposite-parity records. Its dimension
+is at least $d$, since the chart for $G$ belongs to
+the closure of their stable projections.
+
+Use the invariant space $W$ for $G$ and the polynomials
+$D_{li}$ just constructed. View $\mathbf P(W)$ as
+the subspace at infinity with $Z=0$. Each block has
+selected coordinates. For a selected $(l,i)$ let $\lambda_{li}$
+denote the rational scale of the linear part of $B$.
+Since $G=F\circ(A_s^{h_0},0)$, the quadratic part of
+$F_l$ there is obtained from that of $G_l$ by scaling
+the selected variables by $\lambda_{li}^{h_0}$.
+In particular the pure square coefficients of
+$F_l$ on $W$ are
+$P_{ii}e^{2t\delta_{li}}\lambda_{li}^{2h_0}$,
+where $P_{ii}$ is the coefficient of $X_i^2$ in $P$.
+
+For each block we now obtain one nonzero homogeneous
+equation on its selected coordinates at
+$\overline V\cap\mathbf P(W)$. Write $U=F_l(Y,Z)$
+and $D_i=D_{li}(Y)$ for this block. At the selected
+actual records the value of $U$ is $P(T_i)$ for some
+square roots $T_i$ of the target vertex values.
+One can take the common square root of $(-p_l)^j$
+times $(q_{li}^j)_i$. By the linear relation of the
+indices these roots satisfy
+\[
+                         T_i^{2a'}=c_i D_i^a
+\]
+for nonzero rational constants $c_i$. Eliminate the
+$T_i$ by taking the product
+$\Phi(U,D)=\prod (U-P(T_i))$ over all root choices.
+It is a polynomial over $\Q$ by symmetry, monic of
+degree $M=(2a')^n$ in $U$. Giving $U$ weight $a$
+and each $D_i$ weight $a'$ makes it homogeneous of
+weight $aM$. It vanishes after substitution at the
+actual records.
+
+If $a<a'$, the greatest ordinary degree term is
+$U^M$. Upon substitution and homogenization it
+restricts to $F_{l,2}^M$ on $W$, which is nonzero by the
+selected pure square coefficients. If $a>a'$, the
+greatest ordinary degree part is the constant term
+in $U$. After quadratic-part substitution on $W$
+it is nonzero: each factor $P(T_i)$ has at least one
+selected pure square monomial with nonzero coefficient.
+This is a polynomial identity check over the cover
+with powers $u_{li}^{1/a'}$. Unselected variables
+specialize to zero.
+
+If $a=a'$, form the product using the simpler equations
+$T_i^2=c_iD_i$ with
+$c_i=e^{(j_0-t)2\delta_{li}}<0$,
+as $j_0-t$ is odd. This product is ordinarily
+homogeneous. In every factor after quadratic-part
+substitution, the coefficient of a selected
+$u_{li}^2$ is
+\[
+                    P_{ii}e^{2t\delta_{li}}
+                            (\lambda_{li}^{2h_0}-c_i)\ne0 .
+\]
+Thus the leading equation is again nonzero on $W$.
+In every case the asserted equation on the intersection
+comes from homogenizing $\Phi(F_l,(D_{li})_i)=0$.
+The computed nonzero restriction ensures that the
+indicated degree really is the leading degree.
+
+The $m$ equations use disjoint blocks of coordinates
+on $W$. Each cuts out a hypersurface in its block
+over $\C$, so their joint projective zero locus in
+$\mathbf P(W)$ has dimension at most $\dim W-1-m$.
+On the other hand the projective intersection theorem
+gives
+\[
+            \dim(\overline V\cap\mathbf P(W))
+               \ \,\ge\,\ d+(\dim W-1)-r
+               \ >\ \dim W-1-m .
+\]
+The right side of the lower bound is nonnegative by
+the number of selected axes. This contradiction
+proves the exact lower bound.
+\end{proof}

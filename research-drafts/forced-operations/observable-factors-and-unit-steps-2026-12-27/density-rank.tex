@@ -1,0 +1,134 @@
+\section{The rank of an instruction used with positive frequency}
+\label{dr:section}
+
+The static width in Theorem~\ref{ts:main} may be far
+below the minimum $r_0$ for an update. For occurrences
+of positive upper density we can often replace that
+bound by the full update cost. Upper density refers to
+the original positive indices.
+
+\begin{thm}\label{dr:rank}
+In a code satisfying the conclusions on index lines
+of Theorem~\ref{sl:main}, every affine subspace containing
+records at a set of positive upper density of indices
+has dimension at least $r_0$. Every fixed word occurring
+with positive upper density has rank at least $r_0$.
+
+In particular, if
+\[
+                         r=r_0<\sigma+\rho ,
+\]
+then arbitrary finite menus, including singular maps,
+have exactly the decoder criterion of
+Theorem~\ref{fc:cover} over $k$. The original code
+uses singular steps only with density zero, and all
+but a set of density zero of its records have charts
+at their own indices with their own decoders.
+There is no restriction on the seed fibres.
+\end{thm}
+
+We use the following local form of the path estimate.
+\begin{lem}\label{dr:path}
+Fix a finite list of affine spaces of dimensions below
+$r_0$. On any sufficiently long path of the code in the
+tail of distinct readings, the fraction of visits in
+their union is less than any prescribed $\varepsilon>0$.
+The length threshold is uniform in the path.
+\end{lem}
+\begin{proof}
+Otherwise select visits in one space $W$ occurring with
+a fixed positive proportion on arbitrarily long paths.
+Use the path proof of \cite[Theorem~1.1]{Orbit} as in
+Lemma~\ref{fc:select}. In the
+\orb{370}{dimension argument} initialize the variety
+at $W$ instead of affine space. This keeps every selected
+point at initialization, and each subsequent cut, including
+a drop to the image closure when the image is contained
+in the current variety, stays inside $W$. The argument
+gives an invariant variety in $W$, a selected $k$-record
+$y$ of index $t$ on it, its decoder $F$, and an affine
+word $C$ invertible on the span of the variety, with
+\[
+                       F(C^n y)=x(s_t e^{hn})
+\]
+as cleared identities for $n\ge0$ and $h\ne0$. The
+affine span of the forward orbit of $y$ is defined over
+$k$, contained in $W$, and preserved bijectively by $C$
+by injectivity and dimension. Apply the extraction of
+\S\ref{oi:extract} on this smaller span, dividing the
+projected weights by $h$. We obtain a chart over $k$ of
+width below $r_0$, impossible by the character test
+of \cite[Theorem~4.1]{Orbit}. Indeed a single chart
+gives all translates over split coordinates, and its
+weights have the required Galois action.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dr:rank}]
+We first bound the total load of a family of paths.
+Let $\Lambda$ contain the slopes for all depths and
+one, and let $B\ge1$ bound the absolute intercepts
+on the one-step lines. For a fixed $l$, on all
+sufficiently late paths of $l$ visits starting at $j$
+every visited index $t$ satisfies
+\begin{equation}\label{dr:load}
+                     |t-a j|\le Bl
+                         \qquad(a\in\Lambda).
+\end{equation}
+Indeed compose the one-step lines. All their slopes are
+at most one. A composition used infinitely often agrees
+with one of the lines at that depth, by intersection at
+infinitely many indices. Discard the finitely many
+exceptional starts for this $l$. For fixed $t$ the
+number of possible starting integers is therefore
+at most $Cl$ with $C$ independent of $l$, for instance
+$|\Lambda|(2B/\min\Lambda+1)$. A path uses $t$ at
+most once.
+
+Suppose records in $W$ of dimension below $r_0$ occur at
+least $\delta N$ times for arbitrarily large $N$ on
+the first $N$ indices. Include $W$ and its forward
+images by all finite words in a countable list, and
+let $U_m$ be the union of its first $m$ members.
+Each space still has dimension below $r_0$. On a
+common subsequence of the stated $N$, the frequencies
+of the $U_m$ have limits $p_m$ for every $m$. Choose
+$m$ with
+\[
+                 \sup_i p_i-p_m<\delta/(4C).
+\]
+Now choose $l$ large enough in Lemma~\ref{dr:path}
+for $U_m$ and $\varepsilon=1/2$. For this \emph{fixed}
+$l$ choose $i\ge m$ including all word images of
+length below $l$. From at least $\delta N-O_l(1)$
+starts in $W$ we have paths of $l$ visits satisfying
+\eqref{dr:load} in the tail. All their visits are in
+$U_i$. At least half are outside $U_m$. Counting
+these visits first with and then without multiplicity
+gives
+\[
+                (l/2)(\delta N-O_l(1))
+                      \le Cl\big((p_i-p_m)N+o(N)\big),
+\]
+a contradiction. The finite truncation before choosing
+$l$ is essential since the menu may have exponentially
+many words of length $l$.
+
+For a fixed word occurring with positive upper density,
+its endpoints still have positive upper density by the
+same load bound at fixed length. Apply the first
+conclusion to its affine image. At $r=r_0$, the finite
+menu therefore has singular steps on a set of density
+zero. Cut those steps and the finitely many steps
+leaving the tail. The forest estimate in
+Lemma~\ref{fc:select} and Theorem~\ref{fc:cover} give
+the assertions.
+\end{proof}
+
+For example the vector versions of
+Theorem~\ref{ug:gap} satisfy the strict inequality
+at their minimum, since $\sigma\ge n$, $\rho=n$ and
+$n+D+\lceil D/2\rceil<2n$. Hence even when the
+static bound has an arbitrarily large deficit, the rank
+paid at positive frequency can be the entire dynamic
+minimum. The same proof applies to any field of
+definition in the convention of \S\ref{oi:main}.

@@ -1,0 +1,337 @@
+\section{Simultaneous phases for norm replacements}\label{np:section}
+
+The saturation argument uses the free part of the
+multiplicative group. Over a fixed field, replacing an
+eigenvalue orbit by a full set of roots of its norm
+also requires a simultaneous calculation on roots of
+unity. Let $K$ be a number field and assume the step
+torus is split over $K$. Start from a passing spectrum
+over $K$ in Theorem~\ref{us:criterion}. Its orbits have
+sizes $t_i$ and norms $N_i\in K^*$. We ask whether
+replacing the $i$th orbit by the roots of
+\[
+                          X^{t_i}-\zeta_iN_i,
+                          \qquad \zeta_i\in\mu(K),
+\]
+preserves the represented monomials or packet ratios,
+using the same total multiplicities in each orbit.
+The roots may be assigned afresh for every represented
+monomial. The resulting spectrum is stable over $K$
+and uses at most the original number of registers.
+
+For a polynomial monomial with totals $U_i$ in the
+orbits, let $m$ be the least common multiple of the
+sizes of the used orbits. For a ratio of two packet
+monomials take $U_i$ to be the signed differences of
+their totals and take $m$ over the union of the two
+sets of used orbits, even when some $U_i$ are zero.
+The empty least common multiple is one. In either
+case write $a=e^\alpha$ for its required value.
+
+\begin{prop}\label{np:phases}
+The norm replacement preserves the chosen polynomial
+monomials, or the chosen rational packet, if and only
+if the following finite system has a solution in
+$\mu(K)$, one equation per monomial or per pair of
+packet monomials:
+\begin{equation}\label{np:system}
+                \prod_i \zeta_i^{mU_i/t_i}
+                     =\rho,\qquad
+                \rho=a^m\Big/\prod_i N_i^{mU_i/t_i} .
+\end{equation}
+Orbits absent from a row are omitted from its product.
+Each $\rho$ lies in $\mu(K)$.
+\end{prop}
+\begin{proof}
+Take norms from a common finite Galois extension
+$E/K$ of degree $n$. The norm of any member of orbit
+$i$ is $N_i^{n/t_i}$, so the given relation implies
+$\rho^{n/m}=1$. After choosing one root in each new
+orbit, a monomial using that orbit can change its
+value by any factor in $\mu_{t_i}$, by changing just
+one occurrence. Thus the values of one monomial run
+through a coset of $\mu_m$, proving the polynomial
+case by taking $m$th powers.
+
+For a rational packet, write $a_j$ for the required
+values relative to its representative and $m_j$ for
+the least common multiple for term $j$. Divide the
+possible values of term $j$ by $a_j$. This gives a
+coset of $\mu_{m_j}$. The packet works precisely
+when all the cosets meet. A pair meets exactly when
+the equation in \eqref{np:system} holds with
+$m=\operatorname{lcm}(m_j,m_k)$ and $a=a_j/a_k$.
+Pairwise intersection is sufficient here. After
+dividing by the representative of one coset, all
+cosets that meet it lie in the finite cyclic group
+$\mu_{\operatorname{lcm}_j m_j}$. The assertion is then
+the Chinese remainder theorem for congruences with
+possibly noncoprime moduli. Selecting one monomial
+of the required value for each term gives the same
+Laurent tuple on the new packet.
+\end{proof}
+
+The system can be solved by Smith form. Choose a
+projection $\epsilon:K^*\to\mu(K)$ that is the
+identity on the torsion, using the free quotient of
+\S\ref{ss:index}. In terms of adjusted phases
+$\eta_i=\epsilon(N_i)\zeta_i$, the right side of
+\eqref{np:system} becomes $\epsilon(a)^m$. Thus
+the norm magnitudes enter the existence question
+only through the required multiplicities and the
+torsion phases of the step values. A compatible
+lift on $\Gamma_K$ permits choosing $\epsilon$
+trivial on the step, and all these equations then
+have the solution $\eta_i=1$.
+
+\begin{cor}\label{np:hall}
+Suppose the common splitting group is solvable and
+$|\mu(K)|$ is squarefree. All the prescribed rows
+can then be retained by norm replacement. In
+particular this holds over a real number field with
+solvable common splitting group.
+\end{cor}
+\begin{proof}
+Treat each prime $p$ dividing $|\mu(K)|$ separately.
+Fix a Hall $p'$-subgroup $Q$ of the common splitting
+group. It is transitive on any orbit of size prime
+to $p$. Indeed, for a stabilizer $H$ of such an
+orbit of size $t$, the $p$-part of $|H|$ is the full
+$p$-part of the group order. Counting $QH$ gives
+$|Q\cap H|\ge |Q|/t$, and divisibility by the
+$p'$-part of $|H|$ gives the reverse inequality.
+Therefore if $m$ is prime to $p$, taking the norm
+over $Q$ gives $\rho^{|Q|/m}=1$, so the $p$-part of
+$\rho$ is trivial. Leave the $p$-parts of the norms
+unchanged for all orbits with size prime to $p$.
+
+For all other orbits remove the $p$-part of the
+torsion phase of their norms. If $p\mid m$, the
+$p$-part of $\epsilon(a)^m$ is trivial by the
+squarefree hypothesis. The prime-to-$p$ orbit sizes
+in this row have $p\mid m/t_i$, so their phases make
+no contribution either. This solves all rows for
+this prime. Combine the adjustments over the primes.
+\end{proof}
+
+\input{norm-digits}
+
+\begin{cor}\label{np:solvable-test}
+At fixed width and decoder degree over a split step,
+existence of a program
+whose passing spectrum has solvable splitting group
+is decidable. No lift of the step on $\Gamma_K$ is
+required.
+\end{cor}
+\begin{proof}
+Choose a section $s:\mathcal U_K\to K^*$ of the free
+quotient and a retraction $\rho:\mathcal U_K\to\Gamma_K$
+as in Theorem~\ref{ss:degrees}. In each orbit replace
+the free class of its norm by $\rho([N_i])$, keeping
+its original torsion phase. An exact relation gives
+$m[a]=\sum_i(mU_i/t_i)[N_i]$ on the free quotient.
+The retraction preserves $[a]$, since $a=e^\alpha$.
+Thus this change of free parts preserves the
+right sides of \eqref{np:system}. Theorem~\ref{nd:all}
+gives full norm-root blocks with the new free parts
+and adjusted phases, retaining the required monomials
+or ratios. Conversely a full norm-root spectrum
+has solvable splitting group. After adjoining the
+necessary roots of unity its splitting group is
+abelian by Kummer theory, and the cyclotomic base
+extension is abelian.
+
+For the finite search, enumerate the block sizes
+$t_i$ with sum at most the width and the phases
+$\eta_i\in\mu(K)$ of their adjusted norms. Write the
+free parts as $t_i\gamma_i\in\Gamma_K$. Extend the
+chosen section to the lattice generated by these
+weights, by taking roots in adapted bases. The roots
+of the $i$th adjusted norm then have free part
+$\gamma_i$ and phases the $t_i$th roots of $\eta_i$.
+For each list of nonnegative multiplicities of
+total degree at most the bound, its possible phases
+are a fixed product of these root phases times
+$\mu_m$. There are finitely many. Multiply by the
+known phase of $e^\alpha$ when forming a shifted
+frequency in a cleared equation. Two shifted
+frequencies coincide precisely when their free
+values agree and their phases agree.
+
+The polynomial test chooses a representing pair of
+free value and phase for each support exponent. The
+rational test groups these pairs before solving the
+cleared linear coefficient equations, requiring a
+nonzero substituted denominator. The equalities
+and disequalities on the free values are the finite
+linear systems of Theorem~\ref{ss:degrees}. The Smith
+test there decides whether each is attainable with
+$t_i\gamma_i\in\Gamma_K$. The finite phase labels
+are fixed during that test.
+\end{proof}
+
+There is also a bounded correction with no condition
+on the common splitting group. Choose a section of the
+torsion-free quotient of $K^*$ and extend it by taking
+roots on the finite-rank rational lattice needed for
+the normalized norm classes. In each replacement
+choose the root supplied by this section as the
+representative. Each required polynomial value or
+rational packet ratio then differs from its normalized
+product by a root of unity in $K$. An extra register
+with eigenvalue a generator of $\mu(K)$ corrects
+each term, at a degree increase of at most
+$|\mu(K)|-1$. Alternatively, one register for each
+nonidentity element of $\mu(K)$ corrects the terms at
+a degree increase of at most one.
+
+
+\section{A quintic obstruction to norm replacement}\label{no:section}
+
+\begin{prop}\label{no:petersen}
+Let $D=2869=19\cdot151$, $K=\Q(\sqrt D)$ and take the
+scalar step $e=-D$. There is a passing orbit of size
+fifteen for the observation $x(z)=z$ at polynomial
+degree ten over $K$. Replacing it by all fifteenth
+roots of its norm times any element of $\mu(K)$ fails
+at that degree, even if the monomial is chosen afresh.
+The step is primitive modulo roots of unity over $\Q$.
+\end{prop}
+\begin{proof}
+Let $r_0,\ldots,r_4$ be the roots of $X^5-X-1$ and
+put $\Delta=\prod_{j<k}(r_j-r_k)$, so $\Delta^2=D$.
+The polynomial modulo three is irreducible, and
+modulo two the factors are
+$(X^2+X+1)(X^3+X^2+1)$. Thus the Galois group is
+transitive of prime degree and contains a
+transposition, the cube of an element of type
+$(2,3)$. Such a group is $S_5$. Indeed the graph of
+the conjugates of the transposition is connected
+by primitivity, and its edge transpositions generate
+$S_5$. The group over $K$ is $A_5$.
+
+For two disjoint edges $jk,lm$ of the complete graph
+on the five indices, use the signed product
+\[
+              p_{jk,lm}=\operatorname{sgn}(i,j,k,l,m)
+                         (r_j-r_k)(r_l-r_m),
+\]
+where $i$ is the omitted index. The value is invariant
+under swapping the edges or reversing either edge.
+The fifteen pairings form one $A_5$-orbit with their
+given signs. Their values are distinct. The stabilizer
+of a pairing contains the Klein four group on its
+four indices. A larger stabilizer has possible orders
+$12,20,60$. Order twenty is impossible by simplicity
+of $A_5$, using the action on three cosets. A subgroup
+of order twelve containing this Klein group must fix
+the omitted index, since its orbits coarsen the
+four-point orbit and its order is not divisible by
+five. The three oriented pairings with the same
+omitted index sum to zero by the elementary
+four-point difference identity. They are nonzero,
+so the three-cycle in the index stabilizer does not
+fix the value. This excludes orders twelve and sixty.
+
+Each difference $r_j-r_k$ with $j<k$ appears in
+three pairings. With the edge endpoints in increasing
+order, seven of the fifteen signs are negative.
+Consequently the product of the entire orbit is
+$-\Delta^3$. The five pairs of edges
+\[
+       (01,23),\quad (02,14),\quad (03,24),\quad
+                         (04,13),\quad (12,34)
+\]
+all have positive signs and together use each edge
+once. Their product is $\Delta$, and the remaining
+ten factors have product $-\Delta^2=-D$. This
+monomial makes the original spectrum pass the
+polynomial test.
+
+Over the real field $K$ the norm can only be
+adjusted by $\pm1$. A monomial in the new fifteenth
+roots that has absolute value $D$ must have total
+multiplicity ten, since the norm has absolute value
+$|\Delta|^3$ and $D=|\Delta|^2>1$. Its fifteenth
+power is therefore positive. This cannot be the
+fifteenth power of $-D$. Finally $D$ is squarefree
+and has a prime valuation one, so $-D$ is primitive
+modulo roots of unity over $\Q$. Over $K$ the
+saturation contains a half of it modulo torsion,
+but $-D$ has no square root there.
+\end{proof}
+
+This is an obstruction to replacing a given spectrum.
+The observation $x(z)=z$ itself has the one-register
+program with eigenvalue $e$. Even the prescribed
+weight $1/10$ of the fifteen-element orbit can be
+carried here by the ten roots of $X^{10}+D$.
+The next construction separates the obstruction from
+this possible reduction in orbit size.
+
+\begin{prop}\label{no:twist}
+There are two size-fifteen orbits passing at degree
+twenty for a split rank-two step over the same $K$.
+The two norm weights each require an orbit of size at
+least fifteen. Full roots of the adjusted norms fail
+for these weights, even with new representing
+monomials.
+\end{prop}
+\begin{proof}
+Write $p_0$ for the pairing $(01,23)$ and choose
+$\eta=p_0+1308$. The prime $1973$ splits completely
+in the quintic splitting field. To see this, the
+five distinct roots modulo $1973$ are
+\[
+                         57,\ 516,\ 782,\ 921,\ 1670 .
+\]
+Fix an embedding at a prime over $1973$ in that
+order. The pairing values modulo $1973$ are all
+distinct, with $p_0\equiv665$. Lifting the roots
+modulo $1973^2$ gives
+\[
+               1931624,\ 2857420,\ 1632453,\ 1281398,\ 82563 .
+\]
+Thus $p_0+1308\equiv1279\cdot1973\pmod{1973^2}$.
+At this prime exactly this conjugate of $\eta$
+has valuation one, all others have valuation zero,
+and every pairing is a unit.
+
+For corresponding conjugates $\eta_j,p_j$ take
+the two orbits $X_j=\eta_j p_j$ and $Y_j=\eta_j^{-1}$.
+Their valuations distinguish the fifteen conjugates
+in each orbit: conjugating the prime makes any one
+of the corresponding conjugates the unique nonunit.
+Let $N=N_{K(p_0)/K}(\eta)$, and use the rank-two
+step $(N^{-1},-D)$ and $x(z_1,z_2)=z_1+z_2$.
+The two coordinates of the step are multiplicatively
+independent by the valuation at $1973$ and $D>1$.
+The first term is the product of all fifteen $Y_j$.
+The second is the product of $X_jY_j$ over the ten
+complementary pairings of Proposition~\ref{no:petersen}.
+Both monomials have degree at most twenty.
+
+The norms of the new orbits are $-N\Delta^3$ and
+$N^{-1}$. The valuation of $N$ at the indicated
+prime of $K$ is one, since it splits completely.
+Thus their norm weights have valuations $1/15$
+and $-1/15$. If an orbit of size $t$ carries either
+of these weights in the saturation calculation,
+the norm has valuation $\pm t/15$, so $15\mid t$.
+There is no smaller orbit of the same weight.
+
+For the proposed full-root replacements, the
+valuation at this prime requires any monomial giving
+$-D$ to use equally many roots of each norm.
+Their absolute values then force ten uses of each,
+since the $N$ factors cancel and $|\Delta|>1$.
+The fifteenth power of this monomial is positive,
+as it is the product of tenth powers of two real
+adjusted norms. This excludes $-D$ regardless of
+how the new monomials are assigned. The conclusion
+concerns the two prescribed weights. Other spectra
+can read these two step coordinates directly.
+\end{proof}
+
+The exact phase and quintic calculations are in
+\href{https://github.com/Jason1649/Math/blob/main/research/tensor-galois/forced-operations/norm_obstruction.py}{\texttt{norm\_obstruction.py}}.

@@ -1,0 +1,342 @@
+\section{How small can an image of a word be?}\label{ts:chapter}
+
+We give a lower bound on the rank of every instruction word
+used infinitely often, for arbitrary switching with singular
+steps. The same bound holds for the affine span of any
+infinite set of records, even one chosen with zero density.
+The invariant in the bound concerns one presentation of the
+whole family of translates. It requires no dynamics on the
+presenting coordinates.
+
+\subsection{A finite static problem}
+
+Use $z$ for the generic point of $T$ over $\C$. Work in a
+finitely generated field $K$ over $\C(T)$, allowing both
+transcendental and algebraic extensions. For
+$y_1,\ldots,y_a\in K$ write $W=\Span_\C(1,y_1,\ldots,y_a)$
+and $W^j$ for the span of products of $j$ elements of $W$.
+Use a second torus variable $t$, independent of $K$.
+Define $\sigma_b(x)$ to be the minimum $a$ such that
+\begin{equation}\label{ts:def}
+     B\ne0,\qquad B,\ Bx_1(tz),\ldots,Bx_n(tz)
+                        \in W^b\otimes_\C\C(t)
+\end{equation}
+for some $K,y_i,B$. In the polynomial version require
+$B=1$. Use infinity for an impossible test. The coefficients
+may depend rationally on $t$. In particular we do not
+assign a register to $t$.
+
+\begin{thm}\label{ts:main}
+The number $\sigma_b(x)$ is computable on algebraic input.
+It lies between $d$ and the geometric minimum for the
+corresponding dynamic problem. In any code with arbitrary
+switching and escape, every affine subspace containing
+infinitely many records has dimension at least $\sigma_b(x)$.
+More precisely, for such a set take its Zariski closure.
+One of its irreducible components supports \eqref{ts:def}
+with its actual coordinate functions, allowing an extension
+of the function field.
+
+Every fixed instruction word occurring at infinitely many
+positions therefore has rank at least $\sigma_b(x)$.
+If $r=\sigma_b(x)$, Theorem~\ref{fc:cover} gives the
+decoder criterion even with arbitrary singular menus.
+\end{thm}
+
+\begin{proof}
+First we give a uniform bound on the coefficients needed
+in \eqref{ts:def}. Write $P_0=Q$ for the primitive
+denominator and $P_1,\ldots,P_n$ for the numerators of
+$x$. Use one variable per monomial of degree at most $b$
+in the $y_i$ in each of $D_0,\ldots,D_n$, where $D_0$
+is to represent $B$. Use only a scalar in $D_0$ in
+the polynomial case, scaling to one at the end. There
+are at most $q=(n+1)\binom{a+b}{b}$ unknowns. The equations
+\[
+                P_0(tz)D_i-P_i(tz)D_0=0
+                           \qquad(1\le i\le n)
+\]
+use a finite-dimensional complex space of functions in
+$K$, spanned by $y^u z^\alpha$ for $\alpha\in S$ and
+$|u|\le b$. Taking a complex basis yields a linear
+system with entries supported on $S$ in $t$. The
+condition $D_0\ne0$ is failure of a further list of
+homogeneous linear equations with constant coefficients.
+Equivalently at least one such row increases the rank.
+If successful, maximal minors and a choice of one free
+coordinate give a solution with Laurent coefficient
+polynomials supported on $qS$, since $0\in S$. For
+polynomial decoding leave $D_0$ a nonzero scalar
+function of $t$ before division. The same rank argument
+shows that success for more than $Z(|qS|)$ distinct
+values $t=e^j$, $j\in\Z$, implies success generically.
+Indeed one nonzero minor witnessing the generic rank
+then survives at a successful value. The extra row
+increases rank there and hence generically. Use
+\cite[Lemma~2.1]{Orbit} for the zero bound.
+
+For a fixed $a$ quantify the complex coefficients just
+bounded. On $T\times\A^a$ impose the coefficient equations
+in $t$ and require some coefficient of $D_0$ in $t$ to
+be nonzero. Require the projection of this constructible
+set to the first factor to be dense. This is an effective
+condition by elimination over algebraically closed fields.
+Explicitly one may eliminate the $y$ variables and require
+some clause to have every equality identically zero in
+$z$ and every inequation nonidentically zero. A dominant
+irreducible piece gives the field in \eqref{ts:def} by
+taking its function field. Conversely any witness gives
+this dominance by the generic point. In the polynomial
+case read out after dividing by the coefficient of the
+constant monomial of $D_0$ in $y$.
+
+The finite upper bound when possible follows by taking
+the coordinates $y_i=z^{\beta_i}$ of a geometric monomial
+chart on a common cover. Translations by $t$ on the
+cover give the desired representations over an algebraic
+extension of $\C(t)$, and existence descends by the same
+linear equations. For polynomial decoding the existence
+of \eqref{ts:def} forces $x$ Laurent. Indeed expansion
+in a complex basis of $W^b$ gives a finite separated
+sum of functions of $t$ and of the other argument. On
+a variety with field $K$ dominating $T$, specialize that
+argument on a dense open. Every resulting translate of
+$x$ has poles among a fixed finite list of divisors in
+the $t$-torus, the poles of the coefficient functions.
+A polar divisor of $x$ in the torus has infinitely many
+distinct translates even on a dense set of translations,
+by transitivity and irreducibility. This is impossible.
+Thus in either version the geometric minimum of
+\cite[Theorem~4.1]{Orbit} bounds the necessary search
+or decides impossibility.
+
+In fact $z$ is rational on the closure of the $y$'s in
+any successful presentation. Specialize $t$ to sufficiently
+many distinct $e^j$ avoiding zero denominators. The
+functions $x(e^j z)$ then lie in $\C(y)$. The interpolation
+in \cite[Lemma~2.3]{Orbit} expresses the characters of
+$z$ in terms of these functions. Its proof works over $K$
+as well. In the zero test with coefficients in $K$ one
+can expand in a complex basis of their finite span.
+The exponent differences generate $L$, proving the
+claim. In particular $a\ge d$.
+
+Now take any infinite set of actual records and choose
+affine coordinates on their affine span of dimension $a$.
+Follow $l$ visits starting at each record, including
+the initial one, with $l$ arbitrarily large but fixed.
+All the indices escape and the records of each visit
+are given by a fixed affine function on each class of
+a finite partition by words. Retain an infinite class
+with fixed decoders too. The column argument of
+Lemma~\ref{oi:shared}, before taking the comparison,
+gives more than $Z(|qS|)$ visits with actual indices
+$j_\nu+a_i$ for each row $\nu$ on a further infinite
+class, with $a_i$ distinct. Here take
+$l>2D(D-1)(Z(|qS|)+1)$ for $D=\binom{a+b}{b}$,
+and note that $a=0$ is impossible by the finite list of
+decoders. The argument uses the monomials in just these
+$a$ coordinates.
+
+Choose the infinite rows from the outset dense in one
+irreducible component of the original record closure,
+off the other components. Retain a dense class at every
+finite partition, possible by irreducibility. Take the
+closure of the pairs consisting of the initial record
+of the row and $s_{j_\nu}$. Some component dominates the
+chosen record component, and also dominates $T$. For the
+latter assertion, points of the family on this component
+are dense there and include infinitely many distinct
+torus values by escape. Use \cite[Lemma~2.1]{Orbit}.
+On its function field each of the indicated visits
+now gives a successful presentation at $t=e^{a_i}$
+in the original affine coordinates. Denominators are
+nonzero because the identities came from actual rows.
+Apply the rank argument above to obtain \eqref{ts:def}.
+In fact the field of this component is already generated
+by the record coordinates, by the preceding interpolation.
+
+For a word occurring infinitely often use its output
+records, which have unbounded indices by escape. They
+lie in its affine image. In particular at $r=\sigma_b(x)$
+each infinitely used step is invertible, so only finitely
+many singular steps must be discarded before applying
+Theorem~\ref{fc:cover}.
+\end{proof}
+
+\begin{cor}\label{ts:dimension}
+In any presentation on $a$ coordinates the dimension
+of the closure of those coordinates is at most
+$d+a-\sigma_b(x)$. At the minimum their field is a
+finite extension of $\C(T)$. In an actual code the same
+dimension bound holds for each positive-dimensional
+irreducible component of the closure of any set of records,
+with $a$ its own affine span dimension. In particular any
+infinite set of records spanning just $\sigma_b(x)$
+coordinates is contained, apart from finitely many points,
+in a finite union of varieties generically finite over $T$.
+\end{cor}
+\begin{proof}
+On the closure of the presenting coordinates, of
+dimension $d+h$, use the rational map to $T$ just
+obtained. Intersect with $h$ general affine hyperplanes.
+Some component still dominates the torus and meets the
+open where the presentation is defined. Indeed on a
+generic fibre a general affine linear projection to
+$h$-space is dominant with finite generic fibres. The
+excluded locus has smaller dimension on this fibre.
+The projection and then the target values can be
+chosen over the infinite constant field, avoiding the
+finitely many exceptional equations over $\C(T)$.
+The generic denominator survives by including its
+nonzero coefficient condition in this open. In affine
+coordinates on the section there are now only $a-h$
+registers of the same degree. Thus $a-h\ge\sigma_b(x)$.
+For the assertion about records start the preceding proof
+with a dense subset on the specified component.
+\end{proof}
+
+\subsection{A test using products of the same functions}\label{ts:products}
+
+For a finite subset $A$ of a lattice, $jA$ denotes
+its $j$-fold sumset. In the next test all the sumsets
+come from the \emph{same} presentation of the observation.
+
+\begin{thm}\label{ts:hilbert}
+Suppose \eqref{ts:def} holds. There is a nonzero
+Laurent polynomial $B_*$ over $\C$ such that $B_*x$
+is Laurent and the combined support $A$ of
+$[B_*:B_*x]$ satisfies simultaneously
+\[
+           |jA|\ \le\ \dim_\C W^{bj}
+                      \ \le\ \binom{a+bj}{a}
+                                   \qquad(j=1,2,\ldots).
+\]
+In the polynomial version take $B_*=1$. The first
+upper bounds can use the actual Hilbert function of
+the record closure in Theorem~\ref{ts:main}.
+\end{thm}
+
+\begin{proof}
+Take a valuation $\nu$ on $K$ trivial on $\C$, with
+residue field $\C$, whose values on $z^\alpha$ are
+distinct for distinct $\alpha$. For example extend the
+basis characters of $z$ to a transcendence basis.
+Give these variables rationally independent real
+orders, take least order of monomials and extend the
+valuation to the finite algebraic extension. The residue
+field stays $\C$ since it was $\C$ on the rational
+field and the residue extension is algebraic.
+
+Write a successful tuple with Laurent coefficients in
+$t$ as
+\[
+      [D_0:\cdots:D_n]=
+           \left[\sum_\alpha w_{i,\alpha}t^\alpha\right]_{i=0}^n,
+                         \qquad w_{i,\alpha}\in W^b .
+\]
+For polynomial decoding take $D_0=1$ if the coefficients
+are Laurent. In general clear the denominators, so $D_0$
+then has scalar coefficients. Put $t=Z/z$ for new
+variables $Z$ and divide all entries by one nonzero
+coefficient of least order
+\[
+          m_0=\min_{i,\alpha}
+                    \big(\nu(w_{i,\alpha})-\nu(z^\alpha)\big).
+\]
+Reduction of the coefficients gives a nonzero Laurent
+tuple over $\C$ which still satisfies the identities
+with $[1:x(Z)]$. Consequently its first entry $B_*$
+is nonzero. In the polynomial case this first entry
+has only one term, because orders of distinct characters
+are distinct. Divide by it to obtain $B_*=1$, translating
+the support without affecting the cardinalities.
+
+Before this translation, for every surviving $\alpha$
+there is an element of $W^b$ of order
+$m_0+\nu(z^\alpha)$. Products supply distinct orders
+in $W^{bj}$ for all sums of $j$ such exponents. Elements
+of distinct orders are linearly independent. This proves
+the two inequalities. On an actual component the
+dimensions of these spaces are the ranks of evaluation
+of polynomials through the given degrees, equivalently
+the homogeneous Hilbert function for the projective
+closure in the coordinates $[1:y]$.
+\end{proof}
+
+For any finite list of degrees $j$ the existence of a
+support meeting these necessary inequalities is a finite
+test, even for rational decoding. Indeed $|A|$ is bounded
+by the first test. Use this many or fewer unknown distinct
+exponents in $L$ and enumerate the equality patterns of
+their sums with $S$, together with the patterns in all
+the specified sumsets. Feasibility of each pattern is
+integer linear arithmetic. Comparing the coefficients
+in the cross products with $[Q:P_1:\cdots:P_n]$ is
+linear algebra with the required nonzero coefficients.
+No bound on the degrees of a common Laurent multiplier
+is needed.
+
+\paragraph{A second product detects the loss of a register.}
+At $b=2$ on a one-dimensional torus put
+\[
+        A_0=\{0,1,10,25,30,50\},\qquad
+        x(z)=\frac{(z,z^{10},z^{25},z^{30},z^{50})}
+                            {1+z+z^{50}} .
+\]
+Every Laurent tuple representing this map has support
+containing a translate of $A_0$. Indeed the span of
+the primitive components contains all six monomials,
+and any representative is a Laurent polynomial multiple.
+The first test at two registers gives $6\le6$. The
+second gives the false inequality $19\le15$, since
+$|2A_0|=19$. Three registers suffice with weights
+$1,5,25$. Hence the static and dynamic minima are three,
+and every infinitely occurring word on three registers
+is invertible even with arbitrary switching. The polynomial
+example obtained by dropping the denominator has the same
+properties.
+
+\begin{cor}\label{ts:fibres}
+For every tuple and decoder in \S\ref{oi:switch},
+\[
+                       \dim\mathcal W(D,\beta)
+                                      \le r-\sigma_b(x).
+\]
+In particular if the static minimum equals the available
+width, every sufficiently late record has a chart at
+its own index with its own decoder.
+\end{cor}
+\begin{proof}
+Take a component of the fibre of dimension $f$ and a
+common cover $T'$ carrying the weights. Form the family
+of record vectors $(w_i z^{\beta_i})_i$ on the product
+of that component and $T'$. They present $x(tz)$ by
+multiplying the coordinates by $t^{\beta_i}$ and applying
+$D$. As in the proof of Theorem~\ref{ts:main}, descent
+of the linear coefficient equations suffices. In their
+field the base point $z$ is recovered by the translates,
+so the family has image of dimension $f+d$. Indeed
+a lift of $z$ to $T'$ then determines $w$ from the vector,
+and the cover is finite. Apply Corollary~\ref{ts:dimension}.
+At equality of the two budgets in the statement, a
+successful code is at minimum width by
+Theorem~\ref{ts:main}. Apply Theorem~\ref{oi:switchthm}.
+\end{proof}
+
+\paragraph{The static minimum can be smaller.}
+For a first example take the polynomial reading
+$(z^{-1},z,z^2,z^3)$ at degree two. All translates can
+be read from
+\[
+                  y=z^{-1}+z^2,\qquad u=z
+\]
+by using $y-u^2,u,u^2,yu-1$ and scaling the components.
+One register fails the first product test. Two weights
+cannot give the dynamic reading. There must be a positive
+weight $p$ and a negative weight $-q$. All three
+positive exponents would have to be $p-q,p,2p$ in
+that order, which is impossible. Three weights $-1,1,2$
+suffice. Thus throwing away the requirement to update
+the registers changes the answer even if one still
+requires the entire family of translates.

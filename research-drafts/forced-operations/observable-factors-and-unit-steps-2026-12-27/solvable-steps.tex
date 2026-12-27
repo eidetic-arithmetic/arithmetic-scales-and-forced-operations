@@ -1,0 +1,181 @@
+\section{A finite list of fields and the exact index}
+\label{sfld:section}
+
+Keep the unit step, one decoder, a split observable torus
+over a number field $k$ and arbitrary width and degree
+bounds. The actual step values need not extend to the
+saturation of their free classes. We compute a finite
+list of fields working uniformly over \emph{all} finite
+extensions of $k$. It detects solvable splitting fields
+of spectra exactly, and gives prime-by-prime information
+on arbitrary spectra.
+
+\subsection{Enumerating the ratios that must occur}
+
+\begin{lem}\label{sfld:ratios}
+There is an effective finite menu of tests, independent
+of the extension field. In a polynomial test prescribe
+a finite set of values $e^\alpha$ to be represented
+by monomials of degree at most $b$ on the spectrum.
+In a rational test prescribe a list of distinct
+$\alpha_j\in L$, including zero, and require monomials
+of this degree bound whose values are a common nonzero
+multiple of the $e^{\alpha_j}$. A spectrum passes
+Theorem~\ref{us:criterion} if and only if it passes
+some test in the menu for the indicated decoder kind.
+\end{lem}
+\begin{proof}
+Use the polynomial test of that theorem directly,
+with an empty menu for a non-Laurent reading. In the
+rational case put $M=\binom{r+b}{b}$ and let $S$ be
+the union of the supports of the primitive tuple of
+the reading at $s_0 z$. Enumerate all sets of at
+most $M$ distinct exponents containing zero, each a
+sum of at most $M-1$ elements of $S-S$. Keep a set
+if it supports a nonzero Laurent tuple proportional
+to that primitive tuple. This is a finite linear
+calculation after clearing the equations.
+
+Indeed, start with any passing coset and Laurent
+tuple, using just its nonzero coefficient positions.
+Join two positions when their difference belongs to
+$S-S$. The cleared equations hold separately on
+each connected component because terms from different
+components cannot collide. Use one component with a
+nonzero denominator coefficient and translate one
+of its positions to zero. At most $M$ positions are
+available, so paths from this one give precisely the
+stated bound. Conversely the ratios put the
+monomials in a single coset. The retained tuple
+there gives the rational test of
+Theorem~\ref{us:criterion}.
+\end{proof}
+
+\subsection{Fields for solvable spectra}
+
+Call an extension successful if the given program
+exists there. Say it has a solvable spectrum if it
+can be realized with a spectrum whose splitting group
+over that extension is solvable. Use the linear
+semisimple realization of Theorem~\ref{us:criterion}.
+The \emph{index} is the gcd of the successful
+degrees, with gcd of the empty set taken as zero.
+
+\begin{thm}\label{sfld:fields}
+There is a computable finite list of number fields
+$A_j/k$, each with solvable normal closure, with the
+following properties.
+\begin{enumerate}
+\item A finite extension $K/k$ has a solvable spectrum
+if and only if some $A_j$ embeds into $K$ over $k$.
+The degrees for this problem are exactly the union of
+the sets of multiples of $[A_j:k]$.
+\item Over every $K/k$ the index, allowing
+\emph{arbitrary} spectra over further extensions of
+$K$, equals
+\[
+                   \gcd_{j,W}[W:K],
+              \qquad W\text{ a field factor of }A_j\otimes_k K .
+\]
+In particular at each prime the least valuation of
+a successful degree, when any exists, is attained
+with a solvable spectrum.
+\end{enumerate}
+The same assertions hold if a finite list of separate
+unit-step problems must all be solved over the same field.
+\end{thm}
+\begin{proof}
+Use Lemma~\ref{sfld:ratios}. Choose positive block
+sizes $t_i$ with sum at most $r$. For each requested
+monomial choose its nonnegative multiplicities in
+the blocks, of total at most $b$. Use a variable
+$y_i$ for each block, to be valued in $K^*$. For a
+polynomial test use one equation per monomial, and
+for a rational test one per pair. With $m,U_i,a$
+of \S\ref{np:section} these equations are
+\[
+                      \prod_i y_i^{mU_i/t_i}=a^m .
+\]
+By the coset calculation of
+Proposition~\ref{np:phases}, they suffice for the
+spectrum consisting of the full sets of $t_i$th
+roots of $y_i$. Overlaps between blocks are harmless
+since there is an upper bound on the size of the
+spectrum and repetitions in monomials are allowed.
+These spectra have solvable splitting groups.
+Conversely, given any passing solvable spectrum,
+use its orbit sizes and a choice of the original
+monomials. Theorem~\ref{nd:all} gives a solution for
+these same rows by adjusted norms.
+
+The equations are monomial equations with constants
+in $k^*$. Smith form on the exponents gives constant
+checks, free variables and equations $z^d=c$ with
+$c\in k^*$ and $d>0$. Enumerate the fields generated
+over $k$ by simultaneous choices of roots, choosing
+one for every required equation. Take the free
+variables equal to one. The normal closures are
+solvable by adjoining roots of unity first. These
+fields over all the finite choices give the list in
+part 1. Further extensions of arbitrary degree give
+all the stated multiples. To solve several problems
+at once take all combinations of the tests and their
+equations together. The compositum of finitely many
+solvable Galois extensions is solvable.
+
+After base change to $K$ the same test uses the field
+factors $W$ of the indicated tensor products. Each
+is successful. Conversely suppose that a further
+extension $L/K$ is successful and fix a prime $p$.
+Pass from $L$ to the fixed field of a Sylow $p$-subgroup
+in a common splitting field of the passing spectra
+over $L$. This extension of $L$ has degree prime to
+$p$ and the spectra there have solvable splitting group.
+Thus some $W$ embeds over $K$ in this field, so
+$v_p([W:K])\le v_p([L:K])$. This proves part 2,
+including emptiness.
+\end{proof}
+
+\begin{cor}\label{sfld:comparison}
+Over all finite extensions the solvable-spectrum
+question is a single tensor comparison over $k$.
+When the list is nonempty one may take two trace
+tensors of finite \'etale algebras of equal dimension,
+both split over a solvable Galois extension. For this
+comparison the gcd of successful degrees after
+\emph{every} finite base change is also the index for
+the original problem with unrestricted spectra.
+\end{cor}
+\begin{proof}
+For a nonempty list take a common solvable Galois
+splitting field and its group $G$. Those subgroups
+fixing an embedding of at least one $A_j$ form a
+conjugacy invariant family closed under subgroups.
+Give the marks zero on this family and one elsewhere.
+After multiplication by a common positive integer
+these are the differences of the marks of two finite
+$G$-sets. Indeed the table of fixed point counts
+on transitive sets is triangular with nonzero diagonal
+when subgroups up to conjugacy are ordered by size.
+At the trivial group the two marks are equal. Adjoin
+a common point if needed to ensure positive size.
+The restrictions to a subgroup $H$ are isomorphic
+precisely when all their marks there agree, or
+equivalently $H$ belongs to the indicated family.
+
+Apply this with the image of the Galois group of
+the field of comparison. The two associated \'etale
+algebras become isomorphic precisely in this case.
+The same holds for their trace tensors by
+\cite[\S7]{Traces}. For an empty list take
+geometrically distinct tensors. The index assertion follows from part 2.
+\end{proof}
+
+Theorem~\ref{sfld:fields} computes all the degrees of
+solvable realizations and the index of all realizations
+by the same finite calculation. In general the least
+valuations can occur in different fields. The fixed
+weight obstruction in \S\ref{no:section} concerns
+a particular replacement of a particular spectrum.
+It does not by itself exclude every alternative
+choice of weights.

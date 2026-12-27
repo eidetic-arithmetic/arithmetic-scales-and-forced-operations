@@ -1,0 +1,211 @@
+\section{Two effects of polynomial collisions}\label{oi:moving-examples}
+
+\begin{prop}\label{oi:collision-saving}
+Put $I=\{-83,-73,-53,-42,-3,8,77\}$ and
+$x(z)=\sum_{\alpha\in I} z^\alpha$. At degree six the geometric
+minimum is three registers. Every minimum weight tuple has
+denominator order two at $e=2$, but one polynomial decoder
+and one instruction suffice over $\Q$.
+\end{prop}
+
+\begin{proof}
+Use $\gamma=(-21,-41,39)/2$, $s=(-12,-18,19)$ and
+$w=(2^{s_i})_i$. The following table gives degree-six monomials
+at each exponent. The numbers in the last column are their
+values of $u\cdot s$.
+\[
+\begin{array}{r|c|r}
+\alpha& u & u\cdot s\\\hline
+-83&(0,5,1),(4,2,0)&-71,-84\\
+-73&(1,4,1),(5,1,0)&-65,-78\\
+-53&(3,2,1)&-53\\
+-42&(0,3,1),(4,0,0)&-35,-48\\
+-3 &(0,3,3),(4,0,2)&3,-10\\
+8  &(1,1,2)&8\\
+77 &(0,1,5)&77
+\end{array}
+\]
+On a singleton use coefficient one. On a pair $u,v$ use
+coefficients $c,1-c$, where
+\[
+                 c=\frac{2^\alpha-2^{v\cdot s}}
+                             {2^{u\cdot s}-2^{v\cdot s}}.
+\]
+The polynomial $D$ formed by these monomials satisfies
+$D(z^\gamma)=x(z)$ and $D(wz^\gamma)=x(2z)$. At $j=2k+t$,
+$t\in\{0,1\}$, store $w^t(2^{2k\gamma_i})_i$.
+The diagonal instruction with factors $2^{-2\gamma_i}$
+takes $j$ to $j-2$, and $D$ supplies the reading in both
+residues.
+
+Here is a finite certificate for the width and denominator
+claims. Use the two anchors $-83,77$, whose monomial rows
+must be independent since their values have opposite signs.
+Enumerate their independent rows in the degree simplex.
+At width two these already determine the weights, and none
+of the resulting tuples covers $I$. At width three, compute
+the readings fixed by rows in the span of the two anchors.
+Choose the first exponent of $I$ missing from these readings,
+and run through its monomial rows independent of the first
+two. Each triple determines the weights by matrix inversion.
+Keep the tuples covering $I$ and sort their coordinates.
+The following are twice the retained tuples:
+\[
+\begin{gathered}
+ (-111,-11,149),\\
+ (-91,-31,69),\ (-91,-11,49),\ (-91,9,49),\\
+ (-81,-21,79),\ (-71,9,29),\\
+ (-61,-41,59),\ (-61,-21,119),\ (-61,-1,39),\\
+ (-51,-11,89),\ (-51,9,29),\\
+ (-41,-21,39),\ (-41,-21,79),\ (-41,-1,59),\\
+ (-31,-11,49),\ (-31,-11,69),\ (-31,-11,109).
+\end{gathered}
+\]
+Each has order two at the prime $2$.
+\end{proof}
+
+\begin{lem}\label{oi:one-collision-direction}
+For a polynomial observation at geometric minimum, suppose
+the collision differences $u-v$ in the degree-simplex fibres
+of the observation's support span a space of dimension at most one. Then every chart fibre
+for these weights is finite.
+\end{lem}
+
+\begin{proof}
+On a positive-dimensional component write $w$ for its
+generic vector. If all collision characters $w^{u-v}$ are
+constant, each nonzero coefficient equation forces its
+representing monomial to be constant. The selected monomial
+rows have full rank by column elimination at minimum width.
+Their monomial map has finite fibres, a contradiction.
+
+Otherwise a generator $h$ of the one-dimensional collision
+lattice has $w^h$ nonconstant. Take a valuation with
+nonzero order at $w^h$, for instance by extending $w^h$ to
+a transcendence basis. Distinct terms at one weight then
+have distinct orders. Each nonzero coefficient equation
+has a unique term of least order, which must have order zero.
+Writing $\nu_i$ for the orders of $w_i$, every support exponent
+therefore has a monomial row $u$ with $u\nu=0$. Replace the
+weights by $\gamma_j-\nu_j\gamma_i/\nu_i$ for some
+$\nu_i\ne0$ and delete coordinate $i$. This preserves those
+exponents and the degree bound, contradicting minimality.
+\end{proof}
+
+\begin{cor}\label{oi:quadratic-three}
+For rank one, degree two and geometric minimum three, the
+polynomial chart fibres are finite.
+\end{cor}
+
+\begin{proof}
+By Lemma~\ref{oi:one-collision-direction} only rank-two
+collision differences need be considered. Up to scale and
+permutation each weight vector is primitive integral and
+normal to two independent differences of degree-two rows.
+Taking their cross products leaves six weight vectors
+up to overall sign. Their nonzero collision exponents are
+\[
+\begin{array}{c|l}
+(-4,-3,-2)&-6,-4\\
+(-4,-2,-1)&-4,-2\\
+(-3,-2,-1)&-4,-3,-2\\
+(-3,-1,1)&-2\\
+(-2,-1,1)&-2,-1\\
+(-2,-1,2)&-2
+\end{array}
+\]
+On a positive-dimensional fibre the singleton rows in the
+support have rank at most one. Indeed two independent
+constant monomials would put the moving component in a coset
+of a one-dimensional torus. On that coset coefficient
+comparison in the torus parameter would give a zero-order
+monomial for every support exponent and allow deletion of a
+coordinate as above.
+
+Accordingly, for each vector add all singleton exponents
+on any one row direction to the displayed collision set.
+The resulting lists with at least three exponents give
+fourteen distinct normalized supports. Each fits in the
+degree-two simplex on two weights. To check this last
+finite assertion, take all ordered pairs of independent
+degree-two rows in two coordinates and solve them against
+two distinct exponents from each list. Test all the
+resulting pairs for coverage of the whole list. This
+contradicts width three.
+\end{proof}
+
+\begin{cor}\label{oi:cubic-three}
+For rank one, degree three and geometric minimum three, the
+polynomial chart fibres are finite.
+\end{cor}
+
+\begin{proof}
+Use the support lists from the degree-two argument,
+now in degree three. Every genuine support is contained
+in one of them. For each weight vector retain the
+inclusion-minimal sublists that fail the two-weight test.
+Restricting a decoder to any such sublist would keep its
+moving component, so it suffices to discard these 306 cases.
+
+On an irreducible curve in a moving component the divisor
+orders of the coordinate functions have sum zero, taken on
+the smooth projective model. They must span at least two
+directions. Otherwise every character annihilating their
+line is constant, putting the curve in a one-dimensional
+torus coset and allowing a register deletion. A possible
+order $\nu$ must, at each support exponent, give order zero
+to some monomial or give the same strictly negative order
+to two monomials. This follows from the coefficient
+equation, since a nonzero constant has order zero.
+
+If a singleton row occurs, $\nu$ annihilates that row.
+It must also annihilate some collision difference,
+since zero-order monomials at all support exponents
+would allow deletion. These two conditions are independent,
+as the singleton has nonzero weight.
+In the remaining cases every fibre is a pair. Discard
+a one-dimensional collision span by
+Lemma~\ref{oi:one-collision-direction}. For the other pairs,
+choosing zero order at every exponent is impossible by
+minimality. Choosing a collision at every exponent gives
+two independent conditions by the collision-span test.
+A mixture also gives two independent conditions, since
+a nonzero-weight monomial is independent of a weight-zero
+difference. Thus all possible orders lie on a finite
+set of lines in both cases.
+
+The finite check forms these lines by cross products and
+tests both signs of each against the order condition.
+It then retains the rays occurring in positive dependencies,
+by finding the positive minimal relations on at most four
+rays. Any nonnegative relation is a sum of such minimal
+relations. In all 306 cases the retained rays span at
+most a line. Hence the coordinate orders of the curve
+cannot satisfy both required properties.
+\end{proof}
+
+A moving fibre at a nonminimum width already defeats deletion
+by any single common monomial order. On a rank-two lattice
+with basis $A,B$, use weights $(B,A,A-B,B-A)$ and
+$w=(t,1-t,t^{-1},(1-t)^{-1})$. The polynomial
+\[
+ Y_1Y_3+Y_2Y_4+(Y_1^2Y_3+Y_2^2Y_4)
+          +(Y_1Y_3^2-Y_2Y_3)+(Y_2Y_4^2-Y_1Y_4)
+\]
+has coefficients one at $A,B,A+B,2A-B,2B-A$ along this
+moving chart. For the last three exponents respectively
+the possible pairs of powers of $t,1-t$ are
+\[
+ \{(1,0),(0,1),(1,1)\},\quad
+ \{(-1,0),(-1,1)\},\quad
+ \{(0,-1),(1,-1)\}.
+\]
+No nonzero linear order has a zero in all three sets.
+The geometric width is nevertheless three. The weights
+$(A,A-B,B-A)$ suffice at degree three. With two weights
+the representing rows of $A,B$ would be independent and
+have total combined degree at most three, by the row of
+$A+B$. One would then have degree one. If this is the row
+of $A$, nonnegativity of the row of $2A-B$ forces the row
+of $B$ to be supported in the same coordinate. The other
+case uses $2B-A$. Both contradict independence.

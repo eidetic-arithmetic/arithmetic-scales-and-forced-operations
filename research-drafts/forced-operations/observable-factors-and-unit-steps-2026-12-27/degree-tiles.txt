@@ -1,0 +1,6 @@
+degrees (1,) at width 4, decoder degree 20, 4 columns, 15 positive exponents
+degrees (19,) at width 4, decoder degree 308, 4 columns, 15 positive exponents
+degrees (2, 3) at width 5, decoder degree 80, 7 columns, 22 positive exponents
+degrees (13, 29) at width 5, decoder degree 730, 7 columns, 22 positive exponents
+degrees (4, 6, 9) at width 6, decoder degree 330, 10 columns, 36 positive exponents
+degrees (6, 10, 15, 21, 35) at width 7, decoder degree 1722, 15 columns, 104 positive exponents
