@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\hypersetup{pdftitle={Finite-Budget Arithmetic Observations and Subgroup Reconstruction},pdfauthor={Jason Gray and Nick Etz}}
+\title{Finite-Budget Arithmetic Observations and Subgroup Reconstruction}
+\author{Jason Gray and Nick Etz}
+\date{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb Q/\mathbb Z}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine which separately reported congruence images recover
+the joint image of a subgroup. Coverage of the cyclic prime-power
+subgroups of the dual is necessary and sufficient. This gives exact
+nonadaptive query counts for two experiments: testing whether a marked
+derivative is integral and measuring its full denominator. Full prices
+combine information across different primes in a single answer. We give
+sharp costs under adversarial errors and characterize recovery in a
+filtration by subgroup closure.
+\end{abstract}
+
+\section{The inverse problem}
+Let $G$ be an abelian group and let $H\leq G$ be the unknown subgroup. A finite observation system is a homomorphism
+\[
+ q:G\longrightarrow A
+\]
+with $A$ finite. At the chosen budget we may query every additive character of $A$ and learn whether it vanishes on $q(H)$. Equivalently, we learn the annihilator
+\[
+ q(H)^\perp=\{\chi\in\Hom(A,\T):\chi(q(h))=0\text{ for all }h\in H\}.
+\]
+Write $K=\ker q$. The finite quotient $A$ records only congruence classes modulo $K$.
+
+\begin{theorem}[Finite-budget inverse theorem]\label{thm:finite}
+For a finite observation system $q:G\to A$ with kernel $K$, the complete marked character record $q(H)^\perp$ determines exactly the subgroup $H+K$. More precisely,
+\[
+ H+K=q^{-1}\bigl((q(H)^\perp)^\perp\bigr),
+\]
+where the second annihilator is taken in $A$ under the canonical pairing between $A$ and its character group. Two subgroups $H_1,H_2\leq G$ have identical records at this budget if and only if
+\[
+ H_1+K=H_2+K.
+\]
+Thus no procedure using only this record can distinguish subgroups in the same congruence class modulo $K$.
+\end{theorem}
+\begin{proof}
+For a finite abelian group, characters separate points and the double-annihilator identity gives $(B^\perp)^\perp=B$ for every subgroup $B\leq A$. Hence the record determines $q(H)$, and its inverse image is $q^{-1}(q(H))=H+K$. Equality of records is equivalent, by the same identity, to equality of the image subgroups, which in turn is equivalent to equality of their inverse images.
+\end{proof}
+
+The theorem is sharp: it states both what the observations recover and the entire ambiguity they leave. It is useful to keep this finite statement separate from any limiting claim. A limiting family recovers $H$ only when its congruence kernels separate the cosets of $H$.
+
+\section{Derivative prices as a concrete observation system}
+For $N\geq 1$, put $C_N=\lcm(1,2,\ldots,N)$. Farhi's theorem \cite{farhi} says that for every rational polynomial $f$ of degree at most $N$ which is integer-valued on $\Z$, the values $C_N f'(x)$ are integers for all $x\in\Z$; and $C_N$ is the least positive integer with this property. One way to see sufficiency is to expand in the binomial basis and use $D=\log(1+\Delta)$, a finite sum on polynomials of bounded degree. Necessity follows from
+\[
+ \left.\frac{d}{dX}\binom{X}{j}\right|_{X=0}=\frac{(-1)^{j-1}}{j}.
+\]
+This is the denominator input behind the observation system below.
+
+\begin{definition}
+For $L\leq\Z^d$ and an integer linear form $\ell:\Z^d\to\Z$, write $\ell(L)=a_\ell\Z$, where $a_\ell\geq0$ and $0\Z=\{0\}$. Define the degree-$N$ derivative price
+\[
+ P_N(L,\ell)=\min\{M\in\Z_{>0}: C_N\mid M\ell(v)\text{ for every }v\in L\}.
+\]
+\end{definition}
+
+\begin{proposition}[Marked derivative-price inverse theorem]\label{thm:price}
+For every $L\leq\Z^d$ and every integer linear form $\ell$,
+\[
+ P_N(L,\ell)=\frac{C_N}{\gcd(C_N,a_\ell)},
+\]
+with $\gcd(C_N,0)=C_N$. The full record $\ell\mapsto P_N(L,\ell)$ determines exactly $L+C_N\Z^d$. In fact, the binary record
+\[
+ \ell\longmapsto\mathbf 1_{\{P_N(L,\ell)=1\}}
+\]
+already determines that same subgroup.
+\end{proposition}
+\begin{proof}
+The condition defining the price is $C_N\mid M a_\ell$, whose least positive solution is the displayed quotient. The price is one exactly when $\ell(L)\subseteq C_N\Z$. Reduce $\ell$ modulo $C_N$ and associate the character
+\[
+ \chi_\ell(x)=\ell(x)/C_N\pmod{\Z}
+\]
+on $A_N=(\Z/C_N\Z)^d$. The binary record says precisely which characters of $A_N$ vanish on the image of $L$. Every character of $A_N$ is obtained from some integral linear form. Theorem~\ref{thm:finite} therefore recovers the inverse image of that image, namely $L+C_N\Z^d$.
+\end{proof}
+
+\begin{corollary}[All-degree recovery]\label{cor:all}
+The marked derivative-price records for all $N\geq1$ determine $L$ exactly:
+\[
+ L=\bigcap_{N\geq1}(L+C_N\Z^d).
+\]
+\end{corollary}
+\begin{proof}
+The sequence $C_N$ is divisibility-cofinal: for every positive integer $m$, $m\mid C_N$ for all $N\geq m$. If $x\notin L$, the nonzero class of $x$ in the finitely generated abelian group $\Z^d/L$ is nonzero modulo $m$ for some $m$ (for example, choose $m$ larger than a nonzero free coordinate, and divisible by the exponent of the finite torsion part). Taking $N\geq m$ shows $x\notin L+C_N\Z^d$. The reverse inclusion is immediate.
+\end{proof}
+
+\begin{remark}
+This theorem is an exact information statement, not an estimate for the size or sign of any arithmetic error term. A scalar covolume or asymptotic growth rate is generally weaker than a marked family of characters: the latter remembers the whole finite image subgroup.
+\end{remark}
+
+\section{Richer observation systems}
+The finite quotient theorem does not depend on derivatives or on a cyclic modulus. It applies to mixed local measurements, nonuniform precision, and any finite collection of arithmetic maps.
+
+\begin{proposition}[Mixed congruence budgets]\label{thm:mixed}
+Let $q_i:G\to A_i$ be finitely many homomorphisms to finite abelian groups, and suppose the budget reports, for each $i$, the full set of characters of $A_i$ that vanish on $q_i(H)$. Set
+\[
+ K=\bigcap_i\ker q_i.
+\]
+The separate records determine the tuple $(H+\ker q_i)_i$. They determine
+$H+K$ for every $H$ exactly when every cyclic prime-power subgroup
+of $\widehat{G/K}$ is contained in one of the pulled-back character
+groups $\widehat{q_i(G)}$. Joint probes on the product always suffice.
+\end{proposition}
+\begin{proof}
+Each component gives its stated preimage by Theorem~\ref{thm:finite}.
+Each character on a subgroup of a finite abelian group extends to the
+group: adjoin one generator at a time, choosing an $m$th root in $\T$
+of the value on its first multiple in the subgroup, where $m$ is that
+multiple's index. Hence separate tests give exactly the union of the
+indicated dual groups. Apply Theorem~\ref{thm:minprobes} below to
+$G/K$. Joint tests give the entire dual by the same extension argument.
+\end{proof}
+
+For instance the diagonal and the whole group in $(\Z/2)^2$ have
+identical coordinate images. The sum of the two coordinates distinguishes
+them. For pairwise coprime channel orders every primary character comes
+from one channel, by the Chinese remainder theorem. Thus separate
+reductions of $\Z^d$ at distinct prime powers recover reduction modulo
+their product.
+\begin{theorem}[Exact nonadaptive probe count]\label{thm:minprobes}
+Let $A$ be a finite abelian group and let $S\subseteq\Hom(A,\T)$ be a nonadaptive family of binary probes, each returning whether $\chi$ vanishes on an unknown subgroup $B\leq A$. The resulting fingerprints distinguish every subgroup of $A$ if and only if $S$ contains at least one generator of every nontrivial cyclic subgroup of prime-power order in the character group $\widehat A=\Hom(A,\T)$. Consequently the minimum number of probes is exactly the number of nontrivial cyclic prime-power subgroups of $\widehat A$, namely
+\[
+ \sum_{p\mid |A|}\sum_{k\geq1}\frac{|A[p^k]|-|A[p^{k-1}]|}{\varphi(p^k)},
+ \qquad A[p^k]=\{x\in A:p^kx=0\}.
+\]
+\end{theorem}
+\begin{proof}
+For each cyclic subgroup $C\leq\widehat A$ of prime-power order, select one generator $g_C$. If two subgroups $B_1,B_2\leq A$ have different annihilators $U_i=B_i^\perp$, choose an element $\chi$ in their symmetric difference and then a primary component outside the subgroup missing $\chi$ (one exists since their sum is $\chi$). Each component is an integer multiple of $\chi$ by the Chinese remainder theorem, so $\chi_p\in U_1\triangle U_2$. The cyclic subgroup $C=\langle\chi_p\rangle$ lies in exactly one of $U_1,U_2$, so its selected generator has different membership bits. Thus the probes suffice.
+
+For necessity, fix a cyclic subgroup $C$ of order $p^k$ in $\widehat A$ and compare $C$ with $pC$. Among elements of $\widehat A$, those lying in $C$ but not in $pC$ are precisely the generators of $C$; all other probes have the same membership bit for these two subgroups. By finite double duality, both subgroups of $\widehat A$ are annihilators of subgroups of $A$. Therefore a separating family must contain a generator of $C$. Generators of distinct cyclic subgroups are disjoint, so the lower bounds add. A cyclic subgroup of order $p^k$ has $\varphi(p^k)$ generators, while $|A[p^k]|-|A[p^{k-1}]|$ counts elements of exact order $p^k$, proving the formula.
+\end{proof}
+
+\begin{corollary}[Error correction for subgroup fingerprints]\label{cor:distance}
+For $A\ne0$ and $t\ge1$, with one selected generator for each nontrivial cyclic prime-power subgroup, distinct subgroup fingerprints have Hamming distance at least one, and this bound is sharp. If each selected generator is queried $t$ times, the minimum distance is exactly $t$, so majority decoding corrects up to $\lfloor(t-1)/2\rfloor$ flipped answers.
+\end{corollary}
+\begin{proof}
+The theorem proves distinct fingerprints, hence distance at least one. The pair of annihilators consisting of zero and an order-$p$ subgroup of the dual differs on exactly the selected generator for that order-$p$ subgroup, so the lower bound is attained. Repetition multiplies every differing coordinate by $t$; the same pair attains distance $t$. The standard nearest-codeword bound gives correction of at most $\lfloor(t-1)/2\rfloor$ errors.
+\end{proof}
+
+\begin{remark}
+Every subgroup of a finite abelian group is the direct sum of its primary subgroups. Thus p-power probes detect all subgroup membership, including subgroups of mixed order: a cyclic subgroup of order six in $C_2\times C_3$ is the product of its order-two and order-three primary parts.
+\end{remark}
+
+\begin{theorem}[Full prices and adversarial errors]
+For $A\ne0$ let $m_p$ count the inclusion-maximal cyclic subgroups
+of the $p$-primary part of $\widehat A$, for $p\mid |A|$. A full
+probe returns $|\chi(B)|$ rather than the bit $|\chi(B)|=1$.
+To correct any $e$ corrupted answers nonadaptively, the exact minimum
+number of full probes, allowing repetitions, is
+\[
+ (2e+1)\max_{p\mid |A|} m_p.
+\]
+For binary probes it is $2e+1$ times the count in
+Theorem~\ref{thm:minprobes}.
+\end{theorem}
+\begin{proof}
+Write $U=B^\perp$. The answer is the order of $\chi$ modulo $U$,
+hence recovers $\langle\chi\rangle\cap U$ and vice versa. Its
+$p$-part gives the same information on $\langle\chi_p\rangle$.
+For each maximal cyclic $p$-group $C$ compare $U=C$ and $U=pC$.
+An answer distinguishes them exactly when $\chi_p$ generates $C$:
+the intersection must contain a generator and maximality forces
+$\langle\chi_p\rangle=C$. Distance at least $2e+1$ is necessary
+(otherwise split the differing positions between two corruptions).
+For fixed $p$ these demands are disjoint. Conversely list a generator
+of each maximal cyclic subgroup at each prime, pad the shorter lists
+with zeros, and sum across primes in each position. Every primary
+element belongs to a listed subgroup, so the answers recover $U$.
+Repeat each row $2e+1$ times. For bits the same distance argument
+applies to every prime-power cyclic subgroup, using the preceding
+necessity proof.
+\end{proof}
+
+For $A=(\Z/p^r)^d$ with $d,r\ge1$, maximal cyclic groups have
+order $p^r$ since any nonprimitive vector is divisible by $p$.
+Thus the full count without errors is
+$(p^{rd}-p^{(r-1)d})/\varphi(p^r)$. In the original derivative
+problem the full price is precisely $|\chi_\ell(B)|$, so these
+bounds distinguish the cost of reading a price from the cost of
+testing integrality.
+
+\section{Filtrations, recovery, and instability}
+Let $(K_b)_{b\geq1}$ be a descending sequence of finite-index subgroups of $G$. At budget $b$, suppose all characters of $G/K_b$ are available. Theorem~\ref{thm:finite} gives $H+K_b$ exactly. The sequence of budgets recovers the intersection
+\[
+ H^{\mathrm{cl}}=\bigcap_{b\geq1}(H+K_b),
+\]
+the closure of $H$ in the filtration topology. Exact recovery of $H$ holds precisely when $H$ is closed in that topology. In particular, for $G=\Z^d$ and $K_b=b!\Z^d$, every subgroup is closed and
+\[
+ H=\bigcap_{b\geq1}(H+b!\Z^d).
+\]
+
+\begin{proposition}[Finite-budget indistinguishability is unavoidable]\label{thm:obstruction}
+Fix $K\leq G$ of finite index. If $K\neq\{0\}$, there exist distinct subgroups with identical complete observations at this budget. For $G=\Z$ and $K=m\Z$ with $m>1$, the subgroups $0$ and $m\Z$ have identical records modulo $m$.
+\end{proposition}
+\begin{proof}
+Take $H_1=0$ and $H_2=K$. Then $H_1+K=H_2+K=K$, so Theorem~\ref{thm:finite} gives equal records. In the stated example, both images in $\Z/m\Z$ are zero.
+\end{proof}
+
+\begin{example}[Primewise precision]
+Suppose a degree-$N$ derivative observation is retained separately modulo $p^{r_p}$ for primes $p$ in a finite set $S$. The necessary and sufficient input precision at $p$ is $r_p+\lfloor\log_p N\rfloor$: the denominator $C_N$ has $p$-adic valuation $\lfloor\log_pN\rfloor$. Here precision means congruence of all polynomial values, with derivative
+differences required in $p^{r_p}\Z_p$. For $k=\lfloor\log_p N\rfloor$,
+$p^{r_p+k-1}\binom X{p^k}$ witnesses necessity at zero, and the finite
+difference formula gives sufficiency. Separately, taking all marked
+character probes on the output coordinate groups $(\Z/p^{r_p})^d$ gives a finite quotient with kernel $m\Z^d$, $m=\prod_{p\in S}p^{r_p}$. It recovers $L+m\Z^d$ exactly and cannot resolve distinctions inside that congruence class. Enlarging $S$ and the exponents along a cofinal schedule recovers $L$.
+\end{example}
+
+\begin{example}[Uniform completion does not preserve differentiation]
+For every prime $p$, the integer-valued polynomials
+\[
+ f_j(X)=p^j\binom{X}{p^j}
+\]
+tend uniformly to zero on $\Z$ in the $p$-adic metric, while $f_j'(0)=(-1)^{p^j-1}$ is a $p$-adic unit. Thus the derivative functional at zero has no continuous extension from integer-valued polynomials to their uniform $p$-adic completion. This is consistent with the finite-budget theorem: exact recovery is possible from a sufficiently marked finite quotient, but differentiation is not a continuous operation on the completion that forgets the required precision.
+\end{example}
+
+\section{Scope and conclusion}
+Joint observations recover the image modulo the common kernel.
+Separate observations recover it precisely under the primary coverage
+condition. The original marked derivative proposition is recorded in
+\emph{Beneath Z: Chronological Stocktake}, lines 291--302, referring
+to Proposition \texttt{clock} in the earlier manuscript. The proofs
+here use no analytic conjecture. The companion \texttt{check\_prices.py}
+enumerates every subgroup and minimizes separating families by exact
+set cover on six examples. For $(\Z/4)^2$ it finds nine binary probes
+versus six full prices, and for $\Z/12$ three versus one. This revision was prepared with
+OpenAI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{farhi}
+B. Farhi, \emph{On the derivatives of the integer-valued polynomials},
+\href{https://arxiv.org/abs/1810.07560}{arXiv:1810.07560} (2018).
+\end{thebibliography}
+\end{document}

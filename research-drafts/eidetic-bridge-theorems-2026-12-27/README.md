@@ -1,3 +1,5 @@
+> **Correction (27 December):** [Normalized operational theorem and new exact Lean source](operational-correction/README.md). Historical 34/65 totals are selected axiom queries, not certification of all operational prose. Merely nonzero separation probability is insufficient to identify fractional cost; use the corrected confidence-normalized statement.
+
 # Eidetic bridge theorems A–D · Lean source edition
 
 Jason Gray and Nick Etz · 27 December 2026 · Formal proof engineering assisted by Gemini.

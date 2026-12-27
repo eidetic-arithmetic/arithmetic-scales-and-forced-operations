@@ -1,3 +1,5 @@
+> **Correction (27 December):** [Normalized operational theorem and scope corrections](../operational-correction/README.md). Earlier 65 axiom-query count remains historical; the unnormalized randomized operational interpretation was not proved and is false. The parameterized quartic summand is not F_a−F_0; it vanishes on dh=0, which contains the Hessian kernel.
+
 # Eidetic bridge theorems A–E and Wave-1 algebraic cores · Wave 2
 Jason Gray and Nick Etz · 27 December 2026 · Formal proof engineering assisted by Gemini.
 

@@ -128,3 +128,7 @@ Part of the `eidetic-arithmetic` release series.
 
 
 - [Wave 2: Eidetic bridge theorems A–E and Wave-1 algebraic cores](research-drafts/eidetic-bridge-theorems-2026-12-27/wave-2/README.md): complete exact module closure with 65 source-reported axiom-audit statements, including clear scope for cubic polarization, Langlands coinvariants, determinant and finite matrix identities.
+
+
+- [Finite-budget subgroup reconstruction](research-drafts/finite-budget-subgroup-reconstruction-2026-12-27/README.md): marked derivative prices, finite quotient inverse and exact query/corruption costs; six fresh finite checks.
+- [Bridge theorem operational correction](research-drafts/eidetic-bridge-theorems-2026-12-27/operational-correction/README.md): normalize randomized fractional cost, with new exact 27-declaration source closure and scope clarifications.
