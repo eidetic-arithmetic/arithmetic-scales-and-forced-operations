@@ -1,0 +1,689 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,
+pdftitle={Integral assignments on every requested tree},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small Integral assignments on every requested tree}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\src}[3]{\href{https://github.com/Jason1649/Math/blob/212d4121dd2afbf1affde30586740297544ea2ee/research/tensor-galois/forced-operations/#1.tex\#L#2}{#3}}
+\newcommand{\aft}[2]{\href{https://github.com/Jason1649/Math/blob/d272bd4deee47f07929f955a33cf41aa4db59b73/research/tensor-galois/forced-operations/Affine-Tables.tex\#L#1}{#2}}
+\newcommand{\avoid}{\href{https://github.com/Jason1649/Math/blob/d272bd4deee47f07929f955a33cf41aa4db59b73/research/tensor-galois/stupid-questions/Eight.tex\#L124}{the avoidance lemma in Eight, \S2}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\A}{\mathbb A}
+
+\title{Integral assignments on every requested tree\\[4pt]
+\large Finite residue tests and the sharp order of reversible width}
+\author{Jason Gray and Nick Etz\\[3pt]\small Assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the same unimodular updates realize every integral
+assignment on each member of a prescribed finite list of
+labelled trees? The obstruction at minimum rational dimension
+can be arithmetic. If every edge has a free choice in each
+direction, one extra coordinate suffices for a complete
+local-to-global test at finitely many explicit primes.
+Repeated letters, their inverses and congruences in the
+pair lattices are allowed. A combinatorial correction
+covers deterministic steps. For $m$ free scalar letters
+and every tree of at most $n$ nodes, the exact minimum is
+computable and has order $n\log(2m)$ for $n\ge3$.
+\end{abstract}
+
+\section{An integral width problem}
+
+Use a finite graph with vertex lattices $X_i=\Z^{d_i}$.
+Each geometric edge has distinct orientations $e:i\to j$
+and $\bar e:j\to i$. Loops and parallel edges are allowed.
+The table $P_e$ is a coset of a sublattice of $X_i\times X_j$
+projecting onto each lattice. Interchange the entries
+for $P_{\bar e}$. Write
+\[
+            p_e=\rk P_e,\qquad r_e=p_e-d_i,\qquad
+            D_0=\max(\{p_e\}_e\cup\{d_i\}_i).
+\]
+Ranks of cosets refer to differences. Fix an integer
+$D\ge D_0$. Use width $D$ with $W_i=X_i\oplus H_i$,
+$H_i=\Z^{h_i}$, $h_i=D-d_i$, and standard projections
+$\pi_i$. Seek one affine integral isomorphism
+$T_e:W_i\to W_j$ for each edge, inverse for the reverse,
+giving precisely $P_e$ as the pairs
+$(\pi_i v,\pi_j T_e v)$.
+
+A finite nonempty tree $B$ maps to this graph injectively
+on edges leaving each node, including its edge back to
+its parent. Call such trees admissible. Vertices and
+edges may repeat elsewhere. Propagate any hidden point
+from a root along the tree. Its observations belong to
+the lattice coset $\PP(B)$ of all assignments satisfying
+the edge tables. The rank of this coset is
+\begin{equation}\label{eq:weight}
+             w(B)=d_o+\sum_{e\text{ away from }o}r_e .
+\end{equation}
+Indeed projection off a leaf is onto with kernel of
+rank $r_e$. Count each occurrence. The rank is independent
+of the root $o$, for which we also write the vertex label.
+For each $B$ in a finite nonempty list $\BB$ require that
+\emph{every integer assignment} in $\PP(B)$ be obtained.
+Different assignments can use different starts.
+
+The dimension lower bound is $\max(D_0,\max_B w(B))$.
+\aft{100}{Reversible lifts of affine transition tables,
+Theorem 1.1} attains it on differences over $\Q$ and
+on integral pairs. It can fail over $\Z$ on just two-edge
+stars, by \aft{403}{the reduction modulo two}.
+
+Choose an order of addition of nodes on each $B$, starting
+at a root and keeping connected prefixes. For a prefix
+$A$ whose last node has label $j$, let $m_j(A)$ count
+\emph{earlier} nodes in $A$ with this label. Put
+\begin{equation}\label{eq:C}
+        c(B)=\max_A\bigl\{m_j(A)-(w(A)-d_j)\bigr\}.
+\end{equation}
+The first node contributes zero. One may minimize over
+orders. Always $0\le c(B)\le |B|-1$ with $|B|$ the number
+of nodes. If every used edge has $r_e,r_{\bar e}\ge1$,
+then $c(B)=0$ in any order, by rooting $A$ at the last
+node in \eqref{eq:weight}.
+
+\begin{thm}[Finite prime test]\label{thm:main}
+Suppose $D\ge D_0$ and
+\begin{equation}\label{eq:spare}
+             D>w(B)+c(B)\qquad (B\in\BB).
+\end{equation}
+Existence of all requested integral realizations by
+one menu is decidable and a menu can be constructed.
+Use the frame tests of Section~\ref{sec:frame} with
+one common choice of determinant signs. For such a choice
+it is necessary and sufficient that all trees pass together
+over $\F_p$, separately for each prime $p$ with
+\begin{equation}\label{eq:primes}
+           \sum_{B\in\BB}|B|\,p^{w(B)+c(B)-D}\ \ge\ p-1 .
+\end{equation}
+In a residue test different choices of frames are allowed
+at different primes. When $r_e,r_{\bar e}\ge1$ on all
+used edges, all signs can be taken positive. In particular
+at any
+\[
+ D\ge D_0,\qquad
+ D\ge \max_B(w(B)+c(B))+1+
+                    \left\lfloor\log_2\sum_{B\in\BB}|B|\right\rfloor
+\]
+a realization exists unconditionally.
+\end{thm}
+
+The residue tests concern frames on the invisible spaces.
+They depend only on the ranks and the labelled tree shapes.
+A congruence in a pair lattice can disappear on reducing
+its two observed coordinates. Reducing those coordinates
+alone would give the wrong test.
+
+\section{Frames for the exact lattice problem}\label{sec:frame}
+
+For each orientation $e:i\to j$ set
+\[
+              \ell_e=D-p_e=h_i-r_e=h_j-r_{\bar e}.
+\]
+Choose independently a unimodular matrix $S_e$ on $H_i$.
+Let $I_e$ consist of its first $\ell_e$ columns. It
+identifies $\Z^{\ell_e}$ with a direct summand $L_e$ of
+$H_i$. The unobserved comparison carries $I_e t$ to
+$I_{\bar e}t$. By \aft{158}{the single edge construction}
+these choices extend to the required isomorphisms on
+the full $W_i$. Recall the construction. Identify $W_i$
+over $X_i$ with $P_e\times\Z^{\ell_e}$ by splitting the
+projection of $P_e$ onto $X_i$. Use $I_e$ for the last
+factor and the remaining columns of $S_e$ for a basis
+of the kernel of the projection on differences. Identify
+$W_j$ over $X_j$ in the same way and transport the two
+parameters unchanged.
+
+Conversely, for \emph{any} realization of the edge table,
+the pair map on differences is a surjection onto the
+difference lattice of $P_e$. Its kernel is a direct
+summand $L_e$ of $H_i$ of rank $\ell_e$. The linear part
+of $T_e$ maps it isomorphically to $L_{\bar e}$. Take
+a basis and its transported basis and extend separately
+to unimodular frames. A spare column allows the sign
+to be prescribed arbitrarily at that end.
+
+Over any field $K$, including a prime field, impose
+invisible vectors $v_a\in K^{h_i}$ at nodes $a$ of label
+$i$. For each occurrence of $e$ from $a$ to $b$ require
+\begin{equation}\label{eq:invisible}
+                 v_a=I_e t,\qquad v_b=I_{\bar e}t
+\end{equation}
+with its own $t\in K^{\ell_e}$. Each solution is
+determined by the root vector and each edge parameter
+$t$ is then unique. The \emph{frame test} is
+\begin{equation}\label{eq:test}
+                \dim_K\{\text{solutions on }B\}=D-w(B).
+\end{equation}
+For signs $\eta_e=\pm1$ take $\det S_e=\eta_e$ over $K$,
+using $+1$ in dimension zero. When testing existence
+use the same signs for all primes.
+
+\begin{lem}\label{lem:frame}
+For integral frames, all tree assignments are realized
+exactly if and only if \eqref{eq:test} holds for all
+the trees modulo every prime. The same criterion applies
+to the frames extracted from any realization.
+\end{lem}
+
+\begin{proof}
+Work on differences. After splitting off successive leaves,
+the assignment lattice is free with coordinates the root
+observation and the successive free edge coordinates.
+For any field after base change the kernel of the map
+from $W_o$ to this free space is \eqref{eq:invisible}.
+Indeed vanishing of the assignment means vanishing of
+each pair as an element of its \emph{own} difference
+lattice, together with the root observation. The pair
+maps split onto these lattices and hence their kernels
+base change exactly. This gives \eqref{eq:invisible}
+on every edge, with compatibility at the common nodes.
+Conversely these pair zeros imply vanishing in the
+successive leaf coordinates. This proves the claim even
+at primes where a table lattice does not inject into
+the reduced ambient pair space. Now use Smith form on
+the map into the free lattice of rank $w(B)$. An affine
+start gives at least one assignment, so surjectivity
+on differences suffices.
+\end{proof}
+
+\section{The first dependent occurrence}\label{sec:count}
+
+\begin{lem}[A finite field bound]\label{lem:finite}
+For a tree satisfying \eqref{eq:spare}, choose the frames
+independently and uniformly over $\F_q$ with any fixed
+determinant signs. The probability of failing its frame
+test is at most
+\[
+                   \frac{|B|}{q-1}\,q^{w(B)+c(B)-D}.
+\]
+\end{lem}
+
+\begin{proof}
+Write $o$ for the root. Independently choose a uniform
+root vector in $H_o(\F_q)$. Try to extend it in the
+specified node order, stopping when \eqref{eq:invisible}
+is impossible. Call the vector at a new node dependent
+if it lies in the span of earlier vectors with the same
+vertex label. This includes zero at the start. Before the
+first dependence the vectors at each label are independent.
+
+Condition on the precise history of node vectors up to
+this time, without exposing the frames or the edge parameters.
+Every step already taken prescribes just a matched pair
+in the graph of a partial isomorphism
+$I_e t\mapsto I_{\bar e}t$. For an edge used $k$ times in
+either direction, write its old pairs in one orientation.
+On each side the $k$ vectors are independent, since the
+endpoints using that orientation are distinct by local
+injectivity. This holds also for loops. Different geometric
+edges have independent frame pairs subject to their own
+prescriptions.
+
+At the next occurrence $e:i\to j$, the current vector
+is independent of these $k$ old vectors on its side.
+Indeed its node has not used the outgoing orientation $e$
+before. The domain $\im I_e$ is uniform among $\ell_e$-planes
+containing the $k$ prescribed vectors. The determinant-one
+group fixing those vectors pointwise acts transitively
+on these planes, by completing bases, and preserves the
+conditional distribution. Thus the probability of extending
+is
+\begin{equation}\label{eq:one}
+                 \frac{q^{\ell_e}-q^k}{q^{h_i}-q^k}
+                              \le q^{-r_e}.
+\end{equation}
+If it extends, the new vector is outside the old $k$-space
+on the target side. With $A$ the new prefix, put $m=m_j(A)$.
+We have
+\[
+           k\le m\le w(A)-d_j+c(B)\le h_j-1.
+\]
+The last inequality uses monotonicity of the prefix weight.
+For $m=k$ dependence is impossible. Otherwise $h_j-k\ge2$.
+The determinant-one group fixing the $k$ target vectors
+pointwise acts transitively on vectors outside their span.
+It preserves all prescriptions and extension at this step,
+so conditional probability of dependence is
+\[
+                 \frac{q^m-q^k}{q^{h_j}-q^k}
+                                     \le q^{m-h_j}.
+\]
+These arguments do not change if the letter was traversed
+backwards some of the time. The two oriented frames are
+independent before their common history is prescribed.
+
+The probability of full success without dependence is
+at most $q^{d_o-w(B)}$ by \eqref{eq:one}. The probability
+of success as far as the first dependence at the end of
+$A$ is at most
+\[
+            q^{d_o-w(A)}q^{m_j(A)-h_j}
+                          \le q^{d_o-D+c(B)} .
+\]
+At the root this uses just the probability of zero.
+Multiply the resulting bound on the probability of full
+success by $q^{h_o}$. The expected number of solutions is
+at most
+\[
+                       q^{D-w(B)}+|B|\,q^{c(B)} .
+\]
+There are always at least $q^{D-w(B)}$ solutions. For
+example, with one vector per node, adding edge $e:i\to j$
+contributes $h_j$ variables and $h_i+h_j-\ell_e$ independent
+conditions on the pair before accounting for previous
+constraints. Thus it costs at most $r_e$ dimensions of
+the previous solution space. A failed test multiplies the
+lower bound by at least $q$. Comparing the excesses proves
+the lemma.
+\end{proof}
+
+\section{Why the bad set has no divisor}\label{sec:geometry}
+
+To lift all the residue choices to integral matrices we
+need a geometric counterpart of the count. Here the
+point is that the rare dependent histories do not support
+a second component of full dimension.
+
+\begin{lem}\label{lem:codim}
+Over $\overline{\Q}$, in the product of frame spaces with
+any prescribed determinant signs the failure locus for
+a tree as in \eqref{eq:spare} has codimension at least two,
+or is empty.
+\end{lem}
+
+\begin{proof}
+First allow arbitrary invertible frames. This does not
+change the codimension. Indeed each frame of positive
+size is a scalar times a frame of fixed determinant,
+and the resulting map from the product with scalar tori
+is finite surjective, by extraction of determinant roots.
+Rescaling one frame preserves the solution dimension.
+It rescales propagation over an occurrence by a nonzero
+scalar, which can be absorbed by rescaling the vectors of
+the subtree beyond that occurrence, successively from the
+root. This argument uses the absence of cycles in $B$.
+
+Write $g$ for the dimension of the product $G$ of general
+linear frame spaces, and form the incidence variety of
+frames with solutions of \eqref{eq:invisible}. Include
+the variables $t$. The fibre over the frames is a vector
+space of dimension at least $D-w(B)$. On a connected
+prefix $A$, the incidence where the vectors at each
+vertex label are independent is either empty or irreducible
+of dimension
+\begin{equation}\label{eq:good}
+                              g+D-w(A).
+\end{equation}
+To verify this choose independent node vectors at each
+label. For a geometric edge with $k$ occurrences choose
+$k$ independent parameter vectors $t$ in its space of
+dimension $\ell_e$. They have to be independent since
+at either end the corresponding list of nodes has no
+repetition. For each orientation prescribe the images
+of the $k$ parameter vectors, padded with zeroes, under
+its frame. Each such prescription cuts out $k h_i$
+independent linear equations at its end with an
+invertible extension. This is an open subset of an
+affine bundle over the independent lists, as seen by
+working on nonzero minors. Thus the dimension equals
+\[
+              g+\sum_{a\in A} h_{i(a)}
+                    -\sum_{e\ \mathrm{in}\ A}
+                                    (h_i+h_j-\ell_e),
+\]
+where the second sum counts geometric edge occurrences.
+This is \eqref{eq:good}.
+
+For a first dependence at the last node of $A$, the
+parameter list at the new edge is still independent.
+Indeed its images on the parent side are independent
+by local injectivity. Its images on the child side
+therefore also have to be independent within that
+orientation. The last node vector is now required to lie
+in a span of dimension $m_j(A)$, costing $h_j-m_j(A)$
+dimensions in the preceding count, or making the
+incidence empty. The choice of this span varies in a
+vector bundle over the earlier independent lists. If
+the first dependence is at the root we simply set its
+vector to zero. No further dimension can be added by
+extending a prefix on fixed frames, since every extension
+is unique if possible. Thus all histories with dependence
+have dimension at most
+\[
+                         g+D-w(A)-h_j+m_j(A)\le g+c(B).
+\]
+By \eqref{eq:spare} this is strictly less than
+$g+D-w(B)$.
+
+Consequently the closure of the independent incidence
+on $B$ is the unique component of dimension at least
+$g+D-w(B)$, has that dimension and dominates $G$.
+Indeed some dominating component has at least this
+dimension by the fibre lower bound. If a divisor of
+frames failed the rank test, its inverse image would
+have dimension at least
+\[
+                    g-1+D-w(B)+1=g+D-w(B).
+\]
+It lies over a proper closed subset and cannot contain
+the unique component just found. This proves the claim.
+\end{proof}
+
+\section{One integer menu for all primes}\label{sec:global}
+
+\begin{lem}\label{lem:sl}
+Let $G$ be a product of spaces of square matrices with
+determinants prescribed to be $+1$ or $-1$, omitting size
+zero. Let the bad set be given by integral polynomial
+equations and have geometric codimension at least two
+in characteristic zero, allowing the empty set. If at
+each prime some $\F_p$ point of $G$ avoids the equations'
+common zeros, one integral point of $G$ does so modulo
+every prime. It can be found effectively.
+\end{lem}
+
+\begin{proof}
+After fixed sign changes work with special linear groups.
+There is a polynomial product of elementary matrices
+$\phi:\A^a\to G$ onto the group over every field. Gaussian
+elimination has a bounded number of operations in fixed
+size. Use determinant-one signed swaps and write each
+two-entry diagonal $(u,u^{-1})$ as a product of elementary
+matrices using
+\[
+  \begin{pmatrix}1&u\\0&1\end{pmatrix}
+  \begin{pmatrix}1&0\\-u^{-1}&1\end{pmatrix}
+  \begin{pmatrix}1&u\\0&1\end{pmatrix}
+  =\begin{pmatrix}0&u\\-u^{-1}&0\end{pmatrix}.
+\]
+Concatenate the finitely many possible ordered lists of
+elementary positions, setting unused parameters to zero.
+Size one has the constant parametrization.
+
+Use two independent copies, $\psi(x,y)=\phi(x)\phi(y)$.
+It remains onto over all fields. Since $\phi$ is dominant,
+its differential has full rank on a nonempty open in
+characteristic zero. The differential of $\psi$ has full
+rank if either copy does, by translation. Thus the rank
+exception has codimension at least two. Off that exception
+the map is smooth, so inverse images of the bad set have
+codimension at least two as well. The pulled back equations
+on affine space now have the needed codimension. Using just
+one dominant map without this check could introduce an
+exceptional divisor.
+
+Apply \avoid. For clarity, take a nonzero equation $f$ and
+a linear combination of the equations $g$ coprime to $f$.
+One exists by avoiding each of its finitely many irreducible
+factors. A nonzero constant needs only its prime divisors.
+Otherwise change integer coordinates unimodularly to make
+the leading coefficient of $f$ in the last variable a
+nonzero constant, by choosing a primitive direction off
+the zero set of its top form. Fix good residues at the
+primes dividing that constant and all primes at most
+$\deg f$. This is possible by the surjective word map
+and the hypothesis. Choose the other coordinates in their
+residues with the resultant of $f,g$ in the last variable
+nonzero, using density of a full residue lattice. The
+remaining possible bad primes divide this nonzero integer.
+At each such prime outside the fixed list there is a last
+coordinate avoiding the roots of $f$. The Chinese remainder
+theorem supplies one simultaneous choice. Constant
+parameter spaces are immediate. Applying $\psi$ and
+restoring signs finishes the construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each tree the test is full rank of a system with
+integral entries polynomial in the frames. One may use
+the node vectors and parameters $t$ together in
+\eqref{eq:invisible}. The target dimension of its kernel
+is the number of unknowns minus the number of equations.
+The union of the finitely many bad sets is defined by
+taking products of one maximal minor per tree. By
+Lemma~\ref{lem:codim} this union has codimension at least
+two for every sign choice. Necessity with integral signs
+follows from Lemma~\ref{lem:frame}. Conversely fix a common
+sign choice passing the stated tests. At all other primes
+Lemma~\ref{lem:finite} and a union bound give positive
+probability of simultaneous success. Apply Lemma~\ref{lem:sl}
+and then Lemma~\ref{lem:frame}. The finite prime list can
+be obtained by increasing integers until the left side
+of \eqref{eq:primes} is smaller than the right. The last
+bound in the theorem makes the list empty already at two.
+Unused edges have no tree conditions and admit arbitrary
+signs in positive size. This proves all assertions.
+\end{proof}
+
+\section{All small experiments on free scalar letters}\label{sec:scalar}
+
+Use one observed integer at one vertex and $m\ge1$ loops
+with tables $\Z^2$. Include their inverse orientations.
+Let $D(m,n)$ be the minimum width realizing every integral
+assignment on every admissible tree of at most $n$ nodes,
+as well as the edge tables. A hidden state generates all
+the readings for one assignment. Agreement with the
+assignment outside the prescribed tree is not required.
+
+\begin{thm}[Exact computation and order]\label{thm:scalar}
+The function $D(m,n)$ is computable for all $m,n\ge1$.
+One has
+\[
+ \begin{split}
+ D(m,1)=D(m,2)&=2,\qquad D(1,n)=\max(2,n),\\
+ D(m,3)&=1+\lceil\log_2(2m+1)\rceil .
+ \end{split}
+\]
+For $m\ge2$, $n\ge3$, put $t=\lfloor(n-1)/2\rfloor$.
+Then
+\begin{align*}
+ D(m,n)&\ge\max\left\{
+ n-2+\left\lceil\log_2\big((2m-2)(n-2)+3\big)\right\rceil,\
+ \left\lceil\log_2\left(2+2m\sum_{j=0}^{t-1}(2m-1)^j\right)
+                                                   \right\rceil\right\},\\
+ D(m,n)&\le n+1+\left\lfloor\log_2\left(
+                  \sum_{j=1}^n j(8m)^{j-1}\right)\right\rfloor .
+\end{align*}
+In particular $D(m,n)=\Theta(n\log(2m))$ with absolute
+constants for $n\ge3$.
+\end{thm}
+
+\begin{proof}
+Here $w(B)=|B|$ and $c(B)=0$. Width two and a swap
+work for the pair requirement. With one letter every
+admissible tree is a path. The cyclic permutation of
+the coordinates with one coordinate read realizes
+any consecutive list of length at most the width,
+including paths in reverse order.
+
+For $n\ge3$ take a fixed admissible tree with $n-2$
+nodes in the Cayley tree of the free group. There are
+\[
+                           (2m-2)(n-2)+2
+\]
+unused neighboring vertices. Modulo two its readings
+are independent linear rows on differences. In the
+quotient by their span the rows of the neighbors must
+be nonzero and pairwise different, since any two can
+be adjoined. Counting nonzero vectors gives the first
+lower bound, also valid for $m=1$. In particular the
+width is strictly larger than $n$ for $m\ge2$. For
+$n=3$ the bound is attained. Take $2m$ distinct nonzero
+binary rows on $\Z^{D-1}$ at the indicated $D$. Any
+two span a primitive rank-two system, since some two
+by two minor is odd and all such minors are $0,\pm1$.
+Take their kernels as the $L_e$ and identify opposite
+kernels by arbitrary lattice isomorphisms. By the single
+edge construction every two-edge star, rooted at the
+center, has arbitrary integer readings. Indeed after
+the center value is chosen each outgoing value varies
+by its primitive row up to sign. These are all the
+remaining tests for three nodes.
+
+For the second lower bound root the experiment at the
+identity. The reading rows modulo two for all reduced
+words of length at most $t$, including the empty word,
+are nonzero and pairwise different. The union of the
+paths to any two has at most $2t+1$ nodes. Count these
+words and again compare with the number of nonzero
+vectors. For the upper bound it suffices to list trees
+with a root and an order on the children. There are at
+most $4^{j-1}$ such shapes on $j$ nodes by the parenthesis
+encoding of a contour walk. Each has at most $(2m)^{j-1}$
+edge labelings. Apply Theorem~\ref{thm:main}.
+
+Since the lower bound gives $D>n$ in all outstanding
+cases, Theorem~\ref{thm:main} decides every candidate
+up to the upper bound by finitely many tests. Finally
+$t\ge n/4$ for $n\ge3$, and for $m\ge2$ the word count
+is at least $(2m-1)^t$. This gives the asserted order.
+\end{proof}
+
+\subsection*{Two letters at four and five nodes}
+
+\begin{prop}\label{prop:small}
+One has $D(2,4)=5$ and $D(2,5)=7$.
+\end{prop}
+
+\begin{proof}
+The lower bounds follow from Theorem~\ref{thm:scalar}.
+Number the four outgoing orientations $1,\ldots,4$, pairing
+them in any way for reversal. Use four coordinate rows
+$a_1,\ldots,a_4$ on the hidden lattice and take $L_i=\ker a_i$.
+Choose each output along orientation $i$ to be $a_i$ of
+the current hidden vector, storing the old observed scalar
+as the reverse coordinate at the other end. Between the
+remaining lattices use an isomorphism $A_i:L_i\to L_{\bar i}$
+with $A_{\bar i}=A_i^{-1}$. These prescriptions give
+unimodular updates. On $L_i$ write $a^{(i)}$ for the ordered
+triple of the other coordinate rows, using increasing
+indices. These are the possible extra leaves at the first
+end of an edge after both ends have been fixed. The possible
+extra leaves at the second end act by the triple
+$A_i^*a^{(\bar i)}$ on the same lattice, up to fixed constants.
+
+For four nodes take hidden rank four. On one orientation
+of each edge send the triple at the second end to the rows
+with coordinates
+\[
+                            110,\qquad101,\qquad111
+\]
+in the first triple. These rows form a unimodular basis.
+Any two of the six rows at the two ends are onto as a pair,
+by the binary minor argument. This covers paths of three
+edges. Stars use just coordinate rows.
+
+For five nodes take hidden rank six with additional coordinate
+rows $u,v$. Put
+\[
+ C=\begin{pmatrix}
+ 0&1&0&1\\0&0&1&0\\1&0&0&0\\0&0&0&0
+ \end{pmatrix},\qquad
+ E=\begin{pmatrix}
+ 0&1&1&1\\1&0&0&1\\0&1&0&0\\0&0&0&0
+ \end{pmatrix}.
+\]
+On $L_i$ use a second triple $b^{(i)}$ with entries
+\begin{align*}
+ b_{i1}&=u+\sum_k C_{ik}a_k,\qquad
+ b_{i2}=v+\sum_k E_{ik}a_k,\\
+ b_{i3}&=\sum_{k\ne i} a_k-b_{i1}-b_{i2}.
+\end{align*}
+The two triples $a^{(i)},b^{(i)}$ together generate the
+dual lattice and have the single relation that their sums
+are equal. Consequently there is a lattice isomorphism
+$A_i^*$ taking the two triples at $\bar i$ to the two at
+$i$ in opposite order, with the required inverse property.
+
+Root at a center of the tree. A star uses the four coordinate
+rows. A branch of length two starting with $i$ adds, after
+fixing that neighbor, one of the rows $b_{it}$ modulo $a_i$.
+Along with any two other single neighbors this is onto,
+since its last two entries are one of $(1,0),(0,1),(-1,-1)$.
+For a path of length four take the two initial branches
+$i,j$. After fixing their first observations, two different
+choices of the last two entries give a unit minor. When
+the entries agree, subtract the two rows. In columns other
+than $i,j$, the row differences in $C$ and in $E$ are
+distinct nonzero binary pairs modulo two. In order
+$12,13,14,23,24,34$ of the index pairs the two lists are
+\[
+                 (11,11,10,10,01,10),\qquad
+                 (10,01,11,11,10,01).
+\]
+Thus the difference is nonzero modulo two also for the third
+choice. Its entries are between $-2$ and $2$, so at least
+one is a unit, as needed. These are all shapes of five
+nodes. Smaller trees can also be extended by leaves.
+\end{proof}
+
+\subsection*{A wider reduction to the prime two}
+
+Replace the observed integer by a block of $d\ge1$ integers,
+still with free tables, and request all trees of at most
+three nodes. A partial spread here is a collection of
+$d$-dimensional subspaces intersecting pairwise only at
+zero.
+
+\begin{cor}\label{cor:spread}
+For $D>3d$, integral success is equivalent to the existence
+of a partial spread of size $2m$ in $\F_2^{D-d}$. In
+particular this is a finite test. At $D=3d$ the partial
+spread is necessary.
+\end{cor}
+
+\begin{proof}
+At any prime, the annihilators of the $L_e$ at the center
+of a star must be pairwise disjoint $d$-planes in a dual
+space of dimension $h=D-d$. This is also sufficient over
+that field, since the maps out of the center then impose
+independent constraints and every such choice extends to
+frames with positive determinant sign. At two this forces
+\[
+                      2m\le (2^h-1)/(2^d-1).
+\]
+The right side is at most $3^{h-d}$ for $h\ge2d$.
+For $d\ge2$ use $2^{h-d}/(1-2^{-d})$ and $h-d\ge2$.
+For $d=1$ use $2^h-1\le3^{h-1}$ for $h\ge2$.
+At each odd prime $p$, choose a $d$-space $V$ in
+$K=\F_{p^{h-d}}$. In $V\oplus K$ the graphs of
+$x\mapsto ax$ on $V$ for $a\in K$ give $p^{h-d}$
+pairwise disjoint $d$-planes. Thus two supplies the
+only residue test needed, and for $D>3d$ the integral
+conclusion follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+\section*{Remaining questions}
+
+The proof uses strict inequality in \eqref{eq:spare}
+to exclude a component of dependent histories of the
+same dimension as the independent incidence. At equality,
+a square matrix can have a determinant divisor. Determine
+when that determinant can be made a unit simultaneously
+for all the requested trees. Already at $D=3d$ in
+Corollary~\ref{cor:spread}, normalizing two complementary
+kernels leads to a family of integer matrices with
+unimodular pairwise differences. For longer trees one
+can also ask how much of the correction $c(B)$ is
+necessary when an edge makes no free choice.
+
+\end{document}

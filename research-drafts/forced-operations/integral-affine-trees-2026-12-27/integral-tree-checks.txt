@@ -1,0 +1,13 @@
+Exact integer assignments, two letters, width 5 rooted trees [1, 4, 18, 88]
+Exact integer assignments, two letters, width 7 rooted trees [1, 4, 18, 88, 455]
+Binary stars through hidden rank 7
+Frame dimensions in the congruence example at primes 2, 3, 5
+Deterministic step, zero invisible rank and first repeated label verified
+Two-step repeated-edge probability bound at 8 dimension and prime choices
+Two letters, nodes 3 proved interval (4, 4) sufficient primes at lower width [2, 3, 5, 7]
+Two letters, nodes 4 proved interval (5, 5) sufficient primes at lower width [2, 3, 5, 7, 11, 13, 17, 19]
+Two letters, nodes 5 proved interval (7, 7) sufficient primes at lower width [2, 3, 5, 7, 11, 13]
+Two letters, nodes 6 proved interval (8, 21) sufficient primes at lower width [2, 3, 5, 7, 11, 13, 17, 19, 23]
+Two letters, nodes 7 proved interval (9, 24) sufficient primes at lower width [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]
+Two letters, nodes 8 proved interval (10, 28) sufficient primes at lower width [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83]
+Scalar bounds and 870 odd-prime spread estimates passed

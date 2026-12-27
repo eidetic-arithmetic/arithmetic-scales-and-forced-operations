@@ -1,0 +1,679 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,
+pdftitle={Reversible lifts of affine transition tables},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small Reversible lifts of affine transition tables}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\src}[3]{\href{https://github.com/Jason1649/Math/blob/212d4121dd2afbf1affde30586740297544ea2ee/research/tensor-galois/forced-operations/#1.tex\#L#2}{#3}}
+\newcommand{\fac}[2]{\href{https://github.com/Jason1649/Math/blob/f1c8b045b40a9a9d5a86a56d13b623f4a48a7518/research/tensor-galois/forced-operations/Observable-Factors.tex\#L#1}{#2}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\aff}{\operatorname{Aff}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\kk}{\mathbf k}
+
+\title{Reversible lifts of affine transition tables\\[4pt]
+\large One set of integer matrices for every tree and the largest common field}
+\author{Jason Gray and Nick Etz\\[3pt]\small Assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Put a two-sided affine relation on each edge of a finite graph.
+A value can have many possible successors, but the hidden
+instruction for an edge must be a single invertible affine map.
+We give the exact dimension needed to realize all assignments
+on prescribed trees. One set of matrices works at the maximum
+possible rank on every finite tree at once, with inverses
+on the reversed edges. Over the integers the individual edge
+tables are realized exactly by unimodular matrices, and the
+tree result concerns rank. In the other direction we compute
+the full field of readings on which the relations induce
+invertible maps. Several unrelated edges may have to induce
+the same map. No connectedness condition on the overlaps,
+the generated group or the ambiguities is required.
+\end{abstract}
+
+\section{What a reversible implementation can realize}
+
+Use a finite graph with loops and parallel edges allowed.
+Each geometric edge has two distinct orientations
+$e:i\to j$ and $\bar e:j\to i$. Give vertex $i$ the
+space $X_i=\kk^{d_i}$. An edge table is an affine subspace
+\[
+   P_e\subset X_i\times X_j,\qquad
+   \dim P_e=p_e,\qquad
+   r_e=p_e-d_i ,
+\]
+projecting onto both spaces. Reverse the pair for $P_{\bar e}$.
+Thus $r_e\ge0$ counts the free choices of the next point
+given the present one. We work over any characteristic-zero
+field $\kk$. In the integral version replace the spaces by
+$\Z^{d_i}$, the tables by cosets of sublattices projecting
+onto both lattices, and dimension by rank. Congruences in
+a table are allowed.
+
+A realization of width $D$ has $W_i=X_i\oplus H_i$ with
+$\dim W_i=D$, standard projection $\pi_i$ to $X_i$, and
+affine isomorphisms $T_e:W_i\to W_j$, $T_{\bar e}=T_e^{-1}$,
+such that the pairs
+\begin{equation}\label{eq:pair}
+                      (\pi_i v,\pi_j T_e v)
+                       \qquad(v\in W_i)
+\end{equation}
+run through exactly $P_e$. In integral data we require the
+isomorphisms to have integral inverses.
+
+Consider any nonempty finite tree $B$ labelled by a graph
+map to our graph that is injective on the oriented edges
+leaving each node. We call this condition \emph{local
+injectivity}. It allows arbitrary repetitions at different
+nodes. A path can be any reduced word, of unbounded length.
+In a tree a single start determines a hidden point at every
+node by following the instructions. Independent of the
+choice of root there is a resulting affine family of visible
+assignments. Compare it with the space $\PP(B)$ of all
+assignments satisfying the edge tables. Write
+\begin{equation}\label{eq:weight}
+        w(B)=d_o+\sum_{e\ \mathrm{away\ from}\ o} r_e
+             =\dim\PP(B),
+\end{equation}
+where $o$ denotes the root or its label as appropriate,
+and each occurrence contributes. Indeed add one leaf at
+a time. A new leaf has $r_e$ parameters over any assignment
+on the smaller tree. In the integral version the projection
+onto the smaller assignment lattice is onto and splits
+on differences. Thus $w(B)$ is independent of the root.
+
+\begin{thm}[All trees at once]\label{thm:tree}
+Set $D_0=\max(\{d_i\}_i\cup\{p_e\}_e)$. For every
+$D\ge D_0$ there is a single width $D$ realization whose
+family of assignments on \emph{every} such tree has rank
+\[
+                              \min(D,w(B)).
+\]
+The construction is effective. It uses rational matrices
+on the spaces $H_i$ of unobserved coordinates, in fact
+integer changes of basis with integer inverses. It works
+in the integral version as stated, with exact realization
+of every pair table.
+
+Over a field the minimum width for realizing all edge
+tables and all assignments on every tree in a collection
+$\mathcal B$ is
+\[
+                     \max\{D_0,\ \sup_{B\in\mathcal B}w(B)\},
+\]
+allowing infinity. Even a rational parametrization with
+dense image on each required assignment space obeys the
+same lower bound.
+\end{thm}
+
+For example one unconstrained scalar edge on a loop has
+$w(B)=|B|$ for paths. With many free scalar letters every
+locally injective labelled tree still has this weight.
+A single choice of reversible matrices in dimension $D$
+makes the readings on any such tree of at most $D$ nodes
+independent. There can be exponentially many nodes within
+a given distance. No fresh coordinate is charged for a
+return forced by traversing the very same edge backwards.
+Two different outgoing edges with the same label would
+in general ask a deterministic update for two different
+answers, explaining local injectivity.
+
+There are two inverse questions. The theorem supplies
+enough hidden coordinates for an arbitrary consistent
+experiment. Sections~\ref{sec:quotient}--\ref{sec:compute}
+recover exactly the part of a reading for which no hidden
+choices matter, even if several edges stand for the same
+instruction.
+
+\section{The invisible part of a single comparison}\label{sec:edge}
+
+Write $h_i=D-d_i$. For each orientation $e:i\to j$ choose
+a subspace
+\[
+                 L_e\subset H_i,\qquad
+                 \dim L_e=\ell_e=D-p_e=h_i-r_e .
+\]
+In the integral setting choose direct summands. As
+$\ell_e=\ell_{\bar e}$ we may prescribe any isomorphism
+$A_e:L_e\to L_{\bar e}$ with $A_{\bar e}=A_e^{-1}$.
+In statements about differences we use the same letter
+for an affine map and its linear part when no ambiguity
+arises.
+
+\begin{lem}\label{lem:edge}
+There is a realization of the edge with
+\[
+       \{v\in H_i:T_e^{\rm lin}v\in H_j\}=L_e,\qquad
+                         T_e^{\rm lin}|_{L_e}=A_e .
+\]
+Choices on different geometric edges are independent.
+\end{lem}
+
+\begin{proof}
+Identify $W_i$ over $X_i$ with $P_e\times L_e$, using
+the input projection of $P_e$. Choose a section of this
+projection, identify a complement of $L_e$ in $H_i$ with
+its kernel on differences, and keep $L_e$ as the last
+factor. Such sections and identifications exist also
+over the integers, by lifting the origin and a basis of
+the free quotient. Likewise identify $W_j$ over $X_j$
+with $P_e\times L_{\bar e}$ using the output projection.
+In these coordinates use $(p,l)\mapsto(p,A_el)$.
+This realizes precisely the pairs in $P_e$. A difference
+has zero observation at both ends just when its component
+in the difference space of $P_e$ is zero. This proves both
+claims and also constructs the inverse.
+\end{proof}
+
+For a rooted tree $B$ let $U(B)\subset H_o$ consist of
+the differences at its root giving zero observation at
+every node. For each child edge $e$ write $B_e$ for the
+subtree at the child. Define the subspace imposed at the
+root by this branch as
+\[
+   M_e(B_e)=A_e^{-1}\big(U(B_e)\cap L_{\bar e}\big)
+                  \ \subset L_e\subset H_o .
+\]
+Then, with an empty intersection equal to $H_o$,
+\begin{equation}\label{eq:recur}
+                           U(B)=\bigcap_e M_e(B_e).
+\end{equation}
+It suffices to minimize the dimensions in this recursion.
+An independent choice of generic subspaces at every
+occurrence would ignore the repeated uses of a matrix
+and its inverse.
+
+\section{A change of basis good in both directions}\label{sec:flags}
+
+Give $H_i$ the coordinates of polynomials of degree less
+than $h_i$ in $z$. Attach distinct integers $a_e$ to the
+oriented edges leaving $i$. The complete flag
+$F_e(0),\ldots,F_e(h_i)$ is given by
+\[
+   F_e(q)=\{f:(z-a_e)^{h_i-q}\mid f\},\qquad
+   v_{e,j}=(z-a_e)^{h_i-j}\quad(1\le j\le h_i).
+\]
+Thus $F_e(q)$ is the span of the first $q$ basis elements
+and these are integral bases of direct summands. For any
+set of distinct outgoing edges, the intersection of
+chosen flag spaces has the smallest possible dimension
+\begin{equation}\label{eq:flags}
+ \dim\bigcap_e F_e(q_e)
+          =\max\left(0,h_i-\sum_e(h_i-q_e)\right).
+\end{equation}
+Divisibility by all the powers means divisibility by
+their product over a field of characteristic zero.
+
+Set $L_e=F_e(\ell_e)$ with the indicated ordered basis.
+The next lemma allows all child branches to return close
+to their own flags, no matter how far the experiment runs.
+Work over the reals to construct the rational matrices.
+All final rank statements about the unobserved spaces
+then hold over every field of characteristic zero.
+
+\begin{lem}[Two-sided limit]\label{lem:unipotent}
+On a space of dimension $\ell$ with standard flag $F$
+let $J$ have ones on the first superdiagonal and zeros
+elsewhere, and put $C_N=(1+J)^N$ for $N\in\Z$. On any
+compact set of $q$-planes $S$ satisfying
+\[
+                               S\cap F(\ell-q)=0,
+\]
+one has $C_NS\longrightarrow F(q)$ uniformly as
+$|N|\to\infty$. The matrices are unimodular.
+\end{lem}
+
+\begin{proof}
+For $q=0$ or $\ell$ the claim is immediate. The entries
+in row $i$, column $j$ are $\binom N{j-i}$ for $j\ge i$,
+and zero otherwise. Every minor has degree in $N$ at most
+the sum of its column indices minus the sum of its row
+indices, or vanishes. Among the minors of size $q$ only
+the first $q$ rows with the last $q$ columns can reach
+degree $q(\ell-q)$. Its leading coefficient is
+\[
+            \det(1/(j-i)!)_{1\le i\le q,\ \ell-q<j\le\ell},
+\]
+where a negative factorial gives entry zero. Multiply
+column $j$ by $(j-1)!$. The rows become the monic falling
+factorials of degrees $0,\ldots,q-1$ at the distinct
+arguments $j-1$, giving a nonzero Vandermonde determinant.
+
+Use exterior coordinates normalized by setting the last
+$q$-row coordinate of $S$ to one, possible by the
+transversality assumption. On a compact set the remaining
+coordinates are bounded. The unique leading term therefore
+proves uniform convergence for either sign of $N$.
+The inverse of $C_N$ is $C_{-N}$, again integral.
+\end{proof}
+
+The use of both signs is essential. Contracting only for a
+chosen orientation would still leave open even a path using
+one letter, a different letter and the inverse of the first.
+
+\section{Uniformity over all branches}\label{sec:trees}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tree}]
+For each outgoing $e$ and $0\le q\le\ell_e$ choose
+a small closed neighborhood $\mathcal U_e(q)$ of $F_e(q)$
+in $\Gr(q,L_e)$, with the flag point in its relative
+interior. They can be chosen so that
+\eqref{eq:flags} holds in dimension for arbitrary
+replacements of the flag spaces by members of their
+neighborhoods. In addition one may include, for one unused
+edge $f$ at that vertex, an exact flag space $F_f(t)$
+of \emph{any} dimension $0\le t\le h_i$ in the intersection.
+Indeed all these are open conditions on independent
+choices near the specified points, by nonvanishing of
+rank minors. There are only finitely many conditions.
+
+Consider the intersection $U$ from a list of such neighbors
+at vertex $i$ with one outgoing edge $f$ unused. Write
+$c$ for the sum of their codimensions in $H_i$. Then
+\[
+ S=U\cap L_f,\qquad q=\dim S=\max(0,\ell_f-c),\qquad
+ S\cap F_f(\ell_f-q)=0.
+\]
+The two intersection claims use the additional flag
+spaces for the unused edge. For each fixed list of dimensions
+the $S$ form a compact set, since intersection is continuous
+where its dimension is constant and the parameter sets are
+compact. This includes the empty list.
+
+On each pair of $L$-spaces use $C_N$ in their ordered bases
+in one orientation, $C_{-N}$ in the reverse orientation.
+By Lemma~\ref{lem:unipotent} a single sufficiently large
+positive integer $N$ works for all the preceding compact
+sets, in the sense that $A_f S$ belongs to
+$\mathcal U_{\bar f}(q)$ in every case. No bound on the
+size of a tree enters this choice. For effectivity represent
+the neighborhoods by small rational closed balls in
+orthogonal projection matrices. Search rational radii and
+positive integer $N$, first for the finite open rank
+requirements, then for the inclusions. Tests use real
+closed field elimination on projection matrices and
+subspace membership. The existence argument proves
+termination.
+
+Now use Lemma~\ref{lem:edge} to realize these choices.
+Induct from the leaves in \eqref{eq:recur}. Every $M_e(B_e)$
+is in the appropriate neighborhood, since the reverse
+edge $\bar e$ was unused at the child. Every intersection
+therefore has the dimension in \eqref{eq:flags}. More
+explicitly let $b_j=w(B_e)-d_j$ for the child with label
+$j$, the sum of the free dimensions strictly below it.
+Inductively $\dim U(B_e)=\max(0,h_j-b_j)$. Intersection
+with the extra flag $L_{\bar e}$ gives
+\[
+        \dim M_e(B_e)=\max(0,\ell_e-b_j),\qquad
+        \operatorname{codim}_{H_i} M_e(B_e)
+                             =\min(h_i,r_e+b_j).
+\]
+Here if the sum of codimensions at the child had already
+reached $h_j$, the intersection is zero as required.
+Summing over root branches and truncating at $h_i$
+is unchanged by the individual truncations. This gives
+\[
+                \dim U(B)=\max(0,D-w(B)).
+\]
+Subtract from $D$. Over a field the assignment family is
+an affine subspace of $\PP(B)$ and fills it when their
+dimensions agree. Over the integers tensor the difference
+maps with $\Q$ to read off ranks. Finally the dimension
+of a rational image cannot exceed that of the source,
+which proves every lower bound.
+\end{proof}
+
+\begin{prop}[An explicit integer exponent]\label{prop:N}
+Number the outgoing orientations consecutively from zero
+at each vertex. Put $h=\max(1,\max_i h_i)$ and let $b$ be
+the maximum of one and the largest difference between
+local numbers at a vertex. The following integers suffice
+for the construction, with $0!=1$:
+\[
+ C=\max_{0\le j\le t<h}\binom tj b^{t-j},\qquad
+ B_0=2h!(2C)^h,\qquad F=\prod_{j=0}^{h-1}j!,\qquad
+ N=2^{h+1}h!\,F\,h^2 B_0^2 .
+\]
+\end{prop}
+
+\begin{proof}
+Take $\epsilon=1/(h^2B_0)$. For the neighborhood of a
+$q$-plane in its own ordered flag basis require the form
+$\binom{I_q}{Y}$ with entries of $Y$ of absolute value at
+most $\epsilon$, using zeros outside $L_e$. The equations
+are now a bottom block of coordinate rows minus $Y$
+times the top block. Use any incident flag basis for
+computation, in particular that of an unused edge $f$
+when present. All exact changes of basis have integer
+entries bounded by $C$ by binomial expansion.
+
+Thus in a stacked constraint matrix each original entry
+has changed by at most $h\epsilon C$ and all entries are
+bounded by $2C$. The change of any minor of size at most
+$h$ is at most
+\[
+              h!\,h^2\epsilon C(2C)^{h-1}<1/2
+\]
+by telescoping its determinant products. Every original
+nonzero minor therefore survives. This proves the
+intersection requirements, including those with an
+additional exact flag. Suppose $0<q=\ell_f-c<\ell_f$
+in the proof above. On the first $\ell_f$ coordinates
+of the $f$ basis the first $c$ columns form an invertible
+minor, by intersection with $F_f(c)$. Normalize the
+exterior coordinates of $S$ to one on the last $q$ rows.
+All coordinates are bounded by $B_0$, since they are
+ratios of complementary $c$-column minors of the constraint
+matrix to that first minor. This is the usual kernel
+formula obtained by solving for the first $c$ coordinates.
+
+In Lemma~\ref{lem:unipotent} every entry polynomial has
+sum of absolute coefficients at most one. For
+$\binom Nr$ this follows by expanding the falling factorial
+or evaluating at $-1$. Every $q$-minor thus has coefficient
+sum at most $q!$, while the unique leading coefficient has
+magnitude at least $1/F$ by the Vandermonde calculation.
+Put $d=q(\ell_f-q)$. In each exterior coordinate after
+applying $C_{\pm N}$, the terms of degree less than $d$
+are bounded in absolute value by
+$2^h h! B_0 N^{d-1}$. Our $N$ leaves the first coordinate
+of magnitude at least $N^d/(2F)$, and the ratios of all
+other coordinates to it at most $\epsilon$. In particular
+the entries of the new graph matrix, given up to sign by
+single row replacements, satisfy the neighborhood bound.
+The cases $q=0,\ell_f$ require no estimates.
+\end{proof}
+
+\subsection*{An integral distinction}
+
+Take one vertex with one observed integer and at least four
+distinct free loop tables $P=\Z^2$. At width three all
+assignments on two-edge stars would have to be integral
+images of square three by three matrices. Surjectivity
+would require that any two of the outgoing scalar rows
+on the two hidden coordinates form a unimodular pair.
+Modulo two there are only three nonzero rows, so this is
+impossible. The theorem gives full rank on every such
+star and exact integral realization on each edge. When
+$D\ge w(B)$ the integral image has finite index on
+differences. An ordinary Smith form tests exactness
+on any specified tree.
+
+\section{The largest common field}\label{sec:quotient}
+
+Some edge tables can be alternatives for the same arrow
+$s:i\to j$. Require a common map for them. Include the
+corresponding reverse labels, and treat connected components
+of the underlying graph separately. Work over an algebraically
+closed field $k$ of characteristic zero. A reversible factor
+consists of subfields $E_i\subset k(X_i)$ over $k$ and
+isomorphisms $u_s:E_j\to E_i$ with
+\begin{equation}\label{eq:det}
+                 h(y)=(u_sh)(x)\qquad
+          ((x,y)\in P_e,\ e\text{ labelled }s,\ h\in E_j)
+\end{equation}
+as rational identities. Use subalgebras and isomorphisms
+for the regular version.
+
+\begin{thm}[Arbitrary affine tables]\label{thm:factor}
+For any affine tables as above, the largest reversible field
+and the largest reversible polynomial algebra at all vertices
+are, in common hidden coordinates,
+\[
+                             k(W)^N,\qquad k[W]^N
+\]
+for one explicit closed affine matrix group $N$ acting on
+a space $W$ of dimension $D_0$. Over the algebraic numbers
+there is an algorithm for field generators, their updates
+and inverses, and a basis of all polynomial readings of
+any given bounded degree in the largest algebra. This
+includes the joint space of all affine readings with
+affine updates. The tables need no shared transitions or
+connectedness assumptions.
+\end{thm}
+
+For the calculation in this theorem it suffices to realize
+the individual edges by Lemma~\ref{lem:edge}. We give the
+proof more generally, allowing nonlinear observations with
+finite or positive dimensional fibres.
+
+\begin{thm}[Common covers]\label{thm:cover}
+Let the $X_i$ and $P_e$ now be arbitrary irreducible
+varieties and dominant closed correspondences. Suppose
+there are irreducible affine varieties $W_i$ in affine
+spaces of a common dimension with the following data.
+\begin{enumerate}
+\item Dominant rational maps $\pi_i:W_i\dashrightarrow X_i$
+and closed groups $H_i'$ of affine transformations preserving
+$W_i$ with $\pi_i^*k(X_i)=k(W_i)^{H_i'}$.
+\item Invertible affine maps carrying $W_i$ onto $W_j$,
+one $T_e$ per table, with $T_{\bar e}=T_e^{-1}$, for which
+$P_e$ is the closure of the pairs \eqref{eq:pair}.
+\end{enumerate}
+Then the common field equals $k(W)^N$ on one of the $W_i$.
+If also the $X_i$ are affine with regular $\pi_i$ and
+$\pi_i^*k[X_i]=k[W_i]^{H_i'}$, the common algebra equals
+$k[W]^N$. The field is computable over $\overline{\Q}$.
+For the field algorithm it suffices to be promised such
+a presentation over $\overline{\Q}$.
+\end{thm}
+
+\begin{proof}[Group formula for both theorems]
+Choose a root and a spanning tree, using one table on
+each tree edge. Put $W$ equal to the root variety and let
+$B_i:W\to W_i$ be transport along the tree. On $W$ put
+\[
+         M_e=B_j^{-1}T_e B_i,\qquad
+         J_i=B_i^{-1} H_i' B_i,\qquad
+         \Gamma=\langle M_e:e\text{ an oriented edge}\rangle .
+\]
+Use the ambient affine maps for these formulas. Along a
+tree edge $M_e$ is the identity. Our $N$ is the smallest
+Zariski closed subgroup of the affine group normalized
+by $\Gamma$ and containing
+\begin{equation}\label{eq:errors}
+         J_i\ \text{for all }i,\qquad
+         M_eM_f^{-1}\ \text{for all }e,f
+                                  \text{ with the same label}.
+\end{equation}
+It preserves $W$.
+
+Under the pullbacks by $\pi_i B_i$, a reversible factor
+gives exactly one subfield $E$ on $W$, since passage
+along each chosen tree edge identifies its two fields.
+The other tables say that $E$ is stable under $\Gamma$
+and that maps with equal labels act identically on $E$.
+By descent to $X_i$ each $J_i$ acts trivially. Thus all
+of \eqref{eq:errors} and all their conjugates by $\Gamma$
+act trivially on $E$. The stabilizer of a rational function
+is closed by clearing denominators on $W$, so $E\subset
+k(W)^N$.
+
+Conversely $k(W)^N$ descends to each vertex, is preserved
+by all the $M_e$ and has identical pullbacks for edges
+of the same label. Since the paired maps dominate the
+specified tables, the identities on $W$ give exactly
+\eqref{eq:det}. This proves both maximality and the
+update rule. The same argument gives the algebra formula
+under the ring hypotheses.
+
+For affine tables use $D_0$, the edge realizations and
+all translations of $H_i$ in the unobserved coordinates
+as $H_i'$. Their invariant field and invariant ring are
+exactly the old field and ring by projection. This
+specializes the group formula to Theorem~\ref{thm:factor}.
+\end{proof}
+
+\subsection*{A competing pair with no affine answer}
+
+On the observed plane allow two choices for one step
+\[
+              (x,y)\mapsto(2x,3y)\quad\text{or}\quad
+                                (x,y)\mapsto(4x,6y).
+\]
+The group $N$ consists of scalar dilations. There are
+no nonconstant polynomial readings in the common algebra,
+but the common field is $k(y/x)$ and the update multiplies
+$y/x$ by $3/2$. A test confined to the affine span of
+the readings would miss the operation.
+
+\subsection*{Conjugation cannot be omitted}
+
+In the plane let one label have the alternatives identity
+and translation by $(1,0)$. A second label exchanges the
+two coordinates. Invariance under the first discrepancy
+leaves $k(y)$. Conjugating by the exchange supplies translation
+by $(0,1)$, leaving only constants. If each coordinate
+pair is accompanied by free, independent hidden choices
+the same loss occurs by pulling back to the pair tables.
+
+\section{An effective normal closure}\label{sec:compute}
+
+We include the termination argument because an increasing
+sequence of finite algebraic subgroups need not stabilize.
+
+\begin{lem}\label{lem:normal}
+Over $\overline{\Q}$ let $\Gamma$ be given by finitely
+many invertible matrices, and give a finite list of further
+matrices and closed linear algebraic groups. The smallest
+closed subgroup containing the list and normalized by
+$\Gamma$ is computable.
+\end{lem}
+
+\begin{proof}
+Each listed group admits a finite set of matrices generating
+a Zariski dense subgroup. Indeed in characteristic zero a
+connected linear algebraic group over an algebraically closed
+field is generated by copies of the additive and multiplicative
+groups, by Jordan decomposition and containment of semisimple
+elements in tori. As long as a current product closure
+through the identity does not yet contain all those copies,
+multiplication by one missing copy strictly increases
+dimension. One infinite order point generates densely
+in each of the finitely many copies needed. Add representatives
+of the finitely many components. One can find such a finite
+list by enumerating matrices in the given group and testing
+the group closure by the good prime algorithm of
+\fac{433}{Observable Factors, \S4}. Embed affine groups by
+homogeneous matrices throughout.
+
+Write $S$ for the resulting finite set including all
+individually given matrices. Choose one number field and
+a single good reduction prime for both $S$ and the generators
+of $\Gamma$, together with their inverses. Let $a$ be the
+size of their joint finite image. For $m=0,1,\ldots$
+compute the group closure $N_m$ of
+\[
+              \{\gamma s\gamma^{-1}:s\in S,\quad
+                                     |\gamma|\le m\},
+\]
+using a symmetric alphabet. Every $N_m$ has at most $a$
+components. Indeed its generating subgroup lies in the
+same integral matrix group at this place. The closure
+of its reduction kernel is connected by the same cyclic
+closure proof and has index at most $a$.
+
+At a strict inclusion either dimension increases, or the
+identity components coincide and the number of components
+increases. Thus the chain stabilizes. A single equality
+$N_m=N_{m+1}$ certifies normalization by each letter and
+its inverse, and gives the desired smallest group.
+\end{proof}
+
+\begin{proof}[Completion of the algorithms]
+Compute $N$ by Lemma~\ref{lem:normal}. Form the closure
+of the image of
+\[
+                        N\times W\longrightarrow W\times W,
+                 \qquad (g,x)\longmapsto (x,gx).
+\]
+Take the reduced Gr\"obner basis of its generic fibre in
+the second coordinate over $K=k(W)$. Its coefficients
+generate $K^N$. Here are details for a possibly disconnected
+group. For a generic $x$ the fibre is the closure of its
+orbit after field extension, by localization of the image
+ideal. For every $g\in N(k)$ that closure is unchanged on
+replacing $x$ by $gx$. The coefficients are therefore
+invariant. Let $J$ be the field they generate. As in
+\fac{207}{the generic class calculation}, the basis
+vanishes on the diagonal, so the two copies of the
+generic point in $K\otimes_J K$ satisfy the entire orbit
+ideal. Every invariant rational function agrees on that
+ideal by density and clearing denominators, so belongs
+to $J$ by the field equalizer. This argument uses the
+whole orbit closure including all its components.
+
+Express the generators on the original $X_i$ by elimination
+in the given pullbacks, and their transforms by the $M_e$
+in those same generators. Membership in a given embedded
+subfield is tested by eliminating to the joint graph of
+its generators and the test function. Over the field of
+the generators the last coordinate must satisfy a linear
+equation with nonzero leading coefficient. Thus when only
+existence of a common cover is promised one can enumerate
+presentations, including a finite list of matrices for
+each $H_i'$. Check every pair image, dominance and the
+invariant field equalities by the preceding algorithm.
+Some presentation passes, and the answer is intrinsic
+to the tables.
+
+In the affine table case a polynomial of bounded degree
+on $W$ fixed by $N$ descends to a polynomial of the same
+degree bound on each $X_i$, since one may substitute an
+affine section of $\pi_i B_i$. Conversely degree on
+$X_i$ does not increase on pullback. Solve the linear
+equations for invariance in the given degree by substitution
+and polynomial reduction, or by the finite dense generators
+at the stopping step of Lemma~\ref{lem:normal}. Every
+degree space is stable under all the $M_e$. In degree one
+this supplies exactly the maximal affine span of jointly
+updatable readings including constants.
+\end{proof}
+
+\subsection*{A direct degree algorithm}
+
+For affine tables there is a shorter implementation of the
+bounded calculation. Begin at each vertex with the full
+space of polynomials of degree at most $b$. For a label
+$s:i\to j$, form in the current spaces the vector space
+of pairs of polynomials $(f,h)$ with
+\[
+                       f(x)=h(y)\quad\text{on every table of }s.
+\]
+These are linear equations by affine substitution. Both
+projections on that space are injective by dominance on
+both sides. If either image is proper, replace just that
+vertex space by that image, and repeat. Even for $i=j$
+this costs one strict dimension drop per replacement.
+The sought invariant degree spaces survive each step.
+At stopping the graph of pairs gives an isomorphism for
+each label. Products of the surviving functions also
+obey the same identities with their transformed factors,
+since pullback embeds the coordinate rings on both sides.
+Thus the survivors generate reversible algebras and give
+exactly the requested degree spaces. This calculation
+needs neither a group closure nor a choice of lift.
+
+The result applies in particular with finite group quotient
+observations on a common affine variety. The algorithm
+for a general common cover concerns the rational field.
+A list of algebra generators for an unrestricted invariant
+ring is a different problem.
+
+\end{document}

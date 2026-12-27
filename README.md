@@ -134,3 +134,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Bridge theorem operational correction](research-drafts/eidetic-bridge-theorems-2026-12-27/operational-correction/README.md): normalize randomized fractional cost, with new exact 27-declaration source closure and scope clarifications.
 
 - [Observable factors and exact unit-step fields — 27 December 2026](research-drafts/forced-operations/observable-factors-and-unit-steps-2026-12-27/README.md): largest reversible field of transition tables, arbitrary finite unions of divisibility degrees, phase matching and solvable-spectrum field lists.
+
+- [Reversible lifts and exact integral affine trees — 27 December 2026](research-drafts/forced-operations/integral-affine-trees-2026-12-27/README.md): simultaneous maximal-rank lifts and finite prime criterion for integral surjectivity above assignment rank; exact sources and fresh integral-tree checks.
