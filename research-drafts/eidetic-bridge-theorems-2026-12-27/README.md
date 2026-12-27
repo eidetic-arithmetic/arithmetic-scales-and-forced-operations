@@ -42,3 +42,7 @@ Math main snapshot `b71a940e35119edcd0ad578a45dc7c83e4923d1b`; original formaliz
 ## Wave 2 update (27 December 2026)
 
 [Complete A–E + algebraic-core edition](wave-2/README.md): 65 source-reported axiom-audited declarations. Original edition above is unchanged; see precise hypothesis/verification boundaries in the second edition.
+
+## Expanded formalization (27 December 2026)
+
+[250-declaration source edition with 143 explicit axiom queries](wave-3-formalization/README.md). Includes 101 new declarations; source-reported kernel replay, exact public source identities. Earlier editions preserved.

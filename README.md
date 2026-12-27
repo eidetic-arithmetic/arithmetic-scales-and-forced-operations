@@ -128,6 +128,7 @@ Part of the `eidetic-arithmetic` release series.
 
 
 - [Wave 2: Eidetic bridge theorems A–E and Wave-1 algebraic cores](research-drafts/eidetic-bridge-theorems-2026-12-27/wave-2/README.md): complete exact module closure with 65 source-reported axiom-audit statements, including clear scope for cubic polarization, Langlands coinvariants, determinant and finite matrix identities.
+- [Expanded bridge theorem formalization: 250 declarations and 143 source-reported axiom audits](research-drafts/eidetic-bridge-theorems-2026-12-27/wave-3-formalization/README.md): 101 additional Lean theorems/lemmas, including SU(3) frame identities, graph representations, finite GL3 algebra and cyclotomic norm identities. Exact sources; no fresh kernel replay in this export.
 
 
 - [Finite-budget subgroup reconstruction](research-drafts/finite-budget-subgroup-reconstruction-2026-12-27/README.md): marked derivative prices, finite quotient inverse and exact query/corruption costs; six fresh finite checks.
