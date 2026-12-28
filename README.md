@@ -137,3 +137,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Observable factors and exact unit-step fields — 27 December 2026](research-drafts/forced-operations/observable-factors-and-unit-steps-2026-12-27/README.md): largest reversible field of transition tables, arbitrary finite unions of divisibility degrees, phase matching and solvable-spectrum field lists.
 
 - [Reversible lifts and exact integral affine trees — 27 December 2026](research-drafts/forced-operations/integral-affine-trees-2026-12-27/README.md): simultaneous maximal-rank lifts and finite prime criterion for integral surjectivity above assignment rank; exact sources and fresh integral-tree checks.
+
+- [Carry-free homology: 27-row calculation and prescribed invisible torsion — 28 December 2026](research-drafts/carry-free-homology-2026-12-28/README.md): independent written audit of exact integral splitting, rational series and three all-exponent torsion-free families; separate new paper-level fixed-order realization of arbitrary invisible finite abelian summands in every homological degree ≥2, with sharp support and two-generation recovery. Degrees zero and one remain open.

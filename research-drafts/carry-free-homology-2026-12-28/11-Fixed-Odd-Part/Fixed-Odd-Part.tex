@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,58,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Higher relations with fixed odd part},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\word}[1]{\mathtt{#1}}
+\title{Higher relations with fixed odd part\\[3pt]
+\large Counting two-letter cycles on either side of a blocked triple}
+\author{Jason Gray \and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain exponentially many higher relations while keeping both copies of every selected prime greater than three in the degree. For order $2r+1$ the odd part can be fixed at $243$ times the square of a product of $r$ such primes. The lower bound is a positive multiple of $m\alpha^m$ infinitely often in the binary exponent $m$, with $\alpha=1.8257807730\ldots$. The factor $m$ comes from two independent return paths with the same growth rate. The case $r=0$ gives this bound for the first Betti numbers at $243\cdot2^m$.
+\end{abstract}
+
+\section{Fixed degrees at the odd primes}\label{main}
+We use the full divisor convention of \cite{two}. At period $L$ a pair is admitted if its least residues sum to less than $d$ at every divisor $d\mid L$. Take functions additive on admitted pairs modulo the span of $\lfloor x/d\rfloor$ for $d\mid L$. Write $G_L$ for this quotient, and use both letters $U_p f(x)=f(x)$ and $V_p f(x)=f(\lfloor x/p\rfloor)$ from $L$ to $pL$. In degree $D$ the Koszul complex on a set of letters $S$ has one summand $G_{D/s(J)}$ for each $J\subseteq S$ with $s(J)=\prod_{W\in J}\deg W$ dividing $D$, in order $|J|$. The differential deletes one letter and applies it with alternating sign.
+
+Write $h_j(D)$ for the dimension of full homology over an arbitrary fixed field. One can also take the free rank over $\Z$ throughout, by using $\Q$ and clearing denominators in the finite presentations. Write $h^S_j$ for the partial version. For a finite set $P$ of primes greater than three let $r=|P|$ and $R=\prod_{p\in P}p$.
+
+\begin{theorem}\label{mainthm}
+There is a number $1.8257807730<\alpha<1.8257807731$ such that
+\begin{align}
+ \limsup_{m\to\infty}\frac{h_{2r+1}(243 R^2 2^m)}{m\alpha^m}&>0,\label{odd}\\
+ \limsup_{m\to\infty}\frac{\sum_{b=0}^4 h_{2r}(3^b R^2 2^m)}{m\alpha^m}&>0\qquad(r>0).\label{even}
+\end{align}
+Both conclusions hold for every subset of the primes from 5 through 1447. More generally, for all sufficiently large $X$ there is a set of primes in $[5,X]$ missing only $O(X^{239/240})$ primes of this interval such that the conclusions hold for every subset. The lower bounds on the limsups can be taken independently of the field.
+\end{theorem}
+
+In particular every positive order occurs with exponential growth along some fixed odd part, since in \eqref{even} one of five choices must work infinitely often. We do not assert a common choice of $b$ for all fields. With all 227 primes in the finite range, \eqref{odd} gives order 455. There is already a nonzero class of this order at the displayed odd part with $0\le m\le132$. These assertions concern full homology. The individual cycles below will first be distinguished in a partial complex.
+
+\section{An inequality for adjoining letters}\label{cone}
+For a letter $W\notin S$ of degree $p$ the mapping cone sequence gives
+\[
+ h^S_j(D)\le h^{S\cup\{W\}}_j(D)+h^S_j(D/p)
+ \quad\Longrightarrow\quad
+ h^S_j(D)\le\sum_{p^i\mid D} h^{S\cup\{W\}}_j(D/p^i).
+\]
+Use zero at noninteger degrees. Indeed the kernel of inclusion is the image of $W$ from partial homology at $D/p$. The second inequality iterates the first at smaller degrees. A single omitted letter can thus cost several powers of its prime. Primes with both letters already selected cannot lose any exponent.
+
+For odd order take $S$ to consist of both letters at three and at every $p\in P$. For even order omit $U_3$ only from that list. In either case $j=|S|-1$. Write $F_j(m)$ for the numerator of \eqref{odd} or \eqref{even} and put $D_m=(27\cdot2^m)s(S)$. Adjoining the missing letters gives
+\begin{equation}\label{convolution}
+ h^S_j(D_m)\le\sum_{i=0}^m(i+1)F_j(m-i).
+\end{equation}
+The coefficient $i+1$ counts the ways the two binary letters share the loss. The five exponents in \eqref{even} come from adjoining $U_3$.
+
+It suffices to have $h^S_j(D_m)\ge c m\alpha^m$ for all large $m$. Indeed after division by $m\alpha^m$ the contribution from any fixed finite set of indices $m-i$ tends to zero. Bounding the remaining normalized terms by their eventual supremum shows that the limsup in question is at least $c(1-1/\alpha)^2$, using $\sum_{i\ge0}(i+1)\alpha^{-i}=(1-1/\alpha)^{-2}$. Nonvanishing at one partial degree likewise implies nonvanishing at some term on the right.
+
+\section{A word that keeps working inside longer words}\label{core}
+Use headers $(20,6,0)$ at 27. Each symbol $0,1,2$ doubles all three entries and adds one to $x,y,z$ respectively. At period $N=27\cdot2^m$ we require a top triple, meaning that its residues sum to $d-1$ for every $d\mid N$. Store the multisets of residues modulo 27 of first parts in all ordered admitted splits of $x$ and $w=y+z$. If the next bit of the number is $b$ and the old residue $r$, replace each multiset entry $a$ by the entries
+\[
+ (2a+i)\bmod27,\quad 0\le i\le b,\qquad
+ (2a+i)\bmod d\le(2r+b)\bmod d\quad(d=3,9,27).
+\]
+The largest entry of the old multiset is $r$ by the trivial split. Even tests reduce to the old ones and the low digit inequality. The same rule keeps track of the designated split $(y,z)$ by checking its first residue. See \cite[\S3]{two}.
+
+The initial symbol $0$ gives state $A$ below. The central word takes $A$ to $B$.
+\[
+\begin{aligned}
+ A&=((0,1,2,3,4,5,9,10,11,12,13,14),(0,12)),\\
+ B&=((0,18),(0,0,8,8)).
+\end{aligned}
+\]
+In both states $z\equiv0\bmod27$ and $y\equiv w\bmod27$. A return using symbols $0,1$ only preserves this condition throughout and the designated split stays admitted. This follows at odd moduli from $z\equiv0$ and at even moduli from the low bits.
+
+For the finite theorem use the following 131 symbols, with subscripts selecting the indicated blocks from left to right:
+\[
+\begin{gathered}
+ E_1 E_0 E_1 E_0 E_0 E_0\ \word{11110220221010000}\
+ L_1 L_0 L_0 L_0 L_0 L_1,\\
+ E_0=\word{1001000000},\quad E_1=\word{1111110000},\qquad
+ L_0=\word{000010000},\quad L_1=\word{101010100}.
+\end{gathered}
+\]
+Call this word $C$. Use any word of the form
+\begin{equation}\label{family}
+ \word{0}\ u\ C\ v,\qquad
+ u:A\to A,\quad v:B\to B,\quad u,v\text{ using only }0,1.
+\end{equation}
+Thus $m=132+|u|+|v|$. At the end $x$ has just the two trivial splits and $N-1-x$ has precisely two additional ordered splits, $(y,z)$ and $(z,y)$. In particular $x>y>z>0$, by the headers and the nonzero $z$ bits in $C$.
+
+
+\begin{lemma}\label{finite}
+For every word \eqref{family} and every odd prime $p\le1447$, the top triple has no extension or dilation lift at $pN$.
+\end{lemma}
+\begin{proof}
+An extension lift has entries congruent to $x,y,z$ modulo $N$. Read their digits through $C$ and let $a,b$ be the first and third prefix residues modulo $q$, where $q=p$ for $p>3$ and $q=81$ for $p=3$. At a cut leaving $\ell$ unread bits, the divisor $q2^\ell$ of $pN$ requires $a+b<q$, since the two lifted entries must add without carry. Start with every pair satisfying this inequality before $C$. On symbol $c$ replace the pair by
+\[
+ ((2a+\mathbf1_{c=0})\bmod q,\ (2b+\mathbf1_{c=2})\bmod q)
+\]
+and discard failures. The set is empty by step 115 in all 228 cases and by step 83 at 81. The test at 81 uses the extra power of three available in the lift.
+
+In a dilation lift the entries are $px+i,py+j,pz+k$ with digits between zero and $p-1$. Put $t=54+|v|$. Then $z=3456\cdot2^t$, and on dropping $t$ bits the third entry becomes $3456p$. Let $x_C$ denote the integer encoded by the first-entry bits of $C$. The first lifted entry after this cut, reduced modulo $2^{77}$, is one of
+\[
+ \lfloor p x_C/2^{54}\rfloor+\delta \pmod {2^{77}},\qquad \delta\in\{0,1\}.
+\]
+Indeed the portion before $C$ contributes a multiple of $2^{131-54}$. The portion after $C$, including $i$, contributes less than $p/2^{54}<1$ to the unrounded quotient. Both integers in the display have a common one bit with $3456p$ below position 77 for all the primes tested. This violates the binary no-carry tests since $t+77\le m$. The two enumerations use \texttt{core} in the certificate.
+\end{proof}
+
+\paragraph{Arbitrarily large sets.}
+For the asymptotic assertion insert $k=\lceil(\log X)^4\rceil$ independent fair $E$ blocks immediately before $C$ and $k$ independent fair $L$ blocks immediately after it. Each is a return at the corresponding state by \cite[\S3]{two}. Regard the enlarged middle word as fixed once chosen. All obstructions just proved persist. We record why the estimates in \cite[\S\S4--5]{two} apply uniformly in the exterior $u,v$.
+
+For $5\le p\le X$, start either random string with \emph{all} pairs of residues modulo $p$. For a nonzero third residue the probability that a given pair survives its string is at most $\exp(-c_0(\log X)^2)$ by the prefix mixing lemma and the disjoint batches there. The increments differ by 432 or 324, both units modulo $p$. The constants may be chosen simultaneously for lengths 10 and 9. A zero third residue at the start of the first string becomes $3456\cdot2^{54}\ne0\bmod p$ at the start of the second. The union bound over starting pairs and primes gives simultaneous extension blocking with probability tending to one.
+
+For dilation put $t=54+9k+|v|$ and $h=\lfloor(\log_2 X)/30\rfloor$. At the cut dropping $t$ bits the integer prefix of $x$ modulo $2^h$ is independent of $u$ for large $X$, since $77+10k\ge h$. Below the cut let $w_0$ be the binary fraction consisting of the six fixed $L$ blocks of $C$ followed by the random $L$ blocks, ending just before $v$. The contribution of $v$ and the lifting digit after scaling is less than $p/2^{54+9k}<1$. Thus we need only test the rounded product with fraction $w_0$ and its successor. The collision estimate of \cite[\S5]{two} still holds. In the small-distance estimate each interval determined by the first $\lfloor(\log_2 X)/18\rfloor$ blocks has mass at most $2^6$ times the old bound because six blocks were fixed. All other estimates are unchanged. The expected number of failures of the sufficient bit test is $O(X^{239/240})$. Markov's inequality and the extension estimate give a choice working on the asserted set simultaneously for all returns $u,v$.
+
+\section{Independence before adjoining the binary letters}\label{independent}
+Let $T=N-1$ and set $f=\mathbf1_x-\mathbf1_{T-x}$ periodically. Its sum on an unordered top triple is zero except on $(x,y,z)$, where it is one. Indeed a triple through either support point splits its complement, and zero splits cancel by antisymmetry. Every admitted pair of residues completes to a top triple. The two descendants are antisymmetric and a top triple at $pN$ reduces to one at $N$ either by taking residues or by taking quotients by $p$, respectively. Lemma~\ref{finite} or its enlarged version therefore makes every selected descendant legal.
+
+In the partial complex at $D_m$ form the cycle whose coordinates are the signed $W f$ in positions $S\setminus\{W\}$. It is a formal boundary on arbitrary functions, so its differential is zero. Distinct words at fixed length yield distinct bad triples. The value of $z$ recovers $|v|$, and with this split fixed the first-entry bits determine the two returns. The strict inequalities recover the order of the entries.
+
+Suppose a linear combination of these cycles were a boundary. There is only one top coordinate, at $N$. For its legal representative $g$ and the corresponding linear combination $F$ of the functions, we would have $V_3(F-g)$ elementary. Its jumps at $3i$ equal the jumps of $F-g$ at $i$. Every divisor indicator $\mathbf1_{d\mid 3i}$ for $d\mid 3N$ restricts to $\mathbf1_{d/\gcd(d,3)\mid i}$, with index dividing $N$. Summing the jumps from zero shows $F-g$ elementary, hence $F$ legal. Testing the distinct bad triples forces all coefficients to vanish. This proves independence over every field.
+
+
+\section{Two return series}\label{returns}
+Write $a_i,b_i$ for the numbers of returns of length $i$ at $A,B$ respectively, using only the two symbols $0,1$. We compute their series to determine the exponential rate in Theorem~\ref{mainthm}. For the finite word the independent cycles counted above have series
+\[
+ t^{132}\left(\sum_{i\ge0}a_i t^i\right)
+          \left(\sum_{i\ge0}b_i t^i\right).
+\]
+For the enlarged word replace 132 by $132+19k$. These count the constructed cycles, without claiming that they exhaust partial homology.
+
+\begin{proposition}\label{rate}
+Both sequences are asymptotic to positive constants times $\alpha^i$. Here $\alpha$ is the unique root in the interval of Theorem~\ref{mainthm} of
+\[
+\begin{aligned}
+ P(X)={}&X^{17}-X^{16}-X^{15}-2X^{13}+X^{12}-2X^{10}+X^9-X^8\\
+        &+X^7+2X^6-2X^5-X^4+5X^3-X^2+2X-1 .
+\end{aligned}
+\]
+A common denominator of the two series is $t^{35}P(1/t)Q(1/t)$ where
+\[
+ Q(X)=X^{18}-X^{15}+X^{13}+X^{12}+X^{10}-3X^7+X^5+2X^4-X^2-X+1 .
+\]
+The numerator coefficients in ascending order are given in \texttt{checks.txt}.
+\end{proposition}
+\begin{proof}
+Cap each residue multiplicity at five after every step. This commutes with transitions, since the new multiplicities are sums with nonnegative integer coefficients. Neither target uses a multiplicity of five, so a return in the capped graph is an exact return. From each start close under both symbols by breadth-first search. Keep only states from which the start can be reached. The certificate gives the following counts.
+\[
+\begin{array}{c|rrr|rr}
+ &\text{reachable}&\text{retained}&\text{labelled edges}&
+ \text{returns at 10}&\text{returns at 20}\\\hline
+ A&8696&160&290&3&890\\
+ B&4994&160&290&2&911
+\end{array}
+\]
+The retained graph is strongly connected and has returns of lengths 9 and 10, so its adjacency matrix $M$ is primitive. With root vector $e$ the return sequence is $e^\top M^i e$. Multiply the sequence by the asserted denominator as a power series. The coefficients at degrees 36 through 195 are zero in both cases. These 160 consecutive checks suffice by Cayley--Hamilton, since from degree 35 on the product coefficients have the form $e^\top M^{i-35}P(M)Q(M)e$.
+
+For each matrix put $v=M^{120}\mathbf1$. Entrywise integer comparison gives
+\[
+ 18257807730 v < 10^{10} Mv <18257807731 v .
+\]
+Thus both Perron roots are in the claimed interval. By primitivity each return sequence has positive leading constant at its own Perron root, so the reciprocal root is a pole of its series. On the indicated interval $Q>0$ and $P'>0$ by bounding each monomial at the appropriate endpoint. This proves the common rate.
+\end{proof}
+
+Taking the convolution now gives $\sum_{i=0}^s a_i b_{s-i}\sim c_1 c_2 s\alpha^s$ where $c_1,c_2>0$ are the two leading constants. Indeed after removing $\alpha^s$ both sequences are bounded with positive limits. With fixed middle word this gives the required $c m\alpha^m$ lower bound in \eqref{convolution}. The empty returns give the finite bound $m\le132$ for odd orders. This proves Theorem~\ref{mainthm}.
+
+\paragraph{Scope and verification.}
+The return exponent is for a particular family of pairs of split multisets. It is distinct from the growth rate $1.82811070\ldots$ of the 27-row comparison components in \cite{campaign}. Inequality \eqref{convolution} permits a drop of many binary levels. It gives neither survival of a specified cycle at the original degree nor a lower bound at every large level. The exceptional set for the two letters may depend on $X$.
+
+Run \texttt{leancap-run python3 -B check\_returns.py} and compare \texttt{checks.txt}. The checker imports the basic transitions and the two extension tests from paper 09. It uses only the standard library. OpenAI Codex assisted with research, computation and writing, including GPT-6 Luna reviews of the independence and extension arguments.
+
+\begin{thebibliography}{9}\small
+\bibitem{two} J. Gray and N. Etz, \emph{Two letters at almost every prime}, paper 09, revision \texttt{dc1ad7d9a}. The partial complex, the two split states and the probabilistic estimates are used here.
+\bibitem{campaign} J. Gray and N. Etz, Architecture of Walls, Campaign 23, \S3, revision \texttt{f13f1de9e}.
+\end{thebibliography}
+\end{document}

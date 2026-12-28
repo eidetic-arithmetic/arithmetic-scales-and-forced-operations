@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,enumitem}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Infinitely Many Primitive Births on Two Primes},pdfauthor={Research program of Jason Gray},pdfsubject={Arithmetic of simultaneous carry-free addition}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Infinitely Many Primitive Births on Two Primes\\[3pt]\large Complementary atoms, exact fertility on $\{2,3\}$, and relations between descendants}
+\author{Research program of Jason Gray}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For simultaneous carry-free addition modulo every divisor of $L$, we prove that the rational ghost module on the primes $2,3$ is infinitely generated. More precisely, $g(2^a3^b)>0$ exactly when $a,b\ge2$, and infinitely many birth spaces at $9\cdot2^a$ are nonzero. Their dimensions have exponential limsup growth rate at least the real root $\lambda>1$ of $\lambda^3=\lambda^2+1$. The proof counts pairs of complementary atoms, each having only the other as a positive partner. On this row their unordered count has generating function $(t^2-t^3+2t^4+t^5)/(1-t-t^3)$. A second finite-state argument proves vanishing on both boundary strips over every abelian coefficient group. Explicit digit loops prove infinite generation on five further two-prime supports. We describe the intersections responsible for the relations at 180 and 252 and certify six second syzygies at 1260. The exact series for the entire ghost module, the classification for arbitrary prime pairs, and the general integral torsion question remain open.
+\end{abstract}
+
+\section{The arithmetic being tested}
+For $D_L=\{d>1:d\mid L\}$, call $x,y\ge0$ \emph{admitted} if
+$(x\bmod d)+(y\bmod d)<d$ for every $d\in D_L$. An observable with values in an abelian group $A$ is a function $R$ with $R(0)=0$ and $R(x+y)=R(x)+R(y)$ on admitted pairs. Explicit observables have the form $n c_1+\sum_{d\in D_L}\lfloor n/d\rfloor c_d$ with $c_d\in A$. Denote the quotient by $G_L(A)$ and set $g(L)=\dim G_L(\Q)$. We put $G_1(A)=0$.
+
+The question in \cite{birth,number} is whether new degrees of freedom under fixed arithmetic operations can be exhausted. On passing from $M$ to $pM$, periodic extension $U_p$ retains $R$, and dilation $V_p$ sends it to $R(\lfloor n/p\rfloor)$. Admission at $p$ precludes a carry in the low digit. Admission at $pd$ then implies admission of the quotients at $d\mid M$. These operations preserve explicit observables and commute. The direct sum over periods supported on $P$ is consequently a module over $S_P=\Q[U_p,V_p:p\in P]$. In degree $L$ the birth space is the quotient by all immediate parent images,
+\[
+ B_L=G_L(\Q)\big/\sum_{p\mid L}\big(U_pG_{L/p}(\Q)+V_pG_{L/p}(\Q)\big),\qquad b(L)=\dim B_L .
+\]
+Induction on the exponents shows that lifts of bases of these quotients generate. From one lift at $m$ at most $\tau(L/m)$ vectors reach $L$, since a prime exponent increase of $k$ can be divided between the two operations in $k+1$ ways. In particular, on a row $p^a m$ with fixed $m$ prime to $p$, any finite set of generators yields $g(p^a m)=O_m(a+1)$.
+
+Our main result distinguishes three questions with different answers. There is exactly one divisibility-minimal fertile period on $\{2,3\}$. Infinitely many periods on a single row contribute new generators. Even after generators are chosen minimally, arithmetic routes from different periods can agree. The first two assertions are proved in Sections 2--5. Section 6 gives actual functions witnessing the third.
+
+\paragraph{Elementary coordinates.}
+Writing $n=kL+r$, $0\le r<L$, gives $R(n)=kR(L)+R(r)$ because multiples of $L$ are always admitted. Jumps $f(n)=R(n)-R(n-1)$ are $L$-periodic. On residues $0\le x,y<L$, admission forces $x+y<L$. The explicit jumps are the functions of $\gcd(n,L)$: the divisor indicators form an integral triangular basis with diagonal one. Thus every class, over every $A$, has a unique representative with
+\[
+ f(d)=0\ (d\mid L),\qquad P_L f(n)=f(n)-f(\gcd(n,L)).
+\]
+Such a representative also vanishes in jump coordinates at all units by the admitted pair $(n-1,1)$. The dilation of a normalized jump vector is already normalized: its jump at $pn$ is $f(n)$ and its other jumps are zero. It is injective. Periodic extension can require renormalization.
+
+\section{Isolated complementary atoms give arithmetic freedoms}
+Put $T=L-1$ and $v(x)=(x\bmod d)_{d\in D_L}$ for $0\le x\le T$. These are the points in the congruence box, equivalently the vectors in $\prod_d[0,d-1]$ with pairwise compatible residues modulo the common divisors. The Chinese remainder theorem identifies them with the displayed residues; the coordinate at $L$ records the usual order. Admission means vector addition within the box. An \emph{atom} is a positive residue having no admitted decomposition into two positive residues. Say that $x$ and $T-x$ form an isolated pair when both are atoms and they are distinct.
+
+\begin{lemma}\label{isol}
+If $x,T-x$ form an isolated pair, the periodic function
+$H_x(n)=\mathbf1_{n\equiv x\ (L)}-\mathbf1_{n\equiv T-x\ (L)}$ is an integral observable. Let $N(L)$ count unordered isolated pairs. Then $g(L)\ge N(L)-\tau(L)$. At least $\max(0,N(L)-2\tau(L))$ such function directions split off in the normalized integral ghost lattice. The same construction splits off that many copies of any abelian coefficient group in $G_L(A)$.
+\end{lemma}
+\begin{proof}
+A positive partner $y$ of $x$ has $v(y)\le v(T-x)$, because $v(T-x)=v(T)-v(x)$. If the inequality is strict, the difference is a nonzero box point (it is the residue vector of $T-x-y$), contradicting atomicity. Hence the only positive partner is $T-x$. Neither support point can occur as a positive admitted sum; when either is a summand the other is its partner and the two values cancel. This verifies every equation. Distinct unordered pairs give linearly independent functions by disjoint support. The explicit space has dimension $\tau(L)$.
+
+Discard pairs for which a jump of $H_x$ at a divisor could be nonzero. For a given divisor $d$, this can involve at most the pairs containing $d$ or $d-1$ modulo $L$. The surviving functions are already normalized. Choose an orientation per pair. Evaluation of normalized representatives at their positive endpoints is a left inverse to the map assigning coefficients to these functions. This works over any $A$.
+\end{proof}
+
+In the atomic presentation of \cite{universal,carry}, the two atoms occur together in the single positive sum with value $T$. Every realized factorization identity has equal coefficients at the two atoms in its difference vector. This includes every primitive identity whose capacity fits in the box. The signs in $H_x$ annihilate them all. This explains the lower bound without constructing a Graver basis. The four elements $0,x,T-x,T$ form a Boolean block meeting the rest only at $0,T$, the familiar horizontal-sum situation for effect algebras \cite{bennett,pul}. The numerical problem is to force many such blocks with only two primes.
+
+\section{Reading an entire strip by digits}
+Write $L=p^a m$, where $p$ is prime and $\gcd(p,m)=1$. A residue is a header $0\le h<m$ followed by $a$ base-$p$ digits, most significant first. The complement $T-x$ has header $m-1-h$ and complementary digits $p-1-i$.
+
+\begin{lemma}[One-digit admission]\label{digit}
+At period $pM$ with $M=p^j m$, the pair $pu+i,pv+k$ is admitted if and only if $i+k<p$, $u,v$ are admitted at $M$, and the two new integers are admitted at every divisor of $m$.
+\end{lemma}
+\begin{proof}
+The moduli divisible by $p$ are precisely $pd$ with $d\mid M$. After $i+k<p$ is imposed, the residue sum modulo $pd$ is $p((u\bmod d)+(v\bmod d))+i+k$. The moduli prime to $p$ are exactly the divisors of $m$.
+\end{proof}
+
+For a prefix $z$, store $r=z\bmod m$, its positivity, and the subset $S\subseteq\Z/m$ of first-summand residues in all its positive admitted splits at the current prefix period. At a header $h$, compute these from $0<u<h$ by the divisors of $m$. Write $C(x,y)$ for admission at these divisors. The following recurrence is sufficient to reconstruct the finite calculation. On appending digit $d$, replace $r$ by $pr+d\pmod m$. Form the new $S$ as follows.
+For every $s\in S$ and $0\le i\le d$, retain $ps+i\pmod m$ if
+\[
+ C\big(ps+i,\ p((r-s)\bmod m)+d-i\big).
+\]
+Also consider the split of the old prefix into zero and itself. For $1\le i\le d$, when $z>0$ or $d-i>0$, retain both residues of $i,pr+d-i$ if $C(i,pr+d-i)$. Update positivity by $z>0$ or $d>0$. Lemma~\ref{digit} proves the recurrence in both directions, including formerly zero summands. In particular emptiness of $S$ for a positive prefix is equivalent to atomicity. Run two copies for complementary prefixes, with complementary input digits. An accepting state has both prefixes positive and both split sets empty.
+
+\begin{theorem}\label{gf}
+Let $N_a=N(9\cdot2^a)$. Then
+\[
+ \sum_{a\ge0}N_at^a=\frac{t^2-t^3+2t^4+t^5}{1-t-t^3}.
+\]
+In particular $N_a=\Theta(\lambda^a)$, where $\lambda=1.46557\ldots$ solves $\lambda^3=\lambda^2+1$.
+\end{theorem}
+\begin{proof}
+For $p=2,m=9$ the reachable paired states admit the following counting quotient. The start column counts headers. The two destinations retain multiplicity without ordering the digits.
+\begin{center}
+\begin{tabular}{crrcc}
+\toprule Class&States&Starts&Destinations&Accepts\\\midrule
+0&2&2&1,3&no\\1&6&4&3,4&no\\2&6&2&1,5&no\\
+3&113&1&3,3&no\\4&4&0&2,4&no\\5&2&0&3,6&no\\6&2&0&3,3&yes\\\bottomrule
+\end{tabular}
+\end{center}
+Here is a finite certificate procedure for the table. Enumerate states breadth first from the nine headers in increasing order, appending digits 0 then 1. Initially color by acceptance (0 or 1). At each refinement assign consecutive labels starting at 0 in encounter order to the signatures consisting of the old color and the sorted pair of destination colors. Stop at the first refinement preserving the number of classes and use the previous labels. This gives the seven rows above; \texttt{strips.py} verifies every transition against them. The search exhausts a finite reachable set. Closure under both inputs proves the quotient works for words of every length.
+
+If $F_i$ counts accepting suffixes from class $i$ by length, $F_3=0$, $F_6=1$, $F_5=t$, $F_0=tF_1$, $F_1=tF_4$, $F_2=t(F_1+F_5)$, $F_4=t(F_2+F_4)$. The ordered count is $2F_0+4F_1+2F_2$. For $a>0$ the top is odd, so division by two counts pairs. At $a=0$ the only potential self-pair has endpoint 4 and is decomposable. Solving gives the formula. Its coefficients start $0,0,1,0,2,4,4,6,10,14,20$. Beyond degree five they satisfy $N_a=N_{a-1}+N_{a-3}$. Positivity in three consecutive positions and comparison by induction with constant multiples of $\lambda^a$ prove the two-sided estimate.
+\end{proof}
+
+The infinite-generation conclusion also has a short proof independent of the 135-state enumeration. Suppress the positivity flag where both prefixes are positive, and write $r:S$ for a state. Starting at header 3, digit 1 reaches $s=(7:\{1,6\},1:\varnothing)$. Both $0011$ and $101$ return to $s$; $111$ takes it to $(0:\varnothing,8:\varnothing)$. For example, after the first zero in $0011$ the pair is $(5:\{2,3\},3:\varnothing)$, after the second it is $s$ with sides exchanged, and the last two ones undo the exchange. These transitions follow by the two small modulus tests at 3 and 9. Concatenating the loops in either order gives two distinct words of length seven. Arbitrarily many independent choices, followed by the fixed exit, give at least $2^k$ distinct accepted words of length $7k+4$. Even division by two and subtraction of $\tau(9\cdot2^a)=3(a+1)$ leave exponential growth.
+
+\section{Which periods on the two-prime face are fertile?}
+To determine the least periods one must also rule out all births on two infinite edges. We do this by identifying jumps that every admissible observable must equate. For $0<n,z<L$ in the same gcd class, put $n\preceq z$ when $v(n)\le v(z)$. Then
+\[
+ n\preceq z\quad\Longrightarrow\quad f(n)=f(z),\qquad f(n)=f(L-n).
+\]
+Indeed, $(n,z-n)$ and $(n-1,z-n)$ are both admitted. In a coordinate where $n$ has zero residue, $z$ has zero residue as well. In the other coordinates there is room to subtract one. Subtract the two equations. For reflection subtract successive equations $R(x)+R(T-x)=R(T)$. All these operations hold over arbitrary $A$.
+
+\begin{lemma}[Descent certificate]\label{desc}
+For $(p,m)=(2,3)$ and $(3,2)$, at every $L=p^a m$ and every $0<n<L$ not dividing $L$, some $z$ in the same gcd class satisfies either $z\preceq n$ with $z<n$, or $n\preceq z$ with $n+z>L$.
+\end{lemma}
+\begin{proof}
+We detail the exhaustive finite proof so that the all-exponent quantifier can be checked. Write $n,z$ in the header representation. The box order on these words in one direction means that all corresponding $p$-digits are ordered in that direction, and the two prefixes at every cut have ordered residues modulo every $e\mid m$. Indeed modulo $p^j e$ the residue is $p^j(\text{prefix}\bmod e)+\text{suffix}$. The pure powers of $p$ force every digit inequality by inspecting the digit at the most significant place of each suffix. These inequalities suffice for the suffix comparison when the prefix residues tie.
+
+Read $n$ and retain all viable guesses for $z$. A guess stores its prefix residue $k\bmod m$, direction (lower or upper), a bit for equality of the truncated trailing-$p$ valuations of the digit strings, and one comparison flag. At headers $h,k\in[0,m)$ check the residue inequalities; the valuation bit is true. In the lower direction the flag records strict numerical inequality. In the upper direction store the clipped value
+\[
+ \operatorname{clip}(n_{\rm pre}+z_{\rm pre}-mp^j),\qquad
+ \operatorname{clip}(u)=\min(1,\max(-2,u))
+\]
+after $j$ digits. On appending $i,j'$ to the two words, test digit and new prefix residue inequalities. The valuation bit becomes true if both new digits are positive, keeps its value when both are zero, and becomes false otherwise. The lower flag retains strictness or gains it if $j'<i$. The upper flag updates to $\operatorname{clip}(p\cdot\text{flag}+i+j')$. Values below $-1$ can never recover; such guesses may be dropped. The strict upper sign is likewise permanent. At termination require a true valuation-equality bit, equal gcds of the two final residues with $m$, and flag 1. These are precisely the desired witnesses.
+
+Alongside the set of guesses store the input prefix modulo $m$, its value capped at $m+1$, and a bit recognizing zero or a divisor of the current period. Initially the bit means $h=0$ or $h\mid m$. Appending zero preserves it; appending a nonzero digit makes it true exactly when the newly capped value divides $m$. The latter rule follows because the new value is prime to $p$. Start from each header, and close these joint states under all input digits. For $(2,3)$ the closure contains 54 states; for $(3,2)$ it contains 18. In each reachable state either the zero-or-divisor bit is true or a terminating witness is present. The function \texttt{descent\_certificate} implements these recurrences and tests this assertion on the closure. Induction on input length now proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{main}
+On $\{2,3\}$ the positive-rank locus consists exactly of the multiples of $36$ on that face. Moreover
+\[
+ g(9\cdot2^a)\ge N_a-3(a+1),\qquad
+ \limsup_{a\to\infty} b(9\cdot2^a)^{1/a}\ge\lambda .
+\]
+Thus 36 is the unique divisibility-minimal fertile period and the two-prime module is infinitely generated. The same non-finite-generation conclusion holds for any finite support containing these primes.
+\end{theorem}
+\begin{proof}
+In Lemma~\ref{desc}, take a downward step to $z$ in the first case, or to $L-z$ by comparison followed by reflection in the second. Jumps and gcd are preserved and the numerical argument strictly decreases. Iteration ends at the divisor equal to the original gcd. Hence both strips have zero ghosts for every $A$. On a prime power the usual base-$p$ digit assembly uses only admitted sums; its place values (including the period) determine the observable. Subtract explicit observables to kill these values successively, using $\lfloor p^i/p^i\rfloor=1$. This also holds over every $A$.
+
+At 36 the jumps at $8,28$ with coefficient 1 and all others zero form a normalized observable; Section 5 verifies this directly. Its nonzero dilations populate all multiples of 36. Lemma~\ref{isol} gives the rank bound. Write $g_a=g(9\cdot2^a)$ and $b_i=b(9\cdot2^i)$. The two lower rows vanish, so the generator count of Section 1 gives
+\[
+ g_a\le\sum_{i=0}^a(a-i+1)b_i .
+\]
+If $\limsup b_i^{1/i}<\lambda$, choose $1<\mu<\lambda$ above that limsup. Then $b_i=O(\mu^i)$ and $g_a=O(\mu^a)$ since $\sum_{k\ge0}(k+1)\mu^{-k}<\infty$. This contradicts Theorem~\ref{gf} and the rank bound. Additional primes cannot contribute to a multidegree with zero exponent at those primes.
+\end{proof}
+
+\begin{corollary}[Change of coefficients]
+For every field $k$, including every finite field, $G_{2^a3^b}(k)$ is nonzero exactly when $a,b\ge2$. With $b_k$ denoting birth dimension over $k$, one has $\limsup_a b_k(9\cdot2^a)^{1/a}\ge\lambda$. The integral module is infinitely generated as well.
+\end{corollary}
+\begin{proof}
+Descent and digit assembly used only addition and subtraction. The normalized seed has a unit jump, so survives every field and all its dilations. Lemma~\ref{isol} splits off at least $N_a-2\tau(9\cdot2^a)$ copies of $k$, still exponential. The same generator count proves the assertion about births. Each degree has a finite integer presentation, so rationalization of the integer-valued observables gives the rational observables. Integral finite generation would imply rational finite generation.
+\end{proof}
+
+\section{The dependence on the primes}
+\paragraph{Four identical divisor lattices.}
+The equalities of Section 4 give a short arithmetic explanation of the ranks at $36,100,196,225$. Form the graph on $1,\ldots,L$ joining comparable residues of the same gcd and joining each proper residue to its reflection. Leave $L$ by itself. Each component has constant jump; components containing divisors have normalized jump zero. If the remaining components are $C_j$, the equation for an admitted pair $x,y$ has coefficient
+\[
+ a_j(x,y)=\sum_{c\in C_j}
+ (\mathbf1_{c\le x+y}-\mathbf1_{c\le x}-\mathbf1_{c\le y}).
+\]
+The following certificates identify what remains. Components are labeled by their smallest element.
+\begin{center}
+\begin{tabular}{rll}
+\toprule $L$&Remaining labels&Admitted pairs sufficient for the residual rank\\\midrule
+36&8&none\\
+100&8,40&$(4,5),(20,25)$\\
+196&none&none\\
+225&18,50,60,63,90&$(9,15),(9,60),(15,54),(25,45),(45,75)$\\\bottomrule
+\end{tabular}
+\end{center}
+At 36 the surviving component is $\{8,28\}$, and each coefficient is zero on every admitted pair. At the level of values, 8 and 27 are complementary atoms, and normalizing $H_8$ deletes its negative jumps at 9 and 27, the whole gcd-9 class. At 100 the two displayed rows form the identity matrix. At 196 comparison and reflection alone suffice. At 225 the rows are
+\[
+ (1,0,0,0,0),\ (0,0,0,1,0),\ (0,0,1,1,0),\
+ (-1,1,1,1,0),\ (0,1,0,0,1).
+\]
+Their determinant has absolute value one. Thus the four ghost functors are respectively $A,0,0,0$ over every abelian $A$. A finite cyclic target cannot restore a ghost at the three sterile periods. These computations depend on residues and admitted sums, information absent from the abstract divisor order.
+
+\paragraph{Additional prime supports.}
+The recurrence of Section 3 gives a sufficient criterion for exponential rank on any fixed strip. From a header follow a prefix to a paired state $s$. Suppose digit words $u,v$ return to $s$, $uv\ne vu$, and an exit leads to two positive atoms. Choosing freely between $uv$ and $vu$ at each repetition gives $2^k$ distinct equal-length words. At most one residue is its own complement; at most two words represent an unordered pair. By Lemma~\ref{isol} this gives exponential growth along an arithmetic progression of exponents, since $\tau(p^a m)=(a+1)\tau(m)$. Consequently the module on that support is infinitely generated. The witnesses below require only the specified state transitions. Leading zeros are digits.
+\begin{center}\small
+\begin{tabular}{rrrrlll}
+\toprule $p$&$m$&Header&Prefix&$u$&$v$&Exit\\\midrule
+2&9&3&1&0011&101&111\\
+2&25&10&1011&011&1010011&111\\
+2&49&13&00&0100&111000&0000\\
+2&121&40&01010&10&000010010&0011101111\\
+3&25&18&0&210&1010&0222\\
+3&49&29&202&12202&020202&222\\
+5&27&13&2&2&0132&420444\\\bottomrule
+\end{tabular}
+\end{center}
+The last line gives a second growing strip on $\{3,5\}$, in the opposite exponent direction. On the other supports this argument forces infinitely many births among the finitely many rows up to the exhibited cofactor; the theorem locating them on the top row uses the boundary vanishing specific to $\{2,3\}$.
+
+The integral presentation below gives the following divisibility-minimal fertile periods. The period $400=2^4 5^2$ has rank 6, $1568=2^5 7^2$ has rank 2, and $675=3^3 5^2$ has rank 1. The checker tests every proper divisor in each case. Thus each of the three sterile squares above belongs to a prime support which does become fertile. Uniqueness of the minimal period has been proved here on $\{2,3\}$.
+
+\section{Where the relations at 180 and 252 come from}
+For $0<j<M/2$ write $e_{M,j}$ for the $M$-periodic jump indicator of the two residues $\pm j$. When a linear combination occurs inside an operator, the \emph{combination} is the asserted observable. Define the parent space $W_p=U_pG_{L/p}+V_pG_{L/p}\subseteq G_L$ over $\Q$. A relation between the images is a matter of intersection of these actual spaces. Commuting routes from a common grandparent have to be removed before counting primitive relations.
+
+\begin{theorem}[A common-source criterion for dilation]\label{latent}
+Let $L=pqM$ with distinct primes $p,q$, which may already divide $M$. Let $J_M(A)$ consist of all $M$-periodic jumps zero at the divisors of $M$, with no additivity equations imposed. For a prime $r$, let $D_r(M)\subseteq J_M(A)$ be the functions whose dilation by $r$ is an observable at $rM$. Then
+\[
+ \frac{V_pG_{qM}(A)\cap V_qG_{pM}(A)}{V_{pq}G_M(A)}
+ \ \cong\ \frac{D_p(M)\cap D_q(M)}{G_M(A)},\qquad V_{pq}=V_pV_q .
+\]
+In value coordinates $D_r(M)$ is obtained by imposing precisely the additive equations for those admitted pairs at $M$ which have an admitted lift under quotient by $r$ at $rM$. Thus the right side measures the identities lost under both lifts.
+\end{theorem}
+\begin{proof}
+Dilation of normalized jumps preserves normalization. A common image has jumps supported on multiples of both $p$ and $q$, hence on multiples of $pq$. There is exactly one possible root jump $f(n)$, its value at $pqn$. This root is $M$-periodic and zero at all divisors of $M$ since $pqd\mid L$ for $d\mid M$. Reading the jumps on multiples of $p$ or of $q$ identifies the parents as $V_qf,V_pf$. They are admissible exactly under the two stated conditions. Conversely any such $f$ gives the common image $V_{pq}f$. The roots actually admitted at $M$ give precisely the denominator. For the last assertion a lift has the form $(rx+i,ry+j)$ with $i+j<r$; its value equation for a dilated function is exactly the root equation at $(x,y)$. Moduli $rd$ ensure this root pair is admitted at $M$. This accounts for every equation.
+\end{proof}
+The criterion describes the full overlap of these two maps, over any coefficient group. In a degree with other nonzero parent maps, their commuting squares must also be considered to determine the minimal relation space.
+
+\begin{proposition}\label{overlap}
+At $L=180$ the only primitive relation comes from the one-dimensional intersection $(W_2+W_3)\cap W_5$, generated by $V_5 e_{36,8}$. At $L=252$ there is a three-dimensional pairwise overlap $W_2\cap W_3$, and the remaining one-dimensional quotient of the relation space is accounted for by $(W_2+W_3)\cap W_7$, generated by $V_7 e_{36,8}$. This description uses the indicated order of parents; the dimensions and full relation spaces are intrinsic.
+\end{proposition}
+\begin{proof}
+The two collective intersections have simple representatives:
+\begin{align*}
+ V_5 e_{36,8}
+ &=U_2 e_{90,40}
+   +V_2(-e_{90,12}+e_{90,24}-e_{90,25})
+   +V_3(e_{60,8}-e_{60,16}),\\
+ V_7 e_{36,8}
+ &=V_2(-e_{126,27}+e_{126,28})+V_3 e_{84,18}.
+\end{align*}
+At 180 the extension gives the two reflected pairs at 40 and 50. Dilation from 90 contributes the pairs at 24, 48 and 50 with signs $-,+,-$. Dilation from 60 cancels the first two. At 252 the contributions at 54 cancel and the pair at 56 remains. All parent functions displayed are normalized and admitted-additive; the certificate checks their values in the integral presentations. The three vectors
+\[
+ -e_{252,48}+e_{252,54},\quad
+ e_{252,24}+e_{252,54}+e_{252,108},\quad
+ -e_{252,96}+e_{252,102}
+\]
+belong to both $W_2$ and $W_3$ and are independent by their supports.
+
+The integral parent matrices of Section 7 certify the dimensions:
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule $L$&$r$&$\dim W_2$&$\dim W_3$&$\dim W_r$&
+$\dim(W_2\cap W_3)$&$\dim(W_2+W_3+W_r)$\\\midrule
+180&5&14&14&2&8&21\\
+252&7&10&14&2&3&22\\\bottomrule
+\end{tabular}
+\end{center}
+In each row $W_r$ meets each of the other individual parents trivially, and the two operator images within each parent have zero intersection. At 180 there are eight independent commuting squares from $G_{30}$, two for each choice of one operator at 2 and one at 3; their independence is the rank-eight second differential verified below. These exhaust the pairwise overlap. At 252 all two-step source spaces vanish. Thus the three independent common images there yield primitive relations. In either row the displayed collective intersection contributes exactly one more relation. Indeed project the kernel of the addition map $W_2\oplus W_3\oplus W_r\to G_L$ onto its $W_r$ coordinate. Its image is the collective intersection and its kernel identifies with $W_2\cap W_3$.
+\end{proof}
+
+One of the extra common images at 252 admits an explanation even before linear algebra. Take the 42-periodic value function
+\[
+ h(n)=\mathbf1_{n\equiv33\ (42)}-\mathbf1_{n\equiv8\ (42)} .
+\]
+Its only failed unordered admitted residue pairs at 42 are $(3,8),(3,30),(8,30)$. Under dilation by 2 to period 84, or by 3 to period 126, none of these pairs is the quotient of an admitted residue pair. There is a single blocking modulus for each dilation. Modulo 21 the three doubled entries $3,8,30$ have residues $6,16,18$, respectively. Adding a low digit of at most 1 cannot wrap an individual residue, and every pair already sums to at least 21. Modulo 14 the tripled entries have residues $9,10,6$. Adding a digit of at most 2 again cannot wrap an individual residue, and every pair sums to at least 14. Since the low digits add without carry, both dilations are additive. Dilating once more to 252 gives the same function along both routes, with jumps $-e_{252,48}+e_{252,54}$. The function at 42 itself was unavailable as an observable. Here the entire pure-dilation intersection has dimension one (the joint image of the two dilation matrices has rank $5+7-1=11$). Thus $h$ generates the rational quotient in Theorem~\ref{latent} for $(p,q,M)=(2,3,42)$. Losing those three identities accounts for that whole overlap.
+
+\section{Integral certificates and relations among relations}
+For any target abelian group introduce $R(1),\ldots,R(L)$ with $R(0)=0$. Impose $R(n)=R(n-1)$ at each divisor and each unit, and $R(x+y)=R(x)+R(y)$ for admitted $0<x\le y<L$. Section 1 proves that solutions are exactly normalized observables. Let $M_L$ be the abelian group presented by these generators and equations. Then $G_L(A)=\operatorname{Hom}(M_L,A)$ naturally. In the earlier missing-relation presentation this is the group dualized to produce ghosts: the universal group maps onto the lattice of explicit coordinates, and the jump differences at divisors give an integral section after divisor inversion. Quotienting by that section gives a group isomorphic to its kernel. Thus torsion in $M_L$ would give finite-valued observables invisible over $\Z$.
+
+\paragraph{How the finite certificates work.}
+Generate admitted pairs by Lemma~\ref{digit} with the smallest prime of the period; the remaining tests are at divisors of the prime-free cofactor. Eliminate equations by unit substitutions. If a residual equation has no unit coefficient the procedure stops. None of the reported cases encounters that condition. Each substitution is reversible over $\Z$, including for torsion-valued targets, and the surviving value positions give free coordinates. For the four square periods the checker independently constructs every admitted pair from the full divisor inequalities. In value coordinates evaluate $U,V$ literally and subtract the cumulative sum of the jumps at gcd representatives. This gives integral matrices for every map. Smith normal forms distinguish an index in the image lattice from a loss of rational rank.
+
+The following row gives full dimensions and birth ranks. The inherited images in all these columns are saturated.
+\begin{center}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule $a$&0&1&2&3&4&5&6&7&8&9&10\\\midrule
+$g(9\cdot2^a)$&0&0&1&3&9&19&37&65&109&175&275\\
+$b(9\cdot2^a)$&0&0&1&1&4&4&8&10&16&22&34\\\bottomrule
+\end{tabular}
+\end{center}
+At $a=10$ the exact isolated-pair count is 20 and the rank is 275. The mechanism furnishing the exponential lower bound captures only part of the full structure.
+
+\paragraph{Relations among relations.}
+For a subset $J$ of the $2|P|$ distinct operator letters let $s(J)$ be the product of their primes, with repetitions. In degree $L$ form the complex
+\[
+ C_j(L)=\bigoplus_{|J|=j,\ s(J)\mid L} G_{L/s(J)}(\Z).
+\]
+Delete each letter in turn, applying that operator with alternating sign. Commutation gives $d_{j-1}d_j=0$. Over $\Q$ this is the usual Koszul computation of $\operatorname{Tor}^{S_P}_j(\Q,\mathcal G_P)$ \cite{koszul}. Its dimensions count minimal generators of successive relation modules. To see the last assertion without a global finiteness hypothesis, choose homogeneous lifts of the quotient by the positive-degree ideal, then do the same for their relation module and iterate. Induction on nonnegative total degree gives surjectivity at each stage. Minimality puts every differential in the positive-degree ideal. Tensoring with the residue field kills those differentials. The Koszul resolution of the residue field computes the same Tor groups. In particular $H_1$ counts relations after removing inherited relations, and $H_2$ counts minimal dependencies among relation generators.
+
+\begin{theorem}\label{betti}
+The following integral homology groups have the displayed free ranks. All omitted higher groups vanish in these degrees. The integral homology in these degrees is torsion-free in every order.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule $L$&$g(L)$&$\rank H_0$&$\rank H_1$&$\rank H_2$\\\midrule
+180&31&10&1&0\\252&36&14&4&0\\360&73&11&5&0\\504&90&10&5&0\\
+540&99&27&1&0\\864&66&9&2&0\\1260&371&41&54&6\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Use the integral coordinates and alternating matrices just specified. Chain group sizes and differential ranks are recorded in \texttt{verification.txt}. At 1260 the nonzero chain sizes are $(371,636,276,18)$ and the successive differential ranks are $(330,252,18)$. Their Smith diagonals consist entirely of ones and zeros. Thus $\rank H_2=276-252-18=6$, and $636-330-252=54$ gives the first relation count. In each degree the checker tests the consecutive products, computes all Smith factors, and verifies the table. Indeed $\operatorname{coker}d_{j+1}$ maps onto $\operatorname{im}d_j$ with kernel $H_j$. The image is free over $\Z$, so the cokernel has exactly the torsion of $H_j$.
+\end{proof}
+
+Here $1260=\operatorname{lcm}(180,252)$. Its six second syzygies establish a further level of dependence. That degree also receives contributions from other parents. The calculation does not identify the six classes solely with the five primitive first relations at 180 and 252.
+
+There are three integral questions. The group $M_L$ could have torsion; each unit-eliminated presentation proves it is free for that period. Even with a free $M_L$, the quotient of integer-valued ghosts by the actual parent images could have torsion. This is tested by $d_1$, and higher integral homology by subsequent differentials. On the two vanishing strips descent applies to every $A$, so there are no hidden finite-valued ghosts anywhere on them. In the degrees of Theorem~\ref{betti} and their contributing source degrees the free presentations commute with change of coefficients. The unit Smith factors therefore give the same homology dimensions over every field in the listed target degrees.
+
+\section{Scope and remaining questions}
+The exact series in Theorem~\ref{gf} counts a structurally characterized source of freedoms. Whether the full row $g(9\cdot2^a)$ has the same exponential rate, or a rational generating function at all, remains open here. A precise next question is to classify the contribution from top factorizations with three or more atoms after all factorizations sharing atoms are identified. The complementary-pair calculation succeeded because one can decide isolation before doing linear algebra. The corresponding overlap problem for larger factorizations is the missing step. Another question is whether the three lost identities at 42 exemplify a family forcing infinitely many primitive first syzygies on a fixed face. Closed formulas for all births and relation dimensions, a criterion for arbitrary prime pairs, and the general integral torsion question remain unresolved.
+
+On two primes a single period detects every later instance of \emph{existence} by divisibility. No finite list, even of arbitrarily chosen fertile periods on that same support, produces all later observables using extension and dilation. A long string of individually familiar digits can successively forbid every positive splitting of each of two complementary residues. The number of ways this can happen outruns the number of ways a fixed list can be inherited.
+
+\paragraph{Sources and verification status.}
+The restricted-modulus families in \cite{early}, the bounded-identity presentation in \cite{universal,carry}, and the seed, amplification theorem and first dependencies in \cite{birth} precede this work. The research question follows \cite{number}. Interval effect algebras, Graver bases, finite automata, the transfer-matrix method and Koszul homology are established mathematics \cite{bennett,pul,onn,automatic,stanley,koszul}. The new deductions relative to those manuscripts are the strip theorems, their arithmetic certificates, and the intersection and higher-relation calculations. We make no claim of external priority. The original exact checker was rerun from the pinned Git blob identified in the README. The present proofs include finite exhaustive certificates over integers and finite sets. They have not been formalized in a proof assistant. Investigation, computation and manuscript preparation by OpenAI Codex at the direction of Jason Gray.
+
+\begin{thebibliography}{99}\small
+\bibitem{birth} J. Gray, \emph{The Arithmetic of Primitive Births}, research manuscript, November 2026. \href{https://github.com/jasongray1649/Math/tree/604c0d306b8770f3f3d0f61811a8b08e03703435/research/relational-possibility/14-Ghost-Observables-and-Missing-Identities/03-Primitive-Births}{Pinned manuscript and checker}.
+\bibitem{early} \emph{Infinite-Family Ghost Observables, Uniform Naturality Lacunae, and Coherent Realization Bounds}, research note, November 2026, Sections 1 and 5.
+\bibitem{universal} \emph{The Universal Arithmetic of Ghost Observables}, research manuscript, November 2026, Sections 2--5.
+\bibitem{carry} \emph{Universal Additive Groups of Simultaneous Carry-Free Addition}, research preprint, November 2026. \href{https://github.com/jasongray1649/Math/tree/main/papers/06-Carry-Free-Additive-Groups}{Standalone edition}.
+\bibitem{number} \emph{When Number Becomes a Problem Again}, research essay, November 2026.
+\bibitem{bennett} M. K. Bennett and D. J. Foulis, Interval and scale effect algebras, \emph{Adv. Appl. Math.} 19 (1997), 200--215. \href{https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail\&idt=2800791}{Bibliographic record}.
+\bibitem{pul} S. Pulmannov\'a, \emph{Effect algebras and AF C*-algebras}, lecture notes. \url{https://people.maths.ox.ac.uk/~hap/tancl07/tancl07-pulmannova.pdf}.
+\bibitem{onn} S. Onn, \emph{Nonlinear Discrete Optimization}, EMS, 2010, Section 3.1. \url{https://ems.press/books/zlam/84}.
+\bibitem{automatic} B. Khoussainov and M. Minnes, Three lectures on automatic structures, survey, Section 1.6. \url{https://pi.math.cornell.edu/~minnes/LCsurvey.pdf}.
+\bibitem{stanley} R. P. Stanley, \emph{Enumerative Combinatorics}, vol. 1, second ed., Section 4.7. \url{https://math.mit.edu/~rstan/ec/ec1/}.
+\bibitem{koszul} B. Sturmfels, \emph{Gr\"obner Bases and Convex Polytopes}, AMS, 1996, Chapter 12, for the Koszul resolution and multigraded Betti numbers. \url{https://math.berkeley.edu/~bernd/GBCP.pdf}.
+\end{thebibliography}
+\end{document}

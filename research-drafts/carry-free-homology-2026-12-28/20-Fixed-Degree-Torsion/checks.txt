@@ -1,0 +1,7 @@
+projection signs 4620
+size 3 sets 20 paired comparisons 40
+old prime three, reduced comparisons 480
+exterior comparisons 64
+size 6 sets 84 paired comparisons 168
+old prime three, reduced comparisons 9216
+exterior comparisons 512

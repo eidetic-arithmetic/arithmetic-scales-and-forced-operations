@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,58,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\word}[1]{\mathtt{#1}}
+
+\newcommand{\Del}{\Delta}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Prescribed finite torsion in primitive higher relations}
+\author{Jason Gray \and Nick Etz}
+\date{Ghost Observables and Missing Identities, 19}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite abelian group occurs as a direct summand of integral
+Koszul homology for carry-free addition with both letters at every
+prime. We encode a two-dimensional simplicial complex by binary
+blocks, then separate its relative cohomology from boundaries
+using differences of jumps. Every parent projection kills the summand. The period and homological degree
+may depend on the group. This leaves open the corresponding
+question for the birth quotient.
+\end{abstract}
+
+\section{The theorem}
+Admit a pair of nonnegative integers at $b$ when the sum of the
+two least residues is below $d$ at every divisor $d\mid b$.
+Let $G_b$ consist of integer-valued functions additive on admitted
+pairs, modulo integer combinations of the floors $\lfloor x/d\rfloor$
+for $d\mid b$. The commuting operators from $b$ to $pb$ are
+$U_p f(x)=f(x)$ and $V_p f(x)=f(\lfloor x/p\rfloor)$.
+Use the full integral Koszul complex
+\[
+ C_j(b)=\bigoplus_{|J|=j,\ s(J)\mid b}G_{b/s(J)},\qquad
+ s(J)=\prod_{W\in J}\deg W,\quad \deg U_p=\deg V_p=p.
+\]
+Here $J$ is a set of letters. The differential deletes a letter,
+applies it to the coefficient, and uses the sign of the deletion
+in a fixed ordering. A change of ordering gives the usual signed
+isomorphism. Write $H_j(b)$ for homology.
+For a letter $W$ with $\deg W\mid b$ the parent projection keeps only the terms whose
+exterior sets contain $W$ and deletes $W$ with the exterior sign
+without applying it to the coefficient. This anticommutes with
+the differential, giving $H_j(b)\to H_{j-1}(b/\deg W)$.
+\begin{theorem}\label{main}
+For every finite abelian group $A$ there is $r_0$ such that for
+every $r\ge r_0$ there is a period $b$ for which $H_{r-4}(b)$
+has $A$ as a direct summand killed by every parent projection.
+For each fixed $m\ge2$ we can take at least $c_m r$ independent
+cyclic summands of order $m$ simultaneously, with $c_m>0$.
+\end{theorem}
+The degree may depend on the group. In particular this gives
+no conclusion on the orders possible in $H_0$.
+
+\subsection*{Simplicial input with essential vertices}
+We need a two-dimensional complex $K$ on $r$ vertices with
+all edges, no four vertices carrying all four triangles,
+$H^2(K;\Z)\simeq A$, and $H^2(K-i;\Z)=0$ after deleting
+any vertex. It suffices to handle nontrivial $A$.
+
+For $\Z/m$ triangulate a disk with boundary length $b_0=4m$.
+Use concentric cycles of length $b_0$, triangulating the strips
+between consecutive cycles by consistent diagonals, and cone
+the innermost cycle to a center. Use at least two cycles.
+Identify the outer boundary by the degree $m$ covering onto
+a four-cycle. The result is simplicial. In the first strip
+each inner vertex sees only two consecutive outer vertices,
+which remain distinct, and every outer edge triangle has
+its own inner vertex. The only identified edges are outer
+edges. With $k$ cycles before identification there are
+$4+(k-1)b_0+1$ vertices. Subdivide the interiors of up to
+$b_0-1$ distinct innermost triangles once each by coning their
+boundaries. This achieves every sufficiently large $r$ with
+maximum graph degree bounded by a constant $D_m$ independent
+of $r$.
+
+Orient the triangles using the disk. Interior edges identify
+their two incident triangle generators in the cokernel of the
+first coboundary. The interior edge adjacency graph is connected,
+so one generator remains. Each identified boundary edge
+imposes $m$ times this generator by consistent orientation.
+Hence $H^2=\Z/m$. Deleting any vertex projects this presentation
+by killing all incident triangles, killing the generator. There
+is no tetrahedron boundary since such a boundary would give
+a nonzero rational two-cycle, whereas $H^2$ is finite.
+
+Pack the graphs for the cyclic summands edge-disjointly on
+the same $r$ vertices. Here is a useful quantitative argument.
+If the used graph has maximum degree $D'$ and the next graph
+has maximum degree $D$, take a labeling minimizing common edges.
+For a common edge $uv$ swap $u$ with a vertex $z$ distinct
+from $u,v$. At most $DD'$ choices have a neighbor of $u$ in
+the next graph adjacent to $z$ in the used graph. At most
+$DD'$ choices have a neighbor of $z$ in the next graph adjacent
+to $u$ in the used graph. Outside these exceptions no new
+overlap is created and $uv$ is removed. Thus $r>2DD'+2$
+suffices. This allows any fixed list for large $r$ and, for
+example, $\lfloor r/(4D_m^2)\rfloor$ copies for fixed $m$.
+Insert the remaining edges without triangles. The degree-two
+presentations still split by component of the list, also after
+a vertex deletion. A tetrahedron boundary would have to lie
+in a single member since its faces share edges. This gives $K$.
+With $\Del$ the full simplex, $H^3(\Del,K;\Z)$ identifies
+naturally with $H^2(K;\Z)$.
+
+\section{A retraction in a single degree}
+Use distinct odd primes $p_i$ indexed by the ordered vertices,
+$P_S=\prod_{i\in S}p_i$ and $P$ their total product.
+Let $N=Q2^n$ be coprime to $P$, with $Q$ odd. Write $Dg(t)=g(t)-g(t-1)$
+for the jump. On legal functions it is periodic because addition
+of the period is admitted. On floors it depends only on the gcd.
+Let $w=w'+N/2$ with $w,w'$ odd multiples of $Q$,
+$1<w'<N/4-1$. On residues modulo $N$ set
+\[
+ x=N-1-w,\qquad f=\mathbf1_w-\mathbf1_x .
+\]
+It is understood periodically. We will arrange the following.
+\begin{enumerate}
+\item[(a)] $V_{P_S}f$ is legal at $NP_S$ for every nonface $S$.
+\item[(b)] For every triangle $S$ of $K$, $T$ disjoint from $S$,
+and $a=P_SP_T$, all legal $g$ at $NP_S$ satisfy
+$Dg(aw)=Dg(aw')$.
+\item[(c)] For every four-set $S$, $T$ disjoint from $S$ and
+$a=P_SP_T$, the difference $Dg(aw)-Dg(aw')$ kills both images
+at each prime of $N$ from period $NP_S/q$ to $NP_S$.
+\end{enumerate}
+For the binary prime in (c) this already follows from oddness
+and the separation $aN/2$, a multiple of $NP_S/2$.
+
+\begin{lemma}
+Conditions (a)--(c) suffice for Theorem~\ref{main} with $b=NP$.
+\end{lemma}
+\begin{proof}
+Order the new primes first by vertex, with $U$ before $V$.
+Send the elementary relative cochain on a nonface $S$ to the
+coordinate with exterior letters $V_{p_i}$ for $i\notin S$, with
+coefficient $\eta(S)V_{P_S}f$, where
+$\eta(S)=(-1)^{\sum_{i\in S}(i-1)}$ and indices start at one.
+This intertwines coboundary with boundary since the two insertion
+and deletion positions for vertex $i$ have sum $i-1$.
+Relative degree three lands in order $r-4$.
+
+Conversely read a chain in order $r-4$ at each four-set $S$.
+Use all exterior choices on the complementary vertices, with
+$U$ at $T$ and $V$ elsewhere. Sum the differences of (c) on
+these coordinates and multiply by $\eta(S)$. This is well defined
+on classes modulo floors since both arguments have gcd $QP_S$
+with $NP_S$. On the embedded cochains only $T=\varnothing$
+contributes. Dilation gives $Df(w)-Df(w')=1$.
+For a boundary the incoming old letters give zero by (c).
+Every remaining contributing term comes from the complement
+of a three-set $R$. At the deleted vertex $i$ the $V$ choice
+divides the jump arguments by $p_i$ and the $U$ choice retains
+that factor. Thus exactly the same sum on $R$ occurs, with
+$T$ now ranging over subsets of $R^c$, and the signs are the
+simplicial coboundary signs after multiplying by $\eta$.
+By (b) that three-set sum vanishes on $K$. Accordingly the
+readout of a boundary is a relative coboundary. To obtain
+a retraction on homology one more fact is needed. For arbitrary
+cycles the readout must be a cocycle or be projected onto the
+cocycles. Choose an integral projection of the relative
+three-cochains onto their cocycles. This exists since their
+quotient is the free image of the next coboundary. It fixes all
+coboundaries and all embedded cocycles. Composing with it gives
+the claimed retraction.
+
+Finally all projections except those at the new $V$ letters
+vanish already on the embedded chains. Projection at $V_{p_i}$
+on relative three-cochains is, up to a common sign, restriction
+to the deletion of $i$ followed by the same embedding on the
+remaining vertices. Indeed only $S$ avoiding $i$ remain and
+the sign ratio is $(-1)^{i-1+|S|}$ after renumbering.
+The restricted relative cohomology in degree three vanishes by the construction
+of $K$. Its coboundary witnesses embed by (a), proving the
+projection claim.
+\end{proof}
+
+\section{Binary conventions and parameters}
+At a period $M2^n$ with $M$ odd, a split of a number is admitted
+exactly when there are no carries in the low $n$ bits and at
+every cut $0\le j\le n$ the prefixes obtained by dropping $j$
+bits add without carry modulo every $e\mid M$. This is the test
+at $2^j e$. At a total below the period the highest prefixes
+sum to less than $M$. Also any admitted residue pair extends to
+a triple of sum one below the period, with every pair admitted,
+by taking the complement. These facts will also be applied to
+arguments beyond the period.
+
+For each triangle $F$ allocate three consecutive base-four
+digits, with bit pairs ending at odd positions $h_F,h_F-2,h_F-4$,
+one per vertex, starting bit counts at zero. Make the allocated
+positions disjoint and all in the upper half of a fixed even
+number $H$ of bits, with the lowest assigned bit strictly above
+$H/2$. Choose $L\gg H$ and the primes in an arbitrarily small
+fixed relative interval just above $\lambda 2^L$, where
+$\lambda=(21/16)^{1/3}$. Prescribe
+\[
+ p_i\equiv 1+\sum_{h\ \mathrm{assigned\ to}\ i}3\cdot2^{h-1}
+ \pmod{2^H}.
+\]
+The prime number theorem in fixed arithmetic progressions permits
+this. In particular for every triple product $s$,
+$-s\bmod 2^H$ has all base-four digits three except zeros
+at the positions assigned to the triple's vertices. Cross terms
+vanish and subtraction from the all-threes word causes no borrows.
+Choose the interval narrow enough that $s/2^{3L}$ lies just above
+$21/16$, agreeing in its first $H+5$ fractional bits. Further
+open conditions on its width below are finite and have strict
+margins at the indicated limiting ratios.
+
+Take a sufficiently large odd prime $\ell$, much larger than
+all fixed data introduced independently of it below. Set
+\[
+ D_0=2\ell,\qquad B=2^{D_0},\qquad Q=B-1 .
+\]
+The prime 3 divides $Q$ exactly once since $\ell>3$.
+Every other prime $q\mid Q$ exceeds $\ell$, since the order
+of two modulo $q$ divides $2\ell$ and cannot be one or two.
+Thus $Q$ is coprime to $P$.
+
+\section{The list of blocks}
+Write $w$ as a sum of odd blocks times powers of two, ordered
+from high to low. An ordinary block is $cQ$ with $c$ positive odd
+and normally independent of $\ell$. A pure block has $c=1$.
+An internal distance $R$ in a pair means that the pair, in units
+of its lower position, is
+\[
+ c Q 2^R + b Q .
+\]
+Place the following items on the list. The cuts specified inside
+items are the only ones that will be needed for admitting splits,
+apart from a cut between pure blocks. All approximations by odd
+numerators divided by powers of two can be made as close as
+stated by taking the exponent sufficiently large.
+
+\paragraph{Triangles.}
+For each $F$ take $c=b=1$ and $R=D_0+3L-h_F$.
+
+\paragraph{Removing the factor three.}
+For each four-set $S$ put $v=P_S$. Include two pairs, one for
+each letter. In the first put $h=6$ and $\delta=1$, in the second
+$h=4$ and $\delta=3$. Choose a fixed positive integer $a_0$ large
+and $b$ positive odd with $b/2^{a_0}$ just above
+$\delta 2^{L+h}/v$. Put $R=D_0+a_0$.
+For every triple product $s$, require
+\[
+ \left\lfloor s b Q/2^R\right\rfloor
+ =\begin{cases}58&\delta=1,\\43&\delta=3,\end{cases}
+ \qquad
+ \left\lfloor v b Q/(\delta 2^R)\right\rfloor=2^{L+h}.
+\]
+For $\delta=3$ also require $\lfloor s b Q/(3\cdot2^R)\rfloor=14$.
+These follow from the strict inequalities
+$58<64/\lambda<59$, $43<48/\lambda<44$ and
+$14<16/\lambda<15$, choosing the approximation after fixing the
+primes and then taking $\ell$ large. Lower products of at most
+two primes have zero prefix. Choose $c\equiv-\delta\bmod 2^7$
+positive odd with bit $L+h$ of $-cv/\delta$ zero in residues
+modulo $2^{L+h+1}$. This is possible since $v/\delta$ is an odd
+unit there. Division by any odd number in a binary congruence
+means multiplication by its inverse.
+
+\paragraph{Exterior extensions.}
+For every nonempty $T$ put $t=P_T$. Choose $k$ arbitrarily
+large compared to $\log_2 P$ with $\lfloor 3\cdot2^k/t\rfloor$
+odd. Such $k$ recur because the binary expansion of $3/t$ is
+nonterminating and periodic. Choose $E$ odd with $E/2^g$ just
+above $3\cdot2^k/t$, $g$ large. In particular
+$r_*=\lfloor(E-1)/2^g\rfloor$ is odd. Take $W>k+\log_2(10P)$
+and a positive odd $c$ with $ct\equiv-3\bmod 2^W$,
+$C=c2^g>E$. Use the single block
+\[
+ (CB+E)Q .
+\]
+We will split it internally into $CBQ$ and $EQ$ only after
+additional multiplication. Choose the approximation so that
+for all $u\mid P/t$ and $\delta=1,3$,
+\[
+ \left\lfloor \frac{tu E Q}{\delta B2^g}\right\rfloor
+ = (3/\delta)u\,2^k .
+\]
+The strict approximation from above followed by large $\ell$
+ensures this even in the presence of the factor $Q/B$.
+
+\paragraph{Removing a large prime.}
+Fix $g_1$ with $2^{g_1}>4P$. For every $q>3$ dividing $Q$,
+choose $a_q=1$ or $3$ and $b_q$ odd in $[1,2q)$ with
+$b_q\equiv-a_q B2^{g_1}\bmod q$.
+Insert the single ordinary block
+\[
+ c_q Q,\qquad c_q=(a_q B2^{g_1}+b_q)/q.
+\]
+Although $c_q$ varies, it is odd and $c_q/B\to0$ uniformly in
+these primes. This will allow the same indivisibility test.
+
+\paragraph{Separation.}
+Put a run of $\ell+1$ pure blocks before, between and after the
+items. Inside a run take distance $D_0+3L$. To join an item to
+a run use the following rule. For lower block $A$ use distance
+$R$ with $1<sA/2^R<2$ for every triple product $s$.
+The lower block at such a join is pure, the first block
+of a pair, or a single block. For each free $c$ in a prescribed
+residue class choose it arbitrarily close in relative size to a
+large power of two. Thus the leading significand of $sA$ stays
+away from both endpoints since $s/2^{3L}$ is close to $21/16$.
+For $c_q$ choose $a_q=1$ or $3$ to keep the significand away
+from the endpoints. Indeed $q\le2^\ell+1$ by factoring $Q$, so
+$c_q=(a_q B2^{g_1}/q)(1+O(B^{-1/2}))$ uniformly.
+The two leading sizes differ by a
+factor tending uniformly to three, and their base-two logarithms
+modulo one stay a fixed distance apart. The range of $s/2^{3L}$
+can be made narrower than this margin. In either case $R$ exceeds the binary
+length of $A$ by a bounded amount and $A<2^R$.
+End the last run at bit zero. If the leading pure block starts
+at bit $n-1$, set $N=Q2^n$. Then $w=Q2^{n-1}+w'$ with
+$1<w'<2^{n-1}$. All external joins have a positive gap in
+the original binary expansion.
+
+\section{Splits at the root}
+\begin{lemma}\label{root}
+Every admitted split of $w$ partitions its whole blocks.
+The complement $x=N-1-w$ admits no positive split.
+\end{lemma}
+\begin{proof}
+At every block boundary the prefix of $w$ is divisible by $Q$.
+Thus both summand prefixes must be multiples of $Q$ there.
+The low binary bits partition without carry. At the leading
+block use the divisor $2^{n-1}Q$ and the fact that the total
+prefix is exactly $Q$. Hence the portions in any block,
+including its unused high space up to the preceding block,
+partition it into multiples of $Q$. For $cQ$ with $0<c<B$
+a proper positive portion $aQ$, $a<c$, has low base-$B$ digit
+$B-a>B-c$, impossible.
+
+For $(CB+E)Q$ write a portion as $(AB+F)Q$, $0\le F<B$.
+If $F>0$, the prefix test after dropping $D_0$ block bits gives
+$F-1\le E-1$ modulo $Q$ using least residues. The low digit
+requires $B-F\le B-E$, hence $F=E$. One portion must therefore
+be $ABQ$, with $0<A\le C$ in a positive split. At $D_0+g$
+the total prefix has residue $r_*$ modulo $Q$, so
+$2^g\mid A$. Indeed otherwise the residue of
+$\lfloor AQ/2^g\rfloor$ is at least $\lfloor Q/2^g\rfloor$.
+Higher blocks contribute multiples of $Q$ at these cuts.
+The three base-$B$ digits of the block are
+\[
+ C-1,\quad B+E-C-1,\quad B-E.
+\]
+The middle digit of $ABQ$ is $B-A$, so
+$a'=(C-A)/2^g\le r_*$. The complementary high digit $C-A$
+is a bit subset of $C-1$, forcing $a'$ even since $c$ is odd.
+But the complementary middle digit $E-1-(C-A)$ has bit $g$
+equal to one since $r_*-a'$ is odd. So does $B-A$ since
+$A/2^g=c-a'$ is odd. This is a carry.
+
+Now split $x$. Omit the leading pure block for the moment.
+This leaves $\ell$ pure blocks in the first run and $\ell+1$
+in each later run, all below the binary cutoff.
+At the start of such a pure block, just before
+reading its $D_0$ complementary zero bits, the total prefix
+is $-1\bmod Q$. Let $t$ be a summand prefix residue modulo $Q$.
+After the first $\ell$ zeros the total residue modulo
+$M=2^\ell+1$ is one. Hence $t$ is zero or $-1\bmod M$.
+Orient the summands to give zero. Reading all $D_0$ zeros
+preserves $t\bmod Q$. In the following gap of $3L$ ones
+inside the run the oriented summand gets no bits, since its
+new residue modulo $M$ must again be zero or $-1$ and
+$2^{3L}<M-1$. The orientation therefore persists.
+At the cut after $D_0-1$ zeros the total residue modulo $Q$
+is $B/2-1$. Multiplying $t$ by $B/2$ modulo $Q$ rotates it
+right by one bit, so $t$ must be even. Its two $\ell$-bit
+halves coincide since $M\mid t$. Rotating by $3L$ between
+successive blocks forces every bit zero since $\ell$ is prime
+and exceeds $3L$. Thus at the start of each run one summand
+has residue zero modulo $Q$ and takes none of its bits.
+
+To recover the leading block, put $m=3L$. At cut $n-1$ the
+total prefix is $Q-1$. Both summand prefixes there are even,
+since bit $n-1$ is zero and the test at $2^n$ forbids a carry.
+For the oriented summand write its prefix as $u$ and the
+next $m$ gap bits as $a$. The result for the shortened run
+gives $2^m u+a=kQ$ with $0\le k<2^m$.
+If $k>0$ then $u=k2^{D_0-m}-1$ is odd. Thus
+$k=u=a=0$, establishing the initial zero prefix.
+
+It remains to exclude a change of orientation between runs.
+The intervening segment, including both adjacent gaps, has
+every base-$B$ digit $o(B)$, uniformly in the list. To see
+this, the gaps have bounded length independent of $\ell$.
+For an ordinary block the last $D_0$ complementary bits
+represent $c-1=o(B)$, and the higher part including its
+preceding gap has size $O(c)$. For a pair, the distance
+between positions is $D_0$ plus a fixed positive constant,
+so these bounded low words and intervening gaps still have
+bounded digits after alignment. For the special block
+$(CB+E)Q$ the low two complementary digits are
+$E-1,C-E$, and the higher part is bounded. The number of
+digits in any such segment is bounded. The same estimates
+hold for every bit subset. Its residue modulo $Q=B-1$ is
+the sum of its digits, which is strictly below $Q-1$ for
+large $\ell$. A summand entering with zero must leave with
+residue zero or $-1$ by the next run. Thus its digit sum
+is zero and it takes no bits. The last run ends at bit zero,
+proving the assertion.
+\end{proof}
+
+\section{Blocking every forbidden triple}
+\begin{lemma}
+If $S$ is a three-set outside $K$, then $V_s f$ is legal for
+$s=P_S$.
+\end{lemma}
+\begin{proof}
+Reduce arguments modulo $Ns$ and complete each admitted pair
+to a triple of sum $Ns-1$. The dilated function is antisymmetric
+under reflection about $(Ns-1)/2$, so zero triple sums give
+pair additivity.
+Dropping the low base-$s$ digits projects to a triple at $N$
+of sum $N-1$ by the tests at $ds$, $d\mid N$, since the
+low digits sum to $s-1$.
+To have a nonzero sum of $f$ on this triple requires a
+positive split of $w$. Indeed an entry $w$ forces the other two
+to split $x$ and hence to be $0,x$, and an entry $x$ leaves
+$w$ to split. In a positive split of $w$ color each whole block
+by its summand. There is a transition. The two lifted summands
+are $s$ times the original parts plus digits below $s$.
+
+At an external transition the leading bit of the scaled lower
+block hits the bottom bit of the scaled upper one, by the
+distance rule and oddness. This includes the pure runs.
+Inside a triangle pair the lower prefix at the upper position
+is $\lfloor sQ/2^{D_0+3L-h_F}\rfloor=21\cdot2^{h_F-4}$.
+At least one of its three ones hits an upper one, since the
+three-set differs from $F$. In the second kind of pair for a
+four-set, 43 is odd and gives a collision. In the first kind,
+at two bits above the upper position the lower prefix is 14,
+which is two modulo three. The upper contribution
+$\lfloor scQ/4\rfloor$ is also two modulo three because
+$scQ\equiv1\bmod4$ and $3\mid Q$. This violates the divisor
+test with odd part three.
+
+For clarity, at a transition of distance $R$ the lower prefix
+is determined by the scaled lower block alone. The still lower
+tail in units of that block is below one, and the added digit
+is below $s$. Their scaled effect at the upper position is at
+most $2s/2^R$, tending uniformly to zero. The prescribed
+prefixes lie strictly inside their rounding intervals by fixed
+margins after choosing the primes and coefficients. Higher
+blocks do not affect the tested low bits and contribute
+multiples of three to the indicated prefixes. All these cuts
+are within the binary tests, since the highest possible hit
+at an external join is at bit $n-1$, and internal joins lie
+below the first run. This proves the lemma.
+\end{proof}
+Every four-set contains a forbidden triple. Applying further
+dilations proves (a).
+
+\section{Admitting the comparison splits}
+We give details for (b) and (c), where it is essential to test
+mixed divisors as well. Suppose a cut writes $w=y+z$ with the
+leading pure block in $y$ and the last in $z$. The cut may
+also separate the two indicated pieces of a single block.
+Write $y'=y-N/2$. We use multipliers $a=P_SP_T$ and divisions
+by $\delta\mid Q$. In each application both $y,y'$ are
+multiples of $Q$ or of the reduced odd modulus as specified,
+and $z$ is odd. If
+\[
+ (ay/\delta,az/\delta),\qquad(ay'/\delta,az/\delta)
+\]
+are admitted at the required period, we also have admission
+after decreasing the second entry by one. Indeed the second
+entry is odd, and at any odd divisor where its residue is zero
+the first entry is a multiple of that divisor. Subtracting the
+equations for the two neighboring totals gives equality of the
+two tested jumps. This works even when a total exceeds the period.
+
+Here is the precise prefix check used below. The target period
+has odd part $Q_0P_S$ where $Q_0$ is $Q$ or $Q/q$.
+Both entries are divisible by $P_S$ and the upper part by
+$Q_0P_S$. At divisors with new odd part $h\mid P_S$ divide
+both entries and the divisor by $h$. Thus it suffices to check
+the split with multipliers $u=P_T P_R$, $R\subseteq S$,
+at odd parts $e\mid Q_0$. Up to the upper position all
+prefixes of the upper part are multiples of $Q_0$.
+At and above that position the lower prefix is a bounded
+integer $b_0$ followed, on dropping $j$ more bits, by
+$\lfloor b_0/2^j\rfloor$. We need disjoint binary digits
+in the overlap. At any $e>3$, while this prefix is nonzero
+the upper prefix has residue at most $e-\lceil e/2^j\rceil$,
+since before dropping the $j$ bits it is a multiple of $e$.
+For $\ell$ large we have $e>b_0$ uniformly, so
+$\lfloor b_0/2^j\rfloor<\lceil e/2^j\rceil$. Once the lower prefix vanishes no test is left.
+Only $e=3$ needs separate attention. These checks apply
+unchanged to $y'$ because the removed leading block contributes
+a multiple of every tested odd part throughout the overlap.
+All rounding statements below use strict margins as in the
+preceding lemma. The lower tail is below one in units of the
+lower block and has vanishing effect at the overlap. In cuts
+with zero lower prefix we give a strict bound directly.
+
+\paragraph{A triangle with $T=\varnothing$.}
+Use its own pair and $\delta=1$. For a proper subproduct the
+lower prefix is zero. For the triple it is $21\cdot2^{h_F-4}$,
+with ones at the three assigned positions, which are clear in
+the upper product. For the modulus three the upper prefix after
+$j$ bits is congruent to $-2^{-j}$ times the discarded low
+word. For even $j$ the word is a sum of complete base-four
+digits zero or three. For odd $j$ its residue is zero or one,
+and is zero at the three assigned positions. Below those positions
+the lower prefix is a multiple of three up to $j=h_F-4$.
+This proves (b) for the empty exterior extension set.
+
+\paragraph{Nonempty $T$.}
+Use the block $(CB+E)Q$ for $T$, with upper portion $CBQ$
+and lower portion $EQ$. For (b) and any old odd extension in
+(c) take $\delta=1$. For the old dilation at three take
+$\delta=3$. In units at bit $D_0+g$ of this block the lower
+prefix for multiplier $tu$ with $u\mid P/t$ is
+$(3/\delta)u\,2^k$. In the upper part the low $W$ bits
+represent $(3/\delta)u$ by $ct\equiv-3\bmod 2^W$ and
+$Q\equiv-1\bmod 2^W$. These words are disjoint. When three
+is tested ($\delta=1$) the lower prefix is divisible by three through
+$j=k$, and thereafter the discarded low word of the upper
+part is divisible by three throughout the overlap. This settles
+all these cases, also when an old extension merely drops some
+of the tests.
+
+\paragraph{Old letters at three with $T=\varnothing$.}
+For $U_3$ and $V_3$ use respectively the first and second
+pairs for the given four-set, with $\delta=1,3$ respectively.
+Here $Q_0=Q/3$ has no factor three. For the full product the
+lower prefix is a single bit at $L+h$, cleared by the choice
+of $c$. For each triple subproduct it is 58 or 14 respectively,
+both even and below $2^7$. The upper low seven bits represent
+one, since $p_i\equiv1\bmod 2^7$, $c\equiv-\delta\bmod2^7$
+and $Q\equiv-1\bmod 2^7$. Smaller subproducts give zero.
+This is why the first pair uses a carry at three to stop the
+original triples.
+
+\paragraph{Large old primes.}
+For $U_q$ with $q>3$ use the cut inside $c_q Q$, taking
+\[
+ a_q B2^{g_1}(Q/q)\quad\text{above},\qquad b_q(Q/q)
+ \quad\text{below}.
+\]
+Use $\delta=1$, $Q_0=Q/q$. The scaled lower part in block
+units is at most $P(2Q+1)<B2^{g_1}$ including the tail.
+For $V_q$ take $\delta=q$ and use a cut between successive
+pure blocks within the last run. The scaled lower part is
+bounded above in lower-block units by $P(Q+1)/q<B$ for
+$\ell>P$. There is no overlap in either case. This completes
+(c), and with it the proof of Theorem~\ref{main}.
+
+\paragraph{Scope and credits.}
+The degree in this construction grows with the chosen simplicial
+model. It gives no bound on the exponent or rank possible at
+order zero. Papers 09 and 13 of this series supply the
+two-letter framework and the normalization of jumps.
+OpenAI Codex assisted with the construction, research and writing.
+\end{document}

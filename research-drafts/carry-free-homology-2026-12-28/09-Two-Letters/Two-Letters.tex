@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,58,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Two letters at almost every prime},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\word}[1]{\mathtt{#1}}
+\title{Two letters at almost every prime\\[3pt]
+\large The least degree of a higher relation in carry-free addition}
+\author{Jason Gray \and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the linear term in the logarithm of the least degree with nonzero Koszul homology of order $j$. It is $-(1+\log 2)j$. At a period $27\cdot 2^m$ one false addition can disappear under both extension and dilation at almost every prime up to $X$, with $m$ only polylogarithmic in $X$. Two independently chosen strings of binary digits flank a fixed word. Prefix mixing obstructs extensions. Counting coincidences of rounded products obstructs dilations. The cycle is first detected using only the selected letters. Adjoining the omitted letters preserves the existence of homology at a divisor of the original degree.
+\end{abstract}
+
+\section{The minimum}\label{minimum}
+In the full divisor model at period $L$, admit an addition if the two least residues sum to less than $d$ for each $d\mid L$. For an abelian group $A$ let $G_L(A)$ consist of $A$-valued functions on the nonnegative integers additive on admitted pairs, modulo the elementary functions $\sum_{d\mid L}\lfloor n/d\rfloor a_d$. The two maps of degree $p$ are
+\[
+ (U_p f)(n)=f(n),\qquad (V_p f)(n)=f(\lfloor n/p\rfloor).
+\]
+They act from period $L$ to $pL$ and commute. For a set $S$ of distinct letters, define
+\[
+ C_i^S(D;A)=\bigoplus_{\substack{J\subset S,\ |J|=i\\s(J)\mid D}}G_{D/s(J)}(A),
+ \qquad s(J)=\prod_{W\in J}\deg W .
+\]
+The differential deletes a letter with alternating sign and applies that map. Full homology $H_i(D;A)$ uses both letters at each prime of $D$. Other primes do not affect this degree. See \cite{depth} for the interpretation as minimal relations over a field.
+
+Write $D_j(K)$ for the least $D$ with $H_j(D;K)\ne0$ over a field $K$, and $D_j^{\rm split}$ for the least $D$ at which $H_j(D;\Z)$ has a direct summand $\Z$. Let $p_i$ be the $i$th prime. All unmarked logarithms are natural.
+\begin{theorem}\label{main}
+For either minimum $D_j$, uniformly in the field,
+\[
+ 0\le\log D_j-\sum_{i=1}^j\log p_{\lceil i/2\rceil}
+       =O\big((j\log j)^{1-1/240}\log j\big).
+\]
+In particular
+\[
+ \boxed{\log D_j=j\log j+j\log\log j-(1+\log2)j+o(j).}
+\]
+\end{theorem}
+The lower bound already follows from a nonzero chain, since a prime supplies only two letters. Paper 06 \cite{depth} proved the first two terms and Campaign 23 \cite{campaign} attained coefficient $-1$ using one letter per prime. The small summand theorem in \cite{count} prevents adding any extension to its illegal parent on the nine row when the binary dilation is legal. We change the row and use both letters at new primes.
+
+\begin{theorem}\label{block}
+For every sufficiently large integer $X$ there are $m=O((\log X)^4)$ and an integer-valued periodic function $f$ at $N=27\cdot2^m$ with an admitted addition of defect one such that, except for $O(X^{1-1/240})$ primes $p\le X$, both $U_pf$ and $V_pf$ are additive at $pN$.
+\end{theorem}
+The function depends on $X$. We prove the deduction first.
+
+\section{Keeping a relation when more letters are allowed}\label{cone}
+\begin{lemma}\label{partial}
+Let $f$ be a periodic function vanishing at zero with an admitted defect one at period $N$. Suppose all $j+1$ letters of $S$ give legal descendants and at least one is a dilation. For every nonzero coefficient group $A$, there is a divisor $D'$ of $D=Ns(S)$ with $H_j(D';A)\ne0$.
+\end{lemma}
+\begin{proof}
+Multiply $f$ by any nonzero element of $A$. In the partial complex on $S$ place $\pm Wf$ in the coordinate omitting $W$, using the signs of a formal boundary. Commutation on actual functions gives a cycle. If it were a boundary, the top chain would consist of a single legal class $g$ at $N$. At a dilation coordinate this would imply $V_p(f-g)$ elementary. In jump coordinates the jumps of $V_p(f-g)$ at $pn$ are precisely the jumps of $f-g$ at $n$, and $\gcd(pn,pN)=p\gcd(n,N)$. Explicitly, a jump $\mathbf1_{d\mid i}$ of a floor at $pN$ restricts at $i=pn$ to $\mathbf1_{d/\gcd(d,p)\mid n}$, with $d/\gcd(d,p)\mid N$. Summation from zero therefore makes $f-g$ elementary, contradicting the surviving defect.
+
+Adjoin one omitted letter $W$ of degree $p$ at a time, keeping the same coefficient group and the degrees dividing $D$. Choose the smallest divisor $d$ of $D$ with nonzero current $j$th homology. In the mapping cone exact sequence the inclusion into homology after adjoining $W$ has kernel the image of $W$ from current $j$th homology at $d/p$, zero by minimality or nonintegrality. Thus the set of usable divisors remains nonempty. After all letters at the primes of $D$ have been adjoined we have the assertion.
+\end{proof}
+
+For the integral minimum apply the lemma over $\Q$. At each fixed period, equations on residues and the free period increment form a finite integer system. Clearing denominators identifies rational ghosts with integral ghosts tensored with $\Q$. Homology therefore rationalizes, and a finitely generated abelian group of positive rank contains a split $\Z$. We do not need primitivity of the original cycle after adjoining letters. The divisor selected in the lemma can depend on the coefficient group.
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{block}]
+Let $r=\lceil(j+1)/2\rceil$ and $X=\lceil 2r\log r\rceil$. There are at least $r$ usable primes greater than three for large $r$, by the prime number theorem. Take the first $r$ of them and use both letters at each, omitting one extension if necessary. Replacing the first $r$ primes by these usable primes increases the log of their product by at most $O(X^{1-1/240}\log X)$, since only the exceptions need replacing. The extra log cost of $N$ is $O((\log X)^4)$. The doubled product through $p_r$ exceeds the chain lower bound in log by $O(\log X)$. Lemma~\ref{partial} proves the stated estimate. Finally $\sum_{i\le r}\log p_i=r(\log r+\log\log r-1)+o(r)$ by $p_i\sim i\log i$, Stirling's formula and summation. Substituting $r=j/2+O(1)$ gives the linear coefficient.
+\end{proof}
+
+\section{Two strings around a fixed word}\label{word}
+At $N$ a top triple is a triple of residues whose sum modulo each divisor $d$, taken as a sum of the three least residues, is $d-1$. Every admitted pair of residues completes to such a triple. Conversely every two entries give an admitted pair. For a periodic function vanishing at zero and antisymmetric under complementation about $T=N-1$, the equations are exactly that its sums on top triples vanish.
+
+Start $(x,y,z)$ at $(20,6,0)$ for modulus 27. Each symbol $0,1,2$ doubles all three entries and adds one to the indicated entry, respectively $x,y,z$. Use the following word, where each of $k$ choices in each string is independent and fair:
+\[
+ \word{0}\ \underbrace{A_1\cdots A_k}_{10k\text{ bits}}\
+ \word{11110220221010000}\
+ \underbrace{B_1\cdots B_k}_{9k\text{ bits}} .
+\]
+The choices and their increments to the binary expansion of $x$ are
+\[
+\begin{array}{c|cc|cc}
+ &\text{first word}&\text{second word}&\text{first increment}&\text{second increment}\\ \hline
+ A &\word{1001000000}&\word{1111110000}&447&15\\
+ B &\word{000010000}&\word{101010100}&495&171
+\end{array}
+\]
+Thus $m=18+19k$. With $t=9k$ and $C=3456=27\cdot128$ we have $z=C2^t$. No bit of $z$ is set in either random string.
+
+\begin{lemma}\label{split}
+Every such word gives a top triple $x>y>z>0$. The only admitted splits of $x$ are trivial. The only additional ordered splits of $T-x$ are $(y,z)$ and $(z,y)$.
+\end{lemma}
+\begin{proof}
+For $x$ and $w=y+z$ separately store the multiset of first-part residues modulo 27 in all ordered admitted splits. At a header $h$ store each $0\le i\le h$ ordered below $h$ in residues at 3, 9 and 27. When appending bit $b$ to a number with residue $r$, replace each entry $i$ by all $(2i+e)\bmod27$ with $0\le e\le b$ that are below $(2r+b)\bmod27$ at the three moduli. Indeed $e\le b$ is the low-bit test. At every divisor $2d$ the first and second parts have residue sum twice the old residue sum at $d$ plus $b$, so precisely the old tests remain. The odd tests are those displayed above. The maximum entry gives the residue $r$ by the trivial split. Also track the actual prefix of $y$ modulo 27 and check that it stays below the prefix of $w$ at the three moduli. The binary digits of $y$ are a subset of those of $w$, so this certifies the designated split.
+
+In the order (multiset for $x$, multiset for $w$, residue of $y$), the initial symbol takes the headers to
+\[
+ A=((0,1,2,3,4,5,9,10,11,12,13,14),(0,12),12).
+\]
+Both first-string words return $A$ to itself. The intervening 17 symbols take $A$ to
+\[
+ B=((0,18),(0,0,8,8),8).
+\]
+Both second-string words return $B$ to itself. These five short substitutions, including the checks on $y$, are reproduced by \texttt{states} in the certificate. The headers give the strict inequalities and the intervening word makes $z$ positive. The two terminal sizes prove the assertion.
+\end{proof}
+
+Set $f=\mathbf1_x-\mathbf1_{T-x}$ periodically. Its only bad unordered top triple is $(x,y,z)$, with sum one. Indeed a triple with a zero entry cancels, and with all entries positive a support point would split its complement. The same antisymmetry holds for both descendants at $pN$. For $U_p$ a top triple reduces modulo $N$ to a top triple. For $V_p$ the three low digits sum to $p-1$ by the test at $p$, and division by $p$ gives a top triple by the tests at $pd$ for $d\mid N$. Thus two obstructions suffice:
+\begin{itemize}
+\item For extension, exclude top triples at $pN$ reducing to $(x,y,z)$ modulo $N$.
+\item For dilation, exclude top triples at $pN$ having quotients $(x,y,z)$ on division by $p$.
+\end{itemize}
+We may order the lifted entries as indicated. We take $k=\lceil(\log X)^4\rceil$ in both arguments.
+
+\section{Extension fails to lift the bad triple}\label{extension}
+Fix $5\le p\le X$ prime. In an extension lift the entries are $x+aN,y+bN,z+cN$. At each cut removing $l$ low bits, $0\le l\le m$, let $u,v$ be the resulting prefixes of the first and third lifted entries reduced modulo $p$. The test at $p2^l$ requires
+\begin{equation}\label{safe}
+ u+v<p.
+\end{equation}
+Indeed a residue at $p2^l$ is $2^l$ times its prefix residue plus its low bits. In the forward reading direction the two residues are doubled and receive the corresponding bits. We may allow all $p^2$ starting pairs in either string.
+
+\begin{lemma}\label{mix}
+After $O((\log X)^2)$ fresh whole blocks of either string, the law of $u$ is within $1/10$ in total variation of uniform on $\Z/p$, for any starting residue. The constants are absolute.
+\end{lemma}
+\begin{proof}
+For block length $b=9$ or $10$ put $R=2^b$. Each step is $u\mapsto Ru+c$ with two equiprobable increments whose difference $\Delta$ is 324 or 432, coprime to $p$. The magnitude of the Fourier coefficient at $h\ne0\bmod p$ after $s$ steps is
+\[
+ \prod_{\nu=0}^{s-1}\left|\cos(\pi h\Delta R^\nu/p)\right|.
+\]
+In every run of $2+\lceil\log_R p\rceil$ factors some argument before multiplication by $\pi$ has distance at least $1/(2R)$ from the nearest integer. Until this happens the distance grows by $R$ at each step, starting at no less than $1/p$. So each run contributes a factor at most $\cos(\pi/(2R))<1$. Taking a sufficiently large constant times $(\log X)^2$ blocks makes every nontrivial coefficient at most $1/(5p)$. Fourier inversion gives the claim. Take the larger of the constants for the two block lengths.
+\end{proof}
+
+Within either string $v$ simply doubles at each bit. If nonzero it stays nonzero and reaches $v\ge p/2$ within $\lceil\log_2 p\rceil+1$ bits from any cut, counting that cut. After the mixing blocks, choose such a cut and allow enough extra whole blocks to contain it. Conditional on the extra blocks, the map from the mixed $u$ to this cut is an affine permutation. Thus \eqref{safe} has probability at most $3/5$ there. The cut depends only on the starting $v$. We need no conditioning on success during the mixing blocks.
+
+Repeat on disjoint batches of $O((\log X)^2)$ blocks. Conditional on any past, the same bound applies, so for fixed initial $u,v$ with $v\ne0$ the probability of passing every cut is at most $\exp(-c_0(\log X)^2)$ for some $c_0>0$. Take a union bound over both strings, all $p^2$ initial states and the primes up to $X$. With probability tending to one, no such path survives. But if $v=0$ entering the first string it is $C\bmod p\ne0$ entering the second. Hence with probability tending to one the same word blocks extension at every prime in the range.
+
+
+\section{Dilation and coincidences of rounded products}\label{dilation}
+Put $h=\lfloor(\log_2 X)/30\rfloor$ and $H=2^h$. Thus $H\asymp X^{1/30}$, $t+h\le m$ and $2^t>X$ for large $X$. Write $x/2^t=B+u$, where $B$ is the integer prefix and $0\le u<1$ is the random binary fraction from the second string. Condition on the first string, so $B$ is fixed. In a dilation lift, two of the entries must be $px+i,pz+l$ with $0\le i,l<p$. Their binary expansions are disjoint through their lowest $m$ digits by the power-of-two tests. After dropping $t$ digits the second entry is exactly $Cp$, and the first is one of
+\[
+ pB+\lfloor pu\rfloor,\qquad pB+\lfloor pu\rfloor+1 .
+\]
+In particular the low digits can change the word of interest by at most one. If $\wt(Cp\bmod H)\ge h/4$, where weight counts one bits, the residue $\lfloor pu\rfloor\bmod H$ must therefore belong to a set $S_p$ of size at most $2H^{3/4}$. The set can depend on $B,p$ but is independent of $u$.
+
+There are $O(X^{1-1/240})$ integers $1\le p\le X$ failing this weight test. In a complete period modulo $H$, multiplication by $C=27\cdot128$ is uniform on multiples of 128. For a uniformly random $h$-bit string the probability of weight below $h/4$ is at most
+\[
+ 3^{h/4}\left(\frac{1+1/3}{2}\right)^h
+ = (2/3^{3/4})^h \le 2^{-h/8},
+\]
+by applying Markov's inequality to three raised to minus the weight. Restricting to multiples of 128 costs at most a factor 128. Count complete periods and bound the remaining one by $H$.
+
+\begin{lemma}\label{collision}
+Let $\mu_p$ be the distribution of $\lfloor pu\rfloor\bmod H$. Then
+\[
+ \frac1X\sum_{p=1}^X\sum_{r\bmod H}\mu_p(r)^2=O(H^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+Take an independent copy $u'$ and put $\delta=|u-u'|$. The probability that $\delta\le X^{-1/2}$ is $O(X^{-1/18})$. Indeed take $b=\lfloor(\log_2 X)/18\rfloor$ first blocks. Each prefix interval has width $2^{-9b}\ge X^{-1/2}$ and mass at most $2^{-b}$, since the two nine-bit blocks are distinct. Conditional on $u$ only a bounded number of these intervals can meet the indicated neighborhood.
+
+For $\delta>X^{-1/2}$ a collision implies that $p\delta$ lies within one of a multiple of $H$. There are at most $2+X\delta/H$ candidate multiples and at most $1+2/\delta$ integers $p$ per multiple. Thus the fraction of collisions for these fixed words is $O(1/H+X^{-1/2})$. Averaging over the words gives the assertion since $X^{-1/18}=O(H^{-1})$.
+\end{proof}
+
+For the good weights, Cauchy--Schwarz first on residues and then on integers gives
+\[
+ \frac1X\sum_{p\ {\rm good}}\mu_p(S_p)
+ \le \left(\frac{2H^{3/4}}{X}\sum_{p=1}^X\sum_r\mu_p(r)^2\right)^{1/2}
+ =O(H^{-1/8}).
+\]
+Here the sum on the left may be restricted to primes. The expected number of primes at which a dilation lift is possible is therefore $O(X^{1-1/240})$, uniformly in the first string. By Markov's inequality at least half the words have at most twice this bound. The extension event has probability tending to one, so a single word has both properties. This proves Theorem~\ref{block} and completes the proof of Theorem~\ref{main}.
+
+\section{A finite certificate and its scope}\label{example}
+Index each pair of choices by 0 and 1 in the order of the table. Take $k=6$ with first choices $\word{101000}$ and second choices $\word{100001}$. At $N=27\cdot2^{132}$ this gives
+\[
+\begin{aligned}
+ x&=111653653707426564263332481501538744786603,\\
+ y&=35348328802418851952783091147736352825684,\\
+ z&=62257761248769736704.
+\end{aligned}
+\]
+For every one of the 227 primes $5\le p\le1447$ both letters work. In the extension test start all $u,v$ satisfying \eqref{safe} at the header. Double and append bits, deleting any failing pair. Every set is empty by cut 116. The checker stores for each original $v$ a bit mask of allowed original $u$'s. At each cut the current residues are $ru+a,rv+b$ modulo $p$ with $r$ a power of two, so inverting $r$ gives the mask of first residues below each threshold. For dilation, with $t=54$, both $\lfloor px/2^t\rfloor$ and its successor have a common one bit with $3456p$ below position $m-t$. These checks suffice without any asymptotic assumptions.
+
+Lemma~\ref{partial} gives order 453 at a divisor of
+$27\cdot2^{132}\prod_{5\le p\le1447,\ p\ {\rm prime}}p^2$. This certificate gives an upper bound on a supporting degree. It does not locate its least divisor or assert that the displayed partial cycle survives at that exact degree. Likewise the asymptotic proof does not prescribe which primes can be exceptions. The separate one-letter construction of \cite{campaign} accommodates prescribed sets containing two.
+
+\paragraph{Verification and credits.}
+Run \texttt{leancap-run python3 -B check\_two\_letters.py} and compare \texttt{checks.txt}. The four loop transitions and the connecting word are the only finite checks needed for the asymptotic theorem. The example also checks the original top triple at all divisors and compares the mask test with direct enumeration through 101. OpenAI Codex assisted with research, writing and computation, including independent GPT-6 Luna analyses of the lift, probability and homology arguments. The earlier campaign report credits Gemini Neon.
+
+\begin{thebibliography}{9}\small
+\bibitem{depth} Research program of Jason Gray, with OpenAI Codex, \emph{How Deep Can a Missing Addition Go?}, paper 06, December 2026, especially the formal boundary construction and binary split recurrence.
+\bibitem{campaign} J. Gray and N. Etz, Architecture of Walls, Campaign 23, \S4, revision \texttt{f13f1de9e}.
+\bibitem{count} J. Gray and N. Etz, \emph{Counting the first relations at 27 times a power of two}, paper 07, \S6, revision \texttt{a25250de2}.
+\end{thebibliography}
+\end{document}

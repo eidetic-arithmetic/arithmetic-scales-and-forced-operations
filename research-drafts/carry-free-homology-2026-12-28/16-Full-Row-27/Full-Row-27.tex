@@ -1,0 +1,476 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,58,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={All ghost observables at 27 times a power of two},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\word}[1]{\mathtt{#1}}
+
+\title{All ghost observables at $27$ times a power of two\\[4pt]
+\large A split recursion, the full rank series and three saturation theorems}
+\author{Jason Gray \and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An obstruction to realizing half differences and a defect of descent
+both grow with word length. A four-part addition isolates the
+compatibility equations. We solve them over every abelian group and
+count the remaining components, correcting the earlier merger count.
+The exponential rate agrees with the return-word rate of Paper 11.
+Every finite-valued ghost lifts, which settles the three integral
+torsion questions of Paper 07 at all binary exponents.
+\end{abstract}
+
+\section{The series and its consequences}
+At period $M$ admit a pair when the sum of its least residues is
+less than $d$ for each $d\mid M$. Write $G_M(A)$ for $A$-valued
+functions on the nonnegative integers additive on admitted pairs,
+modulo the span over $A$ of $\lfloor x/d\rfloor$, $d\mid M$.
+For a polynomial use square brackets to list coefficients from
+the constant term up.
+\begin{theorem}\label{answer}
+For every $a\ge0$ there are integral sections giving naturally
+in $A$
+\[
+ G_{27\cdot2^a}(A)\simeq A^{g_a},\qquad
+ \sum_{a\ge0}g_at^a=\frac{N(t)}{(1-t)^3(1+t)P(t)},
+\]
+where
+\[
+\begin{aligned}
+ P={}&[1,-1,-1,0,-2,1,0,-2,1,-1,1,2,-2,-1,5,-1,2,-1],\\
+ N={}&[0,0,2,3,5,-7,-5,4,-7,7,-3,-8,2,-7,32,\\
+      &\hspace{25mm}-20,-35,45,5,-32,38,-16,-12,14,-1,-5,2].
+\end{aligned}
+\]
+In particular $g_a\sim c\alpha^a$ with $c>0$ and
+$1.8257807730<\alpha<1.8257807731$. This is exactly the
+return exponent of Paper 11.
+\end{theorem}
+The first values are
+$0,0,2,9,30,66,137,266,506,942,1740,3201,5864$.
+The appearance of the same degree-seventeen factor in two different
+counts is proved below by recurrence. A direct correspondence
+between the structures remains to be found.
+
+\begin{theorem}\label{saturation}
+With integral coefficients and both inheritance letters at each prime,
+the following groups are torsion-free for every $a\ge0$:
+\[
+ H_0(27\cdot2^a),\qquad H_1(81\cdot2^a),\qquad H_2(243\cdot2^a).
+\]
+\end{theorem}
+\begin{proof}
+Use the Koszul homology convention of Paper 07. For each $q\ge2$
+Theorem~\ref{answer} makes reduction onto $G_{27\cdot2^a}(\Z/q)$
+surjective in every degree. Thus $D_3=0$ and $S_3=0$ in the notation
+of Paper 07, section on the common obstruction to torsion.
+Its theorem gives zero $q$-torsion in all three groups.
+\end{proof}
+
+\paragraph{The full birth series.}
+In fact $H_0(27\cdot2^a;A)$ is a power of $A$ whose exponent has series
+\[
+ (1-t)^2\frac{N(t)}{(1-t)^3(1+t)P(t)}
+ +\frac{t^5(2+3t+t^2+2t^3+t^4)-2t^2(1+t^2)(1+t+2t^2+t^3)}
+ {(1+t)(1-t-t^3)} .
+\]
+Indeed the integral quotient is free by Theorem~\ref{saturation}.
+All terms in its presentation are integral bases extended to $A$
+by Theorem~\ref{answer} and the nine-row census (\texttt{34efff021}).
+Cokernels commute with this extension. For the rank, take the
+Euler characteristic, adding back the first relation series of
+Paper 07, Theorem 1.1. Higher homology vanishes there. The two
+binary letters contribute $(1-t)^2$, and each ternary letter
+subtracts the nine-row birth series since rows 1 and 3 vanish.
+In particular the ratio of births to all ghosts tends to
+$(1-\alpha^{-1})^2$.
+
+\section{What a half difference can record}\label{half}
+Work first with functions on residues, normalized only by $f(0)=0$.
+A function extends with arbitrary constant increment per period,
+since multiples of the period add freely. This increment can be
+removed by the last floor. On residues the remaining floors split
+off over any $A$ by evaluation at proper divisors in increasing order,
+giving a triangular integer matrix with diagonal one.
+
+Put $n=2^a$, $M=27n$, $T=M-1$, $\bar x=T-x$. A top triple has
+residue sum $d-1$ at every $d\mid M$. The residue equations require precisely that every top triple have value sum $f(T)$. The triples containing
+zero give complementation, and every admitted pair completes to a
+top triple. Subtracting the complementary identity gives additivity.
+Write each entry as a header from 0 through 26 followed by
+$a$ binary digits. A legal triple starts with a top triple at 27,
+then appends a single one per column. At each step check that the
+new entries sum in residues to $d-1$ at $d=3,9,27$.
+At even divisors the low column and preceding tests suffice.
+The same rule holds with four summands.
+
+For an observable $R$ on residues at $2M$ put
+\[
+ b=R(M),\quad f(x)=R(x),\quad
+ H(x)=R(x+M)-b-f(x)\qquad(0\le x<M).
+\]
+Each top triple upstairs raises one entry of a top triple downstairs
+by $M$. Eligibility for raising depends just on the headers, by testing
+$2,6,18,54$ on the header triple with 27 added in the chosen position.
+Indeed the lower divisors already pass, and at $2d n$ the low $a$ bits
+sum to $n-1$. For $(0,0,T)$ all positions are eligible, so $H(T)=0$.
+The necessary and sufficient equations, with $S=f(T)$, are
+\begin{equation}\label{eq}
+ f(x)+f(y)+f(z)+H(\text{raised entry})=S.
+\end{equation}
+Thus $b$ is free. Both complementary positions are always eligible, giving
+\[
+ H(x)=H(\bar x),\qquad f(x)+f(\bar x)=S-H(x).
+\]
+
+Write $\mathcal K_h(a)$ for the graph in header $h$ joining comparable
+points under $x\preceq z$ if $x\bmod d\le z\bmod d$ at all $d\mid M$.
+Write $K_h(a)$ for its component count. Reflection gives $K_{26-h}=K_h$.
+An edge is the triple $(z-x,x,\bar z)$ with first header zero.
+Thus $H$ is constant on each component. For a header triple
+$(0,h,26-h)$ with $0\le h\le13$, the zero header is also eligible
+exactly at $h=0,2,6,8$. Taking actual zero shows $H=0$ on these
+headers and their reflections. Conversely these rules are exactly
+the equalities of eligible values imposed by zero-header triples.
+The graph on a half with first bit $i$ is $\mathcal K_{2h+i\bmod27}(a-1)$.
+Indeed comparison requires bitwise order and residue order at
+$3,9,27$ at every cut. In header 13 the halves have headers 26 and 0,
+each connected by an extreme point, and are reflected to one another.
+Thus $H_{13}$ is a single parameter.
+
+For the remainder of Sections 2--4 take $a\ge6$. From depth four
+onward the only possible nonzero header triples and the headers
+eligible in them are
+\[
+\begin{array}{c|c|c@{\qquad}c|c|c}
+ &\text{headers}&\text{eligible}&&\text{headers}&\text{eligible}\\\midrule
+ A&(1,3,22)&3&B&(1,7,18)&1,7\\
+ C&(1,9,16)&9&D&(1,12,13)&13\\
+ E&(2,6,18)&2,6,18&F&(3,9,14)&9\\
+ G&(3,10,13)&\varnothing&H'&(4,9,13)&9
+\end{array}
+\]
+This finite list follows by the append rule through depth four.
+The one further equality is between the first two values of $H$ in
+each $B$. Let $C_a$ count the components after all eligible
+identifications, including the component fixed at zero.
+Before realization this gives $C_a-1$ free parameters.
+
+\section{A four-part compatibility test}\label{real}
+Use a subscript for restriction to a header. A prefix refers to the
+following binary bits. Write $h_3$ for the value of $H_3$ on
+prefix $\word{011}$ and $h_{10}$ for that of $H_{10}$ on
+$\word{000}$. They are well defined since the three-bit headers
+are 27 and 80, reducing to 0 and 26. Denote by $J_a$ the number
+of components of $\mathcal K_4(a)$ meeting $\word{011}$.
+
+\begin{lemma}\label{obs}
+The remaining conditions on $H$ are constancy of $H_4,H_{12}$
+on their respective prefixes $\word{011}$, with values
+$h_4,h_{12}$ satisfying
+\[
+ h_3-h_4=H_{13}-h_{12}.
+\]
+They cost $J_a+K_8(a-3)-1$ independent parameters over any $A$.
+\end{lemma}
+\begin{proof}
+Take four entries of headers $(1,3,9,13)$ with three-bit prefixes
+giving $(8,27,72,108)$. Append the remaining $a-3$
+digits as $(t,0,L-t,0)$ for $0\le t\le L=2^{a-3}-1$.
+This is a top quadruple. At depth three the residues are
+$(8,0,18,0)$, and thereafter the first and third are complementary
+in residues. Every merging of two parts gives a top triple.
+
+The three partitions into two pairs give respectively the two
+merged equations of types $(A,H')$, $(D,F)$ and $(C,G)$.
+Write $v$ for the sum of parts 1 and 2 and $w$ for that of parts
+2 and 3, numbering from one. The three-bit prefixes including
+headers are 35 and 99, with tails $t,L-t$. Add the two equations
+in each partition and cancel complementary terms. The first two give
+\[
+ h_3-H_4(v)=H_{13}-H_{12}(w).
+\]
+The third uses the residual $r=S-\sum_G f$ on the unlifted
+triple $G$, giving
+\[
+ r=H_{13}+h_{10}-H_{12}(w).
+\]
+Indeed the $H_9$ terms are identical, and parts 1 and 3 together
+have three-bit header 80. The triple $G$ itself is fixed as $t$
+varies. Thus $H_{12}$ and then $H_4$ are separately constant there.
+
+For sufficiency set $S=0$, $c=h_4-h_3-h_{10}$. On headers
+0 through 12 take $f=0$ except for
+\[
+\begin{aligned}
+ f_7&=-H_7,&f_9&=h_{10}-H_9,& f_4&=-c-h_{10},\\
+ f_{12}|_{\word0}&=-c-H_{13},&
+ f_{12}|_{\word1}&=h_{10}-H_{12}.
+\end{aligned}
+\]
+Put $f_{13}=c$ on prefix $\word1$ and extend by
+$f(\bar x)=-H(x)-f(x)$. These assignments are constant on
+comparison components since the halves of headers 12 and 13
+have no crossing (Section~\ref{count}). Thus zero-header equations
+hold, since $f_0=0$.
+
+For clarity the three-bit prefix tests used to verify the rest
+are as follows. In $A,C$ the only prefixes are $(8,27,180)$ and
+$(8,72,135)$, respectively. Hence $A$ uses $h_3-h_4+c+h_{10}=0$
+and $C$ uses the reflected $h_{10}$. In $B$ use $H_1=H_7$ on
+the entries and in $E$ all terms vanish. In $D,H'$ the entry
+of header 13 has prefix $\word1$, and in $D$ header 12 has
+prefix $\word0$, giving cancellation. In $F$ the entry of
+header 14 either starts with $\word0$ or has three-bit header 116.
+Its complement is in header 12 with first bit one or three-bit
+header 99. In both cases $f_{12}=h_{10}-H_{12}$ there, by
+$-c-H_{13}=h_{10}-h_{12}$. Thus $f_{14}=-h_{10}$ as required.
+This checks every lifted equation.
+
+Finally $H_4,H_{12}$ had no identifications between different
+comparison components within their headers. The prefix at 12 is
+isolated from its exterior by successive splits at headers
+$12,24,22$ without crossings at the available lengths. Its graph is
+$\mathcal K_{18}(a-3)$, reflected from 8. Constancy therefore costs
+$J_a-1$ and $K_8(a-3)-1$, and the remaining equation eliminates
+one parameter with coefficient one.
+\end{proof}
+
+\section{The kernel of the half difference}\label{descent}
+After subtracting the section in Lemma~\ref{obs}, take $H=0$.
+Now $f$ satisfies all top equations at $M$ except possibly $G$.
+\begin{lemma}
+The residuals $S-\sum_G f$ form a split power of $A$ on
+$K_6(a-1)-1$ coordinates. Their joint kernel in $f$ consists
+of the legal functions at $M$.
+\end{lemma}
+\begin{proof}
+Set $m=n/2$. The first bit in $G$ is forced, giving
+\[
+ (6m+x,20m+y,27m+z),\qquad x+y+z=m-1.
+\]
+Replacing $27m+z$ by $z$ gives a top triple at $27m$.
+In particular $20m+y$ adds to $z$ without carry there.
+It also does so at $M$, since at the new divisors $2dm$
+the entry $z<m$ uses only the low digits and $y+z<m$.
+The pair $(27m,z)$ is admitted too. Both equations hold for $f$
+by completion with a zero header. Thus the residual is unchanged
+on replacing $(y,z)$ by $(y+z,0)$. This argument allows nonzero
+$f$ on the zero header.
+
+Every $x$ gives such a triple with $y=m-1-x$, $z=0$ by
+complementation at $27m$ and the forced first column. Along a
+comparison in $\mathcal K_6(a-1)$ from $x$ to $x'$ in suffix
+notation, the increment $x'-x<m$ adds without carry to both
+$6m+x$ and $20m+(m-1-x')$. The second assertion follows by
+reflection, and the extra divisors pass as above. Subtract the
+two zero-header equations. The residual is constant on each component.
+On the component in which the original first entry has prefix
+$\word{011}$ it vanishes by the quadruple calculation with $H=0$.
+
+Conversely prescribe $f_3$ independently on the components of
+its first half other than this one. Put the negative values on
+reflections and zero elsewhere. The halves of header 3 are
+separate. This assignment respects every zero-header equation.
+Among lifted triples only $A,F$ can test the assignment.
+In $A$ the first three bits at 3 are $\word{011}$, and in $F$
+they are either $\word{011}$ or start with one, by the same
+three-column enumeration. Thus these choices realize the other
+residuals independently, up to sign. The kernel assertion follows
+by the full list of equations.
+\end{proof}
+
+Combining the two lemmas, the raw parameters added are $b$, the
+$C_a-1$ eligible parameters less the cost of Lemma~\ref{obs}, and
+the independent residuals. The number of proper divisors increases
+by four. Hence
+\begin{equation}\label{rank}
+ g_{a+1}-g_a=C_a-4+K_6(a-1)-K_8(a-3)-J_a .
+\end{equation}
+Every decomposition was by integer formulas and free choices, including
+the old legal functions. To pass from raw functions to ghosts, split
+the integer evaluation map on proper divisors by floors. Choose an
+integral basis of its kernel, a direct summand of a finite free group.
+The same splitting works after tensoring with every $A$.
+For the initial exponents 0 through 6 eliminate the admitted pair
+equations in variables $f(1),\ldots,f(M)$ with $f(d)=0$ for all
+$d\mid M$. The unit calculation in Section~\ref{cert} starts this induction.
+
+\section{Counting the components without double subtraction}\label{count}
+At length $j$ let $P_j$ count the components of $\mathcal K_8(j)$
+meeting prefix $\word{11}$, zero for $j<2$. In particular
+$J_a=P_{a-1}$ because header 4 has separate halves. In this section
+$P_j$ is a count, distinct from the polynomial $P(t)$.
+In the ordered triple $(3,14,9)$ join the comparison components of
+the first two entries for every top triple of length $j$.
+Let $L_j,R_j$ count the components touched on each respective side,
+and $E_j$ the number of independent identifications (vertices minus
+components in the bipartite graph). All such identifications simply
+set parameters equal and are integral.
+
+A crossing is a comparison starting in one half and ending in the
+other. The following prefix tests use just the bit and residue orders
+of Section~\ref{half}. Headers $1,4,7,10,13$ have no crossings at
+length one. Headers $3,5,12$ have none at length three and 2 has none
+at length five. Disappearance persists for longer words. In the
+remaining three finite tests the only surviving pairs of prefixes are
+\[
+\begin{array}{c|ccc}
+ h&6&8&11\\\midrule
+ \text{lower}&\word{00}&\word{0111}&\word{0100}\\
+ \text{upper}&\word{10}&\word{1111}&\word{1100}
+\end{array}
+\]
+Complementation handles the reflected headers. All these assertions
+can be checked by listing $(0,h,26-h)$ top triples down to the given
+depth and complementing the last suffix.
+
+\paragraph{The bipartite count.}
+At length $a\ge4$ the first column of $B$ gives $(3,14,36)$,
+hence exactly the ordered problem $(3,14,9)$ one step down.
+The halves in 1 and 7 have no crossings. Thus for $a\ge6$
+\begin{equation}\label{cc}
+ C_a=2+\sum_{h\in\{1,3,4,5,7,9,10,11,12\}}K_h(a)-E_{a-1}.
+\end{equation}
+The two extra components are zero and the reflected middle.
+For $j\ge6$ we claim
+\[
+ E_j=K_8(j-3)+E_{j-2},\quad L_j=1+R_{j-2},\quad
+ R_j=K_8(j-3)+L_{j-2}.
+\]
+Indeed, testing $(3,14,9)$ through five columns leaves just
+$(27,116,72),(28,115,72),(29,114,72)$ as three-bit prefixes.
+The first branch has suffix prefixes $(\word{011},\word{100},\word{000})$
+giving residues $(0,8,18)$. The first side is connected and
+every second suffix occurs by taking zero on the first side and
+the complementary suffix on the third. The first prefix is the
+isolated $\word{11}$ quarter in header 6. On the second side
+the successive splits at $14,2,4$ are separate since $j-1\ge5$.
+This branch is therefore a star with $K_8(j-3)$ leaves.
+The remaining branch is exactly the two-bit prefix
+$(\word{10},\word{01},\word{00})$ giving residues $(14,3,9)$,
+followed by the original problem with sides exchanged. Its halves
+are separate at $3,14$ and then at $7,1$. Thus the two contributions
+are disjoint on both sides, proving the claims.
+
+\paragraph{The crossing at nine.}
+After its first column a crossing in header 9 has entries with
+headers 18 and 19. The increment, the complement of the upper
+entry at the reduced period, and the lower entry give precisely
+$B=(1,7,18)$ at length $j-1$. Conversely each such triple gives
+a crossing by reversing these operations. This follows equally by
+writing the comparison as a zero-header triple and reading the
+first column. For $j\ge7$ the third entry in $B$ starts with four
+zeros by the preceding two prefix tests. All such points in header
+18 are connected. Indeed they reflect to prefix $\word{1111}$ in
+8, where every point is above $\word{0111}$ followed by zeros.
+The upper endpoints therefore cost exactly $R_{j-2}$ mergers,
+since they reflect to the second entry of $B$.
+
+\paragraph{The nested mergers.}
+For $j\ge8$, inside the right half of 8 the $\word{11}$ quarter
+has header 8. It retains all its distinct components before the
+outer crossings are applied. Indeed the right half has header 17,
+and reflection of the result at 9 shows that its crossings touch
+at most one component on its own right. The outer crossings then join
+the components meeting $\word{1111}$ to one left component by
+$\word{0111}$ followed by zeros. The latter prefix has residue zero.
+The number meeting $\word{1111}$ before that merger is exactly
+$P_{j-2}$. Consequently
+\[
+ P_j=K_8(j-2)-P_{j-2}+1.
+\]
+In header 11 the left half has header 22 with separate halves.
+Its $\word{01}$ quarter has header 18. Thus the components meeting
+$\word{0100}$ are counted by $P_{j-2}$ by reflection.
+The upper prefix $\word{1100}$ has residue 26 and its continuation
+by ones absorbs them all. Finally in header 6, the $\word{10}$
+quarter has residue 26 and its maximum absorbs all of $\word{00}$.
+The $\word{11}$ quarter is connected by residue zero. The two
+halves split internally at 12 and 13, leaving the $\word{01}$
+quarter of header 25. Thus $K_6(j)=K_1(j-2)+2$.
+
+In summary for $j\ge8$, $K_0(j)=1$, $K_{13}(j)=2$. For
+$1\le h\le12$, $h\ne6$ take the sum of the two half counts at
+length $j-1$, subtracting $P_{j-2}$ in 8 and 11, $R_{j-2}$ in
+9, and zero elsewhere. This completes the recursion.
+The subtraction $K_8(j-4)$ for 8 and 11 in Campaign 23, \S3.1,
+counts some already joined components separately. At $j=10$
+the subtraction is 12, whereas $K_8(6)=14$. Also the mergers at
+9 themselves have exponential rate $\alpha$, by the formula
+for $R$ and the count for 8 below (use also $R_{j-2}\le K_7(j-1)$).
+Thus the earlier $O(2^{j/2})$ bound cannot hold.
+
+\section{Exact certificate and dominant pole}\label{cert}
+For reproducibility run \texttt{leancap-run python3 -B check\_series.py}
+and compare \texttt{checks.txt}. The initial calculation uses
+\texttt{direct} and \texttt{elim} in the adjacent independent checks.
+Set the divisor variables to zero, then take $1\le x\le y$, $x+y<M$
+in lexicographic order and impose $f(x+y)=f(x)+f(y)$ on admitted
+pairs. Substitute stored pivots and solve for the largest remaining
+variable with coefficient $\pm1$. Every deferred row vanishes after
+the substitutions. This gives the seven stated initial ranks
+over all $A$.
+
+For $0\le j\le7$ count the components directly. Start with every
+suffix separate, and for each triple of headers $(0,h,26-h)$ join
+the second suffix to the complement of the third. Count the parts
+intersecting prefix $\word{11}$ in header 8. On two disjoint sets
+of parts at 3 and 14 read all ordered triples $(3,14,9)$, counting
+the endpoints used on both sides and the successful unions.
+The certificate repeats these graph checks through length eleven
+to compare with the recurrence.
+
+Stack the 18 counts $(K_0,\ldots,K_{13},P_j,E_j,L_j,R_j)$ at
+lengths $j,j-1,j-2,j-3$ and append $g_j$. From $j=7$ on this
+73-vector advances by a fixed integer matrix, using
+\eqref{rank}, \eqref{cc} and the recursions above. Use $K_0$
+for constants and copy $K_{13}$. Multiplication by
+$D(t)=(1-t)^3(1+t)P(t)$ now gives the numerator in
+Theorem~\ref{answer} through degree 111, with zero from 27 through
+111. Indeed from degree $7+21=28$ each product coefficient is a
+fixed linear form on the state 21 steps earlier. Thus 73 consecutive
+zeros there suffice by Cayley--Hamilton. This proves the identity.
+The same check gives zero from 28 onward for $C_j$ and all twelve
+nonconstant header counts, using \eqref{cc} to extend $C_j$ at the
+irrelevant early indices. Each numerator is positive throughout
+the interval between the reciprocals of the two bounds on $\alpha$,
+by bounding the monomials separately.
+
+For clarity, $P$ changes sign from positive to negative across
+this rational interval and has just one zero in $|t|<2/3$.
+Here is the integer test for the latter assertion. Start at
+$F(z)=3^{17}P(2z/3)$ and reverse coefficients to get $F^*$.
+For constant and leading coefficients $u,v$ respectively, if
+$|u|>|v|$ replace $F$ by $uF-vF^*$ without changing the count.
+Otherwise $|v|>|u|$ at every such step, and replace it by
+$(vF-uF^*)/z$, adding one to the count of the new polynomial.
+Cancel common integer factors. Degrees decrease to a nonzero
+constant. Working back, any unit-circle zero would survive a step,
+so there are none. The counts then follow from Rouch\'e's theorem
+since $|F|=|F^*|$ there. Exactly one addition occurs.
+The simple dominant pole gives the claimed asymptotics, including
+the same rate for $C_j$ and each of the twelve headers.
+Finally $X^{17}P(1/X)$ is precisely the return polynomial in
+Paper 11, establishing the equality of rates.
+
+\paragraph{Sources and credits.}
+Paper 07 (\texttt{a25250de2}) supplies the homological consequence.
+Architecture of Walls Campaign 23 (\texttt{f13f1de9e}), \S3,
+introduced the comparison count and the two corrections to a
+half-difference calculation. The corrected rate supersedes the
+comparison in the closing paragraph of Paper 11 (\texttt{5689b9b2a}).
+OpenAI Codex assisted with the research, implementation, independent
+reviews and writing.
+\end{document}

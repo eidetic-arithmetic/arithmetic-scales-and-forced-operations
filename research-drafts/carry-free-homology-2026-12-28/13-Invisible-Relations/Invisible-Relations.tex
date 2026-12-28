@@ -1,0 +1,586 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,58,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={What detects an inherited relation?},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\word}[1]{\mathtt{#1}}
+\title{What detects an inherited relation?\\[3pt]
+\large The full kernel at 13860 and a test using two generations}
+\author{Jason Gray \and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The first relations invisible in every individual parent at degree 13860 form
+$\Z^5\oplus\Z/2$. We identify this kernel in every degree with a quotient of
+relations among unordered pairs of operators. Keeping two generations of
+inheritance detects every class at 13860, including the torsion, for which
+sixteen jump readings suffice. On two primes we construct exponentially many split third relations.
+\end{abstract}
+
+\section{A filtration of relations}\label{filtration}
+At each period $n$ let $G_n$ be the group of integer-valued functions on
+nonnegative integers additive on pairs whose least residues sum to less
+than $d$ for every $d\mid n$, modulo integer combinations of the floors
+$\lfloor x/d\rfloor$, $d\mid n$. Extension $U_p$ leaves the function
+unchanged and $V_p$ precomposes with $\lfloor x/p\rfloor$. Each goes
+from $n$ to $pn$. Work on any fixed finite support containing the primes
+of the degree in question. Let $E$ be free over $\Z$ on the letters,
+graded by their primes, and let $\mm$ be the ideal they generate in
+$\operatorname{Sym} E$. Degrees multiply. Put $G=\bigoplus G_n$.
+Write $C_i=\bigwedge^i E\otimes_{\Z} G$, with Koszul differential
+$d_i$ deleting one letter and applying it, alternating from sign $+$.
+Use the letter order by increasing prime, $U$ first.
+
+Write $Z_i=\ker d_i$, $D_i=\im d_{i+1}$, $H_i=Z_i/D_i$.
+At fixed degree define
+\[
+ F^sH_i=\im\big(H_i(\mm^sG)\longrightarrow H_i(G)\big),\qquad
+ L_{i,s}=D_i+\bigwedge^i E\otimes\mm^s G.
+\]
+Thus $F^s$ consists of classes admitting a representative with every
+coordinate inherited through at least $s$ steps. In particular $F^1$ is
+the kernel of simultaneous projection to births $G/\mm G$ in the
+individual coordinates. In general one must reduce the boundaries too.
+\begin{theorem}\label{tiers}
+For $s\ge1$ there are exact sequences
+\[
+ 0\to F^s H_i\to L_{i,s}/D_i\xrightarrow{d_i}
+ d_i(\bigwedge^i E\otimes\mm^s G)\to0 ,
+\]
+\[
+ 0\to F^s H_i\to H_i\to C_i/L_{i,s}
+ \to \im d_i\,/\,d_i(\bigwedge^i E\otimes\mm^s G)\to0 .
+\]
+In degree one the first kernel at $s=1$ has the alternative description
+\[
+ F^1H_1\ \simeq\
+ \frac{\ker(\operatorname{Sym}^2 E\otimes G\longrightarrow G)}
+      {\operatorname{sym}(E\otimes Z_1)}.
+\]
+Here the arrow applies both letters and $\operatorname{sym}$ takes
+the unordered product, without dividing by two.
+\end{theorem}
+\begin{proof}
+The preimage in $Z_i$ is $Z_i\cap L_{i,s}$, since one can remove
+a boundary from any representative in that intersection. The two
+sequences follow by applying $d_i$ and taking quotients.
+For the last assertion map $E\otimes E\otimes G$ onto
+$E\otimes\mm G$ by applying the second letter. Its kernel is
+$E\otimes Z_1$ by freeness. Antisymmetric differences map onto
+$D_1$ and generate the kernel of passage to unordered products.
+Taking both quotients gives $L_{1,1}/D_1$, on which $d_1$ is precisely
+the evaluation of those products. Take its kernel.
+\end{proof}
+
+Thus a failure of individual detection records a compatibility condition
+among paths of length two, modulo relations already available one step
+earlier. At any fixed degree the filtration ends because each step at
+least doubles the degree. For free integral chain groups one can find
+the rank by subtracting the ranks of $D_i$ and $d_i L_{i,s}$ from
+that of $L_{i,s}$. Its torsion is exactly the kernel on torsion of
+$C_i/D_i\to C_i/L_{i,s}$, since $\im d_i$ is free. These statements
+also give integral tests in higher homological degrees.
+
+\section{Two generations suffice at 13860}\label{answer}
+\begin{theorem}
+At $n=13860$ the simultaneous parent projection $\Pi$ on first homology satisfies
+\[
+\begin{array}{ll}
+H_1=\Z^{288}\oplus(\Z/2)^3,& \ker\Pi=\Z^5\oplus\Z/2,\\
+\im\Pi=\Z^{283}\oplus(\Z/2)^2,&
+\operatorname{coker}\Pi=\Z^{845}\oplus(\Z/2)^2 .
+\end{array}
+\]
+Furthermore $F^2H_1=0$. The following parity test on normalized jumps
+vanishes on $L_{1,2}$ and takes the value one on the nonzero torsion
+element of $\ker\Pi$. Add the jumps in the $V_3$ coordinate at
+\[
+ 64,553,623,833,917,986,988,1324,1393,1477,1687,1757,2246,2248
+\]
+and in the $U_5$ coordinate at $483,1365$.
+\end{theorem}
+
+\begin{proof}
+We give the integer calculation, with its certificate algorithm below.
+The groups $C_0,C_1,C_2$ have ranks $4730,10244,7550$. Entries in the
+table are the numbers of Smith factors 1 and 2 in the indicated ambient
+chain group. There are no other nonzero factors.
+\[
+\begin{array}{c|rr|c|rr}
+\text{in }C_1&1&2&\text{in }C_0&1&2\\\hline
+D_1&5595&3&\mm G&4358&0\\
+L_{1,1}&9112&4&\mm^2 G&3511&2\\
+L_{1,2}&7103&8&\mm^3 G&1508&5
+\end{array}
+\]
+The first row gives $H_1$ since its quotient in $C_1/D_1$ is free.
+The next two rows give $F^1,F^2$ of ranks $9116-5598-3513=5$
+and $7111-5598-1513=0$. The cokernel is $\mm G/\mm^2G$ by
+Theorem~\ref{tiers}. Since $\mm G$ is saturated in $C_0$, the torsion
+is exactly that of $C_0/\mm^2G$.
+
+The three divided columns $Y_j$ of $d_2$ in the certificate have
+nonzero parent rows as follows, with a 1 denoting the unique element
+of order two in that birth group.
+\[
+\begin{array}{c|ccc}
+ &Y_1&Y_2&Y_3\\\hline
+ U_3,V_3,U_7\ \text{(each)}&0&1&0\\
+ V_7&1&0&0
+\end{array}
+\]
+This independently gives the torsion kernel in Paper 10. In particular
+the third class agrees in homology with the invisible torsion class
+there by uniqueness. The displayed parity test pairs to $(0,0,1)$
+and vanishes on $L_{1,2}$, so $F^2$ is zero. For the image one must also exclude free generators mapping to new
+torsion. The four torsion generators of the target, in order
+$U_3,V_3,U_7,V_7$, map under $d_1$ to
+$(0,1),(1,0),(1,1),(0,0)$ in the two divided coordinates of
+$\mm^2G$ modulo its undivided lattice. These are obtained by applying
+$d_1$ to the divided columns of the parent matrices and reducing as
+below. Thus the target torsion has a kernel of dimension two in
+the cokernel calculation. This is precisely the torsion of the image.
+\end{proof}
+
+
+\section{How to verify the lattices}\label{verify}
+This calculation uses neither the inherited columns nor the pivot
+records of Paper 10. In \texttt{jump\_complex.py}, normalize the jumps
+$J(i)=R(i)-R(i-1)$ by subtracting $J(\gcd(i,n))$. This is valid since
+jumps are periodic by addition of $n$, and the jumps of the floors are
+the divisor indicators, an integral basis of functions of the gcd.
+
+For $1\le t<n$ intersect the bit masks
+\[
+ 1\le i\le t/2,\qquad i\bmod d\le t\bmod d\quad(1<d<n,\ d\mid n).
+\]
+These are exactly the positive unordered splits of $t$. At a divisor
+use $R(t)=R(t-1)$, since no positive split is possible. Otherwise use
+the first split to define $R(t)$, recording the differences from all
+other splits as equations, or introduce a variable if there is no
+split. Use $R(0)=0$ and $J(n)=0$. Unit substitutions solve the equations
+in the temporary values. Dividing a whole equation by its content is
+permitted only because the values are integral. Express all jumps by
+differencing consecutive values. In increasing position order solve
+for the remaining variables using jumps with a unit coefficient after
+earlier substitutions. Back substitution and an identity submatrix
+check certify the free jump coordinates.
+
+For source period $b$ the normalized images at target jump $i$ are
+\[
+ J(i\bmod b)-J(\gcd(i,pb)\bmod b),\qquad
+ \begin{cases}J(i/p)&p\mid i,\\0&p\nmid i,\end{cases}
+\]
+respectively, using $J(0)=0$. Evaluate on the target coordinates.
+Products for $\mm^k$ are indexed by ordered nondecreasing lists,
+including repeated letters. For $L_{1,2}$ append the products of
+length two at each parent to the boundary columns. For $L_{1,1}$
+only the single letters at each parent are needed. At the periods
+$6930,4620,2772,1980,1260$ their respective counts of units and twos
+are $(1886,0),(1344,1),(551,0),(445,1),(330,0)$, each used twice.
+
+\paragraph{Column reduction.}
+In \texttt{check\_kernel.py} process short columns first, subtracting
+stored columns to clear earlier pivot positions. Choose a unit with
+least initial row frequency, retaining encounter order on ties.
+Normalize the pivot to one. Retry deferred columns until none has a
+unit after clearing. In the reported calculations every nonempty
+remainder then has content two and after common division is cleared
+by unit steps. Here content refers to the gcd of the whole block.
+Earlier pivot columns have zero entries at all preceding pivots and
+can be completed by the unused coordinate vectors to a unimodular basis.
+This proves the Smith counts. Tracking column combinations through
+the division gives preimages of the \emph{undivided} columns.
+
+The three extra pivot positions for $d_2$ are $(V_7,645),(U_7,975)$
+and $(V_3,2248)$. Their preimages have supports $125,1134,1851$.
+The program multiplies back to verify $d_2a_j=2Y_j$ for the three
+divided columns, checks $d_1d_2=0$ and solves every asserted zero
+projection integrally, multiplying back again. The parity row comes
+from the divided pivot $(V_3,988)$ of $L_{1,2}$ by reversing the
+triangular substitution modulo two. Its vanishing is checked on all
+13840 original columns, independently of the row construction.
+
+\section{One more prime factor}\label{propagation}
+For each prime $p$ already dividing 13860, $H_2(13860p)$ is torsion-free.
+Apply the same procedure to $d_3$. The following entries are the entire
+nonzero diagonal, all units. Indeed $\operatorname{coker}d_3$ surjects
+onto a free group with kernel $H_2$.
+\[
+\begin{array}{r|rrr}
+ n&\text{rows}&\text{columns}&\text{units}\\\hline
+27720&20011&7572&6640\\
+41580&26206&9164&8131\\
+69300&49807&19516&16648\\
+97020&62516&20734&18213\\
+152460&84986&21436&19206
+\end{array}
+\]
+Thus none of the three order-two classes can be obtained by contraction
+of a torsion class one step higher on this support. Contraction here
+deletes a specified exterior letter with sign, giving zero when absent.
+It anticommutes with the differential and divides the degree by that
+prime. Sections 5 and 8 address longer paths and large primes.
+Contractions of free classes are a separate question.
+
+\section{A prime larger than its cofactor}\label{large}
+The next result answers the propagation question for all sufficiently
+large new primes. It strengthens the split injection of Paper 10,
+Section 3, removing the congruence condition and accounting for the
+whole group. Write $G_n(A)$ when the values and the floor coefficients
+are in an arbitrary abelian group $A$.
+
+\begin{theorem}
+For $p>n$ prime and $a\ge0$, the sum of the descendants gives a natural
+isomorphism
+\[
+ \bigoplus_{c=0}^a G_n(A)
+ \xrightarrow{\ \sum U_p^{a-c}V_p^c\ }G_{np^a}(A).
+\]
+For $a>0$ the full Koszul complex in that degree is contractible.
+In particular $M_{np^a}\simeq M_n^{\,a+1}$ for the representing
+groups of Paper 10. At $n=3927$ this specifies the entire group
+$\Z^{106(a+1)}\oplus(\Z/2)^{a+1}$ for every prime $p>3927$.
+\end{theorem}
+\begin{proof}
+Take $a>0$ and an observable $R$ at $np^a$. Define
+$X(tn+r)=tR(n)+R(r)$ for $0\le r<n$. This is legal at $n$:
+every admitted residue sum there is below $n$ and so passes every
+new modulus as well. Put $F=R-U_p^a X$. Then $F$ is zero through
+$n$ and indeed below $p$, by adding $n$ repeatedly within that range.
+
+Each block $px+[0,p)$ is constant for $F$. Adding $n$ inside the
+block preserves $F$, since tests at divisors of $n$ are automatic
+and at any multiple of $p$ the last digit leaves enough room.
+It suffices to connect the first $n$ places. Let $b$ be the first
+multiple of $n$ at or after $px$. If $b=px$, add the offsets
+$0,\ldots,n-1$ directly. Otherwise all positions from $px$ to $b-1$
+have the same value by adding the distance to $b-1$, whose residues
+are maximal at the divisors of $n$. From $b$ through $px+n$ all
+values likewise agree by adding the offsets from $b$. All these
+additions stay in the block and use increments below $p$.
+Finally $px+n$ agrees with $px$ by addition of $n$, joining the
+segments. This uses $p>n$.
+
+Consequently $F=V_pY$ for $Y(x)=F(px)$. To check $Y$ is legal
+at $np^{a-1}$ lift an admitted pair $x,y$ to $px+i,py$ with
+$i=(-px\bmod n)<p$. The first entry is divisible by $n$, and tests
+at multiples of $p$ follow by division. Block constancy gives
+$Y(x)+Y(y)=Y(x+y)$. On floors indexed by divisors of $n$ the
+construction returns the same floor in $X$ and zero in $Y$.
+On floors of index $pd$ it returns zero in $X$ and the $d$-floor
+in $Y$. It is inverse on actual observable pairs since the dilated
+term vanishes through $n$. Thus the decomposition descends to
+quotients. Iterate and use commutation to obtain the stated map.
+Representability gives the assertion about $M$ by naturality.
+
+For every $m\mid n$ the same result holds at $mp^b$, and all old
+letters commute with these forward decompositions. The complex is
+therefore the tensor product of the old complex at $n$ with the
+degree-$a$ Koszul strand of $\Z[U_p,V_p]$ (both variables of degree
+one in this strand). Group by monomial counting both coefficient
+and exterior factors. Each summand is the augmented simplex on
+the set of variables occurring in the monomial. At $a>0$ this set
+is nonempty, so adjoining its first vertex contracts the summand.
+\end{proof}
+
+\paragraph{A finite restriction on propagation.}
+Take any iterated contraction of torsion to $H_1(13860)$. Contractions
+anticommute, so each removed prime $p$ can be put last. If $p$ divides
+13860, Section~\ref{propagation} rules it out. If $p>13860$, the
+theorem rules it out. Thus any nonzero such contraction uses only
+new primes below 13860, each at most twice. This restricts the
+possible source degrees to a finite set. It does not exclude torsion
+whose contractions are all zero.
+
+\paragraph{A stronger chain bound.}
+Write $P_j=\prod_{i=1}^j p_{\lceil i/2\rceil}$ for the product of
+the $j$ cheapest letters, $P_0=1$. If $j\ge1$ and $H_j(D;A)\ne0$,
+then for the largest prime $p\mid D$,
+\[
+                         D>p^2P_j.
+\]
+Indeed put $D=p^a n$ with $p\nmid n$ and take the homology of the
+two $p$ letters first. Some group in total order $j$ must survive
+this first step, by the bounded double complex filtration.
+If the other exterior letters have product $s$, its period for
+the two-letter calculation is $p^a m$ with $m=n/s$. Hence $m>p$
+by the theorem and coprimality. The horizontal order is at most one
+by injectivity of dilation, and zero if $a=1$ by independence of
+the two images at the first step (read the jumps at lifts prime to
+$p$, as in Paper 14, Theorem 1.2). At order zero $s\ge P_j$ and
+$D=p^ams>p^2P_j$. At order one $a\ge2$, $s\ge P_{j-1}$ and
+$p\ge p_{\lceil j/2\rceil}$ by the existence of a nonzero chain.
+Thus $D>p^3P_{j-1}\ge p^2P_j$. Together with Paper 14 the logarithmic
+excess over $\log P_j$ is of order $\log j$, with lower bound
+$2\log p_{\lceil j/2\rceil}$.
+
+\section{The last possible order on a fixed support}\label{high}
+Fix $r\ge1$ primes, let $s=2r$ be the number of letters and put
+$m=n/\prod_p p^2$. Interpret groups at nonintegral degrees as zero.
+Let $J_m(A)$ consist of periodic jumps normalized to vanish at
+divisors, with no additivity equations. Integrating from zero permits
+a constant increment over each period. Define
+\[
+ E_m(A)=\{w\in J_m(A): Ww\in G_{m\deg W}(A)\text{ for every letter }W\}.
+\]
+Use the same normalized letter maps as in Section~\ref{verify}.
+For any of these functors $B$ let
+$D(B;q)=B(\Z/q)/\im B(\Z)$ for $q\ge2$.
+
+\begin{theorem}
+For any coefficient group $A$, $H_s(n;A)=0$ and
+\[
+ H_{s-1}(n;A)\simeq E_m(A)/G_m(A).
+\]
+In particular the integral group in order $s-1$ is free, and
+\[
+ H_{s-2}(n;\Z)[q]\simeq
+ \ker\left(D(E_m;q)\xrightarrow{(W)_W}
+                \bigoplus_W D(G_{m\deg W};q)\right).
+\]
+Here brackets denote elements killed by $q$. On two primes these are
+the full third homology and the torsion test for second homology.
+\end{theorem}
+\begin{proof}
+On unrestricted jumps the two-letter complex at any one prime $p$
+has no positive homology. Dilation is injective and at the first
+power the two images are independent. At degree $p^2b$, if
+$U_p z=V_p y$, the jumps of $z$ vanish away from multiples of $p$,
+since extension does not change their gcd there. Hence $z=V_pw$
+for a unique normalized jump vector at $b$, and $y=U_pw$ by
+commutation and injectivity. This proves the assertion. Taking
+these two letters first in the full unrestricted complex leaves
+at most $s-2$ other letters, so the homology of $J$ vanishes in
+the last two orders.
+
+It follows that every legal $(s-1)$-cycle has a unique unrestricted
+top preimage $w$. Its coordinates under the differential are exactly
+the signed $Ww$, so legality of the cycle says $w\in E_m(A)$.
+Legal preimages are precisely $G_m(A)$. Over $\Z$ the quotient
+embeds in a finite free group by recording defects of the integrated
+jumps on all admitted residue pairs. This proves freeness.
+
+The reduction mod $q$ of the integral complex embeds termwise in
+the complex with coefficients $\Z/q$, since an integral jump
+solution divisible by $q$ can be divided in the homogeneous equations.
+By the preceding unique-preimage argument, the cycles in order
+$s-1$ of this subcomplex correspond exactly to the $w\in E_m(\Z/q)$
+with all $Ww$ admitting integral legal lifts. Modding out by reductions
+of integral cycles divides this set by $\im E_m(\Z)$. The homology
+exact sequence of multiplication by $q$ identifies the quotient
+with $H_{s-2}(n;\Z)[q]$, since every boundary of the reduced integral
+complex is the reduction of an integral boundary.
+\end{proof}
+
+\paragraph{Why testing individual lifts does not decide the quotient.}
+At $m=2^{10}3^6$ the top triple $(x,y,z)=(29172,95241,622082)$
+has no lift under any of the four letters. Nevertheless its equation
+is forced in $E_m(A)$. For a reproducible check, for each $p=2,3$
+and each nonnegative digit triple of sum $p-1$, add $m$ times the
+digit triple to $(x,y,z)$, or add the digits to $p(x,y,z)$.
+Test all divisors of $pm$. All eighteen trials fail. Now use
+\[
+ (2,z-2,x+y),\quad (x,2,y+z-2),\quad (x+2,z-2,y).
+\]
+The first two lift by extension at two with digits $(0,0,1)$,
+the last by dilation at two with the same digits. This follows
+by the same finite tests. An extension or dilation lift imposes the
+old top identity by cancellation of period increments or by taking
+quotients, respectively. Complementary identities always hold in
+$E_m$, by dilation of a triple with a zero entry. The three
+identities give additivity at $(2,z-2)$ and $(x,2)$ and the top
+identity at $(x+2,z-2,y)$. Substitution recovers the original
+identity. Thus even simultaneous failure of all lifts need not give
+a relation in the last possible order.
+
+\section{Exponential third homology on two primes}\label{third}
+\begin{theorem}
+Let $A$ be any abelian group. For every odd $a\ge13$ put
+$m=729\cdot2^a$ and $k=\lfloor(a-13)/24\rfloor$. Then
+$H_3(36m;A)$ contains a split copy of $A^{5^k}$.
+\end{theorem}
+\begin{proof}
+Write $T=m-1$. A top triple has sum of least residues $d-1$
+at every divisor $d$ of the period. Its value sum must equal
+the value at $T$. These identities are equivalent to additivity,
+since every admitted residue pair completes to a top triple and
+the triples containing zero give complementation.
+We construct top triples $(x,y,u)$ with
+$0<x<u<y$. Require that $u$ have no admitted positive split,
+that $T-u$ have just the one unordered positive split $(x,y)$,
+and that all eighteen lifts of the triple fail. Then the periodic
+function $\mathbf1_u-\mathbf1_{T-u}$ respects complementation.
+A positive top triple meeting its support must use that split,
+so its only top defect is $+1$ there. Every top triple at $pm$
+reduces modulo $m$ to a top triple with high digits summing to $p-1$.
+Taking quotients by $p$ also gives a top triple, since the low
+digits sum to $p-1$. Thus all four images are legal. Normalize the
+jumps by subtracting elementary terms if needed. The defects
+are unchanged. By Section~\ref{high} the defects themselves split
+the resulting classes for distinct triples.
+
+Start at binary exponent 5 with $(98,18468,4761)$. Append a block
+$(b,w)$ by multiplying the triple by $2^b$ and adding
+$(w,0,2^b-1-w)$. Use $k$ independent blocks with $b=24$ and
+\[
+ w\in\{4585986,5705730,5985666,10184706,10464642\}.
+\]
+Finish with $b=a-5-24k$. For $b=8,10,\ldots,30$ respectively use
+\[
+\begin{gathered}
+31,\ 384,\ 1135,\ 4171,\ 16171,\ 65611,\ 262164,\ 1048939,\\
+4195279,\ 16780747,\ 67122475,\ 268490827.
+\end{gathered}
+\]
+The headers fix the inequalities and distinct words have distinct $u$.
+
+Here are the finite checks in \texttt{check\_third.py}. Store the
+triple modulo 2187 and the multisets of ordered first summands
+modulo 729 of $u$ and $x+y$. At the start direct enumeration gives
+\[
+ (98,972,387),\quad (0,9,378,387),\quad
+ (0,2,96,98,243,245,339,341).
+\]
+Read blocks from the high end. When a total becomes $t'=2t+c$,
+replace each summand residue $s$ by all $2s+i\bmod729$ with
+$0\le i\le c$ and $(2s+i)\bmod d\le t'\bmod d$ at every
+$d=3^j$, $1\le j\le6$. These are exactly the new tests, since
+the tests at even divisors follow from the prior tests and the
+low digit. Check also the triple sums modulo each $d$. Every
+24-bit choice returns the full state, and all twelve endings give
+sizes two and four.
+
+For $U_2$ the placements at $x,y,u$ respectively fail at $2^a$ times
+$54,6,2$, using the high quotients $(3,577,148)$. For $V_2$
+all placements fail at 729. For $U_3$ try the six digit triples
+of sum two and test $2187\cdot 2^i$, $1\le i\le b$. Each fails
+at some such $i$. It suffices to test the final block alone after
+the initial state, since prior prefixes agree modulo 2187 and
+the added $729\cdot2^a$ is unchanged modulo these divisors when
+$a$ is increased by 24.
+
+Finally take $D=2^{a-2}$. Then $y\bmod D=D/2$ and
+$x\bmod D=(2+\beta)D/8$, with $0\le\beta<5/8$ since
+$8(w+1)\le5\cdot2^b$ in every first block. Thus
+$3D/4\le(3x+i)\bmod D<D$ and $(3y+j)\bmod D\ge D/2$
+for $0\le i,j\le2$ (use $D\ge2048$). This excludes $V_3$.
+\end{proof}
+
+\paragraph{Direct controls.}
+The test \texttt{isolated} in \texttt{check\_support.py} also
+finds two independent classes at $m=2^{11}3^7$ and six at
+$m=2^{13}3^6$. It enumerates the positive splits of $u,T-u$
+by submasks of their low bits and checks every lift directly.
+For the former period the triples are $(18548,914571,3545856)$
+and $(18548,1306368,3154059)$ with $u=914571,3154059$ respectively.
+
+\section{Which new primes can propagate torsion?}\label{shadow}
+Here is a necessary condition computed entirely at the smaller
+degree, with no bound on the order of the torsion in the larger one.
+Call a set of old letters a face at $n$ if its product $s(T)$ divides
+$n$. The saturation of $B\subset C_i(n)$ means
+$(B\otimes\mathbb Q)\cap C_i(n)$ inside the rational chain group.
+
+\begin{theorem}
+Fix $n$ and a prime $p\nmid n$. Use integral coefficients.
+Let $\mathcal S$ consist of the $(i+1)$-faces obtained by deleting
+one letter from some $(i+2)$-face $T$ at $n$ with $n/s(T)>p$.
+Let $B$ be the image under $d_{i+1}$ of the summands indexed by
+$\mathcal S$ at degree $n$. Either contraction at $p$ carries
+$\operatorname{Tor} H_{i+1}(pn)$ into
+\[
+       (\operatorname{sat} B+D_i(n))/D_i(n)
+       \ \subseteq\ \operatorname{Tor} H_i(n).
+\]
+\end{theorem}
+\begin{proof}
+Write $U=U_p$, $V=V_p$ and put the two new exterior letters first.
+Let $X$ represent a torsion class with $qX=dY$, $q>0$.
+Separate
+\[
+ Y=Y_0+e_U\wedge Y_U+e_V\wedge Y_V
+\]
+and similarly for $X$. Both letters cannot occur together since
+$p^2\nmid pn$. Here $Y_0$ uses only old letters at degree $pn$,
+and $Y_U,Y_V$ are old chains at $n$.
+
+For each old $(i+2)$-face $T$ with $m=n/s(T)<p$, the entry of
+$Y_0$ lies in $G_{pm}$. It is a sum of two new images from $G_m$
+by Section~\ref{large}. Subtract a boundary from $Y$ with these
+two preimages on the faces obtained by adjoining one new letter.
+This removes the given old entry and changes no other old entry.
+Equality $m=p$ is impossible. Thus $dY_0$ is supported on
+$\mathcal S$. Off that set $UY_U+VY_V$ is divisible by $q$.
+
+The combined new map at every old period $b\mid n$ has saturated
+image. For each source jump read the target at a lift prime to $p$,
+with unchanged gcd. This recovers the extension component alone.
+Subtract its extension and read the remaining jumps at multiples
+of $p$ to recover the dilation component. Hence divisibility of
+the image implies divisibility of the two normalized jump vectors.
+Their quotients are legal because the equations are homogeneous
+over $\Z$. This argument uses only $p\nmid b$.
+
+Consequently we can zero the entries of $Y_U,Y_V$ outside
+$\mathcal S$ by subtracting $q$ times integral chains. In
+$qX_W=-dY_W$, $W=U,V$, this changes $X_W$ by a boundary.
+The new representatives lie in $\operatorname{sat} B$, as claimed.
+Saturation consists of cycles since the next chain group is free.
+\end{proof}
+
+\begin{proposition}
+If an iterated contraction of a torsion class to $H_1(13860)$
+is nonzero, every removed prime is new and at most 199. If the
+result is visible in any individual parent, every removed prime
+is at most 89. The original homological orders are at most 83
+and 39 respectively.
+\end{proposition}
+\begin{proof}
+Use Section~\ref{propagation} for old primes. Any removed letter
+can be placed last up to sign. For $p>c$, enlarge $\mathcal S$ by
+using threshold $c$ in the theorem. Compute the restricted
+$d_2$ by Section~\ref{verify}. The counts are
+\[
+\begin{array}{c|rrrr}
+ c &\text{pairs}&\text{columns}&\text{units}&\text{twos}\\\midrule
+ 210&26&6714&5343&0\\
+ 90&38&7426&5569&1
+\end{array}
+\]
+At threshold 90 the divided pivot reduces against the full lattice
+to $(0,0,1)$ on the three divided pivots of Section~\ref{verify}.
+This is precisely the invisible class. The calculation uses
+\texttt{check\_faces.py}, retaining a pair if some allowed triple
+contains it. There are 41 new primes below 210 and 19 below 90,
+the largest being 199 and 89. A letter cannot be removed twice.
+This gives the two order bounds. Both prime cutoffs are sharp
+for this test alone. Using $c=199$ gives 7146 columns, 5478 units
+and one two reducing to the invisible class. At $c=89$ all 7550
+columns occur.
+\end{proof}
+These are necessary conditions. Even when a restricted divided
+column survives, one must still solve the larger cycle equations.
+
+\raggedright
+\paragraph{Reproduction and credits.}
+Run the checkers with \texttt{leancap-run python3 -B}, first
+\texttt{check\_kernel.py} and then \texttt{check\_propagation.py}. Compare
+\texttt{checks.txt} and \texttt{propagation.txt}. For Sections 5 and 6 run
+\texttt{check\_support.py} and compare \texttt{support.txt}. For Sections 7 and 8 compare \texttt{third.txt} and \texttt{faces.txt}. Paper 10,
+\emph{Three kinds of torsion in carry-free addition}, revision
+\texttt{68dd2ee1d}, supplied the target and the original torsion
+calculation. Paper 04 gives the jump normalization.
+OpenAI Codex assisted with the mathematics, implementation and writing.
+\end{document}

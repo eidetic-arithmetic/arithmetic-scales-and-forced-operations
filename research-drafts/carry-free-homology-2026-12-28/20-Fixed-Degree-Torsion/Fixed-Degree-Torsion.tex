@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,58,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\word}[1]{\mathtt{#1}}
+
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\lk}{lk}
+\title{Prescribed invisible torsion in every fixed order from two on}
+\author{Jason Gray \and Nick Etz}
+\date{Ghost Observables and Missing Identities, 20}
+\begin{document}
+\maketitle
+\begin{abstract}
+The degree can be fixed in the realization theorem of Paper 19.
+We embed augmented chains of an arbitrary finite pure simplicial
+complex and split its next-to-top homology in the full Koszul
+complex of carry-free observables. All parent projections vanish
+on the prescribed finite summands for a suitable choice of links.
+\end{abstract}
+
+\section{Statement}
+Use $G_b$, both letters $U_p,V_p$, integral $H_j(b)$ and the
+parent projections of Paper 19, \S1. In particular an exterior
+set $J$ contributes $G_{b/s(J)}$ in order $|J|$ when the product
+$s(J)$ of letter degrees divides $b$. The boundary applies each
+deleted letter with its exterior sign. A parent projection deletes
+a specified letter with its sign and leaves the coefficient unchanged.
+\begin{theorem}\label{main}
+Fix any $j\ge2$. For every finite abelian group $A$ there is a
+period $b$ with a direct summand $A\subset H_j(b)$ killed by
+every parent projection.
+Given a decomposition into nontrivial cyclic factors we can
+choose the summand so the generators have disjoint representatives
+supported on exactly $j+1$ exterior coordinates each. This is the
+minimum for any nonzero cycle.
+\end{theorem}
+One may take $A=(\Z/m)^a$ for arbitrarily large $a$ at the same
+order $j$. The period varies. We do not deduce this result in
+orders zero or one.
+
+\begin{theorem}\label{realize}
+For a finite nonempty pure $j$-dimensional simplicial complex $L_0$,
+$j\ge2$, its group $\widetilde H_{j-1}(L_0;\Z)$ is a direct
+summand of some $H_j(b)$. On this summand every parent projection
+is zero or factors through $\widetilde H_{j-2}(\lk_{L_0} i;\Z)$
+for some vertex $i$.
+\end{theorem}
+
+\section{The topological input}
+\begin{proof}[Theorem~\ref{realize} implies Theorem~\ref{main}]
+For $A=0$ use a single $j$-simplex. For one cyclic factor of order $m\ge2$ take an oriented piecewise linear
+$j$-sphere with the interiors of $m$ disjoint closed simplicial
+$j$-balls removed. Identify all boundary spheres with a single
+triangulated $(j-1)$-sphere, preserving the induced boundary
+orientations. These identifications can be made simplicial.
+For example, subdivide the boundary of a $(j+1)$-simplex sufficiently finely and
+remove the interiors of $m$ separated facets, using vertex
+permutations on their boundaries. Choose the facets so far apart
+that no vertex is adjacent to vertices of two different removed
+facets, and no edge joins them. This is possible by shrinking
+the mesh around finitely many distinct points. Keep the boundaries
+unsubdivided. Each boundary is full on its own vertices after
+its facet is removed, each simplex outside
+the boundaries has a vertex off them, and no off-boundary
+vertex sees two boundary components. Thus the quotient is
+simplicial. Distinct simplices meeting a common off-boundary
+vertex cannot acquire the same vertex set by this gluing.
+
+In the cokernel of the top coboundary the interior ridges
+identify all oriented facets, by connectedness through interior
+ridges. Each glued ridge gives $m$ times that generator, since
+the boundary orientations agree. Thus $H^j=\Z/m$. Universal
+coefficients give $\Tor H_{j-1}\simeq\Z/m$.
+Let $\gamma$ be the oriented chain of the common boundary,
+with exactly $j+1$ faces. It has order precisely $m$ in homology.
+The sum of the oriented facets bounds $m\gamma$, and any chain
+bounding a multiple of $\gamma$ has constant coefficients on
+all oriented facets by the interior ridge equations. Hence
+$\gamma$ generates that entire torsion subgroup. At an ordinary
+vertex the link is a sphere, and at a glued vertex it consists
+of $m$ balls of dimension $j-1$ attached along their common
+boundary. Its reduced homology in dimension $j-2$ vanishes,
+by Mayer--Vietoris or the cellular chains of the balls. This
+also holds for $j=2$, when the link is connected.
+Take the disjoint union for the cyclic factors of $A$. Torsion
+splits off the finitely generated homology, and the link
+condition gives the assertion using the coordinate embedding below.
+\end{proof}
+
+\section{Reading chains on the exterior vertices}
+Use a ground set $[r]$ containing the vertices of $L_0$.
+Additional indices belong to no face. We can therefore choose
+\[
+ d=r-j-1
+\]
+arbitrarily large. Call a $d$-set forbidden if its complement
+is a facet. All other $d$-sets will be called allowed.
+Every complement of a face contains a forbidden set, by purity.
+
+We use the notation of Paper 19, \S2. Take distinct new odd primes
+$p_i$, $P_R=\prod_{i\in R}p_i$, $P=P_{[r]}$, and $N=Q2^n$ coprime
+to $P$. Use the odd multiples $w,w'$ of $Q$ with
+$w-w'=N/2$, $1<w'<N/4-1$, and the periodic function
+$f=\mathbf1_w-\mathbf1_{N-1-w}$ on residues. Write
+$Dg(z)=g(z)-g(z-1)$. We will establish three assertions.
+\begin{enumerate}
+\item For every forbidden $S$, $V_{P_S}f$ is legal at $NP_S$.
+\item For every allowed $S$ and every $T\subseteq S^c$, the test
+\[
+ \Lambda_{S,T}(g)=Dg(P_SP_Tw)-Dg(P_SP_Tw')
+\]
+vanishes on $G_{NP_S}$.
+\item For $|S|=d+1$ and $T\subseteq S^c$, the same test kills
+all images in $G_{NP_S}$ of both letters at each prime of $N$.
+\end{enumerate}
+Here a test on a class is well defined since the two arguments
+have gcd $QP_S$ with the period and hence agree on floor jumps.
+
+\begin{proof}[Proof of Theorem~\ref{realize} given the assertions]
+Order new vertices first, using $U$ before $V$ within a vertex.
+Send an oriented face $J$ in increasing order, with $S=J^c$,
+to the exterior coordinate of the $V$ letters at $J$ with
+coefficient $V_{P_S}f$. This includes the empty face. These are
+legal by assertion 1 and further dilation. This map of augmented
+chains, shifted up by one in index, respects the boundary with
+the very same deletion signs.
+
+In order $j$ read the coefficient at each face $J$ of size $j$
+as follows. Sum over all choices of $U$ at $T\subseteq J$
+and $V$ at $J\setminus T$, applying $\Lambda_{S,T}$ to the
+corresponding coefficient. On the embedded chains only the
+all-$V$ choice contributes, giving $Df(w)-Df(w')=1$.
+The readout of an ambient boundary is a simplicial boundary.
+Indeed incoming old letters disappear by assertion 3.
+An incoming new coordinate has $j+1$ distinct vertices, since
+the new primes occur to exponent one. Deleting a $V_{p_i}$
+divides both jump arguments by $p_i$, and deleting a $U_{p_i}$
+keeps this factor in the multiplier. Thus the readout is exactly
+the ordinary signed boundary of the analogous sums in size
+$j+1$. Sums for missing faces vanish by assertion 2.
+There is an integral projection of $(j-1)$-chains onto cycles
+since the image of their boundary is free. Postcompose the
+readout with this projection, which fixes boundaries as well
+as embedded cycles. This gives the homology retraction.
+
+Only projection at a new $V_{p_i}$ can be nonzero on the
+embedded chains. It factors by signed deletion of $i$ to
+augmented chains of its link, then the same embedding with
+ground set $[r]\setminus\{i\}$. The coefficient is unchanged
+since the complement is unchanged. Signed deletion anticommutes
+with the boundary, proving the statement on homology.
+\end{proof}
+
+\begin{proposition}
+Every nonzero cycle in positive order $j$ uses at least $j+1$
+exterior coordinates. At equality the support is the collection
+of $j$-subsets of some $(j+1)$ letters.
+\end{proposition}
+\begin{proof}
+Both letters are injective on $G$ in normalized jumps.
+For $V_p$ read the jumps at multiples of $p$. For $U_p$ from
+period $m$ to $pm$, choose for each $i$ a lift $i+km$ with
+$\gcd(i+km,pm)=\gcd(i,m)$. This only requires avoiding one
+residue of $k$ modulo $p$ when $i$ is divisible by the full
+$p$-part of $m$. Thus normalization preserves the source
+jump at this lift.
+
+A nonzero coordinate on $J$ contributes to all $j$ of its
+codimension-one faces. Each other coordinate can cancel at most
+one of these. At equality every other coordinate must meet $J$
+in a distinct codimension-one face, and the same holds starting
+at any coordinate. Thus the sets $(J\setminus\{i\})\cup\{a_i\}$
+for $i\in J$ must meet each other in $j-1$ elements, forcing
+the same new letter $a_i$ throughout. This proves the claim.
+\end{proof}
+In particular in order two even a cycle supported on just
+three letter pairs can have any prescribed finite order and
+vanish in both projections at every prime.
+
+\section{Choosing the size of a forbidden set}
+We give the changes to the construction and proof of Paper 19
+(\texttt{4730003ce}, \S\S3--7). The arithmetic issue is that the
+same bit pattern has to work on a $d$-fold product, on all its
+proper subproducts, and on a product one prime longer after
+removing an old prime.
+
+Choose a large odd $h$ and $d$ a nearest multiple of three to
+$\tfrac23\log(4/3)\,2^h$, where the logarithm is natural.
+Set
+\[
+ \beta=\sum_{i=0}^{d-1}4^{-i},\qquad
+ \lambda=\beta^{1/d}.
+\]
+Since $d(1-\lambda^{-1})\to\log(4/3)$, we have for large $h$
+\[
+ 4/3<2^h(1-\lambda^{-1})<5/3 .
+\]
+This gives the two strict floor values
+\[
+ \lfloor2^h/\lambda\rfloor=2^h-2,\qquad
+ \lfloor3\cdot2^h/\lambda\rfloor=3\cdot2^h-5.
+\]
+The first is even, the second odd. Moreover
+$\lfloor(2^h-2)/4\rfloor=2^{h-2}-1$ is one modulo three.
+Choose $h$ large enough for $r=d+j+1$ to leave an unused index beyond the vertices of $L_0$.
+
+\paragraph{The primes.}
+Allocate $d$ consecutive base-four digit positions per allowed
+set $F$, disjointly, in the upper half of a fixed even $H$
+bits. Their high bit indices are $h_F,h_F-2,\ldots,h_F-2(d-1)$,
+all odd. Assign one to each member of $F$. Require the lowest
+allocated bit to exceed both $H/2$ and $h+2$.
+Choose distinct primes just above $\lambda 2^L$, $L\gg H$,
+in the progressions
+\[
+ p_i\equiv1+\sum_{a\ \mathrm{assigned\ to}\ i}3\cdot2^{a-1}
+ \pmod{2^H}.
+\]
+As in Paper 19, \S3, use the prime number theorem for these fixed
+progressions, choosing the fixed relative interval sufficiently
+narrow. Every $d$-fold product $s$ has $s/2^{dL}$ just above
+$\beta$ with the first $H+5$ fractional bits unchanged.
+The low $H$ bits of $-s$ have all base-four digits three except
+zeros at precisely the positions assigned to its vertices.
+Any product of at most $d-1$ primes is smaller than the $d$-fold
+scale by a factor $O_d(2^{-L})$. Use $Q=2^{2\ell}-1$,
+$B=2^{2\ell}$ with a sufficiently large odd prime $\ell$ as
+in Paper 19. In particular every prime divisor of $Q$ except
+three exceeds $\ell$, and $3$ divides $Q$ exactly once.
+
+\section{Blocks and verification}
+Throughout Paper 19, \S4 replace the scale $3L$ by $dL$,
+triple products by $d$-fold products and four-sets by
+$(d+1)$-sets. Use the same runs, leading block and final
+position. The exterior extension items for $T\ne\varnothing$
+and the items removing a large prime are unchanged. In those
+items the bounds are in terms of the total product $P$,
+with no restriction on the number of factors. We detail
+both types of modified pairs.
+
+\paragraph{Encoding $F$.}
+Use two pure blocks $Q$ at distance $2\ell+dL-h_F$. For a
+$d$-fold multiplier $s$ the lower prefix at the upper position
+is now
+\[
+ b_0=\sum_{i=0}^{d-1}2^{h_F-2i}.
+\]
+This follows from the prescribed leading bits with $Q/B$ tending
+to one from below, for fixed chosen primes. For a smaller
+subproduct the prefix is zero. For a forbidden set there is
+a collision because at least one of the $d$ required zeros is
+missing in the upper word. For the allowed set $F$ the binary
+digits are disjoint. For the test at three, dropping $a$ bits
+of the upper word gives a residue of zero if $a$ is even,
+and zero or one if $a$ is odd, since all complete base-four
+digits discarded are zero or three. For odd $a$ within the
+marked positions it is zero, since the partially discarded
+digit there is zero. For smaller odd $a$ the lower prefix
+$\lfloor b_0/2^a\rfloor$ is divisible by three because
+$d$ is a multiple of three and the exponents after shifting
+are all even. Above the overlap the lower prefix vanishes.
+This checks the entire comparison at three.
+
+\paragraph{Two pairs for an old prime.}
+For each $(d+1)$-set with product $v$, use Paper 19's pairs
+$cQ2^R+bQ$, $R=2\ell+a_0$, now with the same $h$ for both
+$\delta=1,3$. Choose $b$ positive odd with $b/2^{a_0}$
+arbitrarily slightly above $\delta 2^{L+h}/v$. For all
+$d$-fold products $s$ require
+\[
+ \left\lfloor \frac{sbQ}{2^R}\right\rfloor
+  =\begin{cases}
+    2^h-2 & \delta=1,\\
+    3\cdot2^h-5 & \delta=3 ,
+   \end{cases}
+ \qquad
+ \left\lfloor \frac{vbQ}{\delta 2^R}\right\rfloor=2^{L+h}.
+\]
+For $\delta=3$ require also
+$\lfloor sbQ/(3\cdot2^R)\rfloor=2^h-2$.
+These inequalities follow by the strict margins of \S4 since
+$2^L s/v$ is arbitrarily close to $1/\lambda$ uniformly.
+First fix the primes, then choose the approximation from above
+with strict margins and finally take $\ell$ large. All products
+with fewer than $d$ factors give zero prefix. Take
+$c\equiv-\delta\bmod 2^{h+2}$ positive odd and choose bit $L+h$
+of $-cv/\delta$ zero, possible by the free higher bits.
+
+A transition with the original $d$-fold multiplier fails.
+For $\delta=3$ the lower prefix is odd. For $\delta=1$,
+after two more bits the lower prefix is one modulo three
+while the upper prefix is two modulo three since $scQ$ is
+one modulo four and divisible by three.
+After removing the old prime three, use the respective cut for
+extension and dilation. The full product gives a single bit
+at $L+h$ with the corresponding upper bit clear. Each $d$-fold
+subproduct gives $2^h-2$, disjoint from the upper low $h+2$
+bits representing one. No test at three remains.
+
+\paragraph{Checking the rest of the construction.}
+The choices of large leading coefficients close to a power of
+two still work because $1<\beta<2$ with a fixed margin from
+both endpoints. At the varying old primes the two choices
+of numerator have the same uniform logarithmic separation
+as in Paper 19, \S4. Hence every external transition gives
+a collision at its bottom bit after multiplication by any
+$d$-fold product. The estimates on the complement segments
+are unchanged since all new distances within pairs are $2\ell$
+plus fixed constants. The rotation proof of Paper 19, \S5
+only requires $\ell>dL$ prime and $2^{dL}<2^\ell$.
+The first run still has $\ell$ usable blocks below the cutoff,
+and the leading-prefix argument uses gap $dL$. The special
+single blocks and their indivisibility proofs do not use the
+size of a forbidden set.
+
+It follows that every positive split of $w$ partitions whole
+blocks, and its complement has no positive split. For a forbidden
+set every transition fails by the preceding tests, with the
+same strict margins for added digits as in Paper 19, \S6.
+Projection of admitted triples therefore proves assertion 1.
+For assertion 2 with $T=\varnothing$ use the pair for $F=S$.
+For assertion 3 at three with $T=\varnothing$ use the two new
+pairs. Mixed divisors reduce exactly to the subproducts checked
+above by dividing both summands and the divisor by the common
+new factor. The odd divisors above three leave room because
+all overlap prefixes are bounded before $\ell$ is chosen.
+
+For nonempty $T$ the internal comparison in the exterior
+extension block in Paper 19, \S7 uses every multiplier
+$P_T u$ with $u\mid P/P_T$. This includes every required
+subproduct with its exterior factor, also after removing
+three. At larger old primes the same comparisons apply to
+extensions, or one may use the cut inside $c_qQ$.
+For their dilations the pure cut remains available since
+$P<\ell$. The separation $w-w'=N/2$ and oddness kill both
+binary letters. This establishes assertions 2 and 3 and
+finishes the proof.
+
+\paragraph{Finite checks.}
+The script \texttt{check\_blocks.py} tests local overlap words
+for $d=3$ in Paper 19 and $d=6,h=5$ here, using integer
+roots and odd representatives with the specified bit patterns.
+It also tests the projection signs of Paper 19 through $r=11$.
+These checks use no primality assumption and do not construct
+the final periods. The general result uses the proof above.
+
+\clearpage
+\section{A three-coordinate example in every order of torsion}
+A separate construction in homological degree $j=2$
+has an elementary pairing certificate for any $m\ge2$.
+Use a triangulated disk with $3m$ boundary vertices, one inner
+cycle of the same length and a central cone. Identify boundary
+vertices cyclically modulo three, with no other identifications.
+The oriented sum of the triangles bounds $m$ times the outer
+three-edge cycle $\gamma$. Before identification give the
+outer vertices $i=0,\ldots,3m-1$ heights $\lfloor i/3\rfloor$
+and all inner vertices height zero. The edge differences
+modulo $m$ descend since only boundary edges are identified
+and their increments repeat $0,0,1$. They vanish on every
+triangle boundary and sum to one on $\gamma$, splitting off
+$\Z/m$. The links are connected. Each glued vertex joins the
+intervals of its preimages along their common endpoints.
+The script \texttt{check\_cycles.py} verifies the chain, dual
+pairing and links on this simplicial input for eight orders
+including 12, 25 and 101. Theorem~\ref{realize} transfers
+these certificates to the full arithmetic system.
+
+Here are the resulting arithmetic chains explicitly. Number the
+common boundary vertices $1,2,3$, and for distinct vertices put
+\[
+ Z_{ab}=(e_{V_{p_a}}\wedge e_{V_{p_b}})\otimes
+ V_{P/(p_ap_b)}f .
+\]
+Use this notation for edges of the disk quotient, with $Z_{ba}=-Z_{ab}$.
+Then
+\[
+ z=Z_{12}+Z_{23}+Z_{31}
+\]
+is a cycle, since each endpoint receives the same dilated function
+twice with opposite signs. For each oriented triangle $[a,b,c]$
+use the corresponding wedge of three letters with coefficient
+$V_{P/(p_ap_bp_c)}f$. These are legal by assertion 1, and the
+sum of the triangle terms has boundary $mz$.
+
+For a direct test on arbitrary two-chains, take the edge readout
+of \S3 and weight its entries by the edge differences modulo $m$
+above. This kills all three-boundaries because their readouts
+are simplicial boundaries. It returns one on $z$, so no smaller
+positive multiple bounds. The projection deleting the first
+vertex of $z$ is represented in the link by the difference of
+its two neighbors. A path between them fills that difference,
+and embedding its edges gives a filling in the parent. The other
+two vertices work identically. Thus the local fillings coexist
+with a global obstruction of order $m$.
+
+\clearpage
+\section{Exactly two generations of observations}
+As in Paper 13, let $F^sH_j$ consist of the classes having
+a cycle representative all of whose coefficients are sums
+of images along paths of at least $s$ letters. This definition
+allows changing the representative by a boundary. The first
+test passes each coefficient to its birth quotient.
+The next test keeps coefficients modulo two-letter images
+and divides out the images of boundaries there as well.
+
+\begin{theorem}
+The prescribed summand in Theorem~\ref{main} lies in $F^1H_j$
+and maps split injectively into $F^1H_j/F^2H_j$.
+\end{theorem}
+\begin{proof}
+Each size-$j$ face belongs to some facet. The coefficient
+in the embedded chain is a single dilation of the legal
+coefficient associated with that facet. Thus the first
+test sees zero on every coordinate.
+
+For the converse, we prove that the retraction of
+\S3 kills $F^2H_j$. It suffices to check two-letter images
+in each coefficient read at $|S|=d+1$. If either letter
+is old, commute it to the end and apply assertion 3.
+Otherwise the letters remove two distinct indices from
+$S$ in pulling back the jump test, since the new primes
+have exponent one. The resulting test is $\Lambda_{R,T'}$
+with $|R|=d-1$ and $T'$ disjoint from $R$. Each extension
+adds its index to $T$ and each dilation divides out its
+prime. If $T'$ is nonempty the comparison inside the exterior
+extension block works for all these multipliers. If $T'$ is
+empty, use any allowed pair of blocks from \S5. Such a pair
+exists since the ground set has unused indices. Every
+subproduct now has fewer than $d$ factors, so the lower
+prefix vanishes at the cut. The comparison gives equal
+jumps in either case. Thus the readout vanishes even before
+projection to cycles. Since it already takes boundaries
+to simplicial boundaries, the homology retraction factors
+through the indicated quotient on $F^1H_j$.
+\end{proof}
+
+Consequently every nonzero element of this summand is invisible
+both on contraction to each parent homology and on reduction
+of individual coefficients to births. Keeping two generations
+and the boundary identifications recovers the entire summand,
+including its integral orders.
+
+\paragraph{Limits and credits.}
+This method realizes torsion one below the top simplicial
+dimension. In order one it would read reduced zeroth homology,
+which is free. New input is required there and for births.
+Paper 19 (\texttt{4730003ce}) supplies the block lemmas and
+prefix estimates. OpenAI Codex assisted with the mathematics,
+verification and writing.
+\end{document}

@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,58,90}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Counting the first relations at 27 times a power of two},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\title{Counting the first relations at $27$ times a power of two\\[4pt]
+\large Lost comparisons, an integral basis and saturation}
+\author{Jason Gray \and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When one appends a binary digit, certain comparisons of two residues cease to be possible. Contract the comparisons which still work. On the relevant intervals the edges left over form a forest, and their lengths are just two and three. A four-bit test selects a basis for the full first Koszul homology of simultaneous carry-free addition. This gives its rational series over every coefficient group. We identify the precise obstruction to saturation of the parent lattice, and exclude integral torsion in further rows through an explicit range.
+\end{abstract}
+
+\section{The answer}\label{answer}
+At period $L$, admit $x,y\ge0$ when their least residues add without carry at every $d\mid L$. Let $G_L(A)$ denote the $A$-valued functions on the nonnegative integers additive on these pairs, modulo $\sum_{d\mid L}\lfloor x/d\rfloor c_d$. Here $A$ is any abelian group. An observable has $R(0)=0$ and $R(qL+x)=qR(L)+R(x)$ for $0\le x<L$. We may choose $R(L)=0$. At $pL$ write $U_pR(x)=R(x)$ and $V_pR(x)=R(\lfloor x/p\rfloor)$. These operations preserve the elementary span, preserve additivity and commute. At $D$ use the Koszul complex of the letters $U_2,V_2,U_3,V_3$ as in \cite{depth}. Its degree $i$ group is the sum of $G_{D/s(J)}(A)$ over $i$-element sets of letters with product of degrees $s(J)$ dividing $D$. The differential deletes a letter with alternating sign and applies it. Write $H_i(D;A)$ for the homology and $B_D=H_0(D;-)$ for births.
+
+\begin{theorem}\label{main}
+For every $a\ge0$ and $A$,
+\[
+ H_1(27\cdot2^a;A)\simeq A^{\beta_a},\qquad
+ \boxed{\displaystyle\sum_{a\ge0}\beta_at^a=
+ \frac{t^5(2+3t+t^2+2t^3+t^4)}{(1+t)(1-t-t^3)}.}
+\]
+The isomorphism is natural after choosing integral representatives. The $V_3$ coordinate embeds this group as a direct summand of $B_{9\cdot2^a}(A)$. All $H_i$ for $i\ge2$ vanish. The first nonzero coefficients, starting at $a=5$, are
+\[
+2,\ 3,\ 3,\ 7,\ 9,\ 13,\ 19,\ 29,\ 41,\ 61,\ 89,\ 131.
+\]
+If $\rho+\rho^3=1$, $0<\rho<1$, and $P$ is the numerator, then
+$\beta_a\sim P(\rho)\rho^{-a}/((1+\rho)\rho(1+3\rho^2))$.
+\end{theorem}
+The asymptotic follows from the simple pole at $\rho$, uniquely dominant by the equality condition in the triangle inequality. Campaigns 22 and 23 \cite{c22,c23} obtained the exponential order, integral freeness and the reduction to one coordinate. We give the details needed for that reduction, including two small qualifications to the half-period calculation. The new count takes place entirely at nine. For example at $a=6$ it counts three classes where the marked pulse count in \cite{sharp} gives two.
+
+\section{The two horizontal operations}\label{horizontal}
+Set $G_b(a)=G_{3^b2^a}(A)$ in row notation and set negative indices to zero. Denote horizontal homology for $U_2,V_2$ by $\FF_b(a)$ in degree zero and $\HH_b(a)$ in degree one. Degree two vanishes since dilation is injective. Indeed on jumps $f(i)=R(i)-R(i-1)$, the elementary functions are the functions of the gcd with the period. Subtract $f(\gcd(i,L))$ to normalize. Dilation puts the normalized jumps at even places and is zero at odd places. Extension is injective too, by lifting each residue to one with unchanged gcd.
+
+We use the following results of \cite{sheet,sharp}. The rows $b=0,1$ vanish, $\HH_2=0$, and $\FF_2(a)=B_{9\cdot2^a}(A)$ is a finite power of $A$ with integral sections. A top triple at period $M$ consists of three residues with sums $d-1$ at all $d\mid M$. A residue function vanishing at zero is additive precisely when its sum on every top triple equals its value at $M-1$. Triples with a zero entry supply the complementary identity. Put
+\[
+ H_R(x)=R(x+M)-R(x)-R(M)\quad(0\le x<M)
+\]
+at period $2M$. For a top triple at $M$, a position is eligible if adding $M$ there gives a top triple at $2M$. Two eligible entries have equal $H_R$.
+
+\paragraph{Horizontal exactness at 27.}
+We recall the bit transfer of \cite[\S5.2]{c22}. For $M=27\cdot 2^k$, a horizontal cycle at $4M$ comes from a normalized periodic jump vector at $M$ whose two images at $2M$ are legal. Indeed in $U_2z=V_2y$ the odd jumps of $z$ vanish, so $z=V_2w$ and then $y=U_2w$ by injectivity on unrestricted normalized jumps. Boundaries correspond to legal $w$. At the first step the intersection is zero by taking odd lifts. The two images impose the equations of all top triples lifting either by adding $M$ or by doubling and adding one low bit. For extension the constant increments cancel, and for dilation the quotients give the original triple.
+
+Here are the details of the finite certificate. Read headers at 27 followed by columns of bits with a single one. At each step check that the updated residues sum to $d-1$ for $d=3,9,27$. The even moduli follow by division by two. Enumerating the header triples and testing the three placements at 54 leaves just $(3,10,13)$ up to permutation with no extension lift. Start there with all six ordered pairs of distinct positions $i,j$ and a zero residue $r$ for a transfer $\delta$. On each bit column update the triple $t$ modulo 27. Replace $r$ by $(2r+b)\bmod 27$ for each bit $b$ bounded by the bit at $i$. Keep it when the new residue can be subtracted from $t_i$ and added to $t_j$ without borrowing or carrying at $3,9,27$. Store the set of all surviving $(i,j,r)$. Breadth-first closure yields 3,408 states. At each of the 347 states without a next bit column, some transfer with $r\ne0$ makes the modified triple admit a next column. The executable check is \texttt{test\_section\_2} of \cite{c22}.
+
+Thus $0<\delta<2^k$. The two pairs $(t_i-\delta,\delta)$ and $(t_j,\delta)$ on the actual integers are admitted by the digit construction. Their completed triples lift by extension since one header is zero. Adding their equations with the appropriate signs to that of the modified triple recovers the missing equation. Hence $\HH_3=0$. Taking horizontal homology first now gives, with $a$ suppressed,
+\begin{equation}\label{exact}
+0\to H_1(27\cdot2^a;A)\to \FF_2^2
+ \xrightarrow{(\bar U_3,\bar V_3)}\FF_3\to B_{27\cdot2^a}(A)\to0 .
+\end{equation}
+There are just two nonzero columns and no higher horizontal groups, proving higher vanishing as well.
+
+\paragraph{A direct integral check in small degrees.}
+For $2\le a\le5$ one can finish \eqref{exact} directly. The following table uses $g_b$ for the number of free coordinates in $G_b(a)$ and $r$ for the rank of the sum of all parents in $G_3(a)$.
+\[
+\begin{array}{c|rrrrr}
+a&g_2&g_3&r&\operatorname{rank}\FF_2&\beta_a\\\hline
+2&1&2&2&1&0\\
+3&3&9&6&1&0\\
+4&9&30&24&4&0\\
+5&19&66&57&4&2
+\end{array}
+\]
+On the residues set the values at proper divisors to zero using the triangular floor matrix. Insert those equations first in increasing divisor exponent at three, then at two. Insert the top-triple equations in lexicographic header order, then recursively in order of the position getting the bit, retaining sorted triples. For the parent matrix insert one equation per positive residue in increasing order, equating a sum of proper floors and all four parent images to zero. Use the floors in the same divisor order followed by $U_2,V_2,U_3,V_3$ in that order, with free positions increasing within each group. Always cancel the largest variable by its stored row or store a new row with that pivot. Every new pivot is a unit. Subtract the number of proper floors from the latter pivot count to get $r$. See \texttt{direct} in \texttt{check\_relations.py}.
+
+Thus the cycle group has integral coordinates valid over every $A$, since the proper floor coefficients are unique. The two-chain groups also have integral coordinates, so their cokernel in cycles commutes with tensoring by $A$. Over $\Z$ this homology is free by \eqref{exact}. The horizontal image has rank $2g_3(a-1)-g_3(a-2)$ by exactness, with $g_b(0)=g_b(1)=0$ here. Thus $\beta_a=2\operatorname{rank}\FF_2-r+2g_3(a-1)-g_3(a-2)$. At $a=5$ the two pulses at $N=144$ with $(u,v,w)=(56,12,3),(57,12,2)$ from \cite[\S4]{sharp} have identity matrix under their two contrasts on the $V_3$ coordinate. This proves the splitting in that degree. At $a=0,1$ the source $\FF_2^2$ vanishes.
+
+
+\section{The contracted graph}\label{forest}
+From now on put $m=a-2\ge4$, $n=2^m$, $M=9n$. On the interval $[hn,(h+1)n)$ join $x<z$ when $x\bmod d\le z\bmod d$ at every $d\mid M$. Call this graph $K_h(m)$. Its edges are exactly the comparisons represented by
+\[
+ (\delta,x,M-1-z),\qquad \delta=z-x.
+\]
+This is a top triple. The last two positions are eligible for $h=1,3$.
+Within each header the binary suffixes must be ordered bit by bit and at every cut the prefixes must be ordered modulo 3 and 9. Indeed the powers of two give the bit inequalities, and a remainder modulo $b2^s$ is $2^s$ times a prefix remainder plus the suffix. Consequently a half beginning with bit $e$ has graph $K_{(2h+e)\bmod9}(m-1)$.
+
+Contract every edge that is still a comparison after appending one bit to each endpoint, with the two appended bits in nondecreasing order. This is equivalent to taking $K_h(m+1)$ and identifying siblings $2x,2x+1$. Remove loops but keep all remaining original edges with their multiplicity. Write $E_h(m)$ for these edges. Call an edge \emph{blocked} if
+\begin{equation}\label{test}
+(3x+i)\mathbin{\&}(3\delta+j)\mathbin{\&}15\ne 0
+\qquad(0\le i,j,\ i+j<3),
+\end{equation}
+where $\&$ denotes bitwise intersection.
+
+\begin{lemma}\label{trees}
+For $h=1,2,3,5,6,7$ the contracted graph is a forest, and every surviving edge has $\delta=2$ or $3$. Let $c_h(m)$ count its blocked edges. In the indicated header order its vectors at lengths four and five are
+\[
+ (1,0,2,2,0,1),\qquad (2,2,1,1,2,2).
+\]
+Writing a previous vector as $(f,d,e,E,D,F)$, at $m\ge6$ the new vector is
+\[
+ (d+e,\ c_1(m-2),\ D+F,\ f+d,\ c_7(m-2),\ E+D).
+\]
+\end{lemma}
+\begin{proof}
+Here is the complete base test. At lengths four and five enumerate the $\binom{2^m}2$ pairs per header by the displayed residue order. Merge each comparable pair admitting bits $b\le c$ for which $2x+b,2z+c$ are ordered modulo 3 and 9. All even tests already hold. List every original comparison still between distinct parts. The counts before \eqref{test} are respectively
+\[
+(2,0,4,4,0,2),\qquad(4,2,2,2,2,4).
+\]
+For each listed edge check the length and join its two parts, checking they are still distinct. This verifies acyclicity including parallel edges. Filtering the original list by the six trials in \eqref{test} gives the claimed vectors. These loops are \texttt{forest} in the certificate.
+
+For longer words the following decomposition is the comparison recurrence of \cite{sheet}, with the contractions retained. In headers 1 and 7 there is no crossing of halves by the test at three. For header 3 a crossing starts at 6 and 7 modulo nine. At the second bit the only ordered possibilities are $(3,5),(3,6)$, and at the third the left residue is at least 6 and the right at most 4. Reflection gives header 5. Thus in these four cases take disjoint unions of the two half graphs.
+
+For header 2 the four quarters start with residues $8,0,1,2$ modulo nine. The first two quarters are each connected even after contraction, by comparison to the maximum or minimum respectively, appending ones or zeros. No comparison goes from the first to any other quarter. The only possible crossing of halves goes from the second quarter to the fourth, by bit order. The least word of the second quarter is below every word in the fourth and remains so on appending zeros. Thus this whole union contracts to a point. The last two quarters have no crossing by the header 5 calculation. Only the third quarter remains to contribute edges, with graph $K_1(m-2)$. Reflection gives the corresponding statement for header 6 with $K_7(m-2)$. Reflection preserves the contraction by complementing and reversing the appended bits. In each retained copy the low four bits are unchanged by translation to its new header, since at least four bits remain. This gives the recursion including the filter and proves the lemma.
+\end{proof}
+
+\section{Which edges give relations?}\label{which}
+We recall precisely the section description of \cite{sheet}. At period $2M$ the function $H_R$ vanishes on headers $0,2,6,8$, is constant on header 4, and is determined elsewhere by its values on $K_1(m),K_3(m)$, constant on each component and reflected by $x\mapsto M-1-x$. At period $4M$ use the same description one bit farther. Births there are functions on these two finer component sets modulo pullbacks of functions on the two old component sets by dropping a bit. In particular elementary header constants introduce no extra quotient. These statements use $m\ge4$, avoiding the exceptional merger at length one.
+
+\paragraph{Removal of the extension coordinate.}
+Suppose $U_3 f+V_3 g=U_2z+V_2y$ modulo floors at $12M$, with $f,g$ at $4M$. Apply the half difference at $6M$. Extension by two disappears, dilation by two gives $H_y(\lfloor x/2\rfloor)$ and dilation by three gives $H_g(\lfloor x/3\rfloor)$. Floors contribute only constants on headers of width $2n$. On the first block $0\le x<2M$, extension by three gives $H_f(x)$. On $2M\le x<4M$ it gives
+\[
+ -H_f(x-2M)+f(4M)-2f(2M).
+\]
+The sign on this middle block matters in the formula in \cite[\S2.2]{c23}, though it has no effect on constancy.
+
+Use headers 1 and 12 at width $2n$. The term from $g$ is constant there, since the divided argument lies respectively in header 0 or 4. Thus on headers 1 and 3 of the nine-row graph, $H_f$ agrees up to sign and a constant with a function pulled back from the respective 27-row comparison graphs of headers 1 and 12 at length $m$. Indeed the last two entries of header triples $(0,1,25),(0,12,14)$ are eligible at 54, so $H_y$ is constant along these comparisons by complementing one endpoint.
+
+For completeness the join of the fine nine-row comparisons with this pullback identifies everything in each old nine-row component. Siblings already agree. In the recursion of Lemma~\ref{trees} all edges except the ones in the reduced graph are therefore accounted for. To see that the remaining ones are joined too, follow any comparison down common first bits. In headers 0 and 8 the extremal comparison connects the whole interval after contraction. In headers 2 and 6 the crossing of halves is accounted for by the extremal quarter argument as soon as two bits remain. In headers 1, 4 and 7 no crossing is possible, and in 3 and 5 none with three bits left. In the remaining cases, headers 2 and 6 at length one, and 3 and 5 at lengths one and two, the 27-row graph is connected for \emph{each} lift of the header modulo nine. This is a test on at most four vertices for each of 18 graphs, given in \texttt{word\_tests}. The common-prefix reduction preserves the congruence of the two headers modulo nine. This proves that $[f]=0$ in births. By \eqref{exact} we need only compute $\ker\bar V_3$.
+
+
+\paragraph{Necessity.}
+Now $V_3g$ is horizontally inherited. Evaluating its half difference at $6r+2$ and $6r+3$ gives identical values, since the divided arguments at two coincide and the two points are in one header. Therefore
+\[
+ H_g(2r)=H_g(2r+1)=h(r),\qquad 0\le r<M .
+\]
+Consequently $h$ is a function on the contracted vertices, modulo constants on each old component. The two headers suffice, reflected to their partners. On a forest, oriented differences are independent integral coordinates on precisely this quotient. To invert, set a root value in each tree to zero and sum signed differences along the unique paths. Moreover the difference for \emph{each} surviving edge extends to a functional on the whole birth space by $H_g(2x)-H_g(2z)$, since old functions agree at its endpoints.
+
+Write $y'=M-1-z$. Suppose an edge is unblocked, and take $i,j$ making \eqref{test} zero. Then
+\[
+ (3\delta+j,\ 3x+i,\ 3y'+2-i-j)
+\]
+is top at $3M$, and both the second and third positions can receive $3M$ to make a top triple at $6M$. Indeed tests at multiples of three reduce to the old triples before and after placement, because the three low digits sum to two. At powers of two through $n$ the first two entries are disjoint in bits since $3\delta+j\le11<16\le n$. At the extra power $2n$ the first entry has zero high bit, so the two other bits agree before the placement (their sum is even). Toggling either gives exactly one high bit.
+
+Apply this comparison to $H_y$ in the horizontal expression $V_3g=U_2z_0+V_2y+$ floors. All the floors can be absorbed into these two parents since each index either divides $6M$ or is even with half dividing $6M$. Evaluating the half difference at the doubles of the second and third entries now gives
+\[
+ h(x)=H_y(3x+i)=H_y(3y'+2-i-j)=h(y')=h(z).
+\]
+The last equality is reflection. Only blocked edges remain free.
+
+\paragraph{Sufficiency.}
+Prescribe any edge differences on the blocked edges, with all others zero. Integrate on the trees as above, reflect to headers 7 and 5, and put zero on the other headers. For $0\le x<M$ let $\epsilon(x)$ indicate that $\lfloor 2x/n\rfloor$ belongs to $\{3,6,7,8,15\}$. At period $2M$ set
+\[
+ k(x)=-\epsilon(x)h(x),\qquad k(x+M)=(1-\epsilon(x))h(x).
+\]
+Take the periodic continuation. The function $V_2k$ is the legal signed section of \cite{sheet} at $4M$, since $\epsilon$ is unchanged by appending a bit and $h$ pulls back to a function on the fine components. Its half difference is exactly the prescribed pullback.
+
+We check $V_3k$ directly. At $2M$ every top triple reduces modulo $M$ to a top triple, with one eligible position raised. At length $m\ge4$ the possible sorted headers below are
+\[
+008,\quad017,\quad026,\quad035,\quad044,\quad134 .
+\]
+Here 116 and 233 have died out, as in \cite{sheet}. Types 008, 026 and 044 have zero scores. In 134 only the middle position is eligible and it is exactly the marked position. In 017 and 035 exactly one of the last two positions is marked and both are eligible. These sign statements follow already from the one-bit triples at 18 in \cite{sheet}. Thus the only possible error is a difference between $h(x)$ and $h(z)$ on an old comparison $(\delta,x,M-1-z)$, with the small term unchanged. Such a difference requires a blocked edge. Every top triple at $6M$ divides by three to one at $2M$, with low digits summing to two. Its tests at powers of two through 16 would give disjoint low bits for $3\delta+j,3x+i$, unchanged by the high placement. This contradicts blocking. Hence $V_3k$ is legal as well.
+
+The cycle with coordinates $V_2k$ at $V_3$ and $-V_3k$ at $V_2$ has the desired differences. These functionals give an integral left inverse on the entire birth target. This proves the direct summand assertion and
+$\beta_{m+2}=c_1(m)+c_3(m)$.
+
+\paragraph{Summation.}
+The initial vectors and recursion preserve reflection symmetry. Put $f_m=c_1(m)$, $e_m=c_3(m)$, $d_m=c_2(m)$, $s_m=f_m+e_m$. For $m\ge6$,
+\[
+ f_m=d_{m-1}+e_{m-1},\qquad e_m=d_{m-1}+f_{m-1},\qquad d_m=f_{m-2}.
+\]
+Thus $f_m-e_m=(-1)^{m+1}$ from $m=4$ onward, and
+$s_m=s_{m-1}+s_{m-3}+(-1)^m$ for $m\ge7$. With $s_4,s_5,s_6=3,3,7$ and the small table, multiplication by $(1+t)(1-t-t^3)$ gives Theorem~\ref{main}.
+
+
+\section{One obstruction controls three torsion groups}\label{integral}
+For $q\ge2$ define
+\[
+ D_b(a;q)=G_{3^b2^a}(\Z/q)\big/\im G_{3^b2^a}(\Z).
+\]
+This measures the failure of finite-valued observables to lift. Use zero for negative indices. The letters operate on $D$ by naturality. Define
+\[
+ S_b=\ker\big((U_2,V_2):D_b(a-2;q)\longrightarrow D_b(a-1;q)^2\big).
+\]
+Both vertical letters take $S_3$ into $S_4$. For a group $W$ write $W[q]=\ker(q:W\to W)$.
+
+\begin{theorem}\label{tor}
+At every $a$ and $q$ there are isomorphisms
+\begin{align*}
+ B_{27\cdot2^a}(\Z)[q]&\simeq S_3,\\
+ H_1(81\cdot2^a;\Z)[q]&\simeq
+ \ker\big((U_3,V_3): S_3^2\longrightarrow S_4\big),\\
+ H_2(243\cdot2^a;\Z)[q]&\simeq
+ \ker\big((V_3,-U_3): S_3\longrightarrow S_4^2\big).
+\end{align*}
+The middle map sends $(x,y)$ to $U_3x+V_3y$. In particular the first group vanishing implies the other two vanish, and the last group embeds twice independently in the middle one.
+\end{theorem}
+\begin{proof}
+Let $C$ denote the integral complex at a fixed target. Its terms are free of finite rank by normalized jumps. Reduction of normalized integral jump solutions modulo $q$ has kernel exactly their $q$-multiples, since the integral equations are homogeneous. We have a short exact sequence of complexes
+\[
+ 0\to C/qC\to C(\Z/q)\to C(D)\to0 .
+\]
+In particular, confusing the first two complexes could incorrectly prove saturation without checking the observables in the source of a boundary.
+
+At the three indicated targets respectively set $i=0,1,2$. We claim $H_{i+2}(C(A))=0$ for every $A$, and $H_{i+1}(C(A))=0$ for $i=1,2$. For 27 this is Theorem~\ref{main}. At 81 take horizontal homology first. The only possible term in total degree two after the first vertical differential is the joint kernel on $\FF_2$ of the maps into $\FF_3$, since $\HH_2=\HH_3=0$. But $\bar U_3$ is injective by \eqref{exact} and Theorem~\ref{main}. At 243 the only possible term of total degree three is a subquotient of $\HH_3=0$. These claims follow also by filtering the three-column complex by the number of vertical letters.
+
+The connecting map thus identifies $H_{i+2}(C(D))$ with the kernel of
+$H_{i+1}(C/qC)\to H_{i+1}(C(\Z/q))$. For $i=1,2$ the latter target is zero. For $i=0$ the restriction to $H_1(C)/q$ is an isomorphism onto the target by the integral basis of Theorem~\ref{main}. In all cases the exact sequence for multiplication by $q$ on $C$ therefore identifies the kernel with $H_i(C)[q]$.
+
+Finally $D_b=0$ for $b\le2$ by \cite{sheet}. At row $3+i$ the complex $C(D)$ ends in degree $i+2$, with both horizontal letters and precisely $i$ vertical letters. The horizontal part of the top kernel puts each coefficient in $S_3$. The vertical part is exactly the indicated map, with signs from the two-letter differential. This proves all three formulas.
+\end{proof}
+
+
+\begin{corollary}
+All three integral groups in Theorem~\ref{tor} are torsion-free for $0\le a\le16$.
+\end{corollary}
+\begin{proof}
+The unit substitutions of Section~\ref{horizontal} for the 27-row presentation run through exponent 14 with no nonunit pivot. Exponents 10 through 14 give 1740, 3201, 5864, 10725 and 19616 free positions. Thus $D_3(a-2;q)=0$ in the claimed range. This calculation requires no matrices at 81 or 243. It does not assert vanishing of the free part at 243.
+\end{proof}
+
+\section{A restriction on using both letters}\label{two}
+Here we work with actual functions, allowing a constant increment over the period, without assuming additivity. Call a pair small if one entry is at most three.
+
+\begin{theorem}\label{small}
+Let $k$ have period $N=9\cdot2^l$ up to a constant increment, with $k(0)=0$. Suppose $V_2k$ is legal at $2N$. Then $k$ is legal at $N$ if and only if it passes every small admitted pair at $N$. In particular if $k$ is illegal then \emph{no} $U_pk$ is legal at $pN$, for any prime $p$.
+\end{theorem}
+\begin{proof}
+For $l=0$ every top triple at nine has a term at most two, and the complementary identities are supplied by $V_2k$ (double one residue and take its complement). Thus all top equations hold. For $1\le l\le4$ insert only the top triples having a term at most three or having a lift by doubling with one appended bit. The former follow by small additions and complementation, the latter by $V_2k$. After normalization the unit procedure leaves $0,1,3,9$ free positions respectively, just as with all triples. The full solution lattice is saturated since it is a kernel, so equality of ranks in this inclusion gives equality over the integers. The reduced system has unit pivots, hence this proves sufficiency over every $A$.
+
+For $l\ge5$ put $N=2M$ with $m=l-1$. We have $H_{V_2k}(2r+b)=H_k(r)$ for $b=0,1$. Thus $H_k$ has the required zero, reflection and constant-header conditions by the fine graph. It agrees across every contracted part. On each remaining edge, the two placements in $(\delta,x,M-1-z)$ both satisfy the top equation for $k$, since the unchanged term $\delta$ is small. Subtracting gives $H_k(x)=H_k(z)$. Hence $H_k$ is realized by a legal signed section at $2M$. Subtract it. The remainder has zero half difference, so after subtracting a multiple of the last floor it is $U_2 w$ for a function $w$ of period $M$ up to constant increment.
+
+Now $U_2V_2w$ is legal, so $V_2w$ is legal by the pair-lifting property at nine \cite[\S3]{sharp}. Moreover any admitted residue pair at $M$ with an entry at most three is itself admitted at $2M$. At each new modulus $2en$ with $e=1,3,9$ the small entry is below $en$, so the old test at $en$ suffices. Thus $w$ passes the small tests, and induction finishes the proof of sufficiency.
+
+If $U_pk$ is legal for $p=2$, descent follows again by pair lifting. For $p=3$, the extra moduli have the form $3e$ with $9\mid e$, so any small admitted pair remains admitted. For $p>3$ lift the other entry by a multiple of $N$ to make it divisible by $p$. At each new modulus $pe$, $e\mid N$, its residue is at most $pe-p$ and the small term is less than $p$. The period increments cancel. Thus in all cases $k$ is legal.
+\end{proof}
+
+Consequently a formal boundary of a single illegal parent on this row, using $V_2$ and requiring every listed descendant legal as in \cite{depth}, can use only dilations. Within this class the least log degree in order $j$ is
+\[
+ j\log j+j\log\log j-j+o(j).
+\]
+Indeed one needs $j+1$ distinct primes. For the upper bound take the first $j+1$ primes and the $0011$ cycle of \cite[\S4]{c23} with $t=\max(1,\lfloor\log_{16}p_{j+1}\rfloor)$ repetitions, empty intervening path and $N=9\cdot2^{8+4t}$. Its blocking certificate applies to every prime below $16^{t+1}$, with $\log N=O(\log j)$. The two-term expansion of the $j$th prime and the prime number theorem with classical error term give the formula. For unrestricted cycles the lower coefficient remains $-1-\log2$ from the chain bound. The proof above uses the common parent, $V_2$ and the cofactor nine. Different cofactors really matter, as the simultaneous extension and dilation failure at 648 in \cite[\S5]{c23} shows.
+
+\paragraph{Reproduction and credits.}
+Run \texttt{leancap-run python3 -B check\_relations.py} and compare \texttt{checks.txt}. The larger direct checks corroborate the generating function. Its proof uses the short forest table and induction. The research builds on the work of Jason Gray, Nick Etz and the cited collaborators. OpenAI Codex assisted with the proofs, experiments and writing, including independent GPT-6 Luna readings. The campaign reports credit Gemini Neon. No proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{sheet} \emph{All the measurements on one sheet}, program census, revision \texttt{34efff021}, especially the sections on the half difference, birth coordinates and comparison components.
+\bibitem{sharp} Research program of Jason Gray, \emph{Sharp Growth and Higher Relations in the Arithmetic of Primitive Births}, paper 05, November 2026.
+\bibitem{depth} Research program of Jason Gray, with OpenAI Codex, \emph{How Deep Can a Missing Addition Go?}, paper 06, December 2026.
+\bibitem{c22} J. Gray and N. Etz, Architecture of Walls, Campaign 22, \S5 and \texttt{carry\_free\_27.py}, revision \texttt{01dd5acf1}.
+\bibitem{c23} J. Gray and N. Etz, Architecture of Walls, Campaign 23, \S\S2, 4, 5 and \texttt{carry\_free\_81\_and\_cycles.py}, revision \texttt{f13f1de9e}.
+\end{thebibliography}
+\end{document}

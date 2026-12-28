@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{18,60,87}
+\definecolor{accent}{RGB}{0,105,99}
+\usepackage[colorlinks=true,allcolors=accent,pdfauthor={Jason Gray and Nick Etz},pdftitle={What the 27-row calculation proves}]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}PROOF AUDIT\quad / \quad CARRY-FREE ADDITION}
+\fancyhead[R]{\small 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\sect}[1]{\subsection*{\color{ink}#1}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/d8e9da7b2141cac59401d4d2a3a02b76b089b12b/research/relational-possibility/14-Ghost-Observables-and-Missing-Identities/16-Full-Row-27/Full-Row-27.tex\#L#1}{#2}}
+\begin{document}
+{\LARGE\bfseries\color{ink} What the 27-row calculation proves\par}
+{\large Jason Gray and Nick Etz}\quad{\small Independent audit and drafting by OpenAI Codex}\par
+{\small\color{accent} \src{1}{Full-Row-27.tex}\quad$\cdot$\quad \texttt{d8e9da7b21}\quad$\cdot$\quad Checked against main \texttt{744fcdd4601f}}\par
+
+\textbf{Verdict.} Both series and the three integral saturation statements in \src{41}{Paper 16} pass. There are two distinct tasks. Splitting the equations over every abelian group is what settles torsion. Counting the resulting parameters gives the series. A separate polynomial calculation below proves that the eventual rational recurrence orders are exactly 21 for ghosts and 22 for births.
+
+\sect{1. From actual functions to free parameters}
+
+Let $M=27\cdot2^a$, $T=M-1$. A top tuple has residue sum $d-1$ at every $d\mid M$. Completing a legal pair by its complement gives the triple equations. Subtract the equation with a zero part to reverse the implication. At $2M$ precisely one entry is raised by $M$ after reducing a top triple modulo $M$. For the new divisors $2^{a+1}d$, $d\mid27$, the low $a$ bits sum to $2^a-1$. Thus eligibility depends only on the three headers. This explains why the half difference $H$ in \src{110}{Section 2} must agree at eligible positions. Raising the zero or largest entry of $(0,0,T)$ gives $H(T)=H(0)=0$.
+
+The distinction is between being allowed by these identifications and being realized by a function. Write $S=f(T)$ and $r_Q=S-\sum_Q f$ for a triple downstairs. A liftable triple has $r_Q$ equal to the selected $H$. For four top parts with sum of values $F$, merging complementary pairs into entries $v,\bar v$ gives
+\[
+                   r_{Q_1}+r_{Q_2}=S-F+H(v).
+\]
+The sign follows from $f(v)+f(\bar v)=S-H(v)$. This small identity checks both uses of the four-part test.
+
+In the \src{170}{family with prefixes $(8,27,72,108)$}, the two moving tails are $t,L-t$. The three partitions have merged headers after three bits $35,99,80$. Subtract the common $H_9$ contribution. The first two partitions give
+\[
+ h_3-H_4(v)=H_{13}-H_{12}(w),
+ \qquad r_G=H_{13}+h_{10}-H_{12}(w)
+\]
+where the second equality uses the third partition. The unliftable triple $G$ contains the sum of the two moving parts and the two stationary ones. Thus $r_G$ is fixed as $t$ varies. This forces separate constancy, stronger than just agreement of the two variations. The prefix at 12 is isolated by splits at $12,24,22$. Its count is $K_8(a-3)$. The cost is $(J_a-1)+(K_8(a-3)-1)+1$, with a unit final pivot.
+
+\newpage
+\sect{2. Checking the section and the missing equations}
+
+For $a\ge6$, set $S=0$, $c=h_4-h_3-h_{10}$. The section in \src{208}{the sufficiency proof} is constant on each comparison component. The splits at 12 and 13 have no crossings. Reflection preserves component constancy, and the increment in any same-header comparison has header zero, where $f=0$. Here is a substitution check on every nonzero header type, with the selected $H$ included in the sum.
+\[
+\begin{array}{cl}
+\toprule
+\text{type}&\text{sum or reason}\\ \midrule
+ A&h_3-h_4+c+h_{10}=0\\
+ B&H_1-H_7=0\\
+ C&h_{10}-H_{10}(\text{reflection of the entry at 16})=0\\
+ D&-c-H_{13}+c+H_{13}=0\\
+ E&\text{all three headers have zero score}\\
+ F&h_{10}+f_{14}=0\\
+ G&\text{no eligible position}\\
+ H'&-c-h_{10}+h_{10}+c=0\\
+\bottomrule
+\end{array}
+\]
+For $F$, the entry at 14 has first bit zero or three-bit header 116. Its reflection at 12 therefore starts in one or has three-bit header 99. The exceptional value agrees because $-c-H_{13}=h_{10}-h_{12}$. The accompanying test checks these prefix restrictions by direct residue sums, independently of the column recursion.
+
+After subtracting the section, $H=0$. In \src{250}{the kernel calculation} put $m=2^{a-1}$. Move the suffix $z$ of $27m+z$ to $20m+y$. Both additions use a zero-header part downstairs. At old divisors they follow by reduction to the top triple at $27m$ and at the new divisors by $y+z<m$. The residual is therefore a function of $x$ alone. A comparison from $x$ to $x'$ adds $x'-x$ legally on the first side and, by reflection, on the other. The two increments cancel. No vanishing assumption on the function of that small increment is needed.
+
+The four-part test fixes one component of the first half at 3. Assign arbitrary values on the others and negatives on their reflections. Only $A,F$ among lifted triples can see header 3 or its reflection, and their prefixes miss the free choices. This gives exactly $K_6(a-1)-1$ residual coordinates. Including $b$, then removing four new proper-divisor floors, yields
+\[
+ g_{a+1}-g_a=C_a-4+K_6(a-1)-K_8(a-3)-J_a .
+\]
+All choices are integral. Proper-divisor evaluations on floors are unit triangular. Their kernel is a direct summand and the splitting persists over arbitrary coefficients.
+
+\newpage
+\sect{3. Mergers and a second certificate for the series}
+
+In the \src{310}{bipartite count}, write $p_j$ for the paper's prefix count $P_j$ to distinguish it from $P(t)$. At length $j\ge6$, the three prefixes for $(3,14,9)$ split into a star with $K_8(j-3)$ leaves and the two-bit copy with sides exchanged. The star's left prefix is connected by residue zero. Each leaf occurs by taking zero tail there and complementary tails elsewhere. The cuts at $3,14$ and then $7,1$ separate the exchanged copy, and the additional cuts at $2,4$ isolate the leaves. Thus the star adds one left endpoint component, $K_8(j-3)$ right components and that many independent unions.
+
+At header 9 the crossing is type $B$ after one step. Its lower endpoints reflect to prefix $1111$ in 8, all above $0111$ followed by zeros. Hence only the \emph{right} projection count $R_{j-2}$ is subtracted. Reflecting this statement at 17 prevents mergers between distinct right components there. At 8 the outer crossing therefore reaches $p_{j-2}$ distinct components, each absorbed by one lower component. The reflected quarter at 11 gives the same cost. At length ten this is $p_8=12$, whereas $K_8(6)=14$. Using the unrestricted count would subtract two components twice.
+
+\textbf{Polynomial check.} The accompanying \texttt{audit\_27.py} forms $X$, the column of generating series of $(K_0,\ldots,K_{13},p,E,L,R)$. For each lag-$i$ term in the recursion subtract its coefficient times $t^i$ from the corresponding identity row to form $M(t)$. For example the $E$ row gives $(1-t^2)E-t^3K_8$, and the $p$ row gives $(1+t^2)p-t^2K_8-tK_0$. With $Y$ the column of initial polynomials through degree seven, the equations are
+\[
+ M X=[M Y]_{<8},\qquad
+ \det M=(1-t)^3(1+t)^2(1+t^2)P(t).
+\]
+Here $M(0)=I$. Direct comparisons at every divisor give $Y$. Rational elimination and substitution verify all 18 equations. Define the row $w$ by
+\[
+ wX=\sum_{h\in\{1,3,4,5,7,9,10,11,12\}} K_h
+       -2K_0-tE+tK_6-t^3K_8-tp .
+\]
+Since the rank difference starts at $a=6$, initial terms give exactly
+\[
+ (1-t)G=t\,wX-7t-9t^2-5t^3-2t^4 .
+\]
+Substitution yields $G=N/((1-t)^3(1+t)P)$ with every coefficient of $N$ as printed. This check uses no extrapolation. The paper's alternative test also suffices. For degree at least 28 the residual is a fixed linear form in the 73-dimensional state 21 steps earlier. The 73 zeros starting at 28 force the rest by Cayley--Hamilton.
+
+\newpage
+\sect{4. Which torsion vanishes, and why}
+
+Write $C$ for the integral four-letter complex. Reduction of integral normalized solutions has kernel their $q$-multiples by homogeneous integer equations. The discrepancy between $C/qC$ and the complex of all modular solutions is the complex of lifting obstructions $D$. By the split result just audited, $D_3=0$ at every binary exponent for every $q\ge2$. The \href{https://github.com/Jason1649/Math/blob/744fcdd4601f/ops/repo-map-2026-12/program-census/full-series.md}{nine-row theorem} gives $D_2=0$, and the two lower rows vanish.
+
+At row $3+i$, $i=0,1,2$, a degree $i+2$ chain uses at least $i$ ternary letters. Hence $C(D)_{i+2}=0$. By the exact sequence of complexes, $H_{i+1}(C/qC)$ injects into $H_{i+1}(C(\Z/q))$. For $i=1,2$ the target is zero by the horizontal argument of \href{https://github.com/Jason1649/Math/blob/744fcdd4601f/research/relational-possibility/14-Ghost-Observables-and-Missing-Identities/07-Counting-Relations/Counting-Relations.tex\#L189}{Paper 07}. At 81 this uses injectivity of the ternary extension on horizontal births at 9, since the other coordinate detects first relations. At 243 the only possible total-degree-three survivor comes from horizontal first homology at 27, which vanishes. For $i=0$ the target is already filled by $H_1(C)/q$ by Paper 07's integral representatives. The multiplication-by-$q$ sequence now gives $H_i(C)[q]=0$ in each case. This argument requires no assumption of universal lifting on rows 81 or 243.
+
+\textbf{Births.} With $B_9$ from the nine-row theorem and $F$ the first relation series of Paper 07, the Euler characteristic gives
+\[
+ B_{27}=(1-t)^2 G-2 B_9+F .
+\]
+The plus sign restores the first syzygies. The primitive quotient is free of finite rank by saturation and its presentation extends by right exactness. The direct unit-pivot computation with all four images gives
+\[
+\begin{array}{c|rrrrrrrrrr}
+ a&0&1&2&3&4&5&6&7&8&9\\ \hline
+ g_a&0&0&2&9&30&66&137&266&506&942\\
+ {}[t^a]B_{27}&0&0&0&3&6&9&22&41&86&161
+\end{array}
+\]
+
+\textbf{Minimality.} With constant term one the birth denominator is $(1-t^2)(1-t-t^3)P(t)$. The ghost and birth numerator-denominator pairs are coprime modulo 7 and 5 respectively, preserving denominator degree. A common rational factor would survive after primitive integral normalization, since each denominator is monic up to sign. Any eventual linear recurrence multiplies the series to a polynomial. Its polynomial must therefore contain the reduced denominator. Orders 21 and 22 are attained and minimal over $\mathbb Q$.
+
+\textbf{Reproduction.} Run \texttt{python3 -B audit\_27.py} with SymPy 1.14 and compare \texttt{audit-27.txt}. It uses \texttt{independent-checks/check\_07.py} for the final table. The original \texttt{check\_series.py} also reproduced \texttt{checks.txt}, including the dominant-root test. Prescribing primitive torsion outside these three families remains open.
+
+\end{document}

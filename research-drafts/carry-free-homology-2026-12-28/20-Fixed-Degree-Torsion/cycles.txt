@@ -1,0 +1,8 @@
+2 triangles 18 support 3 pairing 1 connected links 10
+3 triangles 27 support 3 pairing 1 connected links 13
+4 triangles 36 support 3 pairing 1 connected links 16
+5 triangles 45 support 3 pairing 1 connected links 19
+6 triangles 54 support 3 pairing 1 connected links 22
+12 triangles 108 support 3 pairing 1 connected links 40
+25 triangles 225 support 3 pairing 1 connected links 79
+101 triangles 909 support 3 pairing 1 connected links 307
